@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
+using BumboPoC.Web.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
-using BumboPoC.Web.Models;
 
 namespace BumboPoC.Web.Controllers
 {
@@ -23,7 +23,7 @@ namespace BumboPoC.Web.Controllers
             return View();
         }
 
-        public IActionResult Privacy()
+        public IActionResult Forecast()
         {
             return View();
         }
