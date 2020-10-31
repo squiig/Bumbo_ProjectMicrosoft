@@ -23,7 +23,7 @@ namespace BumboPoC.Web.Controllers
             return View();
         }
 
-        public IActionResult Forecast()
+        public IActionResult Forecasts()
         {
             return View();
         }
