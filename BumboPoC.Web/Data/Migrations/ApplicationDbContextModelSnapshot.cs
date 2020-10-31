@@ -19,6 +19,104 @@ namespace BumboPoC.Web.Data.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 128)
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
+            modelBuilder.Entity("BumboPoC.Web.Data.Branches", b =>
+                {
+                    b.Property<int>("BranchesId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Addition")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("City")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Housenumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PostalCode")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("BranchesId");
+
+                    b.ToTable("Branches");
+                });
+
+            modelBuilder.Entity("BumboPoC.Web.Data.Departments", b =>
+                {
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Name");
+
+                    b.ToTable("Departments");
+                });
+
+            modelBuilder.Entity("BumboPoC.Web.Data.Forecasts", b =>
+                {
+                    b.Property<int>("BranchesId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("DepartmentName")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<TimeSpan>("Hours_Needed")
+                        .HasColumnType("time");
+
+                    b.HasKey("BranchesId", "DepartmentName");
+
+                    b.HasIndex("DepartmentName");
+
+                    b.ToTable("Forecasts");
+                });
+
+            modelBuilder.Entity("BumboPoC.Web.Data.Norms", b =>
+                {
+                    b.Property<int>("NormsId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<int>("BranchesId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("DepartmentName")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Task")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("amount")
+                        .HasColumnType("int");
+
+                    b.Property<double>("minutes")
+                        .HasColumnType("float");
+
+                    b.HasKey("NormsId");
+
+                    b.HasIndex("BranchesId");
+
+                    b.HasIndex("DepartmentName");
+
+                    b.ToTable("Norms");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
@@ -213,6 +311,34 @@ namespace BumboPoC.Web.Data.Migrations
                     b.HasKey("UserId", "LoginProvider", "Name");
 
                     b.ToTable("AspNetUserTokens");
+                });
+
+            modelBuilder.Entity("BumboPoC.Web.Data.Forecasts", b =>
+                {
+                    b.HasOne("BumboPoC.Web.Data.Branches", "Branche")
+                        .WithMany("Forecasts")
+                        .HasForeignKey("BranchesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("BumboPoC.Web.Data.Departments", "Department")
+                        .WithMany("Forecasts")
+                        .HasForeignKey("DepartmentName")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("BumboPoC.Web.Data.Norms", b =>
+                {
+                    b.HasOne("BumboPoC.Web.Data.Branches", "Branche")
+                        .WithMany("Norms")
+                        .HasForeignKey("BranchesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("BumboPoC.Web.Data.Departments", "Department")
+                        .WithMany("Norms")
+                        .HasForeignKey("DepartmentName");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
