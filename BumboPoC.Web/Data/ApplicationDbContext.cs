@@ -19,10 +19,17 @@ namespace BumboPoC.Web.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.Entity<Forecasts>().HasKey(f => new { f.BranchesId, f.DepartmentName });
-            modelBuilder.Entity<Branches>().HasMany(o => o.Forecasts).WithOne(m => m.Branch);
-            modelBuilder.Entity<Branches>().HasMany(o => o.Norms).WithOne(m => m.Branch);
-            modelBuilder.Entity<Departments>().HasMany(o => o.Forecasts).WithOne(m => m.Department);
+            modelBuilder.Entity<Forecasts>()
+	            .HasKey(f => new { f.BranchesId, f.Date, f.DepartmentName });
+            modelBuilder.Entity<Branches>()
+	            .HasMany(o => o.Forecasts)
+	            .WithOne(m => m.Branch);
+            modelBuilder.Entity<Branches>()
+	            .HasMany(o => o.Norms)
+	            .WithOne(m => m.Branch);
+            modelBuilder.Entity<Departments>()
+	            .HasMany(o => o.Forecasts)
+	            .WithOne(m => m.Department);
 
             var kassaDepartment = new Departments() { Name = "kassa" };
             var versDepartment = new Departments() { Name = "vers" };
