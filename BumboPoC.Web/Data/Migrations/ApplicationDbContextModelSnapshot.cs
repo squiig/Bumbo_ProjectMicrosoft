@@ -45,6 +45,9 @@ namespace BumboPoC.Web.Data.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<float?>("ShelfMeters")
+                        .HasColumnType("real");
+
                     b.HasKey("BranchesId");
 
                     b.ToTable("Branches");
@@ -56,7 +59,8 @@ namespace BumboPoC.Web.Data.Migrations
                             Address = "Sesamstraat",
                             City = "den Bosch",
                             HouseNumber = "123",
-                            PostalCode = "1234 AB"
+                            PostalCode = "1234 AB",
+                            ShelfMeters = 200f
                         });
                 });
 

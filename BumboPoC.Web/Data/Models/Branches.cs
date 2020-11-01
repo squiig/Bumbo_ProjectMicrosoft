@@ -18,6 +18,7 @@ namespace BumboPoC.Web.Data.Models
         [Required]
         public string HouseNumber { get; set; }
         public string Addition { get; set; }
+        public float? ShelfMeters { get; set; }
         public ICollection<Forecasts> Forecasts { get; set; }
         public ICollection<Norms> Norms { get; set; }
     }

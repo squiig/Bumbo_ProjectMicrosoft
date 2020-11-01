@@ -35,7 +35,7 @@ namespace BumboPoC.Web.Data
             var versDepartment = new Departments() { Name = "vers" };
             var vakkenvullenDepartment = new Departments() { Name = "vakkenvullen" };
 
-            var testBranch = new Branches() { BranchesId = 1, City = "den Bosch", PostalCode = "1234 AB", Address = "Sesamstraat", HouseNumber = "123" };
+            var testBranch = new Branches() { BranchesId = 1, City = "den Bosch", PostalCode = "1234 AB", Address = "Sesamstraat", HouseNumber = "123", ShelfMeters = 200 };
 
             var uitlaadNorm = new Norms() { NormsId = 1, BranchesId = 1, Task = "Coli uitladen", Description = "5 minuten", Minutes = 5, Amount = 1 };
             var vulNorm = new Norms() { NormsId = 2, BranchesId = 1, Task = "Vakken vullen", Description = "30 minuten per coli", Minutes = 30, Amount = 1 };
