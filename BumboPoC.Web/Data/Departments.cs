@@ -12,6 +12,5 @@ namespace BumboPoC.Web.Data
         public string Name { get; set; }
 
         public ICollection<Forecasts> Forecasts { get; set; }
-        public ICollection<Norms> Norms { get; set; }
     }
 }

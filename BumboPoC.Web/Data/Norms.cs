@@ -11,8 +11,6 @@ namespace BumboPoC.Web.Data
         public int NormsId { get; set; }
         public int BranchesId { get; set; }
         public Branches Branche { get; set; }
-        public string DepartmentName { get; set; }
-        public Departments Department { get; set; }
         [Required]
         public string Task { get; set; }
         [Required]

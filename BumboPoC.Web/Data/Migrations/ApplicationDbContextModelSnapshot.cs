@@ -48,6 +48,16 @@ namespace BumboPoC.Web.Data.Migrations
                     b.HasKey("BranchesId");
 
                     b.ToTable("Branches");
+
+                    b.HasData(
+                        new
+                        {
+                            BranchesId = 1,
+                            Address = "Sesamstraat",
+                            City = "den Bosch",
+                            Housenumber = "123",
+                            PostalCode = "1234 AB"
+                        });
                 });
 
             modelBuilder.Entity("BumboPoC.Web.Data.Departments", b =>
@@ -58,6 +68,20 @@ namespace BumboPoC.Web.Data.Migrations
                     b.HasKey("Name");
 
                     b.ToTable("Departments");
+
+                    b.HasData(
+                        new
+                        {
+                            Name = "kassa"
+                        },
+                        new
+                        {
+                            Name = "vers"
+                        },
+                        new
+                        {
+                            Name = "vakkenvullen"
+                        });
                 });
 
             modelBuilder.Entity("BumboPoC.Web.Data.Forecasts", b =>
@@ -91,9 +115,6 @@ namespace BumboPoC.Web.Data.Migrations
                     b.Property<int>("BranchesId")
                         .HasColumnType("int");
 
-                    b.Property<string>("DepartmentName")
-                        .HasColumnType("nvarchar(450)");
-
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -112,9 +133,54 @@ namespace BumboPoC.Web.Data.Migrations
 
                     b.HasIndex("BranchesId");
 
-                    b.HasIndex("DepartmentName");
-
                     b.ToTable("Norms");
+
+                    b.HasData(
+                        new
+                        {
+                            NormsId = 1,
+                            BranchesId = 1,
+                            Description = "5 minuten",
+                            Task = "Coli uitladen",
+                            amount = 1,
+                            minutes = 5.0
+                        },
+                        new
+                        {
+                            NormsId = 2,
+                            BranchesId = 1,
+                            Description = "30 minuten per coli",
+                            Task = "Vakken vullen",
+                            amount = 1,
+                            minutes = 30.0
+                        },
+                        new
+                        {
+                            NormsId = 3,
+                            BranchesId = 1,
+                            Description = "1 Kassiere 30 klanten per uur",
+                            Task = "Kassa",
+                            amount = 30,
+                            minutes = 0.0
+                        },
+                        new
+                        {
+                            NormsId = 4,
+                            BranchesId = 1,
+                            Description = "1 medewerker per 100 klanten per uur",
+                            Task = "Vers",
+                            amount = 100,
+                            minutes = 0.0
+                        },
+                        new
+                        {
+                            NormsId = 5,
+                            BranchesId = 1,
+                            Description = "30 seconde per meter",
+                            Task = "Spiegelen",
+                            amount = 2,
+                            minutes = 1.0
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -335,10 +401,6 @@ namespace BumboPoC.Web.Data.Migrations
                         .HasForeignKey("BranchesId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.HasOne("BumboPoC.Web.Data.Departments", "Department")
-                        .WithMany("Norms")
-                        .HasForeignKey("DepartmentName");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
