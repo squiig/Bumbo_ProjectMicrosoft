@@ -1,6 +1,6 @@
 using System;
 
-namespace BumboPoC.Web.Models
+namespace BumboPoC.Web.ViewModels
 {
     public class ErrorViewModel
     {
