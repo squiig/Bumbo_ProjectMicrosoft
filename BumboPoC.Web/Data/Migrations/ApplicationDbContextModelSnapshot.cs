@@ -19,7 +19,7 @@ namespace BumboPoC.Web.Data.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 128)
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-            modelBuilder.Entity("BumboPoC.Web.Data.Branches", b =>
+            modelBuilder.Entity("BumboPoC.Web.Data.Models.Branches", b =>
                 {
                     b.Property<int>("BranchesId")
                         .ValueGeneratedOnAdd()
@@ -37,7 +37,7 @@ namespace BumboPoC.Web.Data.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Housenumber")
+                    b.Property<string>("HouseNumber")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -55,12 +55,12 @@ namespace BumboPoC.Web.Data.Migrations
                             BranchesId = 1,
                             Address = "Sesamstraat",
                             City = "den Bosch",
-                            Housenumber = "123",
+                            HouseNumber = "123",
                             PostalCode = "1234 AB"
                         });
                 });
 
-            modelBuilder.Entity("BumboPoC.Web.Data.Departments", b =>
+            modelBuilder.Entity("BumboPoC.Web.Data.Models.Departments", b =>
                 {
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(450)");
@@ -84,33 +84,44 @@ namespace BumboPoC.Web.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("BumboPoC.Web.Data.Forecasts", b =>
+            modelBuilder.Entity("BumboPoC.Web.Data.Models.Forecasts", b =>
                 {
                     b.Property<int>("BranchesId")
                         .HasColumnType("int");
 
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("DepartmentName")
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<DateTime>("Date")
-                        .HasColumnType("datetime2");
+                    b.Property<int?>("Coli_Expected")
+                        .IsRequired()
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Customers_Expected")
+                        .IsRequired()
+                        .HasColumnType("int");
 
                     b.Property<TimeSpan>("Hours_Needed")
                         .HasColumnType("time");
 
-                    b.HasKey("BranchesId", "DepartmentName");
+                    b.HasKey("BranchesId", "Date", "DepartmentName");
 
                     b.HasIndex("DepartmentName");
 
                     b.ToTable("Forecasts");
                 });
 
-            modelBuilder.Entity("BumboPoC.Web.Data.Norms", b =>
+            modelBuilder.Entity("BumboPoC.Web.Data.Models.Norms", b =>
                 {
                     b.Property<int>("NormsId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<int>("Amount")
+                        .HasColumnType("int");
 
                     b.Property<int>("BranchesId")
                         .HasColumnType("int");
@@ -119,15 +130,12 @@ namespace BumboPoC.Web.Data.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<double>("Minutes")
+                        .HasColumnType("float");
+
                     b.Property<string>("Task")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("amount")
-                        .HasColumnType("int");
-
-                    b.Property<double>("minutes")
-                        .HasColumnType("float");
 
                     b.HasKey("NormsId");
 
@@ -139,47 +147,47 @@ namespace BumboPoC.Web.Data.Migrations
                         new
                         {
                             NormsId = 1,
+                            Amount = 1,
                             BranchesId = 1,
                             Description = "5 minuten",
-                            Task = "Coli uitladen",
-                            amount = 1,
-                            minutes = 5.0
+                            Minutes = 5.0,
+                            Task = "Coli uitladen"
                         },
                         new
                         {
                             NormsId = 2,
+                            Amount = 1,
                             BranchesId = 1,
                             Description = "30 minuten per coli",
-                            Task = "Vakken vullen",
-                            amount = 1,
-                            minutes = 30.0
+                            Minutes = 30.0,
+                            Task = "Vakken vullen"
                         },
                         new
                         {
                             NormsId = 3,
+                            Amount = 30,
                             BranchesId = 1,
                             Description = "1 Kassiere 30 klanten per uur",
-                            Task = "Kassa",
-                            amount = 30,
-                            minutes = 0.0
+                            Minutes = 0.0,
+                            Task = "Kassa"
                         },
                         new
                         {
                             NormsId = 4,
+                            Amount = 100,
                             BranchesId = 1,
                             Description = "1 medewerker per 100 klanten per uur",
-                            Task = "Vers",
-                            amount = 100,
-                            minutes = 0.0
+                            Minutes = 0.0,
+                            Task = "Vers"
                         },
                         new
                         {
                             NormsId = 5,
+                            Amount = 2,
                             BranchesId = 1,
                             Description = "30 seconde per meter",
-                            Task = "Spiegelen",
-                            amount = 2,
-                            minutes = 1.0
+                            Minutes = 1.0,
+                            Task = "Spiegelen"
                         });
                 });
 
@@ -379,24 +387,24 @@ namespace BumboPoC.Web.Data.Migrations
                     b.ToTable("AspNetUserTokens");
                 });
 
-            modelBuilder.Entity("BumboPoC.Web.Data.Forecasts", b =>
+            modelBuilder.Entity("BumboPoC.Web.Data.Models.Forecasts", b =>
                 {
-                    b.HasOne("BumboPoC.Web.Data.Branches", "Branche")
+                    b.HasOne("BumboPoC.Web.Data.Models.Branches", "Branch")
                         .WithMany("Forecasts")
                         .HasForeignKey("BranchesId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("BumboPoC.Web.Data.Departments", "Department")
+                    b.HasOne("BumboPoC.Web.Data.Models.Departments", "Department")
                         .WithMany("Forecasts")
                         .HasForeignKey("DepartmentName")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("BumboPoC.Web.Data.Norms", b =>
+            modelBuilder.Entity("BumboPoC.Web.Data.Models.Norms", b =>
                 {
-                    b.HasOne("BumboPoC.Web.Data.Branches", "Branche")
+                    b.HasOne("BumboPoC.Web.Data.Models.Branches", "Branch")
                         .WithMany("Norms")
                         .HasForeignKey("BranchesId")
                         .OnDelete(DeleteBehavior.Cascade)
