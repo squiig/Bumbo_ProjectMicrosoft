@@ -14,9 +14,7 @@ namespace BumboPoC.Web.Data
         public DbSet<Norms> Norms { get; set; }
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
             : base(options)
-        {
-            Database.Migrate();
-        }
+        { }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
