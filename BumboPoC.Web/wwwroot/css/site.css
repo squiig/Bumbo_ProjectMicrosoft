@@ -74,7 +74,7 @@ body {
 
 .forecast * {
 	margin: 0;
-	border: 0;
+	/*border: 0;*/
 }
 
 .forecast body {

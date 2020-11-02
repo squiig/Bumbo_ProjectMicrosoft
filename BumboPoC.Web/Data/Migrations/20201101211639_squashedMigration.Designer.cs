@@ -10,8 +10,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BumboPoC.Web.Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20201101182339_addBranchMeters")]
-    partial class addBranchMeters
+    [Migration("20201101211639_squashedMigration")]
+    partial class squashedMigration
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -109,8 +109,8 @@ namespace BumboPoC.Web.Data.Migrations
                         .IsRequired()
                         .HasColumnType("int");
 
-                    b.Property<TimeSpan>("Hours_Needed")
-                        .HasColumnType("time");
+                    b.Property<float>("Hours_Needed")
+                        .HasColumnType("real");
 
                     b.HasKey("BranchesId", "Date", "DepartmentName");
 

@@ -10,8 +10,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BumboPoC.Web.Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20201101174622_fixForecasts")]
-    partial class fixForecasts
+    [Migration("20201101212500_forecastSeedData")]
+    partial class forecastSeedData
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -47,6 +47,9 @@ namespace BumboPoC.Web.Data.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<float?>("ShelfMeters")
+                        .HasColumnType("real");
+
                     b.HasKey("BranchesId");
 
                     b.ToTable("Branches");
@@ -58,7 +61,8 @@ namespace BumboPoC.Web.Data.Migrations
                             Address = "Sesamstraat",
                             City = "den Bosch",
                             HouseNumber = "123",
-                            PostalCode = "1234 AB"
+                            PostalCode = "1234 AB",
+                            ShelfMeters = 200f
                         });
                 });
 
@@ -105,14 +109,25 @@ namespace BumboPoC.Web.Data.Migrations
                         .IsRequired()
                         .HasColumnType("int");
 
-                    b.Property<TimeSpan>("Hours_Needed")
-                        .HasColumnType("time");
+                    b.Property<float>("Hours_Needed")
+                        .HasColumnType("real");
 
                     b.HasKey("BranchesId", "Date", "DepartmentName");
 
                     b.HasIndex("DepartmentName");
 
                     b.ToTable("Forecasts");
+
+                    b.HasData(
+                        new
+                        {
+                            BranchesId = 1,
+                            Date = new DateTime(2020, 11, 1, 0, 0, 0, 0, DateTimeKind.Local),
+                            DepartmentName = "vers",
+                            Coli_Expected = 10,
+                            Customers_Expected = 500,
+                            Hours_Needed = 70f
+                        });
                 });
 
             modelBuilder.Entity("BumboPoC.Web.Data.Models.Norms", b =>

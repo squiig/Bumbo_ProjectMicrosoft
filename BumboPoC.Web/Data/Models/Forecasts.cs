@@ -16,11 +16,8 @@ namespace BumboPoC.Web.Data.Models
 		[Key]
 		public string DepartmentName { get; set; }
         public Departments Department { get; set; }
-		[Required]
         public int? Customers_Expected { get; set; }
-		[Required]
         public int? Coli_Expected { get; set; }
-		[Required]
-        public TimeSpan Hours_Needed { get; set; }
+		public float Hours_Needed { get; set; }
     }
 }

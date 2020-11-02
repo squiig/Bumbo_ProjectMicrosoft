@@ -107,14 +107,25 @@ namespace BumboPoC.Web.Data.Migrations
                         .IsRequired()
                         .HasColumnType("int");
 
-                    b.Property<TimeSpan>("Hours_Needed")
-                        .HasColumnType("time");
+                    b.Property<float>("Hours_Needed")
+                        .HasColumnType("real");
 
                     b.HasKey("BranchesId", "Date", "DepartmentName");
 
                     b.HasIndex("DepartmentName");
 
                     b.ToTable("Forecasts");
+
+                    b.HasData(
+                        new
+                        {
+                            BranchesId = 1,
+                            Date = new DateTime(2020, 11, 1, 0, 0, 0, 0, DateTimeKind.Local),
+                            DepartmentName = "vers",
+                            Coli_Expected = 10,
+                            Customers_Expected = 500,
+                            Hours_Needed = 70f
+                        });
                 });
 
             modelBuilder.Entity("BumboPoC.Web.Data.Models.Norms", b =>

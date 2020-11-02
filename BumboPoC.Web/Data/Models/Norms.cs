@@ -20,6 +20,6 @@ namespace BumboPoC.Web.Data.Models
 
         public double HoursOfWorkOnDepartment(int customers) => customers / Amount;
 
-        public double Mirroring => Amount / Minutes / 60;
+        public double Mirroring(float meters) => meters / Amount * Minutes;
     }
 }

@@ -46,7 +46,7 @@ namespace BumboPoC.Web.Data
             modelBuilder.Entity<Departments>().HasData(kassaDepartment, versDepartment, vakkenvullenDepartment);
             modelBuilder.Entity<Branches>().HasData(testBranch);
             modelBuilder.Entity<Norms>().HasData(uitlaadNorm, vulNorm, kassaNorm, versNorm, spiegelNorm);
-
+            modelBuilder.Entity<Forecasts>().HasData(new Forecasts() { Date = DateTime.Today, DepartmentName = "vers", Coli_Expected = 10, BranchesId = 1, Customers_Expected = 500, Hours_Needed = 70 });
 
             base.OnModelCreating(modelBuilder);
         }
