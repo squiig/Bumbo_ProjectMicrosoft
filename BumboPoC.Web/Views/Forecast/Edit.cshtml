@@ -61,7 +61,7 @@
 								<td>
 									<div class="form-group row mb-3 mx-1">
 										<label for="EstimatedHoursKassa">Werkuren*</label>
-											@Html.EditorFor(m => m.EstimatedHoursKassa, new { htmlAttributes = new { @class = "form-control" }, @Value = Model.EstimatedHoursKassa })
+										@Html.EditorFor(m => m.EstimatedHoursKassa, new { htmlAttributes = new { @class = "form-control" }, @Value = Model.EstimatedHoursKassa })
 									</div>
 									<div class="form-group row mb-3 mx-1">
 										<small class="form-text text-muted">= minstens @Model.MinPeopleNeededKassa werknemers*.</small>
@@ -83,7 +83,7 @@
 									</div>
 									<div class="form-group row mb-3 mx-1">
 										<label for="EstimatedHoursVakkenvullen">Werkuren*</label>
-											@Html.EditorFor(m => m.EstimatedHoursVakkenvullen, new { htmlAttributes = new { @class = "form-control", @Value = Model.EstimatedHoursVakkenvullen } })
+										@Html.EditorFor(m => m.EstimatedHoursVakkenvullen, new { htmlAttributes = new { @class = "form-control", @Value = Model.EstimatedHoursVakkenvullen } })
 									</div>
 									<div class="form-group row mb-3 mx-1">
 										<small class="form-text text-muted">= minstens @Model.MinPeopleNeededVakkenvullen werknemers*.</small>
@@ -101,7 +101,7 @@
 								<td>
 									<div class="form-group row mb-3 mx-1">
 										<label for="EstimatedHoursVers">Werkuren*</label>
-											@Html.EditorFor(m => m.EstimatedHoursVers, new { htmlAttributes = new { @class = "form-control", @Value = Model.EstimatedHoursVers } })
+										@Html.EditorFor(m => m.EstimatedHoursVers, new { htmlAttributes = new { @class = "form-control", @Value = Model.EstimatedHoursVers } })
 									</div>
 									<div class="form-group row mb-3 mx-1">
 										<small class="form-text text-muted">= minstens @Model.MinPeopleNeededVers werknemers*.</small>
@@ -125,4 +125,6 @@
 		<button type="submit" class="btn btn-primary float-right">Opslaan</button>
 		<small class="form-text text-muted float-left mx-3 my-2">* Wordt berekend na het opslaan.</small>
 	</div>
+	@Html.HiddenFor(m => m.Date);
+	@Html.HiddenFor(m => m.BranchId);
 }

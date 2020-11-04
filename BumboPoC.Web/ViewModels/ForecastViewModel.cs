@@ -8,6 +8,7 @@ namespace BumboPoC.Web.ViewModels
 	public class ForecastViewModel
 	{
 		public DateTime Date { get; set; }
+		public int BranchId { get; set; }
 		public int CustomersExpected { get; set; }
 		public int ColiExpected { get; set; }
 		public float EstimatedHoursVers { get; set; }

@@ -37,7 +37,11 @@ namespace BumboPoC.Web.Controllers
 		[HttpGet]
 		public IActionResult Edit()
 		{
-			ForecastViewModel viewModel = new ForecastViewModel();
+			ForecastViewModel viewModel = new ForecastViewModel()
+			{
+				Date = DateTime.Today,
+				BranchId = 1
+			};
 
 			using (var db = new ContextFactory().CreateDbContext(null))
 			{
@@ -45,6 +49,7 @@ namespace BumboPoC.Web.Controllers
 				{
 					Forecasts fc = db.Forecasts.First();
 					viewModel.Date = fc.Date;
+					viewModel.BranchId = fc.BranchesId;
 					viewModel.ColiExpected = fc.ColiExpected;
 					viewModel.CustomersExpected = fc.CustomersExpected;
 					viewModel.EstimatedHoursKassa = fc.EstimatedHours_Kassa;
@@ -94,16 +99,30 @@ namespace BumboPoC.Web.Controllers
 				using (var db = new ContextFactory().CreateDbContext(null))
 				{
 					var norms = db.Norms.ToList();
-					db.Forecasts.Add(new Forecasts()
+					var branchId = viewModel.BranchId;
+					var existingForecast = db.Set<Forecasts>().Find(branchId, DateTime.Today);
+					if (existingForecast == null)
 					{
-						Date = viewModel.Date,
-						BranchesId = 1,
-						ColiExpected = viewModel.ColiExpected,
-						CustomersExpected = viewModel.CustomersExpected,
-						EstimatedHours_Kassa = CalculateKassaHours(viewModel, norms),
-						EstimatedHours_Vakkenvullen = CalculateVakkenvullenHours(viewModel, norms),
-						EstimatedHours_Vers = CalculateVersHours(viewModel, norms)
-					});
+						db.Forecasts.Add(new Forecasts()
+						{
+							Date = viewModel.Date,
+							BranchesId = branchId,
+							ColiExpected = viewModel.ColiExpected,
+							CustomersExpected = viewModel.CustomersExpected,
+							EstimatedHours_Kassa = CalculateKassaHours(viewModel, norms),
+							EstimatedHours_Vakkenvullen = CalculateVakkenvullenHours(viewModel, norms),
+							EstimatedHours_Vers = CalculateVersHours(viewModel, norms)
+						});
+					}
+					else
+					{
+						// update (WERKT NOG NIET for some reason)
+						existingForecast.ColiExpected = viewModel.ColiExpected;
+						existingForecast.CustomersExpected = viewModel.CustomersExpected;
+						existingForecast.EstimatedHours_Kassa = CalculateKassaHours(viewModel, norms);
+						existingForecast.EstimatedHours_Vakkenvullen = CalculateVakkenvullenHours(viewModel, norms);
+						existingForecast.EstimatedHours_Vers = CalculateVersHours(viewModel, norms);
+					}
 
 					db.SaveChanges();
 				}
