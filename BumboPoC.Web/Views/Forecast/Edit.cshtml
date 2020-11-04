@@ -1,11 +1,11 @@
 @{
 	ViewData["Title"] = "Prognoses";
 }
-@model List<ForecastViewModel>
+@model ForecastViewModel
 
 <div>
 	<h1 class="text-center">Prognoses</h1>
-	<button class="btn btn-secondary">Gebruik vorige prognose</button>
+	@*<button class="btn btn-secondary">Gebruik vorige prognose</button>*@
 </div>
 <br />
 @using (Html.BeginForm("Edit", "Forecast", FormMethod.Post))
@@ -42,193 +42,78 @@
 				<div class="wrap">
 					<table class="offset">
 						<tbody>
-							@*@for (int i = 0; i < 3; i++)
-							{*@
-								<tr>
-									<td class="headcol">Klanten</td>
-									<td>
-										<div class="form-group row mb-3 mx-1">
-											@*<label for="Customers_Expected">Klanten</label>*@
-											@{
-												var forecast = Model.FirstOrDefault(f => f.DepartmentName.ToLower().Equals("kassa"));
-												int? klanten = null;
-												if (forecast != null)
-												{
-													klanten = forecast.Customers_Expected;
-												}
-											}
-
-											@Html.EditorFor(m => m.FirstOrDefault(f => f.DepartmentName.ToLower().Equals("kassa")).Customers_Expected, new { htmlAttributes = new { @class = "form-control"@*, @placeholder = "bijv. 200"*@, @Value = klanten } })
-										</div>
-									</td>
-									<td></td>
-									<td></td>
-									<td></td>
-									<td></td>
-									<td></td>
-									<td></td>
-								</tr>
-								<tr>
-									<td class="headcol">Kassa</td>
-									@*@for (int j = 0; j < 7; j++)
-				{*@
-									<td>
-										<div class="form-group row mb-3 mx-1">
-											<label for="Hours_Needed">Werkuren*</label>
-											@{
-												forecast = Model.FirstOrDefault(f => f.DepartmentName.ToLower().Equals("kassa"));
-												float? hours = null;
-												if (forecast != null && forecast.Hours_Needed > 0)
-												{
-													hours = forecast.Hours_Needed;
-												}
-											}
-
-											@if (hours >= 0)
-											{
-												@Html.EditorFor(m => m.FirstOrDefault(f => f.DepartmentName.ToLower().Equals("kassa")).Hours_Needed, new { htmlAttributes = new { @class = "form-control"@*, @placeholder = "bijv. 30"*@, @Value = hours } })
-											}
-											else
-											{
-												@Html.EditorFor(m => m.FirstOrDefault(f => f.DepartmentName.ToLower().Equals("kassa")).Hours_Needed, new { htmlAttributes = new { @class = "form-control"@*, @placeholder = "bijv. 30"*@, @readonly = true } })
-											}
-										</div>
-										<div class="form-group row mb-3 mx-1">
-											@{
-												forecast = Model.FirstOrDefault(f => f.DepartmentName.ToLower().Equals("kassa"));
-												float people = -1;
-												if (forecast != null && forecast.Hours_Needed > 0)
-												{
-													people = forecast.Hours_Needed / 8f;
-												}
-											}
-
-											@if (people >= 0)
-											{
-												<small class="form-text text-muted">= @people werknemers*.</small>
-											}
-										</div>
-									</td>
-									<td></td>
-									<td></td>
-									<td></td>
-									<td></td>
-									<td></td>
-									<td></td>
-									@*}*@
-								</tr>
-								<tr>
-									<td class="headcol">Vakkenvullen</td>
-									@*@for (int j = 0; j < 7; j++)
-		{*@
-									<td>
-										<div class="form-group row mb-3 mx-1">
-											<label for="Coli_Expected">Coli</label>
-											@{
-												forecast = Model.FirstOrDefault(f => f.DepartmentName.ToLower().Equals("vakkenvullen"));
-												int? coli = null;
-												if (forecast != null)
-												{
-													coli = forecast.Coli_Expected;
-												}
-											}
-
-											@Html.EditorFor(m => m.FirstOrDefault(f => f.DepartmentName.ToLower().Equals("vakkenvullen")).Coli_Expected, new { htmlAttributes = new { @class = "form-control"@*, @placeholder = "bijv. 3"*@, @Value = coli } })
-										</div>
-										<div class="form-group row mb-3 mx-1">
-											<label for="Hours_Needed">Werkuren*</label>
-											@{
-												forecast = Model.FirstOrDefault(f => f.DepartmentName.ToLower().Equals("vakkenvullen"));
-												hours = null;
-												if (forecast != null && forecast.Hours_Needed > 0)
-												{
-													hours = forecast.Hours_Needed;
-												}
-											}
-
-											@if (hours >= 0)
-											{
-												@Html.EditorFor(m => m.FirstOrDefault(f => f.DepartmentName.ToLower().Equals("vakkenvullen")).Hours_Needed, new { htmlAttributes = new { @class = "form-control"@*, @placeholder = "bijv. 30"*@, @Value = hours } })
-											}
-											else
-											{
-												@Html.EditorFor(m => m.FirstOrDefault(f => f.DepartmentName.ToLower().Equals("vakkenvullen")).Hours_Needed, new { htmlAttributes = new { @class = "form-control"@*, @placeholder = "bijv. 30"*@, @readonly = true } })
-											}
-										</div>
-										<div class="form-group row mb-3 mx-1">
-											@{
-												forecast = Model.FirstOrDefault(f => f.DepartmentName.ToLower().Equals("vakkenvullen"));
-												people = -1;
-												if (forecast != null && forecast.Hours_Needed > 0)
-												{
-													people = forecast.Hours_Needed / 8f;
-												}
-											}
-
-											@if (people >= 0)
-											{
-												<small class="form-text text-muted">= @people werknemers*.</small>
-											}
-										</div>
-									</td>
-									<td></td>
-									<td></td>
-									<td></td>
-									<td></td>
-									<td></td>
-									<td></td>
-									@*}*@
-								</tr>
-								<tr>
-									<td class="headcol">Vers</td>
-									@*@for (int j = 0; j < 7; j++)
-		{*@
-									<td>
-										<div class="form-group row mb-3 mx-1">
-											<label for="Hours_Needed">Werkuren*</label>
-											@{
-												forecast = Model.FirstOrDefault(f => f.DepartmentName.ToLower().Equals("vers"));
-												hours = null;
-												if (forecast != null && forecast.Hours_Needed > 0)
-												{
-													hours = forecast.Hours_Needed;
-												}
-											}
-
-											@if (hours >= 0)
-											{
-												@Html.EditorFor(m => m.FirstOrDefault(f => f.DepartmentName.ToLower().Equals("vers")).Hours_Needed, new { htmlAttributes = new { @class = "form-control"@*, @placeholder = "bijv. 30"*@, @Value = hours } })
-											}
-											else
-											{
-												@Html.EditorFor(m => m.FirstOrDefault(f => f.DepartmentName.ToLower().Equals("vers")).Hours_Needed, new { htmlAttributes = new { @class = "form-control"@*, @placeholder = "bijv. 30"*@, @readonly = true } })
-											}
-										</div>
-										<div class="form-group row mb-3 mx-1">
-											@{
-												forecast = Model.FirstOrDefault(f => f.DepartmentName.ToLower().Equals("vers"));
-												people = -1;
-												if (forecast != null && forecast.Hours_Needed > 0)
-												{
-													people = forecast.Hours_Needed / 8f;
-												}
-											}
-
-											@if (people >= 0)
-											{
-												<small class="form-text text-muted">= @people werknemers*.</small>
-											}
-										</div>
-									</td>
-									<td></td>
-									<td></td>
-									<td></td>
-									<td></td>
-									<td></td>
-									<td></td>
-									@*}*@
-								</tr>
-							@*}*@
+							<tr>
+								<td class="headcol">Klanten</td>
+								<td>
+									<div class="form-group row mb-3 mx-1">
+										@Html.EditorFor(m => m.CustomersExpected, new { htmlAttributes = new { @class = "form-control", @Value = Model.CustomersExpected } })
+									</div>
+								</td>
+								<td></td>
+								<td></td>
+								<td></td>
+								<td></td>
+								<td></td>
+								<td></td>
+							</tr>
+							<tr>
+								<td class="headcol">Kassa</td>
+								<td>
+									<div class="form-group row mb-3 mx-1">
+										<label for="HoursNeededKassa">Werkuren*</label>
+											@Html.EditorFor(m => m.HoursNeededKassa, new { htmlAttributes = new { @class = "form-control" }, @Value = Model.HoursNeededKassa })
+									</div>
+									<div class="form-group row mb-3 mx-1">
+										<small class="form-text text-muted">= @Model.PeopleNeededKassa werknemers*.</small>
+									</div>
+								</td>
+								<td></td>
+								<td></td>
+								<td></td>
+								<td></td>
+								<td></td>
+								<td></td>
+							</tr>
+							<tr>
+								<td class="headcol">Vakkenvullen</td>
+								<td>
+									<div class="form-group row mb-3 mx-1">
+										<label for="ColiExpected">Coli</label>
+										@Html.EditorFor(m => m.ColiExpected, new { htmlAttributes = new { @class = "form-control", @Value = Model.ColiExpected } })
+									</div>
+									<div class="form-group row mb-3 mx-1">
+										<label for="HoursNeededVakkenvullen">Werkuren*</label>
+											@Html.EditorFor(m => m.HoursNeededVakkenvullen, new { htmlAttributes = new { @class = "form-control", @Value = Model.HoursNeededVakkenvullen } })
+									</div>
+									<div class="form-group row mb-3 mx-1">
+										<small class="form-text text-muted">= @Model.PeopleNeededVakkenvullen werknemers*.</small>
+									</div>
+								</td>
+								<td></td>
+								<td></td>
+								<td></td>
+								<td></td>
+								<td></td>
+								<td></td>
+							</tr>
+							<tr>
+								<td class="headcol">Vers</td>
+								<td>
+									<div class="form-group row mb-3 mx-1">
+										<label for="Hours_Needed">Werkuren*</label>
+											@Html.EditorFor(m => m.HoursNeededVers, new { htmlAttributes = new { @class = "form-control", @Value = Model.HoursNeededVers } })
+									</div>
+									<div class="form-group row mb-3 mx-1">
+										<small class="form-text text-muted">= @Model.PeopleNeededVers werknemers*.</small>
+									</div>
+								</td>
+								<td></td>
+								<td></td>
+								<td></td>
+								<td></td>
+								<td></td>
+								<td></td>
+							</tr>
 						</tbody>
 					</table>
 				</div>

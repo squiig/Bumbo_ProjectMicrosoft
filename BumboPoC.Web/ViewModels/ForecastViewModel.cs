@@ -7,10 +7,14 @@ namespace BumboPoC.Web.ViewModels
 {
 	public class ForecastViewModel
 	{
-		public DateTime Date { get; set; }
-		public string DepartmentName { get; set; }
-		public int Customers_Expected { get; set; }
-		public int Coli_Expected { get; set; }
-		public float Hours_Needed { get; set; }
+		public int CustomersExpected { get; set; }
+		public int ColiExpected { get; set; }
+		public float HoursNeededVers { get; set; }
+		public float HoursNeededVakkenvullen { get; set; }
+		public float HoursNeededKassa { get; set; }
+
+		public float PeopleNeededVers => HoursNeededVers / 12;
+		public float PeopleNeededVakkenvullen => HoursNeededVakkenvullen / 12;
+		public float PeopleNeededKassa => HoursNeededKassa / 12;
 	}
 }
