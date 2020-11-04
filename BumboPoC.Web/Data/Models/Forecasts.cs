@@ -10,14 +10,14 @@ namespace BumboPoC.Web.Data.Models
     {
 		[Key]
         public int BranchesId { get; set; }
-		public Branches Branch { get; set; }
         [Key]
         public DateTime Date { get; set; }
-		[Key]
-		public string DepartmentName { get; set; }
-        public Departments Department { get; set; }
-        public int? Customers_Expected { get; set; }
-        public int? Coli_Expected { get; set; }
-		public float Hours_Needed { get; set; }
-    }
+        public int CustomersExpected { get; set; }
+        public int ColiExpected { get; set; }
+		public float EstimatedHours_Vers { get; set; }
+		public float EstimatedHours_Vakkenvullen { get; set; }
+		public float EstimatedHours_Kassa { get; set; }
+
+		public Branches Branch { get; set; }
+	}
 }

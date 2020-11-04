@@ -65,14 +65,16 @@ namespace BumboPoC.Web.Data.Migrations
                 {
                     BranchesId = table.Column<int>(nullable: false),
                     Date = table.Column<DateTime>(nullable: false),
-                    DepartmentName = table.Column<string>(nullable: false),
-                    Customers_Expected = table.Column<int>(nullable: false),
-                    Coli_Expected = table.Column<int>(nullable: false),
-                    Hours_Needed = table.Column<float>(nullable: false)
+                    CustomersExpected = table.Column<int>(nullable: false),
+                    ColiExpected = table.Column<int>(nullable: false),
+                    EstimatedHours_Vers = table.Column<float>(nullable: false),
+                    EstimatedHours_Vakkenvullen = table.Column<float>(nullable: false),
+                    EstimatedHours_Kassa = table.Column<float>(nullable: false),
+                    DepartmentsName = table.Column<string>(nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Forecasts", x => new { x.BranchesId, x.Date, x.DepartmentName });
+                    table.PrimaryKey("PK_Forecasts", x => new { x.BranchesId, x.Date });
                     table.ForeignKey(
                         name: "FK_Forecasts_Branches_BranchesId",
                         column: x => x.BranchesId,
@@ -80,11 +82,11 @@ namespace BumboPoC.Web.Data.Migrations
                         principalColumn: "BranchesId",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Forecasts_Departments_DepartmentName",
-                        column: x => x.DepartmentName,
+                        name: "FK_Forecasts_Departments_DepartmentsName",
+                        column: x => x.DepartmentsName,
                         principalTable: "Departments",
                         principalColumn: "Name",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.InsertData(
@@ -115,9 +117,9 @@ namespace BumboPoC.Web.Data.Migrations
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_Forecasts_DepartmentName",
+                name: "IX_Forecasts_DepartmentsName",
                 table: "Forecasts",
-                column: "DepartmentName");
+                column: "DepartmentsName");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Norms_BranchesId",

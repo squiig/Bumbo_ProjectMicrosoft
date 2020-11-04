@@ -96,36 +96,29 @@ namespace BumboPoC.Web.Data.Migrations
                     b.Property<DateTime>("Date")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("DepartmentName")
+                    b.Property<int>("ColiExpected")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CustomersExpected")
+                        .HasColumnType("int");
+
+                    b.Property<string>("DepartmentsName")
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<int?>("Coli_Expected")
-                        .IsRequired()
-                        .HasColumnType("int");
-
-                    b.Property<int?>("Customers_Expected")
-                        .IsRequired()
-                        .HasColumnType("int");
-
-                    b.Property<float>("Hours_Needed")
+                    b.Property<float>("EstimatedHours_Kassa")
                         .HasColumnType("real");
 
-                    b.HasKey("BranchesId", "Date", "DepartmentName");
+                    b.Property<float>("EstimatedHours_Vakkenvullen")
+                        .HasColumnType("real");
 
-                    b.HasIndex("DepartmentName");
+                    b.Property<float>("EstimatedHours_Vers")
+                        .HasColumnType("real");
+
+                    b.HasKey("BranchesId", "Date");
+
+                    b.HasIndex("DepartmentsName");
 
                     b.ToTable("Forecasts");
-
-                    b.HasData(
-                        new
-                        {
-                            BranchesId = 1,
-                            Date = new DateTime(2020, 11, 1, 0, 0, 0, 0, DateTimeKind.Local),
-                            DepartmentName = "vers",
-                            Coli_Expected = 10,
-                            Customers_Expected = 500,
-                            Hours_Needed = 70f
-                        });
                 });
 
             modelBuilder.Entity("BumboPoC.Web.Data.Models.Norms", b =>
@@ -410,11 +403,9 @@ namespace BumboPoC.Web.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("BumboPoC.Web.Data.Models.Departments", "Department")
+                    b.HasOne("BumboPoC.Web.Data.Models.Departments", null)
                         .WithMany("Forecasts")
-                        .HasForeignKey("DepartmentName")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("DepartmentsName");
                 });
 
             modelBuilder.Entity("BumboPoC.Web.Data.Models.Norms", b =>

@@ -60,11 +60,11 @@
 								<td class="headcol">Kassa</td>
 								<td>
 									<div class="form-group row mb-3 mx-1">
-										<label for="HoursNeededKassa">Werkuren*</label>
-											@Html.EditorFor(m => m.HoursNeededKassa, new { htmlAttributes = new { @class = "form-control" }, @Value = Model.HoursNeededKassa })
+										<label for="EstimatedHoursKassa">Werkuren*</label>
+											@Html.EditorFor(m => m.EstimatedHoursKassa, new { htmlAttributes = new { @class = "form-control" }, @Value = Model.EstimatedHoursKassa })
 									</div>
 									<div class="form-group row mb-3 mx-1">
-										<small class="form-text text-muted">= @Model.PeopleNeededKassa werknemers*.</small>
+										<small class="form-text text-muted">= minstens @Model.MinPeopleNeededKassa werknemers*.</small>
 									</div>
 								</td>
 								<td></td>
@@ -82,11 +82,11 @@
 										@Html.EditorFor(m => m.ColiExpected, new { htmlAttributes = new { @class = "form-control", @Value = Model.ColiExpected } })
 									</div>
 									<div class="form-group row mb-3 mx-1">
-										<label for="HoursNeededVakkenvullen">Werkuren*</label>
-											@Html.EditorFor(m => m.HoursNeededVakkenvullen, new { htmlAttributes = new { @class = "form-control", @Value = Model.HoursNeededVakkenvullen } })
+										<label for="EstimatedHoursVakkenvullen">Werkuren*</label>
+											@Html.EditorFor(m => m.EstimatedHoursVakkenvullen, new { htmlAttributes = new { @class = "form-control", @Value = Model.EstimatedHoursVakkenvullen } })
 									</div>
 									<div class="form-group row mb-3 mx-1">
-										<small class="form-text text-muted">= @Model.PeopleNeededVakkenvullen werknemers*.</small>
+										<small class="form-text text-muted">= minstens @Model.MinPeopleNeededVakkenvullen werknemers*.</small>
 									</div>
 								</td>
 								<td></td>
@@ -100,11 +100,11 @@
 								<td class="headcol">Vers</td>
 								<td>
 									<div class="form-group row mb-3 mx-1">
-										<label for="Hours_Needed">Werkuren*</label>
-											@Html.EditorFor(m => m.HoursNeededVers, new { htmlAttributes = new { @class = "form-control", @Value = Model.HoursNeededVers } })
+										<label for="EstimatedHoursVers">Werkuren*</label>
+											@Html.EditorFor(m => m.EstimatedHoursVers, new { htmlAttributes = new { @class = "form-control", @Value = Model.EstimatedHoursVers } })
 									</div>
 									<div class="form-group row mb-3 mx-1">
-										<small class="form-text text-muted">= @Model.PeopleNeededVers werknemers*.</small>
+										<small class="form-text text-muted">= minstens @Model.MinPeopleNeededVers werknemers*.</small>
 									</div>
 								</td>
 								<td></td>

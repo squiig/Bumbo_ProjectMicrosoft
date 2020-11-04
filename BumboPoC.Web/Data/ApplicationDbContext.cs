@@ -20,7 +20,7 @@ namespace BumboPoC.Web.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Forecasts>()
-	            .HasKey(f => new { f.BranchesId, f.Date, f.DepartmentName });
+	            .HasKey(f => new { f.BranchesId, f.Date });
             modelBuilder.Entity<Branches>()
 	            .HasMany(o => o.Forecasts)
 	            .WithOne(m => m.Branch);
@@ -28,8 +28,7 @@ namespace BumboPoC.Web.Data
 	            .HasMany(o => o.Norms)
 	            .WithOne(m => m.Branch);
             modelBuilder.Entity<Departments>()
-	            .HasMany(o => o.Forecasts)
-	            .WithOne(m => m.Department);
+	            .HasMany(o => o.Forecasts);
 
             var kassaDepartment = new Departments() { Name = "kassa" };
             var versDepartment = new Departments() { Name = "vers" };
@@ -46,7 +45,7 @@ namespace BumboPoC.Web.Data
             modelBuilder.Entity<Departments>().HasData(kassaDepartment, versDepartment, vakkenvullenDepartment);
             modelBuilder.Entity<Branches>().HasData(testBranch);
             modelBuilder.Entity<Norms>().HasData(uitlaadNorm, vulNorm, kassaNorm, versNorm, spiegelNorm);
-            modelBuilder.Entity<Forecasts>().HasData(new Forecasts() { Date = DateTime.Today, DepartmentName = "vers", Coli_Expected = 10, BranchesId = 1, Customers_Expected = 500, Hours_Needed = 70 });
+            //modelBuilder.Entity<Forecasts>().HasData(new Forecasts() { Date = DateTime.Today, ColiExpected = 10, BranchesId = 1, CustomersExpected = 500, EstimatedHours_Kassa = 70 });
 
             base.OnModelCreating(modelBuilder);
         }

@@ -20,6 +20,10 @@
     <Compile Remove="Data\Migrations\20201101182304_addSeedData.Designer.cs" />
     <Compile Remove="Data\Migrations\20201101211445_squashedMigration.cs" />
     <Compile Remove="Data\Migrations\20201101211445_squashedMigration.Designer.cs" />
+    <Compile Remove="Data\Migrations\20201101211639_squashedMigration.cs" />
+    <Compile Remove="Data\Migrations\20201101211639_squashedMigration.Designer.cs" />
+    <Compile Remove="Data\Migrations\20201101212500_forecastSeedData.cs" />
+    <Compile Remove="Data\Migrations\20201101212500_forecastSeedData.Designer.cs" />
   </ItemGroup>
 
   <ItemGroup>
