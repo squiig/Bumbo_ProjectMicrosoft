@@ -7,7 +7,7 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace BumboPoC.Web.Data
+namespace Bumbo.Web.Data
 {
     public class ContextFactory : IDesignTimeDbContextFactory<ApplicationDbContext>
     {

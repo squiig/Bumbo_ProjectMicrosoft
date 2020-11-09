@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore.Migrations;
 
-namespace BumboPoC.Web.Data.Migrations
+namespace Bumbo.Web.Data.Migrations
 {
     public partial class testMigration : Migration
     {

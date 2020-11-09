@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace BumboPoC.Web.Data.Models
+namespace Bumbo.Web.Data.Models
 {
     public class Branch
     {

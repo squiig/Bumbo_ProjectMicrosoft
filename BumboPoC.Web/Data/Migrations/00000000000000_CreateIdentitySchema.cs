@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 
-namespace BumboPoC.Web.Data.Migrations
+namespace Bumbo.Web.Data.Migrations
 {
     public partial class CreateIdentitySchema : Migration
     {

@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace BumboPoC.Web.Data.Models
+namespace Bumbo.Web.Data.Models
 {
     public class Function
     {
