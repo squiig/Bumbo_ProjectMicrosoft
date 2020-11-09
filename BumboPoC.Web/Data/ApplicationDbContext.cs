@@ -50,8 +50,11 @@ namespace Bumbo.Web.Data
             modelBuilder.Entity<Employee>()
 	            .HasMany(employee => employee.SchoolSchedules)
 	            .WithOne(schoolSchedule => schoolSchedule.Employee);
+            modelBuilder.Entity<Employee>()
+	            .HasMany(employee => employee.Tokens)
+	            .WithOne(token => token.Employee);
 
-            modelBuilder.Entity<Vacation>().HasKey(v => new
+			modelBuilder.Entity<Vacation>().HasKey(v => new
             {
                 v.Employee,
                 v.Start,
