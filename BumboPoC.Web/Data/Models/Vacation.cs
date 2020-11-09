@@ -1,8 +1,8 @@
-﻿using System;
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Security.Permissions;
 
-namespace BumboPoC.Web.Data.Models
+namespace Bumbo.Web.Data.Models
 {
     public class Vacation
     {
