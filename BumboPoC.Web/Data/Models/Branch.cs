@@ -18,7 +18,7 @@ namespace Bumbo.Web.Data.Models
 
         public ICollection<Forecast> Forecasts { get; set; }
         public ICollection<Norm> Norms { get; set; }
-
         public ICollection<Employee> Employees { get; set; }
-    }
+        public ICollection<OpeningHours> OpeningHours { get; set; }
+	}
 }

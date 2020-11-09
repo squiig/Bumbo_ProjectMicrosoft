@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel.DataAnnotations;
 
 namespace Bumbo.Web.Data.Models
@@ -6,7 +6,8 @@ namespace Bumbo.Web.Data.Models
     public class Availability
     {
         [Key]
-        public int EmployeeId { get; set; }
+		[MaxLength(50)]
+        public string EmployeeId { get; set; }
         
         public virtual Employee Employee { get; set; }
         

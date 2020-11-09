@@ -20,13 +20,16 @@ namespace Bumbo.Web.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Forecast>()
-                .HasKey(f => new { BranchesId = f.BranchId, f.Date });
+	            .HasKey(forecast => new { BranchesId = forecast.BranchId, forecast.Date });
             modelBuilder.Entity<Branch>()
-                .HasMany(o => o.Forecasts)
-                .WithOne(m => m.Branch);
+	            .HasMany(branch => branch.Forecasts)
+	            .WithOne(forecast => forecast.Branch);
             modelBuilder.Entity<Branch>()
-                .HasMany(o => o.Norms)
-                .WithOne(m => m.Branch);
+	            .HasMany(branch => branch.OpeningHours)
+	            .WithOne(openingHours => openingHours.Branch);
+			modelBuilder.Entity<Branch>()
+	            .HasMany(o => o.Norms)
+	            .WithOne(m => m.Branch);
             modelBuilder.Entity<Branch>()
                 .HasMany(b => b.Employees)
                 .WithOne(e => e.Branch);
@@ -44,8 +47,17 @@ namespace Bumbo.Web.Data
             modelBuilder.Entity<Employee>()
                 .HasMany(a => a.ShiftWorked)
                 .WithOne(a => a.Employee);
+            modelBuilder.Entity<Employee>()
+	            .HasMany(employee => employee.SchoolSchedules)
+	            .WithOne(schoolSchedule => schoolSchedule.Employee);
+            modelBuilder.Entity<Employee>()
+	            .HasMany(employee => employee.Tokens)
+	            .WithOne(token => token.Employee);
+            modelBuilder.Entity<Token>()
+	            .HasMany(token => token.CheckIns)
+	            .WithOne(checkIn => checkIn.Token);
 
-            modelBuilder.Entity<Vacation>().HasKey(v => new
+			modelBuilder.Entity<Vacation>().HasKey(v => new
             {
                 v.Employee,
                 v.Start,
@@ -82,10 +94,19 @@ namespace Bumbo.Web.Data
             });
 
             var kassaDepartment = new Department() { Name = "kassa" };
+            modelBuilder.Entity<OpeningHours>().HasKey(openingHours => new
+            {
+	            openingHours.BranchId,
+	            openingHours.TimeOpen
+            });
+
+			var kassaDepartment = new Department() { Name = "kassa" };
             var versDepartment = new Department() { Name = "vers" };
             var vakkenvullenDepartment = new Department() { Name = "vakkenvullen" };
 
-            var testBranch = new Branch() { Id = 1, City = "den Bosch", PostalCode = "1234 AB", Address = "Sesamstraat", HouseNumber = "123", ShelfMeters = 200 };
+			var alwaysOpenHours = new OpeningHours() { BranchId = 1, TimeOpen = DateTime.Now, TimeClosed = null };
+
+            var testBranch = new Branch() { Id = 1, City = "Den Bosch", PostalCode = "1234 AB", Address = "Sesamstraat", HouseNumber = "123", ShelfMeters = 200 };
 
             var uitlaadNorm = new Norm() { Id = 1, BranchId = 1, Task = "Coli uitladen", Description = "5 minuten", Minutes = 5, Amount = 1 };
             var vulNorm = new Norm() { Id = 2, BranchId = 1, Task = "Vakken vullen", Description = "30 minuten per coli", Minutes = 30, Amount = 1 };
@@ -95,6 +116,7 @@ namespace Bumbo.Web.Data
 
             modelBuilder.Entity<Department>().HasData(kassaDepartment, versDepartment, vakkenvullenDepartment);
             modelBuilder.Entity<Branch>().HasData(testBranch);
+            modelBuilder.Entity<OpeningHours>().HasData(alwaysOpenHours);
             modelBuilder.Entity<Norm>().HasData(uitlaadNorm, vulNorm, kassaNorm, versNorm, spiegelNorm);
             //modelBuilder.Entity<Forecasts>().HasData(new Forecasts() { Date = DateTime.Today, ColiExpected = 10, Id = 1, CustomersExpected = 500, EstimatedHours_Kassa = 70 });
 
