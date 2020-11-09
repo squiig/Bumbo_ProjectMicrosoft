@@ -93,7 +93,6 @@ namespace Bumbo.Web.Data
                 de.Department
             });
 
-            var kassaDepartment = new Department() { Name = "kassa" };
             modelBuilder.Entity<OpeningHours>().HasKey(openingHours => new
             {
 	            openingHours.BranchId,
