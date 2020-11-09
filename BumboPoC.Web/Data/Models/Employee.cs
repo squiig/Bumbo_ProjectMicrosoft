@@ -62,6 +62,8 @@ namespace Bumbo.Web.Data.Models
         
         public ICollection<ShiftPlanned> ShiftPlanned { get; set; }
         public ICollection<ShiftWorked> ShiftWorked { get; set; }
+        public ICollection<DepartmentEmployees> Departments { get; set; }
+    
         public ICollection<SchoolSchedule> SchoolSchedules { get; set; }
         public ICollection<Token> Tokens { get; set; }
 	}
