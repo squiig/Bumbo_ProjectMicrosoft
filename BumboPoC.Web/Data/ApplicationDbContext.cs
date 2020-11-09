@@ -38,6 +38,12 @@ namespace Bumbo.Web.Data
             modelBuilder.Entity<Employee>()
                 .HasMany(a => a.Availability)
                 .WithOne(a => a.Employee);
+            modelBuilder.Entity<Employee>()
+                .HasMany(a => a.ShiftPlanned)
+                .WithOne(a => a.Employee);
+            modelBuilder.Entity<Employee>()
+                .HasMany(a => a.ShiftWorked)
+                .WithOne(a => a.Employee);
 
             modelBuilder.Entity<Vacation>().HasKey(v => new
             {
@@ -51,6 +57,22 @@ namespace Bumbo.Web.Data
                 a.Employee,
                 a.Start,
                 a.End
+            });
+
+            modelBuilder.Entity<ShiftPlanned>().HasKey(s => new
+            {
+                s.Begin,
+                s.End,
+                s.EmployeeId,
+                s.Department
+            });
+            
+            modelBuilder.Entity<ShiftWorked>().HasKey(s => new
+            {
+                s.Begin,
+                s.End,
+                s.EmployeeId,
+                s.Department
             });
 
 

@@ -5,10 +5,9 @@ namespace Bumbo.Web.Data.Models
 {
     public class Availability
     {
-        // [Key]
-        // public int EmployeeId { get; set; }
-        //TODO: als een error uncomment boven
-        [Key] 
+        [Key]
+        public int EmployeeId { get; set; }
+        
         public virtual Employee Employee { get; set; }
         
         [Key]
