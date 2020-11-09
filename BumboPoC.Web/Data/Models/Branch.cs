@@ -17,7 +17,7 @@ namespace BumboPoC.Web.Data.Models
         public float? ShelfMeters { get; set; }
 
         public ICollection<Forecast> Forecasts { get; set; }
-        public ICollection<Norms> Norms { get; set; }
+        public ICollection<Norm> Norms { get; set; }
 
         public ICollection<Employee> Employees { get; set; }
     }

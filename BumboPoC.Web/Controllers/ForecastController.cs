@@ -61,7 +61,7 @@ namespace BumboPoC.Web.Controllers
 			return View(viewModel);
 		}
 
-		private float CalculateKassaHours(ForecastViewModel viewModel, List<Norms> norms)
+		private float CalculateKassaHours(ForecastViewModel viewModel, List<Norm> norms)
 		{
 			var norm = norms.FirstOrDefault(n => n.Task.Equals("Kassa"));
 			if (viewModel.CustomersExpected < 0)
@@ -69,7 +69,7 @@ namespace BumboPoC.Web.Controllers
 			return (float)norm.HoursOfWorkOnDepartment(viewModel.CustomersExpected);
 		}
 
-		private float CalculateVakkenvullenHours(ForecastViewModel viewModel, List<Norms> norms)
+		private float CalculateVakkenvullenHours(ForecastViewModel viewModel, List<Norm> norms)
 		{
 			var stockingNorm = norms.FirstOrDefault(n => n.Task.Equals("Vakken vullen"));
 			var coliUnloadingNorm = norms.FirstOrDefault(n => n.Task.Equals("Coli uitladen"));
@@ -83,7 +83,7 @@ namespace BumboPoC.Web.Controllers
 			                + mirrorNorm.Mirroring(meters));
 		}
 
-		private float CalculateVersHours(ForecastViewModel viewModel, List<Norms> norms)
+		private float CalculateVersHours(ForecastViewModel viewModel, List<Norm> norms)
 		{
 			var norm = norms.FirstOrDefault(n => n.Task.Equals("Vers"));
 			if (viewModel.CustomersExpected < 0)

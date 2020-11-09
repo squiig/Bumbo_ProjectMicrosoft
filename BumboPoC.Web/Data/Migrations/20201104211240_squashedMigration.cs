@@ -37,7 +37,7 @@ namespace BumboPoC.Web.Data.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Norms",
+                name: "Norm",
                 columns: table => new
                 {
                     NormsId = table.Column<int>(nullable: false)
@@ -105,8 +105,8 @@ namespace BumboPoC.Web.Data.Migrations
                 });
 
             migrationBuilder.InsertData(
-                table: "Norms",
-                columns: new[] { "NormsId", "Amount", "Id", "Description", "Minutes", "Task" },
+                table: "Norm",
+                columns: new[] { "Id", "Amount", "Id", "Description", "Minutes", "Task" },
                 values: new object[,]
                 {
                     { 1, 1, 1, "5 minuten", 5.0, "Coli uitladen" },
@@ -123,7 +123,7 @@ namespace BumboPoC.Web.Data.Migrations
 
             migrationBuilder.CreateIndex(
                 name: "IX_Norms_BranchesId",
-                table: "Norms",
+                table: "Norm",
                 column: "Id");
         }
 
@@ -133,7 +133,7 @@ namespace BumboPoC.Web.Data.Migrations
                 name: "Forecasts");
 
             migrationBuilder.DropTable(
-                name: "Norms");
+                name: "Norm");
 
             migrationBuilder.DropTable(
                 name: "Departments");
