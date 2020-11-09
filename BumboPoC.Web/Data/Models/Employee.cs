@@ -11,6 +11,9 @@ namespace Bumbo.Web.Data.Models
         [Required]
         public string BID { get; set; }
 
+		[Key]
+        public int UserId { get; set; }
+
         [MaxLength(30)]
         [Required]
         public string FirstName { get; set; }
