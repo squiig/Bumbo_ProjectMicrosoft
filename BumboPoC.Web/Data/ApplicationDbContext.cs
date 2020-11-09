@@ -9,7 +9,7 @@ namespace BumboPoC.Web.Data
 {
     public class ApplicationDbContext : IdentityDbContext
     {
-        public DbSet<Branche> Branches { get; set; }
+        public DbSet<Branch> Branches { get; set; }
         public DbSet<Department> Departments { get; set; }
         public DbSet<Forecast> Forecasts { get; set; }
         public DbSet<Norms> Norms { get; set; }
@@ -21,10 +21,10 @@ namespace BumboPoC.Web.Data
         {
             modelBuilder.Entity<Forecast>()
 	            .HasKey(f => new { f.BranchesId, f.Date });
-            modelBuilder.Entity<Branche>()
+            modelBuilder.Entity<Branch>()
 	            .HasMany(o => o.Forecasts)
 	            .WithOne(m => m.Branch);
-            modelBuilder.Entity<Branche>()
+            modelBuilder.Entity<Branch>()
 	            .HasMany(o => o.Norms)
 	            .WithOne(m => m.Branch);
             modelBuilder.Entity<Department>()
@@ -34,7 +34,7 @@ namespace BumboPoC.Web.Data
             var versDepartment = new Department() { Name = "vers" };
             var vakkenvullenDepartment = new Department() { Name = "vakkenvullen" };
 
-            var testBranch = new Branche() { BranchesId = 1, City = "den Bosch", PostalCode = "1234 AB", Address = "Sesamstraat", HouseNumber = "123", ShelfMeters = 200 };
+            var testBranch = new Branch() { Id = 1, City = "den Bosch", PostalCode = "1234 AB", Address = "Sesamstraat", HouseNumber = "123", ShelfMeters = 200 };
 
             var uitlaadNorm = new Norms() { NormsId = 1, BranchesId = 1, Task = "Coli uitladen", Description = "5 minuten", Minutes = 5, Amount = 1 };
             var vulNorm = new Norms() { NormsId = 2, BranchesId = 1, Task = "Vakken vullen", Description = "30 minuten per coli", Minutes = 30, Amount = 1 };
@@ -43,9 +43,9 @@ namespace BumboPoC.Web.Data
             var spiegelNorm = new Norms() { NormsId = 5, BranchesId = 1, Task = "Spiegelen", Description = "30 seconde per meter", Minutes = 1, Amount = 2 };
 
             modelBuilder.Entity<Department>().HasData(kassaDepartment, versDepartment, vakkenvullenDepartment);
-            modelBuilder.Entity<Branche>().HasData(testBranch);
+            modelBuilder.Entity<Branch>().HasData(testBranch);
             modelBuilder.Entity<Norms>().HasData(uitlaadNorm, vulNorm, kassaNorm, versNorm, spiegelNorm);
-            //modelBuilder.Entity<Forecasts>().HasData(new Forecasts() { Date = DateTime.Today, ColiExpected = 10, BranchesId = 1, CustomersExpected = 500, EstimatedHours_Kassa = 70 });
+            //modelBuilder.Entity<Forecasts>().HasData(new Forecasts() { Date = DateTime.Today, ColiExpected = 10, Id = 1, CustomersExpected = 500, EstimatedHours_Kassa = 70 });
 
             base.OnModelCreating(modelBuilder);
         }

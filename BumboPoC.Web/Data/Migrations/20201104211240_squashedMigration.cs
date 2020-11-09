@@ -55,7 +55,7 @@ namespace BumboPoC.Web.Data.Migrations
                         name: "FK_Norms_Branches_BranchesId",
                         column: x => x.BranchesId,
                         principalTable: "Branches",
-                        principalColumn: "BranchesId",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -79,7 +79,7 @@ namespace BumboPoC.Web.Data.Migrations
                         name: "FK_Forecasts_Branches_BranchesId",
                         column: x => x.BranchesId,
                         principalTable: "Branches",
-                        principalColumn: "BranchesId",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Forecasts_Departments_DepartmentsName",
@@ -91,7 +91,7 @@ namespace BumboPoC.Web.Data.Migrations
 
             migrationBuilder.InsertData(
                 table: "Branches",
-                columns: new[] { "BranchesId", "Addition", "Address", "City", "HouseNumber", "PostalCode", "ShelfMeters" },
+                columns: new[] { "Id", "Addition", "Address", "City", "HouseNumber", "PostalCode", "ShelfMeters" },
                 values: new object[] { 1, null, "Sesamstraat", "den Bosch", "123", "1234 AB", 200f });
 
             migrationBuilder.InsertData(
@@ -106,7 +106,7 @@ namespace BumboPoC.Web.Data.Migrations
 
             migrationBuilder.InsertData(
                 table: "Norms",
-                columns: new[] { "NormsId", "Amount", "BranchesId", "Description", "Minutes", "Task" },
+                columns: new[] { "NormsId", "Amount", "Id", "Description", "Minutes", "Task" },
                 values: new object[,]
                 {
                     { 1, 1, 1, "5 minuten", 5.0, "Coli uitladen" },
@@ -124,7 +124,7 @@ namespace BumboPoC.Web.Data.Migrations
             migrationBuilder.CreateIndex(
                 name: "IX_Norms_BranchesId",
                 table: "Norms",
-                column: "BranchesId");
+                column: "Id");
         }
 
         protected override void Down(MigrationBuilder migrationBuilder)

@@ -18,6 +18,6 @@ namespace BumboPoC.Web.Data.Models
 		public float EstimatedHours_Vakkenvullen { get; set; }
 		public float EstimatedHours_Kassa { get; set; }
 
-		public Branche Branch { get; set; }
+		public Branch Branch { get; set; }
 	}
 }
