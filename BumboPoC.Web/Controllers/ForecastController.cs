@@ -49,7 +49,7 @@ namespace BumboPoC.Web.Controllers
 				{
 					Forecast fc = db.Forecasts.First();
 					viewModel.Date = fc.Date;
-					viewModel.BranchId = fc.BranchesId;
+					viewModel.BranchId = fc.BranchId;
 					viewModel.ColiExpected = fc.ColiExpected;
 					viewModel.CustomersExpected = fc.CustomersExpected;
 					viewModel.EstimatedHoursKassa = fc.EstimatedHours_Kassa;
@@ -106,7 +106,7 @@ namespace BumboPoC.Web.Controllers
 						db.Forecasts.Add(new Forecast()
 						{
 							Date = viewModel.Date,
-							BranchesId = branchId,
+							BranchId = branchId,
 							ColiExpected = viewModel.ColiExpected,
 							CustomersExpected = viewModel.CustomersExpected,
 							EstimatedHours_Kassa = CalculateKassaHours(viewModel, norms),

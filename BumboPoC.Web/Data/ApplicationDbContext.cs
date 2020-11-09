@@ -20,7 +20,7 @@ namespace BumboPoC.Web.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Forecast>()
-	            .HasKey(f => new { f.BranchesId, f.Date });
+	            .HasKey(f => new { BranchesId = f.BranchId, f.Date });
             modelBuilder.Entity<Branch>()
 	            .HasMany(o => o.Forecasts)
 	            .WithOne(m => m.Branch);
