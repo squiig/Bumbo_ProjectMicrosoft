@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace Bumbo.Web.Data.Models
@@ -7,40 +8,52 @@ namespace Bumbo.Web.Data.Models
     {
         [Key]
         [MaxLength(50)]
+        [Required]
         public string BID { get; set; }
 
         [MaxLength(30)]
+        [Required]
         public string FirstName { get; set; }
 
         [MaxLength(30)]
+        [Required]
         public string LastName { get; set; } 
         
         [MaxLength(8)] 
         public string Infix { get; set; }
         
+        [Required]
         public DateTime Birthdate { get; set; }
         
         [MaxLength(7)]
+        [Required]
         public string PostalCode { get; set; }
         
         [MaxLength(4)]
+        [Required]
         public string HouseNumber { get; set; }
         
         [MaxLength(12)]
+        [Required]
         public string PhoneNumber { get; set; }
         
         [MaxLength(45)]
+        [Required]
         public string Email { get; set; }
         
+        [Required]
         public DateTime EmployedSince { get; set; }
 
         [MaxLength(2)]
+        [Required]
         public int Scale { get; set; }
-
+        
         public bool IsSick { get; set; }
         
         public Function Function { get; set; }
         
+        
+        public ICollection<Vacation> Vacations { get; set; }
         public Branch Branches { get; set; }
     }
 }
