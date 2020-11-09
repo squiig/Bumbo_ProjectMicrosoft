@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
@@ -59,5 +59,6 @@ namespace Bumbo.Web.Data.Models
         
         public ICollection<ShiftPlanned> ShiftPlanned { get; set; }
         public ICollection<ShiftWorked> ShiftWorked { get; set; }
-    }
+        public ICollection<SchoolSchedule> SchoolSchedules { get; set; }
+	}
 }

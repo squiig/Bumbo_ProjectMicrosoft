@@ -47,6 +47,9 @@ namespace Bumbo.Web.Data
             modelBuilder.Entity<Employee>()
                 .HasMany(a => a.ShiftWorked)
                 .WithOne(a => a.Employee);
+            modelBuilder.Entity<Employee>()
+	            .HasMany(employee => employee.SchoolSchedules)
+	            .WithOne(schoolSchedule => schoolSchedule.Employee);
 
             modelBuilder.Entity<Vacation>().HasKey(v => new
             {
@@ -78,7 +81,13 @@ namespace Bumbo.Web.Data
                 s.Department
             });
 
-            var kassaDepartment = new Department() { Name = "kassa" };
+            modelBuilder.Entity<OpeningHours>().HasKey(openingHours => new
+            {
+	            openingHours.BranchId,
+	            openingHours.TimeOpen
+            });
+
+			var kassaDepartment = new Department() { Name = "kassa" };
             var versDepartment = new Department() { Name = "vers" };
             var vakkenvullenDepartment = new Department() { Name = "vakkenvullen" };
 
