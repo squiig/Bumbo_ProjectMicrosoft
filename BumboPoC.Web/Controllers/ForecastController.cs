@@ -47,7 +47,7 @@ namespace BumboPoC.Web.Controllers
 			{
 				if (db.Forecasts.Any())
 				{
-					Forecasts fc = db.Forecasts.First();
+					Forecast fc = db.Forecasts.First();
 					viewModel.Date = fc.Date;
 					viewModel.BranchId = fc.BranchesId;
 					viewModel.ColiExpected = fc.ColiExpected;
@@ -100,10 +100,10 @@ namespace BumboPoC.Web.Controllers
 				{
 					var norms = db.Norms.ToList();
 					var branchId = viewModel.BranchId;
-					var existingForecast = db.Set<Forecasts>().Find(branchId, DateTime.Today);
+					var existingForecast = db.Set<Forecast>().Find(branchId, DateTime.Today);
 					if (existingForecast == null)
 					{
-						db.Forecasts.Add(new Forecasts()
+						db.Forecasts.Add(new Forecast()
 						{
 							Date = viewModel.Date,
 							BranchesId = branchId,
