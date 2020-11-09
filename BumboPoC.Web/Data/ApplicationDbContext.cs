@@ -20,18 +20,18 @@ namespace Bumbo.Web.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Forecast>()
-	            .HasKey(f => new { BranchesId = f.BranchId, f.Date });
+                .HasKey(f => new { BranchesId = f.BranchId, f.Date });
             modelBuilder.Entity<Branch>()
-	            .HasMany(o => o.Forecasts)
-	            .WithOne(m => m.Branch);
+                .HasMany(o => o.Forecasts)
+                .WithOne(m => m.Branch);
             modelBuilder.Entity<Branch>()
-	            .HasMany(o => o.Norms)
-	            .WithOne(m => m.Branch);
+                .HasMany(o => o.Norms)
+                .WithOne(m => m.Branch);
             modelBuilder.Entity<Branch>()
                 .HasMany(b => b.Employees)
                 .WithOne(e => e.Branch);
             modelBuilder.Entity<Department>()
-	            .HasMany(o => o.Forecasts);
+                .HasMany(o => o.Forecasts);
             modelBuilder.Entity<Employee>()
                 .HasMany(o => o.Vacations)
                 .WithOne(v => v.Employee);
@@ -51,7 +51,7 @@ namespace Bumbo.Web.Data
                 v.Start,
                 v.End
             });
-            
+
             modelBuilder.Entity<Availability>().HasKey(a => new
             {
                 a.Employee,
@@ -66,7 +66,7 @@ namespace Bumbo.Web.Data
                 s.EmployeeId,
                 s.Department
             });
-            
+
             modelBuilder.Entity<ShiftWorked>().HasKey(s => new
             {
                 s.Begin,
@@ -75,6 +75,11 @@ namespace Bumbo.Web.Data
                 s.Department
             });
 
+            modelBuilder.Entity<DepartmentEmployees>().HasKey(de => new
+            {
+                de.EmployeeId,
+                de.Department
+            });
 
             var kassaDepartment = new Department() { Name = "kassa" };
             var versDepartment = new Department() { Name = "vers" };
@@ -85,7 +90,7 @@ namespace Bumbo.Web.Data
             var uitlaadNorm = new Norm() { Id = 1, BranchId = 1, Task = "Coli uitladen", Description = "5 minuten", Minutes = 5, Amount = 1 };
             var vulNorm = new Norm() { Id = 2, BranchId = 1, Task = "Vakken vullen", Description = "30 minuten per coli", Minutes = 30, Amount = 1 };
             var kassaNorm = new Norm() { Id = 3, BranchId = 1, Task = "Kassa", Description = "1 Kassiere 30 klanten per uur", Amount = 30 };
-            var versNorm = new Norm() { Id = 4, BranchId = 1, Task = "Vers", Description = "1 medewerker per 100 klanten per uur",  Amount = 100 };
+            var versNorm = new Norm() { Id = 4, BranchId = 1, Task = "Vers", Description = "1 medewerker per 100 klanten per uur", Amount = 100 };
             var spiegelNorm = new Norm() { Id = 5, BranchId = 1, Task = "Spiegelen", Description = "30 seconde per meter", Minutes = 1, Amount = 2 };
 
             modelBuilder.Entity<Department>().HasData(kassaDepartment, versDepartment, vakkenvullenDepartment);
