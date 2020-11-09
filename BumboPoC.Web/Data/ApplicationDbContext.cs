@@ -25,15 +25,58 @@ namespace Bumbo.Web.Data
 	            .HasMany(branch => branch.Forecasts)
 	            .WithOne(forecast => forecast.Branch);
             modelBuilder.Entity<Branch>()
-	            .HasMany(branch => branch.Norms)
-	            .WithOne(norm => norm.Branch);
-            modelBuilder.Entity<Branch>()
 	            .HasMany(branch => branch.OpeningHours)
 	            .WithOne(openingHours => openingHours.Branch);
-			modelBuilder.Entity<Department>()
-	            .HasMany(department => department.Forecasts);
+			modelBuilder.Entity<Branch>()
+	            .HasMany(o => o.Norms)
+	            .WithOne(m => m.Branch);
+            modelBuilder.Entity<Branch>()
+                .HasMany(b => b.Employees)
+                .WithOne(e => e.Branch);
+            modelBuilder.Entity<Department>()
+	            .HasMany(o => o.Forecasts);
             modelBuilder.Entity<Employee>()
-                .HasMany(employee => employee.Vacations);
+                .HasMany(o => o.Vacations)
+                .WithOne(v => v.Employee);
+            modelBuilder.Entity<Employee>()
+                .HasMany(a => a.Availability)
+                .WithOne(a => a.Employee);
+            modelBuilder.Entity<Employee>()
+                .HasMany(a => a.ShiftPlanned)
+                .WithOne(a => a.Employee);
+            modelBuilder.Entity<Employee>()
+                .HasMany(a => a.ShiftWorked)
+                .WithOne(a => a.Employee);
+
+            modelBuilder.Entity<Vacation>().HasKey(v => new
+            {
+                v.Employee,
+                v.Start,
+                v.End
+            });
+            
+            modelBuilder.Entity<Availability>().HasKey(a => new
+            {
+                a.Employee,
+                a.Start,
+                a.End
+            });
+
+            modelBuilder.Entity<ShiftPlanned>().HasKey(s => new
+            {
+                s.Begin,
+                s.End,
+                s.EmployeeId,
+                s.Department
+            });
+            
+            modelBuilder.Entity<ShiftWorked>().HasKey(s => new
+            {
+                s.Begin,
+                s.End,
+                s.EmployeeId,
+                s.Department
+            });
 
             var kassaDepartment = new Department() { Name = "kassa" };
             var versDepartment = new Department() { Name = "vers" };
