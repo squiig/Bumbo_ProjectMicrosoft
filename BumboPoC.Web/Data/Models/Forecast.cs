@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace BumboPoC.Web.Data.Models
 {
-    public class Forecasts
+    public class Forecast
     {
 		[Key]
         public int BranchesId { get; set; }
@@ -18,6 +18,6 @@ namespace BumboPoC.Web.Data.Models
 		public float EstimatedHours_Vakkenvullen { get; set; }
 		public float EstimatedHours_Kassa { get; set; }
 
-		public Branches Branch { get; set; }
+		public Branche Branch { get; set; }
 	}
 }

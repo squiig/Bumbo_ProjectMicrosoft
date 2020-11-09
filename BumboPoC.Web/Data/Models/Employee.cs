@@ -41,6 +41,6 @@ namespace BumboPoC.Web.Data.Models
         
         public Function Function { get; set; }
         
-        public Branches Branches { get; set; }
+        public Branche Branches { get; set; }
     }
 }

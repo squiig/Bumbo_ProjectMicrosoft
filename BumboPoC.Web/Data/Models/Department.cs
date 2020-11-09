@@ -6,11 +6,11 @@ using System.Threading.Tasks;
 
 namespace BumboPoC.Web.Data.Models
 {
-    public class Departments
+    public class Department
     {
         [Key]
         public string Name { get; set; }
 
-        public ICollection<Forecasts> Forecasts { get; set; }
+        public ICollection<Forecast> Forecasts { get; set; }
     }
 }

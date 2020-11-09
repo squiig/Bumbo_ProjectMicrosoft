@@ -10,7 +10,7 @@ namespace BumboPoC.Web.Data.Models
     {
         public int NormsId { get; set; }
         public int BranchesId { get; set; }
-        public Branches Branch { get; set; }
+        public Branche Branch { get; set; }
         [Required] public string Task { get; set; }
         [Required] public string Description { get; set; }
         public double Minutes { get; set; }
