@@ -29,6 +29,8 @@ namespace BumboPoC.Web.Data
 	            .WithOne(m => m.Branch);
             modelBuilder.Entity<Department>()
 	            .HasMany(o => o.Forecasts);
+            modelBuilder.Entity<Employee>()
+                .HasMany(o => o.Vacations);
 
             var kassaDepartment = new Department() { Name = "kassa" };
             var versDepartment = new Department() { Name = "vers" };
