@@ -15,5 +15,7 @@ namespace Bumbo.Web.Data.Models
 		public string EmployeeId { get; set; }
 
 		public Employee Employee { get; set; }
+
+		public ICollection<CheckIn> CheckIns { get; set; }
 	}
 }
