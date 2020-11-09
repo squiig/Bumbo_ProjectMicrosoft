@@ -6,13 +6,19 @@ namespace Bumbo.Web.Data.Models
 {
     public class Vacation
     {
+
+        // [Key]
+        // public int EmployeeId { get; set; }
+        //TODO: als een error uncomment boven
         [Key]
-        public Employee EmployeeId { get; set; }
-        
+        public Employee Employee { get; set; }
+
         [Key]
         public DateTime Start { get; set; }
 
         [Key]
         public DateTime End { get; set; }
+        
+
     }
 }

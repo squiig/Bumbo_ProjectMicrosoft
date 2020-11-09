@@ -27,10 +27,32 @@ namespace Bumbo.Web.Data
             modelBuilder.Entity<Branch>()
 	            .HasMany(o => o.Norms)
 	            .WithOne(m => m.Branch);
+            modelBuilder.Entity<Branch>()
+                .HasMany(b => b.Employees)
+                .WithOne(e => e.Branch);
             modelBuilder.Entity<Department>()
 	            .HasMany(o => o.Forecasts);
             modelBuilder.Entity<Employee>()
-                .HasMany(o => o.Vacations);
+                .HasMany(o => o.Vacations)
+                .WithOne(v => v.Employee);
+            modelBuilder.Entity<Employee>()
+                .HasMany(a => a.Availability)
+                .WithOne(a => a.Employee);
+
+            modelBuilder.Entity<Vacation>().HasKey(v => new
+            {
+                v.Employee,
+                v.Start,
+                v.End
+            });
+            
+            modelBuilder.Entity<Availability>().HasKey(a => new
+            {
+                a.Employee,
+                a.Start,
+                a.End
+            });
+
 
             var kassaDepartment = new Department() { Name = "kassa" };
             var versDepartment = new Department() { Name = "vers" };

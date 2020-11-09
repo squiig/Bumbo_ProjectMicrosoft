@@ -52,8 +52,9 @@ namespace Bumbo.Web.Data.Models
         
         public Function Function { get; set; }
         
+        public ICollection<Availability> Availability { get; set; }
         
         public ICollection<Vacation> Vacations { get; set; }
-        public Branch Branches { get; set; }
+        public Branch Branch { get; set; }
     }
 }
