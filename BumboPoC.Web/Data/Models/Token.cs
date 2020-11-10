@@ -11,6 +11,7 @@ namespace Bumbo.Web.Data.Models
 		[Key]
 		[MaxLength(50)]
 		public string UUID { get; set; }
+
 		[MaxLength(50)]
 		public string EmployeeId { get; set; }
 

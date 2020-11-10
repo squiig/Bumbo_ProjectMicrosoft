@@ -45,20 +45,27 @@ namespace Bumbo.Web.Data.Models
         public string Email { get; set; }
         
         [Required]
-        public DateTime EmployedSince { get; set; }
+		[DataType(DataType.Date)]
+        public DateTime EmploymentDate { get; set; }
 
-        [MaxLength(2)]
         [Required]
-        public int Scale { get; set; }
-        
+        public short Scale { get; set; }
+
+		[Required]
+		[MaxLength(45)]
+        public string FunctionName { get; set; }
+
+		[Required]
+        public int BranchId { get; set; }
+
         public bool IsSick { get; set; }
         
         public Function Function { get; set; }
+        public Branch Branch { get; set; }
         
         public ICollection<Availability> Availability { get; set; }
         
         public ICollection<Vacation> Vacations { get; set; }
-        public Branch Branch { get; set; }
         
         public ICollection<ShiftPlanned> ShiftPlanned { get; set; }
         public ICollection<ShiftWorked> ShiftWorked { get; set; }

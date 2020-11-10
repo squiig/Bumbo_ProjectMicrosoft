@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel.DataAnnotations;
 
 namespace Bumbo.Web.Data.Models
@@ -20,6 +20,6 @@ namespace Bumbo.Web.Data.Models
         [Key]
         public Department Department { get; set; }
         
-        public bool Locked { get; set; }
+        public bool IsPublished { get; set; }
     }
 }

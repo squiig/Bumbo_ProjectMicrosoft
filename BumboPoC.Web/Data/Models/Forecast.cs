@@ -14,6 +14,7 @@ namespace Bumbo.Web.Data.Models
 		[DataType(DataType.Date)]
         public DateTime Date { get; set; }
 		[Key]
+		[MaxLength(30)]
         public string DepartmentName { get; set; }
         public int? CustomersExpected { get; set; }
         public int? ColiExpected { get; set; }

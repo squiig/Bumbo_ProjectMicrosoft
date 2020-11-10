@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Security.Cryptography;
 
@@ -20,6 +20,6 @@ namespace Bumbo.Web.Data.Models
         [Key]
         public Department Department { get; set; }
         
-        public bool Checked { get; set; }
+        public bool IsApproved { get; set; }
     }
 }
