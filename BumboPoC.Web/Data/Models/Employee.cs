@@ -4,43 +4,43 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Bumbo.Web.Data.Models
 {
-    public class Employee
-    {
+    public class Employee : IDataModel
+	{
         [Key]
-        [MaxLength(50)]
-        [Required]
-        public string BID { get; set; }
+        [StringLength(50)]
+        public string Id { get; set; }
 
-		[Key]
+		[Required]
         public int UserId { get; set; }
 
-        [MaxLength(30)]
+        [StringLength(30)]
         [Required]
         public string FirstName { get; set; }
 
-        [MaxLength(30)]
+        [StringLength(30)]
         [Required]
         public string LastName { get; set; } 
         
-        [MaxLength(8)] 
+        [StringLength(8)] 
         public string Infix { get; set; }
         
         [Required]
+		[DataType(DataType.Date)]
         public DateTime Birthdate { get; set; }
         
-        [MaxLength(7)]
+        [StringLength(7)]
         [Required]
         public string PostalCode { get; set; }
         
-        [MaxLength(4)]
+        [StringLength(4)]
         [Required]
         public string HouseNumber { get; set; }
         
-        [MaxLength(12)]
+        [StringLength(12)]
         [Required]
         public string PhoneNumber { get; set; }
         
-        [MaxLength(45)]
+        [StringLength(45)]
         [Required]
         public string Email { get; set; }
         
@@ -49,19 +49,17 @@ namespace Bumbo.Web.Data.Models
         public DateTime EmploymentDate { get; set; }
 
         [Required]
+		[Range(0, 99)]
         public short Scale { get; set; }
 
 		[Required]
-		[MaxLength(45)]
-        public string FunctionName { get; set; }
+        public Function Function { get; set; }
 
 		[Required]
-        public int BranchId { get; set; }
+        public Branch Branch { get; set; }
 
         public bool IsSick { get; set; }
         
-        public Function Function { get; set; }
-        public Branch Branch { get; set; }
         
         public ICollection<Availability> Availability { get; set; }
         

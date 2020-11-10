@@ -1,20 +1,22 @@
 using System;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Bumbo.Web.Data.Models
 {
-    public class Availability
-    {
+    public class Availability : IDataModel
+	{
         [Key]
-		[MaxLength(50)]
+		[StringLength(50)]
         public string EmployeeId { get; set; }
-        
-        public virtual Employee Employee { get; set; }
         
         [Key]
         public DateTime Start { get; set; }
 
         [Key]
         public DateTime End { get; set; }
+
+		[NotMapped]
+        public Employee Employee { get; set; }
     }
 }

@@ -6,13 +6,19 @@ using System.Threading.Tasks;
 
 namespace Bumbo.Web.Data.Models
 {
-    public class Branch
-    {
+    public class Branch : IDataModel
+	{
         public int Id { get; set; }
-        [Required] public string City { get; set; }
-        [Required] public string PostalCode { get; set; }
-        [Required] public string Address { get; set; }
-        [Required] public string HouseNumber { get; set; }
+        public string Name { get; set; }
+
+        [Required]
+        public string City { get; set; }
+        [Required]
+        public string PostalCode { get; set; }
+        [Required]
+        public string Address { get; set; }
+        [Required]
+        public string HouseNumber { get; set; }
         public string Addition { get; set; }
         public float? ShelfMeters { get; set; }
 

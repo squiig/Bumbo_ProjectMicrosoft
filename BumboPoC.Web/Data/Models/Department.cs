@@ -6,10 +6,10 @@ using System.Threading.Tasks;
 
 namespace Bumbo.Web.Data.Models
 {
-    public class Department
-    {
+    public class Department : IDataModel
+	{
         [Key]
-        [MaxLength(30)]
+        [StringLength(30)]
         public string Name { get; set; }
 
         public ICollection<Forecast> Forecasts { get; set; }

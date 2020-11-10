@@ -6,19 +6,18 @@ using System.Threading.Tasks;
 
 namespace Bumbo.Web.Data.Models
 {
-    public class Norm
-    {
+    public class Norm : IDataModel
+	{
         public int Id { get; set; }
 
-        public int? BranchId { get; set; }
         public Branch Branch { get; set; }
 
         [Required]
-		[MaxLength(45)]
+		[StringLength(45)]
         public string Task { get; set; }
 
         [Required]
-		[MaxLength(1024)]
+		[StringLength(1024)]
 		[DataType(DataType.Text)]
         public string Description { get; set; }
 

@@ -1,11 +1,11 @@
 using System;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Bumbo.Web.Data.Models
 {
-    public class ShiftPlanned
-    {
-        
+    public class ShiftPlanned : IDataModel
+	{
         [Key]
         public DateTime Begin { get; set; }
         
@@ -13,13 +13,19 @@ namespace Bumbo.Web.Data.Models
         public DateTime End { get; set; }
         
         [Key]
-        public int EmployeeId { get; set; }
-        
-        public virtual Employee Employee { get; set; }
-        
+		[StringLength(50)]
+        public string EmployeeId { get; set; }
+
         [Key]
-        public Department Department { get; set; }
+        [StringLength(30)]
+        public string DepartmentName { get; set; }
         
         public bool IsPublished { get; set; }
+
+		[NotMapped]
+        public Employee Employee { get; set; }
+
+        [NotMapped]
+		public Department Department { get; set; }
     }
 }

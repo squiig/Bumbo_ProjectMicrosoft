@@ -6,14 +6,11 @@ using System.Threading.Tasks;
 
 namespace Bumbo.Web.Data.Models
 {
-	public class Token
+	public class Token : IDataModel
 	{
 		[Key]
-		[MaxLength(50)]
+		[StringLength(50)]
 		public string UUID { get; set; }
-
-		[MaxLength(50)]
-		public string EmployeeId { get; set; }
 
 		public Employee Employee { get; set; }
 

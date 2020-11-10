@@ -19,7 +19,24 @@ namespace Bumbo.Web.Data.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 128)
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-            modelBuilder.Entity("BumboPoC.Web.Data.Models.Branches", b =>
+            modelBuilder.Entity("Bumbo.Web.Data.Models.Availability", b =>
+                {
+                    b.Property<string>("EmployeeId")
+                        .HasColumnType("nvarchar(50)")
+                        .HasMaxLength(50);
+
+                    b.Property<DateTime>("Start")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("End")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("EmployeeId", "Start", "End");
+
+                    b.ToTable("Availability");
+                });
+
+            modelBuilder.Entity("Bumbo.Web.Data.Models.Branch", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -41,6 +58,9 @@ namespace Bumbo.Web.Data.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("PostalCode")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -55,19 +75,37 @@ namespace Bumbo.Web.Data.Migrations
                     b.HasData(
                         new
                         {
-                            BranchesId = 1,
+                            Id = 1,
                             Address = "Sesamstraat",
-                            City = "den Bosch",
+                            City = "Den Bosch",
                             HouseNumber = "123",
                             PostalCode = "1234 AB",
                             ShelfMeters = 200f
                         });
                 });
 
-            modelBuilder.Entity("BumboPoC.Web.Data.Models.Departments", b =>
+            modelBuilder.Entity("Bumbo.Web.Data.Models.CheckIn", b =>
+                {
+                    b.Property<string>("TokenUUID")
+                        .HasColumnType("nvarchar(50)")
+                        .HasMaxLength(50);
+
+                    b.Property<DateTime>("In")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("Out")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("TokenUUID", "In");
+
+                    b.ToTable("CheckIns");
+                });
+
+            modelBuilder.Entity("Bumbo.Web.Data.Models.Department", b =>
                 {
                     b.Property<string>("Name")
-                        .HasColumnType("nvarchar(450)");
+                        .HasColumnType("nvarchar(30)")
+                        .HasMaxLength(30);
 
                     b.HasKey("Name");
 
@@ -88,115 +126,333 @@ namespace Bumbo.Web.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("BumboPoC.Web.Data.Models.Forecasts", b =>
+            modelBuilder.Entity("Bumbo.Web.Data.Models.DepartmentEmployees", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<string>("EmployeeId")
+                        .HasColumnType("nvarchar(50)")
+                        .HasMaxLength(50);
+
+                    b.Property<string>("DepartmentName")
+                        .HasColumnType("nvarchar(30)")
+                        .HasMaxLength(30);
+
+                    b.HasKey("EmployeeId", "DepartmentName");
+
+                    b.HasIndex("DepartmentName");
+
+                    b.ToTable("DepartmentEmployees");
+                });
+
+            modelBuilder.Entity("Bumbo.Web.Data.Models.Employee", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(50)")
+                        .HasMaxLength(50);
+
+                    b.Property<DateTime>("Birthdate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("BranchId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(45)")
+                        .HasMaxLength(45);
+
+                    b.Property<DateTime>("EmploymentDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(30)")
+                        .HasMaxLength(30);
+
+                    b.Property<string>("FunctionName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(45)");
+
+                    b.Property<string>("HouseNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(4)")
+                        .HasMaxLength(4);
+
+                    b.Property<string>("Infix")
+                        .HasColumnType("nvarchar(8)")
+                        .HasMaxLength(8);
+
+                    b.Property<bool>("IsSick")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(30)")
+                        .HasMaxLength(30);
+
+                    b.Property<string>("PhoneNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(12)")
+                        .HasMaxLength(12);
+
+                    b.Property<string>("PostalCode")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(7)")
+                        .HasMaxLength(7);
+
+                    b.Property<short>("Scale")
+                        .HasColumnType("smallint");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BranchId");
+
+                    b.HasIndex("FunctionName");
+
+                    b.ToTable("Employees");
+                });
+
+            modelBuilder.Entity("Bumbo.Web.Data.Models.Forecast", b =>
+                {
+                    b.Property<int>("BranchId")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("Date")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("ColiExpected")
+                    b.Property<string>("DepartmentName")
+                        .HasColumnType("nvarchar(30)")
+                        .HasMaxLength(30);
+
+                    b.Property<int?>("ColiExpected")
                         .HasColumnType("int");
 
-                    b.Property<int>("CustomersExpected")
+                    b.Property<int?>("CustomersExpected")
                         .HasColumnType("int");
 
-                    b.Property<string>("DepartmentsName")
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<float>("EstimatedHours_Kassa")
+                    b.Property<float>("EstimatedHours")
                         .HasColumnType("real");
 
-                    b.Property<float>("EstimatedHours_Vakkenvullen")
-                        .HasColumnType("real");
+                    b.HasKey("BranchId", "Date", "DepartmentName");
 
-                    b.Property<float>("EstimatedHours_Vers")
-                        .HasColumnType("real");
-
-                    b.HasKey("Id", "Date");
-
-                    b.HasIndex("DepartmentsName");
+                    b.HasIndex("DepartmentName");
 
                     b.ToTable("Forecasts");
                 });
 
-            modelBuilder.Entity("BumboPoC.Web.Data.Models.Norm", b =>
+            modelBuilder.Entity("Bumbo.Web.Data.Models.Function", b =>
+                {
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(45)")
+                        .HasMaxLength(45);
+
+                    b.HasKey("Name");
+
+                    b.ToTable("Functions");
+                });
+
+            modelBuilder.Entity("Bumbo.Web.Data.Models.Norm", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<int>("Amount")
+                    b.Property<int?>("Amount")
                         .HasColumnType("int");
 
-                    b.Property<int>("Id")
+                    b.Property<int?>("BranchId")
                         .HasColumnType("int");
 
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(1024)")
+                        .HasMaxLength(1024);
 
-                    b.Property<double>("Minutes")
-                        .HasColumnType("float");
+                    b.Property<float?>("Minutes")
+                        .HasColumnType("real");
 
                     b.Property<string>("Task")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(45)")
+                        .HasMaxLength(45);
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Id");
+                    b.HasIndex("BranchId");
 
-                    b.ToTable("Norm");
+                    b.ToTable("Norms");
 
                     b.HasData(
                         new
                         {
-                            NormsId = 1,
+                            Id = 1,
                             Amount = 1,
-                            BranchesId = 1,
                             Description = "5 minuten",
-                            Minutes = 5.0,
+                            Minutes = 5f,
                             Task = "Coli uitladen"
                         },
                         new
                         {
-                            NormsId = 2,
+                            Id = 2,
                             Amount = 1,
-                            BranchesId = 1,
                             Description = "30 minuten per coli",
-                            Minutes = 30.0,
+                            Minutes = 30f,
                             Task = "Vakken vullen"
                         },
                         new
                         {
-                            NormsId = 3,
+                            Id = 3,
                             Amount = 30,
-                            BranchesId = 1,
                             Description = "1 Kassiere 30 klanten per uur",
-                            Minutes = 0.0,
                             Task = "Kassa"
                         },
                         new
                         {
-                            NormsId = 4,
+                            Id = 4,
                             Amount = 100,
-                            BranchesId = 1,
                             Description = "1 medewerker per 100 klanten per uur",
-                            Minutes = 0.0,
                             Task = "Vers"
                         },
                         new
                         {
-                            NormsId = 5,
+                            Id = 5,
                             Amount = 2,
-                            BranchesId = 1,
                             Description = "30 seconde per meter",
-                            Minutes = 1.0,
+                            Minutes = 1f,
                             Task = "Spiegelen"
                         });
+                });
+
+            modelBuilder.Entity("Bumbo.Web.Data.Models.OpeningHours", b =>
+                {
+                    b.Property<int>("BranchId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("TimeOpen")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("TimeClosed")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("BranchId", "TimeOpen");
+
+                    b.ToTable("OpeningHours");
+
+                    b.HasData(
+                        new
+                        {
+                            BranchId = 1,
+                            TimeOpen = new DateTime(2020, 11, 10, 22, 22, 8, 886, DateTimeKind.Local).AddTicks(1525)
+                        });
+                });
+
+            modelBuilder.Entity("Bumbo.Web.Data.Models.SchoolSchedule", b =>
+                {
+                    b.Property<string>("EmployeeId")
+                        .HasColumnType("nvarchar(50)")
+                        .HasMaxLength(50);
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<float>("Hours")
+                        .HasColumnType("real");
+
+                    b.HasKey("EmployeeId", "Date");
+
+                    b.ToTable("SchoolSchedules");
+                });
+
+            modelBuilder.Entity("Bumbo.Web.Data.Models.ShiftPlanned", b =>
+                {
+                    b.Property<DateTime>("Begin")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("End")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EmployeeId")
+                        .HasColumnType("nvarchar(50)")
+                        .HasMaxLength(50);
+
+                    b.Property<string>("DepartmentName")
+                        .HasColumnType("nvarchar(30)")
+                        .HasMaxLength(30);
+
+                    b.Property<bool>("IsPublished")
+                        .HasColumnType("bit");
+
+                    b.HasKey("Begin", "End", "EmployeeId", "DepartmentName");
+
+                    b.HasIndex("DepartmentName");
+
+                    b.HasIndex("EmployeeId");
+
+                    b.ToTable("ShiftsPlanned");
+                });
+
+            modelBuilder.Entity("Bumbo.Web.Data.Models.ShiftWorked", b =>
+                {
+                    b.Property<DateTime>("Begin")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("End")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EmployeeId")
+                        .HasColumnType("nvarchar(50)")
+                        .HasMaxLength(50);
+
+                    b.Property<string>("DepartmentName")
+                        .HasColumnType("nvarchar(30)")
+                        .HasMaxLength(30);
+
+                    b.Property<bool>("IsApproved")
+                        .HasColumnType("bit");
+
+                    b.HasKey("Begin", "End", "EmployeeId", "DepartmentName");
+
+                    b.HasIndex("DepartmentName");
+
+                    b.HasIndex("EmployeeId");
+
+                    b.ToTable("ShiftsWorked");
+                });
+
+            modelBuilder.Entity("Bumbo.Web.Data.Models.Token", b =>
+                {
+                    b.Property<string>("UUID")
+                        .HasColumnType("nvarchar(50)")
+                        .HasMaxLength(50);
+
+                    b.Property<string>("EmployeeId")
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("UUID");
+
+                    b.HasIndex("EmployeeId");
+
+                    b.ToTable("Tokens");
+                });
+
+            modelBuilder.Entity("Bumbo.Web.Data.Models.Vacation", b =>
+                {
+                    b.Property<string>("EmployeeId")
+                        .HasColumnType("nvarchar(50)")
+                        .HasMaxLength(50);
+
+                    b.Property<DateTime>("Start")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("End")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("EmployeeId", "Start", "End");
+
+                    b.ToTable("Vacations");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -395,24 +651,136 @@ namespace Bumbo.Web.Data.Migrations
                     b.ToTable("AspNetUserTokens");
                 });
 
-            modelBuilder.Entity("BumboPoC.Web.Data.Models.Forecasts", b =>
+            modelBuilder.Entity("Bumbo.Web.Data.Models.Availability", b =>
                 {
-                    b.HasOne("BumboPoC.Web.Data.Models.Branches", "Branch")
-                        .WithMany("Forecasts")
-                        .HasForeignKey("Id")
+                    b.HasOne("Bumbo.Web.Data.Models.Employee", "Employee")
+                        .WithMany("Availability")
+                        .HasForeignKey("EmployeeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Bumbo.Web.Data.Models.CheckIn", b =>
+                {
+                    b.HasOne("Bumbo.Web.Data.Models.Token", "Token")
+                        .WithMany("CheckIns")
+                        .HasForeignKey("TokenUUID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Bumbo.Web.Data.Models.DepartmentEmployees", b =>
+                {
+                    b.HasOne("Bumbo.Web.Data.Models.Department", "Department")
+                        .WithMany("Employees")
+                        .HasForeignKey("DepartmentName")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("BumboPoC.Web.Data.Models.Departments", null)
-                        .WithMany("Forecasts")
-                        .HasForeignKey("DepartmentsName");
+                    b.HasOne("Bumbo.Web.Data.Models.Employee", "Employee")
+                        .WithMany("Departments")
+                        .HasForeignKey("EmployeeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
-            modelBuilder.Entity("BumboPoC.Web.Data.Models.Norm", b =>
+            modelBuilder.Entity("Bumbo.Web.Data.Models.Employee", b =>
                 {
-                    b.HasOne("BumboPoC.Web.Data.Models.Branches", "Branch")
-                        .WithMany("Norm")
-                        .HasForeignKey("Id")
+                    b.HasOne("Bumbo.Web.Data.Models.Branch", "Branch")
+                        .WithMany("Employees")
+                        .HasForeignKey("BranchId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Bumbo.Web.Data.Models.Function", "Function")
+                        .WithMany()
+                        .HasForeignKey("FunctionName")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Bumbo.Web.Data.Models.Forecast", b =>
+                {
+                    b.HasOne("Bumbo.Web.Data.Models.Branch", "Branch")
+                        .WithMany("Forecasts")
+                        .HasForeignKey("BranchId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Bumbo.Web.Data.Models.Department", "Department")
+                        .WithMany("Forecasts")
+                        .HasForeignKey("DepartmentName")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Bumbo.Web.Data.Models.Norm", b =>
+                {
+                    b.HasOne("Bumbo.Web.Data.Models.Branch", "Branch")
+                        .WithMany("Norms")
+                        .HasForeignKey("BranchId");
+                });
+
+            modelBuilder.Entity("Bumbo.Web.Data.Models.OpeningHours", b =>
+                {
+                    b.HasOne("Bumbo.Web.Data.Models.Branch", "Branch")
+                        .WithMany("OpeningHours")
+                        .HasForeignKey("BranchId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Bumbo.Web.Data.Models.SchoolSchedule", b =>
+                {
+                    b.HasOne("Bumbo.Web.Data.Models.Employee", "Employee")
+                        .WithMany("SchoolSchedules")
+                        .HasForeignKey("EmployeeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Bumbo.Web.Data.Models.ShiftPlanned", b =>
+                {
+                    b.HasOne("Bumbo.Web.Data.Models.Department", "Department")
+                        .WithMany("ShiftsPlanned")
+                        .HasForeignKey("DepartmentName")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Bumbo.Web.Data.Models.Employee", "Employee")
+                        .WithMany("ShiftPlanned")
+                        .HasForeignKey("EmployeeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Bumbo.Web.Data.Models.ShiftWorked", b =>
+                {
+                    b.HasOne("Bumbo.Web.Data.Models.Department", "Department")
+                        .WithMany("ShiftsWorked")
+                        .HasForeignKey("DepartmentName")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Bumbo.Web.Data.Models.Employee", "Employee")
+                        .WithMany("ShiftWorked")
+                        .HasForeignKey("EmployeeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Bumbo.Web.Data.Models.Token", b =>
+                {
+                    b.HasOne("Bumbo.Web.Data.Models.Employee", "Employee")
+                        .WithMany("Tokens")
+                        .HasForeignKey("EmployeeId");
+                });
+
+            modelBuilder.Entity("Bumbo.Web.Data.Models.Vacation", b =>
+                {
+                    b.HasOne("Bumbo.Web.Data.Models.Employee", "Employee")
+                        .WithMany("Vacations")
+                        .HasForeignKey("EmployeeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

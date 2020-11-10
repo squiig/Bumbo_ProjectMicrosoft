@@ -1,22 +1,23 @@
 using System;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Security.Permissions;
 
 namespace Bumbo.Web.Data.Models
 {
-    public class Vacation
-    {
-
+    public class Vacation : IDataModel
+	{
 		[Key]
-		public int EmployeeId { get; set; }
+		[StringLength(50)]
+		public string EmployeeId { get; set; }
 
-		[Key]
+	    [Key]
         public DateTime Start { get; set; }
 
         [Key]
         public DateTime End { get; set; }
-        
-        public Employee Employee { get; set; }
 
+		[NotMapped]
+        public Employee Employee { get; set; }
     }
 }

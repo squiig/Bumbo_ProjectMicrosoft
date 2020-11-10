@@ -1,21 +1,25 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Threading.Tasks;
 
 namespace Bumbo.Web.Data.Models
 {
-    public class DepartmentEmployees
+    public class DepartmentEmployees : IDataModel
     {
-        [Key]
-        [MaxLength(50)]
-        public string EmployeeId { get; set; }
 		[Key]
-		[MaxLength(30)]
+        [StringLength(50)]
+        public string EmployeeId { get; set; }
+
+		[Key]
+		[StringLength(30)]
         public string DepartmentName { get; set; }
 
-        public virtual Employee Employee { get; set; }
+		[NotMapped]
+        public Employee Employee { get; set; }
+		[NotMapped]
         public Department Department { get; set; }
     }
 }
