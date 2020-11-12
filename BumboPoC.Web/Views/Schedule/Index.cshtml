@@ -8,16 +8,14 @@
 <h1 class="title">Roosters</h1>
 
 <div class="schedule-box">
-    @if (Model.Weeks.Count != 0)
+
+    @foreach (KeyValuePair<string, int> weeknum in Model.Weeks)
     {
-        @foreach (int weeknum in Model.Weeks)
-        {
-            <div class="schedule-content">
-                <p class="week-number d-inline-block">week @weeknum</p>
-                <a href="#" class="d-inline-block btn btn-outline-warning ">Rooster bewerken</a>
-                <a href="#" class="d-inline-block btn btn-outline-warning second-button">Rooster publiceren</a>
-            </div>
-        }
+        <div class="schedule-content">
+            <p class="week-number d-inline-block">week @weeknum.Key</p>
+            <a href="/rooster/@weeknum.Key/@weeknum.Value" class="d-inline-block btn btn-outline-warning">Rooster bewerken</a>
+            <a href="#" class="d-inline-block btn btn-outline-warning second-button">Rooster publiceren</a>
+        </div>
     }
 
 

@@ -2,8 +2,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using Bumbo.DataAccess.Models;
+using Bumbo.DataAccess.Repositories.Interfaces;
 
-namespace Bumbo.DataAccess.Repositories.Interfaces
+namespace Bumbo.DataAccess.Repositories
 {
     public class ShiftPlannedRepository : EFCoreRepository<ShiftPlanned>, IShiftPlannedRepository
     {
@@ -19,6 +20,13 @@ namespace Bumbo.DataAccess.Repositories.Interfaces
             return BumboContext.ShiftsPlanned
                 .Where(s => s.Begin >= DateTime.Now)
                 .OrderBy(s => s.Begin)
+                .ToList();
+        }
+
+        public List<ShiftPlanned> GetShiftsForDay(DateTime dateTime)
+        {
+            return BumboContext.ShiftsPlanned
+                .Where(s => s.Begin == dateTime)
                 .ToList();
         }
     }
