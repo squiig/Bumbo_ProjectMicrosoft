@@ -1,7 +1,14 @@
-﻿@model ScheduleDetailsViewModel
+﻿@using Bumbo.DataAccess.Models
+@model ScheduleDetailsViewModel
 
 <div>
       <p>
             @Model.Day.DayOfWeek
       </p>
 </div>
+
+@foreach (Norm norm in Model.Norms)
+{
+      <p>@norm.Task</p>
+      <p>@norm.Description</p>
+}

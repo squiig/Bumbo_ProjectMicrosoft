@@ -49,7 +49,8 @@ namespace Bumbo.Web.Controllers
         public IActionResult Details(int weekNum, int year)
         {
             DateTime day = _shiftPlannedLogic.GetDateTimeFromWeekNumber(weekNum, year);
-            ScheduleDetailsViewModel scheduleDetailsViewModel = new ScheduleDetailsViewModel {Day =  day};
+            List<Norm> norms = _unitOfWork.Norms.GetAllGeneral();
+            ScheduleDetailsViewModel scheduleDetailsViewModel = new ScheduleDetailsViewModel {Day =  day, Norms = norms};
 
             return View(scheduleDetailsViewModel);
         }
