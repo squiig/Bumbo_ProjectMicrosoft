@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 
 namespace Bumbo.DataAccess.Models
 {
-	interface IDataModel
+	public interface IDataModel
 	{
 	}
 }
