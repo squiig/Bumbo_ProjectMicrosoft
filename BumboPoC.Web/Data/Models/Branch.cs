@@ -4,11 +4,13 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace BumboPoC.Web.Data.Models
+namespace Bumbo.Web.Data.Models
 {
-    public class Branches
-    {
-        public int BranchesId { get; set; }
+    public class Branch : IDataModel
+	{
+        public int Id { get; set; }
+        public string Name { get; set; }
+
         [Required]
         public string City { get; set; }
         [Required]
@@ -19,7 +21,10 @@ namespace BumboPoC.Web.Data.Models
         public string HouseNumber { get; set; }
         public string Addition { get; set; }
         public float? ShelfMeters { get; set; }
-        public ICollection<Forecasts> Forecasts { get; set; }
-        public ICollection<Norms> Norms { get; set; }
-    }
+
+        public ICollection<Forecast> Forecasts { get; set; }
+        public ICollection<Norm> Norms { get; set; }
+        public ICollection<Employee> Employees { get; set; }
+        public ICollection<OpeningHours> OpeningHours { get; set; }
+	}
 }
