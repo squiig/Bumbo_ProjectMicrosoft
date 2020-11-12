@@ -29,12 +29,24 @@ namespace Bumbo.Web.Controllers
             return View(scheduleViewModel);
         }
 
-        [Route("/rooster/{weekNum}/{year}")]
-        public IActionResult Details(int weekNum, int year)
+        [Route("/rooster/{weekNum}/{year}/{dayNum}")]
+        public IActionResult Details(int weekNum, int year, int dayNum)
         {
             DateTime day = _shiftPlannedLogic.GetDateTimeFromWeekNumber(weekNum, year);
+            day = day.AddDays(dayNum);
             List<Norm> norms = _unitOfWork.Norms.GetAllGeneral();
-            ScheduleDetailsViewModel scheduleDetailsViewModel = new ScheduleDetailsViewModel {Day =  day, Norms = norms};
+            List<ShiftPlanned> shiftsForToday = _unitOfWork.ShiftPlanned.GetShiftsForDay(day);
+            ScheduleDetailsViewModel scheduleDetailsViewModel = new ScheduleDetailsViewModel
+            {
+                Day = day,
+                Norms = norms,
+                PlannedShifts = shiftsForToday,
+                CurrentDay = dayNum,
+                Week = weekNum,
+                Year = year,
+                NextDay = dayNum + 1,
+                PrevDay = dayNum - 1
+            };
 
             return View(scheduleDetailsViewModel);
         }

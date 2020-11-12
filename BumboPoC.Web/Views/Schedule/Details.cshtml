@@ -1,14 +1,64 @@
 ﻿@using Bumbo.DataAccess.Models
+@using System.Globalization
 @model ScheduleDetailsViewModel
 
-<div>
-      <p>
-            @Model.Day.DayOfWeek
-      </p>
+<div align="center">
+    <h3 class="d-inline-block border border-dark">
+        <a href="/rooster/@Model.Week/@Model.Year/@Model.PrevDay" class="btn btn-lg"><</a>
+    </h3>
+
+    <h3 class="d-inline-block">
+        @Model.Day.ToString("dddd dd MMMM", CultureInfo.CreateSpecificCulture("nl-NL"))
+    </h3>
+
+    <h3 class="d-inline-block border border-dark">
+        <a href="/rooster/@Model.Week/@Model.Year/@Model.NextDay" class="btn btn-lg">></a>
+    </h3>
+
 </div>
 
-@foreach (Norm norm in Model.Norms)
-{
-      <p>@norm.Task</p>
-      <p>@norm.Description</p>
-}
+
+<div class="row">
+    <div class="col border border-dark h-100">
+        <h1>Vers</h1>
+        @foreach (ShiftPlanned shift in Model.PlannedShifts)
+        {
+            if (shift.DepartmentName.Equals("vers"))
+            {
+                @shift.Employee.FirstName
+                <br>
+                @shift.Begin.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL"))
+                @shift.End.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL"))
+                <br>
+            }
+        }
+    </div>
+    <div class="col border border-dark">
+        <h1>Vakken</h1>
+        @foreach (ShiftPlanned shift in Model.PlannedShifts)
+        {
+            if (shift.DepartmentName.Equals("vakkenvullen"))
+            {
+                @shift.Begin
+                @shift.Employee.FirstName
+                @shift.End
+                @shift.DepartmentName
+                <br>
+            }
+        }
+    </div>
+    <div class="col border border-dark">
+        <h1>Kassa</h1>
+        @foreach (ShiftPlanned shift in Model.PlannedShifts)
+        {
+            if (shift.DepartmentName.Equals("kassa"))
+            {
+                @shift.Begin
+                @shift.Employee.FirstName
+                @shift.End
+                @shift.DepartmentName
+                <br>
+            }
+        }
+    </div>
+</div>
