@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Identity;
 
 namespace Bumbo.Web.Data.Models
 {
@@ -11,7 +12,7 @@ namespace Bumbo.Web.Data.Models
         public string Id { get; set; }
 
 		[Required]
-        public int UserId { get; set; }
+        public IdentityUser User { get; set; }
 
         [StringLength(30)]
         [Required]

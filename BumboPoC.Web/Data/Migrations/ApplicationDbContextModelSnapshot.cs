@@ -202,14 +202,17 @@ namespace Bumbo.Web.Data.Migrations
                     b.Property<short>("Scale")
                         .HasColumnType("smallint");
 
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
 
                     b.HasIndex("BranchId");
 
                     b.HasIndex("FunctionName");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Employees");
                 });
@@ -345,7 +348,7 @@ namespace Bumbo.Web.Data.Migrations
                         new
                         {
                             BranchId = 1,
-                            TimeOpen = new DateTime(2020, 11, 10, 22, 22, 8, 886, DateTimeKind.Local).AddTicks(1525)
+                            TimeOpen = new DateTime(2020, 11, 12, 12, 24, 53, 182, DateTimeKind.Local).AddTicks(3423)
                         });
                 });
 
@@ -695,6 +698,12 @@ namespace Bumbo.Web.Data.Migrations
                     b.HasOne("Bumbo.Web.Data.Models.Function", "Function")
                         .WithMany()
                         .HasForeignKey("FunctionName")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
