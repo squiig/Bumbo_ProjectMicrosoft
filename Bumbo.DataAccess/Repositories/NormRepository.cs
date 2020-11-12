@@ -10,12 +10,8 @@ namespace Bumbo.DataAccess.Repositories
 {
 	public class NormRepository : EFCoreRepository<Norm>, INormRepository
 	{
-		public ApplicationDbContext BumboContext { get; }
-
 		public NormRepository(ApplicationDbContext ctx) : base(ctx)
-		{
-			BumboContext = ctx;
-		}
+		{ }
 
 		public Norm Get(int id)
 		{
@@ -24,17 +20,17 @@ namespace Bumbo.DataAccess.Repositories
 
 		public Norm GetByBranchAndTask(int branchId, string task)
 		{
-			return BumboContext.Norms.FirstOrDefault(n => n.Branch.Id == branchId && n.Task.Equals(task));
+			return Context.Norms.FirstOrDefault(n => n.Branch.Id == branchId && n.Task.Equals(task));
 		}
 
 		public List<Norm> GetAllGeneral()
 		{
-			return BumboContext.Norms.Where(n => n.Branch == null).ToList();
+			return Context.Norms.Where(n => n.Branch == null).ToList();
 		}
 
 		public List<Norm> GetAllBranchSpecific(int branchId)
 		{
-			return BumboContext.Norms.Where(n => n.Branch.Id == branchId).ToList();
+			return Context.Norms.Where(n => n.Branch.Id == branchId).ToList();
 		}
 	}
 }

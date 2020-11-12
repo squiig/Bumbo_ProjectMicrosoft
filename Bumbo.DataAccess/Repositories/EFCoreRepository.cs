@@ -11,9 +11,9 @@ namespace Bumbo.DataAccess.Repositories
 {
 	public abstract class EFCoreRepository<TEntity> : IRepository<TEntity> where TEntity : class, IDataModel
 	{
-		protected DbContext Context { get; }
+		protected readonly ApplicationDbContext Context;
 
-		protected EFCoreRepository(DbContext ctx)
+		protected EFCoreRepository(ApplicationDbContext ctx)
 		{
 			Context = ctx;
 		}
