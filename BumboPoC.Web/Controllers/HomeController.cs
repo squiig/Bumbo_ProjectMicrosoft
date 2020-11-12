@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
-using BumboPoC.Web.ViewModels;
+using Bumbo.Web.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 
-namespace BumboPoC.Web.Controllers
+namespace Bumbo.Web.Controllers
 {
     public class HomeController : Controller
     {

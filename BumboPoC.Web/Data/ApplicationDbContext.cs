@@ -1,51 +1,145 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using BumboPoC.Web.Data.Models;
+using Bumbo.Web.Data.Models;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
-namespace BumboPoC.Web.Data
+namespace Bumbo.Web.Data
 {
     public class ApplicationDbContext : IdentityDbContext
     {
-        public DbSet<Branches> Branches { get; set; }
-        public DbSet<Departments> Departments { get; set; }
-        public DbSet<Forecasts> Forecasts { get; set; }
-        public DbSet<Norms> Norms { get; set; }
-        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+        public DbSet<Branch> Branches { get; set; }
+        public DbSet<Department> Departments { get; set; }
+        public DbSet<Forecast> Forecasts { get; set; }
+        public DbSet<Norm> Norms { get; set; }
+        public DbSet<Token> Tokens { get; set; }
+        public DbSet<SchoolSchedule> SchoolSchedules { get; set; }
+        public DbSet<CheckIn> CheckIns { get; set; }
+        public DbSet<Function> Functions { get; set; }
+        public DbSet<Availability> Availability { get; set; }
+        public DbSet<Vacation> Vacations { get; set; }
+        public DbSet<OpeningHours> OpeningHours { get; set; }
+        public DbSet<ShiftPlanned> ShiftsPlanned { get; set; }
+        public DbSet<ShiftWorked> ShiftsWorked { get; set; }
+        public DbSet<Employee> Employees { get; set; }
+
+		public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
             : base(options)
         { }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
-        {
-            modelBuilder.Entity<Forecasts>()
-	            .HasKey(f => new { f.BranchesId, f.Date });
-            modelBuilder.Entity<Branches>()
-	            .HasMany(o => o.Forecasts)
-	            .WithOne(m => m.Branch);
-            modelBuilder.Entity<Branches>()
-	            .HasMany(o => o.Norms)
-	            .WithOne(m => m.Branch);
-            modelBuilder.Entity<Departments>()
-	            .HasMany(o => o.Forecasts);
+		{
+			/*
+			 * Identifying Relationships
+			 *
+			 * These need explicit FK definitions in the Fluent API because they are part of the PK.
+			 */
+			#region Branch
+			modelBuilder.Entity<Branch>()
+	            .HasMany(branch => branch.Forecasts)
+	            .WithOne(forecast => forecast.Branch)
+	            .HasForeignKey(forecast => forecast.BranchId);
 
-            var kassaDepartment = new Departments() { Name = "kassa" };
-            var versDepartment = new Departments() { Name = "vers" };
-            var vakkenvullenDepartment = new Departments() { Name = "vakkenvullen" };
+            modelBuilder.Entity<Branch>()
+	            .HasMany(branch => branch.OpeningHours)
+	            .WithOne(openingHours => openingHours.Branch)
+	            .HasForeignKey(openingHours => openingHours.BranchId);
+			#endregion
 
-            var testBranch = new Branches() { BranchesId = 1, City = "den Bosch", PostalCode = "1234 AB", Address = "Sesamstraat", HouseNumber = "123", ShelfMeters = 200 };
+			#region Department
+			modelBuilder.Entity<Department>()
+                .HasMany(department => department.Forecasts)
+                .WithOne(forecast => forecast.Department)
+                .HasForeignKey(forecast => forecast.DepartmentName);
 
-            var uitlaadNorm = new Norms() { NormsId = 1, BranchesId = 1, Task = "Coli uitladen", Description = "5 minuten", Minutes = 5, Amount = 1 };
-            var vulNorm = new Norms() { NormsId = 2, BranchesId = 1, Task = "Vakken vullen", Description = "30 minuten per coli", Minutes = 30, Amount = 1 };
-            var kassaNorm = new Norms() { NormsId = 3, BranchesId = 1, Task = "Kassa", Description = "1 Kassiere 30 klanten per uur", Amount = 30 };
-            var versNorm = new Norms() { NormsId = 4, BranchesId = 1, Task = "Vers", Description = "1 medewerker per 100 klanten per uur",  Amount = 100 };
-            var spiegelNorm = new Norms() { NormsId = 5, BranchesId = 1, Task = "Spiegelen", Description = "30 seconde per meter", Minutes = 1, Amount = 2 };
+            modelBuilder.Entity<Department>()
+	            .HasMany(department => department.Employees)
+	            .WithOne(departmentEmployees => departmentEmployees.Department)
+	            .HasForeignKey(departmentEmployees => departmentEmployees.DepartmentName);
 
-            modelBuilder.Entity<Departments>().HasData(kassaDepartment, versDepartment, vakkenvullenDepartment);
-            modelBuilder.Entity<Branches>().HasData(testBranch);
-            modelBuilder.Entity<Norms>().HasData(uitlaadNorm, vulNorm, kassaNorm, versNorm, spiegelNorm);
-            //modelBuilder.Entity<Forecasts>().HasData(new Forecasts() { Date = DateTime.Today, ColiExpected = 10, BranchesId = 1, CustomersExpected = 500, EstimatedHours_Kassa = 70 });
+            modelBuilder.Entity<Department>()
+	            .HasMany(department => department.ShiftsPlanned)
+	            .WithOne(shiftPlanned => shiftPlanned.Department)
+	            .HasForeignKey(shiftPlanned => shiftPlanned.DepartmentName);
+
+            modelBuilder.Entity<Department>()
+	            .HasMany(department => department.ShiftsWorked)
+	            .WithOne(shiftWorked => shiftWorked.Department)
+	            .HasForeignKey(shiftWorked => shiftWorked.DepartmentName);
+			#endregion
+
+			#region Employee
+			modelBuilder.Entity<Employee>()
+                .HasMany(employee => employee.Departments)
+                .WithOne(departmentEmployees => departmentEmployees.Employee)
+                .HasForeignKey(departmentEmployees => departmentEmployees.EmployeeId);
+
+			modelBuilder.Entity<Employee>()
+				.HasMany(employee => employee.Vacations)
+				.WithOne(vacation => vacation.Employee)
+				.HasForeignKey(vacation => vacation.EmployeeId);
+
+			modelBuilder.Entity<Employee>()
+                .HasMany(employee => employee.Availability)
+                .WithOne(availability => availability.Employee)
+                .HasForeignKey(availability => availability.EmployeeId);
+
+            modelBuilder.Entity<Employee>()
+                .HasMany(employee => employee.ShiftPlanned)
+                .WithOne(shiftPlanned => shiftPlanned.Employee)
+                .HasForeignKey(shiftPlanned => shiftPlanned.EmployeeId);
+
+            modelBuilder.Entity<Employee>()
+                .HasMany(employee => employee.ShiftWorked)
+                .WithOne(shiftWorked => shiftWorked.Employee)
+                .HasForeignKey(shiftWorked => shiftWorked.EmployeeId);
+
+			modelBuilder.Entity<Employee>()
+	            .HasMany(employee => employee.SchoolSchedules)
+	            .WithOne(schoolSchedule => schoolSchedule.Employee)
+	            .HasForeignKey(schoolSchedule => schoolSchedule.EmployeeId);
+			#endregion
+
+			modelBuilder.Entity<Token>()
+	            .HasMany(token => token.CheckIns)
+	            .WithOne(checkIn => checkIn.Token)
+	            .HasForeignKey(checkIn => checkIn.TokenUUID);
+
+			/*
+			 * Composite Keys
+			 */
+			modelBuilder.Entity<Forecast>().HasKey(forecast => new { forecast.BranchId, forecast.Date, forecast.DepartmentName });
+			modelBuilder.Entity<Vacation>().HasKey(v => new { v.EmployeeId, v.Start, v.End });
+			modelBuilder.Entity<Availability>().HasKey(a => new { a.EmployeeId, a.Start, a.End });
+			modelBuilder.Entity<ShiftPlanned>().HasKey(s => new { s.Begin, s.End, s.EmployeeId, s.DepartmentName });
+			modelBuilder.Entity<ShiftWorked>().HasKey(s => new { s.Begin, s.End, s.EmployeeId, s.DepartmentName });
+			modelBuilder.Entity<DepartmentEmployees>().HasKey(de => new { de.EmployeeId, de.DepartmentName });
+			modelBuilder.Entity<OpeningHours>().HasKey(openingHours => new { openingHours.BranchId, openingHours.TimeOpen });
+			modelBuilder.Entity<CheckIn>().HasKey(c => new { c.TokenUUID, c.In });
+			modelBuilder.Entity<SchoolSchedule>().HasKey(s => new { s.EmployeeId, s.Date });
+
+			/*
+			 * Seed Data
+			 */
+			Department kassaDepartment = new Department() { Name = "kassa" };
+			Department versDepartment = new Department() { Name = "vers" };
+			Department vakkenvullenDepartment = new Department() { Name = "vakkenvullen" };
+
+			Branch testBranch = new Branch() { Id = 1, City = "Den Bosch", PostalCode = "1234 AB", Address = "Sesamstraat", HouseNumber = "123", ShelfMeters = 200 };
+
+			OpeningHours alwaysOpenHours = new OpeningHours() { BranchId = 1, TimeOpen = DateTime.Now, TimeClosed = null };
+
+			Norm uitlaadNorm = new Norm() { Id = 1, Task = "Coli uitladen", Description = "5 minuten", Minutes = 5, Amount = 1 };
+			Norm vulNorm = new Norm() { Id = 2, Task = "Vakken vullen", Description = "30 minuten per coli", Minutes = 30, Amount = 1 };
+			Norm kassaNorm = new Norm() { Id = 3, Task = "Kassa", Description = "1 Kassiere 30 klanten per uur", Amount = 30 };
+			Norm versNorm = new Norm() { Id = 4, Task = "Vers", Description = "1 medewerker per 100 klanten per uur", Amount = 100 };
+			Norm spiegelNorm = new Norm() { Id = 5, Task = "Spiegelen", Description = "30 seconde per meter", Minutes = 1, Amount = 2 };
+
+            modelBuilder.Entity<Department>().HasData(kassaDepartment, versDepartment, vakkenvullenDepartment);
+            modelBuilder.Entity<Branch>().HasData(testBranch);
+            modelBuilder.Entity<OpeningHours>().HasData(alwaysOpenHours);
+            modelBuilder.Entity<Norm>().HasData(uitlaadNorm, vulNorm, kassaNorm, versNorm, spiegelNorm);
 
             base.OnModelCreating(modelBuilder);
         }

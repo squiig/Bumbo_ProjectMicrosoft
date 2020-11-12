@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace BumboPoC.Web.ViewModels
+namespace Bumbo.Web.ViewModels
 {
 	public class ForecastViewModel
 	{
