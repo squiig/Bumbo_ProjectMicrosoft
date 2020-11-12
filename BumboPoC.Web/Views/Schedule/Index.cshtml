@@ -1,0 +1,26 @@
+﻿@using Microsoft.EntityFrameworkCore.Internal
+@model ScheduleViewModel
+
+@section Head {
+    <link rel="stylesheet" href="~/css/schedule/style.css"/>
+}
+
+<h1 class="title">Roosters</h1>
+
+<div class="schedule-box">
+    @if (Model.Weeks.Count != 0)
+    {
+        @foreach (int weeknum in Model.Weeks)
+        {
+            <div class="schedule-content">
+                <p class="week-number d-inline-block">week @weeknum</p>
+                <a href="#" class="d-inline-block btn btn-outline-warning ">Rooster bewerken</a>
+                <a href="#" class="d-inline-block btn btn-outline-warning second-button">Rooster publiceren</a>
+            </div>
+        }
+    }
+
+
+    <a href="#" class="d-inline-block btn btn-outline-primary ">Rooster week toevoegen</a>
+
+</div>
