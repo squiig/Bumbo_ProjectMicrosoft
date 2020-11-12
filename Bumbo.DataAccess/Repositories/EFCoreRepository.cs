@@ -5,6 +5,7 @@ using System.Text;
 using Bumbo.DataAccess.Models;
 using Bumbo.DataAccess.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 
 namespace Bumbo.DataAccess.Repositories
 {
@@ -27,7 +28,7 @@ namespace Bumbo.DataAccess.Repositories
 			if (entity == null)
 				throw new ArgumentNullException();
 
-			var entry = Context.Set<TEntity>().Add(entity);
+			EntityEntry<TEntity> entry = Context.Set<TEntity>().Add(entity);
 
 			if (entry.State != EntityState.Added)
 			{
@@ -42,9 +43,9 @@ namespace Bumbo.DataAccess.Repositories
 			if (entities == null)
 				throw new ArgumentNullException();
 
-			foreach (var entity in entities)
+			foreach (TEntity entity in entities)
 			{
-				var entry = Add(entity);
+				TEntity entry = Add(entity);
 				if (entry == null)
 				{
 					return null;
@@ -56,12 +57,12 @@ namespace Bumbo.DataAccess.Repositories
 
 		public bool Remove(params object[] key)
 		{
-			var entity = Get(key);
+			TEntity entity = Get(key);
 
 			if (entity == null)
 				throw new NullReferenceException($"Entry with key {key} does not exist!");
 
-			var entry = Context.Set<TEntity>().Remove(entity);
+			EntityEntry<TEntity> entry = Context.Set<TEntity>().Remove(entity);
 
 			return entry.State == EntityState.Deleted;
 		}
@@ -71,11 +72,11 @@ namespace Bumbo.DataAccess.Repositories
 			if (entity == null)
 				throw new ArgumentNullException();
 
-			var dbset = Context.Set<TEntity>();
+			DbSet<TEntity> dbset = Context.Set<TEntity>();
 			if (!dbset.Contains(entity))
 				throw new NullReferenceException($"Can't remove entry that does not exist!");
 
-			var entry = dbset.Remove(entity);
+			EntityEntry<TEntity> entry = dbset.Remove(entity);
 
 			return entry.State == EntityState.Deleted;
 		}
@@ -85,7 +86,7 @@ namespace Bumbo.DataAccess.Repositories
 			if (entities == null)
 				throw new ArgumentNullException();
 
-			foreach (var entity in entities)
+			foreach (TEntity entity in entities)
 			{
 				if (!Remove(entity))
 				{

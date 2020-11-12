@@ -14,7 +14,7 @@ namespace Bumbo.BusinessLogic
 		{
 			Norm newNorm;
 
-			using (var unit = new UnitOfWork(new ContextFactory().CreateDbContext(null)))
+			using (UnitOfWork unit = new UnitOfWork(new ContextFactory().CreateDbContext(null)))
 			{
 				Branch branch = null;
 
@@ -42,7 +42,7 @@ namespace Bumbo.BusinessLogic
 		{
 			List<Norm> norms;
 
-			using (var unit = new UnitOfWork(new ContextFactory().CreateDbContext(null)))
+			using (UnitOfWork unit = new UnitOfWork(new ContextFactory().CreateDbContext(null)))
 			{
 				norms = unit.Norms.GetAllGeneral();
 			}
@@ -54,7 +54,7 @@ namespace Bumbo.BusinessLogic
 		{
 			List<Norm> norms;
 
-			using (var unit = new UnitOfWork(new ContextFactory().CreateDbContext(null)))
+			using (UnitOfWork unit = new UnitOfWork(new ContextFactory().CreateDbContext(null)))
 			{
 				norms = unit.Norms.GetAllBranchSpecific(branchId);
 			}
@@ -66,7 +66,7 @@ namespace Bumbo.BusinessLogic
 		{
 			Norm norm;
 
-			using (var unit = new UnitOfWork(new ContextFactory().CreateDbContext(null)))
+			using (UnitOfWork unit = new UnitOfWork(new ContextFactory().CreateDbContext(null)))
 			{
 				norm = unit.Norms.GetByBranchAndTask(branchId, task);
 			}
@@ -78,7 +78,7 @@ namespace Bumbo.BusinessLogic
 		{
 			Norm norm;
 
-			using (var unit = new UnitOfWork(new ContextFactory().CreateDbContext(null)))
+			using (UnitOfWork unit = new UnitOfWork(new ContextFactory().CreateDbContext(null)))
 			{
 				norm = unit.Norms.Get(id);
 			}
@@ -90,7 +90,7 @@ namespace Bumbo.BusinessLogic
 		{
 			Norm norm;
 
-			using (var unit = new UnitOfWork(new ContextFactory().CreateDbContext(null)))
+			using (UnitOfWork unit = new UnitOfWork(new ContextFactory().CreateDbContext(null)))
 			{
 				Branch branch = null;
 
@@ -116,7 +116,7 @@ namespace Bumbo.BusinessLogic
 		{
 			Norm norm;
 
-			using (var unit = new UnitOfWork(new ContextFactory().CreateDbContext(null)))
+			using (UnitOfWork unit = new UnitOfWork(new ContextFactory().CreateDbContext(null)))
 			{
 				norm = unit.Norms.Get(id);
 
