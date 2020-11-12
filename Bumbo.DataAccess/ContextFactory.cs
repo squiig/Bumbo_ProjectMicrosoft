@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using Microsoft.Extensions.Configuration;
 using System;
@@ -7,7 +7,7 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace Bumbo.Web.Data
+namespace Bumbo.DataAccess
 {
     public class ContextFactory : IDesignTimeDbContextFactory<ApplicationDbContext>
     {

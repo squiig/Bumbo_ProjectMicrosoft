@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 
-namespace Bumbo.Web.Data.Migrations
+namespace Bumbo.DataAccess.Migrations
 {
     public partial class Initial : Migration
     {

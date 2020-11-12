@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Identity;
 
-namespace Bumbo.Web.Data.Models
+namespace Bumbo.DataAccess.Models
 {
     public class Employee : IDataModel
 	{

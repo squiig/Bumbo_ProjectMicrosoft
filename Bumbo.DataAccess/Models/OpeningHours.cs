@@ -6,7 +6,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Logging.Abstractions;
 
-namespace Bumbo.Web.Data.Models
+namespace Bumbo.DataAccess.Models
 {
 	public class OpeningHours : IDataModel
 	{

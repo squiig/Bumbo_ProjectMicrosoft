@@ -1,16 +1,17 @@
 using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Security.Permissions;
 
-namespace Bumbo.Web.Data.Models
+namespace Bumbo.DataAccess.Models
 {
-    public class Availability : IDataModel
+    public class Vacation : IDataModel
 	{
-        [Key]
+		[Key]
 		[StringLength(50)]
-        public string EmployeeId { get; set; }
-        
-        [Key]
+		public string EmployeeId { get; set; }
+
+	    [Key]
         public DateTime Start { get; set; }
 
         [Key]
