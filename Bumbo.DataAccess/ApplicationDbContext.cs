@@ -145,6 +145,10 @@ namespace Bumbo.DataAccess
 				Birthdate = DateTime.Now, Scale = 6, PhoneNumber = "0643980123", PostalCode = "4207MS", Email = "Thomas@example.com", HouseNumber = "1", IsSick = false,
 				EmploymentDate = DateTime.Today , BranchId = testBranch.Id, FunctionName = "Medewerker"};
 			
+			ShiftPlanned shiftOne = new ShiftPlanned { Begin = DateTime.Now, End = DateTime.Now, EmployeeId = employee.Id, DepartmentName = versDepartment.Name};
+			ShiftPlanned shiftTwo = new ShiftPlanned { Begin = DateTime.Parse("Nov 20 2020"), End =  DateTime.Parse("Nov 20 2020"), EmployeeId = employee.Id, DepartmentName = versDepartment.Name};
+			ShiftPlanned third = new ShiftPlanned { Begin = DateTime.Parse("Nov 30 2020"), End =  DateTime.Parse("Nov 30 2020"), EmployeeId = employee.Id, DepartmentName = versDepartment.Name};
+			
 			modelBuilder.Entity<Department>().HasData(kassaDepartment, versDepartment, vakkenvullenDepartment);
             modelBuilder.Entity<Branch>().HasData(testBranch);
             modelBuilder.Entity<OpeningHours>().HasData(alwaysOpenHours);
@@ -152,6 +156,7 @@ namespace Bumbo.DataAccess
             
             modelBuilder.Entity<Function>().HasData(function);
             modelBuilder.Entity<Employee>().HasData(employee);
+            modelBuilder.Entity<ShiftPlanned>().HasData(shiftOne, shiftTwo, third);
 
 
             base.OnModelCreating(modelBuilder);

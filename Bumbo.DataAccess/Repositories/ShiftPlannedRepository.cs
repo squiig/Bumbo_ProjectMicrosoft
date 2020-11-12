@@ -18,7 +18,7 @@ namespace Bumbo.DataAccess.Repositories
         public List<ShiftPlanned> GetShiftPlannedFromToday()
         {
             return BumboContext.ShiftsPlanned
-                .Where(s => s.Begin >= DateTime.Now)
+                .Where(s => s.Begin >= DateTime.Today)
                 .OrderBy(s => s.Begin)
                 .ToList();
         }

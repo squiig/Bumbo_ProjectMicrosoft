@@ -23,25 +23,9 @@ namespace Bumbo.Web.Controllers
         [Route("/rooster")]
         public IActionResult Index()
         {
-            #region testData
-
-            //TODO: CHANGE TESTDATA WITH REALDATA
-            // List<ShiftPlanned> shiftPlanned = _unitOfWork.ShiftPlanned.GetShiftPlannedFromToday();
-            List<ShiftPlanned> shiftPlanned = new List<ShiftPlanned>
-            {
-                new ShiftPlanned {Begin = DateTime.Now},
-                new ShiftPlanned {Begin = DateTime.Now},
-                new ShiftPlanned {Begin = DateTime.Parse("Nov 30 2020")},
-                new ShiftPlanned {Begin = DateTime.Parse("Nov 20 2020")},
-                new ShiftPlanned {Begin = DateTime.Parse("Jan 5 2021")},
-            };
-
-            #endregion
-
+            List<ShiftPlanned> shiftPlanned = _unitOfWork.ShiftPlanned.GetShiftPlannedFromToday();
             ScheduleViewModel scheduleViewModel = new ScheduleViewModel();
             scheduleViewModel.AddWeeks(_shiftPlannedLogic.GetWeeksAndYear(shiftPlanned));
-
-
             return View(scheduleViewModel);
         }
 

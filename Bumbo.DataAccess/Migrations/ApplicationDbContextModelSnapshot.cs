@@ -217,7 +217,7 @@ namespace Bumbo.DataAccess.Migrations
                         new
                         {
                             Id = "bd18f87f-7340-44a1-a739-97e67b8a4226",
-                            Birthdate = new DateTime(2020, 11, 12, 23, 4, 56, 727, DateTimeKind.Local).AddTicks(31),
+                            Birthdate = new DateTime(2020, 11, 12, 23, 14, 37, 65, DateTimeKind.Local).AddTicks(7256),
                             BranchId = 1,
                             Email = "Thomas@example.com",
                             EmploymentDate = new DateTime(2020, 11, 12, 0, 0, 0, 0, DateTimeKind.Local),
@@ -371,7 +371,7 @@ namespace Bumbo.DataAccess.Migrations
                         new
                         {
                             BranchId = 1,
-                            TimeOpen = new DateTime(2020, 11, 12, 23, 4, 56, 724, DateTimeKind.Local).AddTicks(6978)
+                            TimeOpen = new DateTime(2020, 11, 12, 23, 14, 37, 63, DateTimeKind.Local).AddTicks(4691)
                         });
                 });
 
@@ -418,6 +418,32 @@ namespace Bumbo.DataAccess.Migrations
                     b.HasIndex("EmployeeId");
 
                     b.ToTable("ShiftsPlanned");
+
+                    b.HasData(
+                        new
+                        {
+                            Begin = new DateTime(2020, 11, 12, 23, 14, 37, 65, DateTimeKind.Local).AddTicks(9502),
+                            End = new DateTime(2020, 11, 12, 23, 14, 37, 65, DateTimeKind.Local).AddTicks(9730),
+                            EmployeeId = "bd18f87f-7340-44a1-a739-97e67b8a4226",
+                            DepartmentName = "vers",
+                            IsPublished = false
+                        },
+                        new
+                        {
+                            Begin = new DateTime(2020, 11, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            End = new DateTime(2020, 11, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EmployeeId = "bd18f87f-7340-44a1-a739-97e67b8a4226",
+                            DepartmentName = "vers",
+                            IsPublished = false
+                        },
+                        new
+                        {
+                            Begin = new DateTime(2020, 11, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            End = new DateTime(2020, 11, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            EmployeeId = "bd18f87f-7340-44a1-a739-97e67b8a4226",
+                            DepartmentName = "vers",
+                            IsPublished = false
+                        });
                 });
 
             modelBuilder.Entity("Bumbo.DataAccess.Models.ShiftWorked", b =>
