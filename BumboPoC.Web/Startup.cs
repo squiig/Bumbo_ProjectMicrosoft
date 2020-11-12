@@ -29,7 +29,8 @@ namespace Bumbo.Web
         {
             services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseSqlServer(
-                    Configuration.GetConnectionString("BumboDB")));
+                    Configuration.GetConnectionString("BumboDB"),
+                    b => b.MigrationsAssembly("BumboPoC.Web")));
             services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
                 .AddEntityFrameworkStores<ApplicationDbContext>();
             services.AddControllersWithViews();

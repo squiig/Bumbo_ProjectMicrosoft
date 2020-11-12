@@ -99,6 +99,11 @@ namespace Bumbo.DataAccess
 	            .HasMany(employee => employee.SchoolSchedules)
 	            .WithOne(schoolSchedule => schoolSchedule.Employee)
 	            .HasForeignKey(schoolSchedule => schoolSchedule.EmployeeId);
+
+			modelBuilder.Entity<Employee>()
+				.HasOne(employee => employee.Branch)
+				.WithMany(b => b.Employees)
+				.HasForeignKey(employee => employee.BranchId);
 			#endregion
 
 			modelBuilder.Entity<Token>()
@@ -129,17 +134,25 @@ namespace Bumbo.DataAccess
 			Branch testBranch = new Branch() { Id = 1, City = "Den Bosch", PostalCode = "1234 AB", Address = "Sesamstraat", HouseNumber = "123", ShelfMeters = 200 };
 
 			OpeningHours alwaysOpenHours = new OpeningHours() { BranchId = 1, TimeOpen = DateTime.Now, TimeClosed = null };
+			Function function = new Function{Name = "Medewerker"};
 
 			Norm uitlaadNorm = new Norm() { Id = 1, Task = "Coli uitladen", Description = "5 minuten", Minutes = 5, Amount = 1 };
 			Norm vulNorm = new Norm() { Id = 2, Task = "Vakken vullen", Description = "30 minuten per coli", Minutes = 30, Amount = 1 };
 			Norm kassaNorm = new Norm() { Id = 3, Task = "Kassa", Description = "1 Kassiere 30 klanten per uur", Amount = 30 };
 			Norm versNorm = new Norm() { Id = 4, Task = "Vers", Description = "1 medewerker per 100 klanten per uur", Amount = 100 };
 			Norm spiegelNorm = new Norm() { Id = 5, Task = "Spiegelen", Description = "30 seconde per meter", Minutes = 1, Amount = 2 };
-
-            modelBuilder.Entity<Department>().HasData(kassaDepartment, versDepartment, vakkenvullenDepartment);
+			Employee employee = new Employee { Id = "bd18f87f-7340-44a1-a739-97e67b8a4226", FirstName = "Thomas", Infix = "van", LastName = "Gaalen",
+				Birthdate = DateTime.Now, Scale = 6, PhoneNumber = "0643980123", PostalCode = "4207MS", Email = "Thomas@example.com", HouseNumber = "1", IsSick = false,
+				EmploymentDate = DateTime.Today , BranchId = testBranch.Id, FunctionName = "Medewerker"};
+			
+			modelBuilder.Entity<Department>().HasData(kassaDepartment, versDepartment, vakkenvullenDepartment);
             modelBuilder.Entity<Branch>().HasData(testBranch);
             modelBuilder.Entity<OpeningHours>().HasData(alwaysOpenHours);
             modelBuilder.Entity<Norm>().HasData(uitlaadNorm, vulNorm, kassaNorm, versNorm, spiegelNorm);
+            
+            modelBuilder.Entity<Function>().HasData(function);
+            modelBuilder.Entity<Employee>().HasData(employee);
+
 
             base.OnModelCreating(modelBuilder);
         }

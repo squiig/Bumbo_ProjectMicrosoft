@@ -53,10 +53,14 @@ namespace Bumbo.DataAccess.Models
         public short Scale { get; set; }
 
 		[Required]
+		public string FunctionName { get; set; }
+		
         public Function Function { get; set; }
 
-		[Required]
-        public Branch Branch { get; set; }
+        [Required]
+        public int BranchId { get; set; }
+
+        public virtual Branch Branch { get; set; }
 
         public bool IsSick { get; set; }
         
