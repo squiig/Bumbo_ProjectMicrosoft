@@ -14,34 +14,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Remove="Data\Migrations\20201101181712_addBranchMeters.cs" />
-    <Compile Remove="Data\Migrations\20201101181712_addBranchMeters.Designer.cs" />
-    <Compile Remove="Data\Migrations\20201101182304_addSeedData.cs" />
-    <Compile Remove="Data\Migrations\20201101182304_addSeedData.Designer.cs" />
-    <Compile Remove="Data\Migrations\20201101211445_squashedMigration.cs" />
-    <Compile Remove="Data\Migrations\20201101211445_squashedMigration.Designer.cs" />
-    <Compile Remove="Data\Migrations\20201101211639_squashedMigration.cs" />
-    <Compile Remove="Data\Migrations\20201101211639_squashedMigration.Designer.cs" />
-    <Compile Remove="Data\Migrations\20201101212500_forecastSeedData.cs" />
-    <Compile Remove="Data\Migrations\20201101212500_forecastSeedData.Designer.cs" />
-    <Compile Remove="Data\Migrations\20201110205927_Initial.cs" />
-    <Compile Remove="Data\Migrations\20201110205927_Initial.Designer.cs" />
-    <Compile Remove="Data\Migrations\20201110211206_ChangeBIDtoId.cs" />
-    <Compile Remove="Data\Migrations\20201110211206_ChangeBIDtoId.Designer.cs" />
-    <Compile Remove="Data\Migrations\20201110212008_Initial.cs" />
-    <Compile Remove="Data\Migrations\20201110212008_Initial.Designer.cs" />
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="3.1.9" />
-    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="3.1.9" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="3.1.8" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="3.1.9" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="3.1.9">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="3.1.9" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="3.1.9" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="3.1.9">
       <PrivateAssets>all</PrivateAssets>
@@ -49,6 +28,11 @@
     </PackageReference>
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="3.1.9" />
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Bumbo.BusinessLogic\Bumbo.BusinessLogic.csproj" />
+    <ProjectReference Include="..\Bumbo.DataAccess\Bumbo.DataAccess.csproj" />
   </ItemGroup>
 
 </Project>
