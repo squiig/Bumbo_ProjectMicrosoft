@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace Bumbo.Web.Data.Models
+namespace Bumbo.DataAccess.Models
 {
 	public class Token : IDataModel
 	{

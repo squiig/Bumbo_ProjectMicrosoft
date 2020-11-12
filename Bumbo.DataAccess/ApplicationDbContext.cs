@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Bumbo.Web.Data.Models;
+using Bumbo.DataAccess.Models;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
-namespace Bumbo.Web.Data
+namespace Bumbo.DataAccess
 {
     public class ApplicationDbContext : IdentityDbContext
     {
