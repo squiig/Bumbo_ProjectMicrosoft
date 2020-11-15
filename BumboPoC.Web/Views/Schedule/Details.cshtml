@@ -2,6 +2,10 @@
 @using System.Globalization
 @model ScheduleDetailsViewModel
 
+@section Head {
+    <link rel="stylesheet" href="~/css/schedule/detail.css"/>
+}
+
 <div align="center">
     <h3 class="d-inline-block border border-dark">
         <a href="/rooster/@Model.Week/@Model.Year/@Model.PrevDay" class="btn btn-lg"><</a>
@@ -19,46 +23,84 @@
 
 
 <div class="row">
-    <div class="col border border-dark h-100">
+    <div class="col-sm schedule-content">
         <h1>Vers</h1>
+
         @foreach (ShiftPlanned shift in Model.PlannedShifts)
         {
             if (shift.DepartmentName.Equals("vers"))
             {
-                @shift.Employee.FirstName
-                <br>
-                @shift.Begin.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL"))
-                @shift.End.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL"))
-                <br>
+                <div class="card">
+                    <div class="cad-body">
+                        <div class="inline">
+                            <img src="..." class="card-img-left">
+                            <p class="">@shift.Employee.FirstName</p>
+                            <small class="">Schaal 10</small>
+                        </div>
+                        <div class="inline">
+                            <p>
+                                @shift.Begin.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL")) -
+                                @shift.End.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL"))
+                            </p>
+                            <small>30 min pauze</small>
+                        </div>
+                    </div>
+                </div>
             }
         }
     </div>
-    <div class="col border border-dark">
-        <h1>Vakken</h1>
+    <div class="col-sm schedule-content">
+        <h1>Vakkenvullen</h1>
+
         @foreach (ShiftPlanned shift in Model.PlannedShifts)
         {
             if (shift.DepartmentName.Equals("vakkenvullen"))
             {
-                @shift.Begin
-                @shift.Employee.FirstName
-                @shift.End
-                @shift.DepartmentName
-                <br>
+                <div class="card">
+                    <div class="cad-body">
+                        <div class="inline">
+                            <img src="..." class="card-img-left">
+                            <p class="">@shift.Employee.FirstName</p>
+                            <small class="">Schaal 10</small>
+                        </div>
+                        <div class="inline">
+                            <p>
+                                @shift.Begin.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL")) -
+                                @shift.End.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL"))
+                            </p>
+                            <small>30 min pauze</small>
+                        </div>
+                    </div>
+                </div>
             }
         }
     </div>
-    <div class="col border border-dark">
+    <div class="col-sm schedule-content">
         <h1>Kassa</h1>
         @foreach (ShiftPlanned shift in Model.PlannedShifts)
         {
             if (shift.DepartmentName.Equals("kassa"))
             {
-                @shift.Begin
-                @shift.Employee.FirstName
-                @shift.End
-                @shift.DepartmentName
-                <br>
+                <div class="card">
+                    <div class="cad-body">
+                        <div class="inline">
+                            <img src="..." class="card-img-left">
+                            <p class="">@shift.Employee.FirstName</p>
+                            <small class="">Schaal 10</small>
+                        </div>
+                        <div class="inline">
+                            <p>
+                                @shift.Begin.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL")) -
+                                @shift.End.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL"))
+                            </p>
+                            <small>30 min pauze</small>
+                        </div>
+                    </div>
+                </div>
             }
         }
+    </div>
+    <div class="col-sm schedule-content">
+
     </div>
 </div>
