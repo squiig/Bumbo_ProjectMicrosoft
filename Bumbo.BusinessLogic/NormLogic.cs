@@ -23,14 +23,14 @@ namespace Bumbo.BusinessLogic
 					// fetch branch from branch repo
 				}
 
-				newNorm = unit.Norms.Add(new Norm
+				newNorm = unit.Norms.DbSet.Add(new Norm
 				{
 					Branch = branch,
 					Task = task,
 					Description = description,
 					Amount = amount,
 					Minutes = minutes
-				});
+				}).Entity;
 
 				unit.Execute();
 			}
@@ -80,7 +80,7 @@ namespace Bumbo.BusinessLogic
 
 			using (UnitOfWork unit = new UnitOfWork(new ContextFactory().CreateDbContext(null)))
 			{
-				norm = unit.Norms.Get(id);
+				norm = unit.Norms.DbSet.Find(id);
 			}
 
 			return norm;
@@ -99,7 +99,7 @@ namespace Bumbo.BusinessLogic
 					// fetch branch from branch repo
 				}
 
-				norm = unit.Norms.Get(id);
+				norm = unit.Norms.DbSet.Find(id);
 				norm.Branch = branch;
 				norm.Task = task;
 				norm.Description = description;
@@ -118,12 +118,12 @@ namespace Bumbo.BusinessLogic
 
 			using (UnitOfWork unit = new UnitOfWork(new ContextFactory().CreateDbContext(null)))
 			{
-				norm = unit.Norms.Get(id);
+				norm = unit.Norms.DbSet.Find(id);
 
 				if (norm == null)
 					return null;
 
-				unit.Norms.Remove(norm);
+				unit.Norms.DbSet.Remove(norm);
 				unit.Execute();
 			}
 

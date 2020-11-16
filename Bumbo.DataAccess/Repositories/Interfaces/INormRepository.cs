@@ -12,7 +12,5 @@ namespace Bumbo.DataAccess.Repositories.Interfaces
 		List<Norm> GetAllBranchSpecific(int branchId);
 
 		Norm GetByBranchAndTask(int branchId, string task);
-
-		Norm Get(int id);
 	}
 }

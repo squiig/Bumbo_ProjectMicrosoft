@@ -7,25 +7,25 @@ namespace Bumbo.DataAccess.Repositories
 {
 	public class UnitOfWork : IUnitOfWork
 	{
-		private readonly ApplicationDbContext _context;
+		public ApplicationDbContext Db { get; }
 
 		public INormRepository Norms { get; }
 
-		public UnitOfWork(ApplicationDbContext context)
+		public UnitOfWork(ApplicationDbContext db)
 		{
-			_context = context;
+			Db = db;
 
-			Norms = new NormRepository(_context);
+			Norms = new NormRepository(Db);
 		}
 
 		public int Execute()
 		{
-			return _context.SaveChanges();
+			return Db.SaveChanges();
 		}
 
 		public void Dispose()
 		{
-			_context.Dispose();
+			Db.Dispose();
 		}
 	}
 }

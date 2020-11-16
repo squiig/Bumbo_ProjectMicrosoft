@@ -13,29 +13,12 @@ namespace Bumbo.DataAccess.Repositories
 	{
 		protected readonly ApplicationDbContext Context;
 
+		public DbSet<TEntity> DbSet { get; }
+
 		protected EFCoreRepository(ApplicationDbContext ctx)
 		{
 			Context = ctx;
-		}
-
-		public TEntity Get(params object[] key)
-		{
-			return Context.Set<TEntity>().Find(key);
-		}
-
-		public TEntity Add(TEntity entity)
-		{
-			if (entity == null)
-				throw new ArgumentNullException();
-
-			EntityEntry<TEntity> entry = Context.Set<TEntity>().Add(entity);
-
-			if (entry.State != EntityState.Added)
-			{
-				return null;
-			}
-
-			return entry.Entity;
+			DbSet = Context.Set<TEntity>();
 		}
 
 		public List<TEntity> AddRange(List<TEntity> entities)
@@ -45,7 +28,7 @@ namespace Bumbo.DataAccess.Repositories
 
 			foreach (TEntity entity in entities)
 			{
-				TEntity entry = Add(entity);
+				EntityEntry<TEntity> entry = DbSet.Add(entity);
 				if (entry == null)
 				{
 					return null;
@@ -57,26 +40,12 @@ namespace Bumbo.DataAccess.Repositories
 
 		public bool Remove(params object[] key)
 		{
-			TEntity entity = Get(key);
+			TEntity entity = DbSet.Find(key);
 
 			if (entity == null)
 				throw new NullReferenceException($"Entry with key {key} does not exist!");
 
-			EntityEntry<TEntity> entry = Context.Set<TEntity>().Remove(entity);
-
-			return entry.State == EntityState.Deleted;
-		}
-
-		public bool Remove(TEntity entity)
-		{
-			if (entity == null)
-				throw new ArgumentNullException();
-
-			DbSet<TEntity> dbset = Context.Set<TEntity>();
-			if (!dbset.Contains(entity))
-				throw new NullReferenceException($"Can't remove entry that does not exist!");
-
-			EntityEntry<TEntity> entry = dbset.Remove(entity);
+			EntityEntry<TEntity> entry = DbSet.Remove(entity);
 
 			return entry.State == EntityState.Deleted;
 		}
