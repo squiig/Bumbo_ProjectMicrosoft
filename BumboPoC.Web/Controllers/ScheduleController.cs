@@ -32,6 +32,14 @@ namespace Bumbo.Web.Controllers
         [Route("/rooster/{weekNum}/{year}/{dayNum}")]
         public IActionResult Details(int weekNum, int year, int dayNum)
         {
+            if (dayNum == 7 || dayNum > 7)
+            {
+                dayNum = 0;
+            }
+            else if (dayNum < 0)
+            {
+                dayNum = 6;
+            }
             DateTime day = _shiftPlannedLogic.GetDateTimeFromWeekNumber(weekNum, year);
             day = day.AddDays(dayNum);
             List<Norm> norms = _unitOfWork.Norms.GetAllGeneral();
@@ -49,6 +57,11 @@ namespace Bumbo.Web.Controllers
             };
 
             return View(scheduleDetailsViewModel);
+        }
+
+        public IActionResult Create()
+        {
+            return Redirect("/rooster");
         }
     }
 }
