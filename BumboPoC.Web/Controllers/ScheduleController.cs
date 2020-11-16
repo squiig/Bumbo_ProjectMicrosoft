@@ -59,8 +59,29 @@ namespace Bumbo.Web.Controllers
             return View(scheduleDetailsViewModel);
         }
 
+        [HttpPost]
+        [Route("/rooster/create")]
         public IActionResult Create()
         {
+            ShiftPlanned latestShiftPlanned = _unitOfWork.ShiftPlanned.GetLatestShiftPlanned();
+            int day = (int) latestShiftPlanned.Begin.DayOfWeek;
+            int plusDays = 8 - day;
+
+            if (day == 0)
+            {
+                plusDays = 1;
+            }
+            
+            //TODO: This code does not belong here, waiting for repository to refactor.
+            ShiftPlanned shiftPlanned = new ShiftPlanned();
+            shiftPlanned.Begin = latestShiftPlanned.Begin.AddDays(plusDays);
+            shiftPlanned.End = latestShiftPlanned.End.AddDays(plusDays);
+            shiftPlanned.DepartmentName = latestShiftPlanned.Department.Name;
+            shiftPlanned.EmployeeId = latestShiftPlanned.EmployeeId;
+
+            _unitOfWork.ShiftPlanned.Add(shiftPlanned);
+            _unitOfWork.Execute();
+            
             return Redirect("/rooster");
         }
     }

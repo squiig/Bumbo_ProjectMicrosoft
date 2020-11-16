@@ -18,8 +18,12 @@ namespace Bumbo.DataAccess.Repositories
 
         public List<ShiftPlanned> GetShiftPlannedFromToday()
         {
+            DateTime time = DateTime.Today;
+            int minDays = 1 - (int)time.DayOfWeek;
+            time.AddDays(minDays);
+            
             return BumboContext.ShiftsPlanned
-                .Where(s => s.Begin >= DateTime.Today)
+                .Where(s => s.Begin >= time)
                 .OrderBy(s => s.Begin)
                 .ToList();
         }
@@ -27,10 +31,15 @@ namespace Bumbo.DataAccess.Repositories
         public List<ShiftPlanned> GetShiftsForDay(DateTime dateTime)
         {
             return BumboContext.ShiftsPlanned
-                .Where(s => s.Begin.Day == dateTime.Day)
+                .Where(s => s.Begin.Date == dateTime.Date)
                 .Include(s => s.Employee)
                 .ThenInclude(s => s.Departments)
                 .ToList();
+        }
+
+        public ShiftPlanned GetLatestShiftPlanned()
+        {
+            return BumboContext.ShiftsPlanned.OrderByDescending(x => x.Begin).Include(x => x.Department).FirstOrDefault();
         }
     }
 }

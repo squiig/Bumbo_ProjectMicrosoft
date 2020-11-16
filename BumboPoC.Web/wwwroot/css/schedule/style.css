@@ -12,6 +12,7 @@
     border: black 1px solid;
     width: 1000px;
     height: 500px;
+    overflow: auto;
 }
 
 .schedule-content {

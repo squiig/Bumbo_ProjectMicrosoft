@@ -9,5 +9,7 @@ namespace Bumbo.DataAccess.Repositories.Interfaces
         List<ShiftPlanned> GetShiftPlannedFromToday();
 
         List<ShiftPlanned> GetShiftsForDay(DateTime dateTime);
+
+        ShiftPlanned GetLatestShiftPlanned();
     }
 }
