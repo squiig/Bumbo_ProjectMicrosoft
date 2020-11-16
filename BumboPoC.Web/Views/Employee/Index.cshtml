@@ -1,0 +1,29 @@
+﻿@using Bumbo.DataAccess.Models
+@model System.Collections.Generic.List<Bumbo.DataAccess.Models.Employee>
+
+@{
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+}
+
+<h2>title</h2>
+
+<table>
+    <tr>
+        <td>Voornaam</td>
+        <td>Tussenvoegsel</td>
+        <td>Achternaam</td>
+        <td>Schaal</td>
+        <td>Email</td>
+    </tr>
+    @foreach (Employee employee in Model)
+    {
+        <tr>
+            <td>@employee.FirstName</td>
+            <td>@employee.Infix</td>
+            <td>@employee.LastName</td>
+            <td>@employee.Scale</td>
+            <td>@employee.Email</td>
+        </tr>
+    }
+</table>

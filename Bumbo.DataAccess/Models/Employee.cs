@@ -12,7 +12,6 @@ namespace Bumbo.DataAccess.Models
         public string Id { get; set; }
 
 		[Required]
-		[StringLength(50)]
         public string UserId { get; set; }
 
         [StringLength(30)]

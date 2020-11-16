@@ -1,4 +1,6 @@
-﻿using Bumbo.DataAccess.Models;
+﻿using System.Collections.Generic;
+using System.Linq;
+using Bumbo.DataAccess.Models;
 using Bumbo.DataAccess.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
@@ -15,5 +17,6 @@ namespace Bumbo.DataAccess.Repositories
 
         public Employee Get(string id) => base.Get(id);
         public Employee GetFirst() => base.GetFirst();
+        public List<Employee> GetAll() => BumboContext.Employees.ToList();
     }
 }

@@ -10,8 +10,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Bumbo.DataAccess.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20201112125249_EmployeeUpdate")]
-    partial class EmployeeUpdate
+    [Migration("20201116113833_Initial")]
+    partial class Initial
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -256,6 +256,12 @@ namespace Bumbo.DataAccess.Migrations
                     b.HasKey("Name");
 
                     b.ToTable("Functions");
+
+                    b.HasData(
+                        new
+                        {
+                            Name = "Manager"
+                        });
                 });
 
             modelBuilder.Entity("Bumbo.DataAccess.Models.Norm", b =>
@@ -350,7 +356,7 @@ namespace Bumbo.DataAccess.Migrations
                         new
                         {
                             BranchId = 1,
-                            TimeOpen = new DateTime(2020, 11, 12, 13, 52, 48, 926, DateTimeKind.Local).AddTicks(2358)
+                            TimeOpen = new DateTime(2020, 11, 16, 12, 38, 32, 990, DateTimeKind.Local).AddTicks(5796)
                         });
                 });
 
