@@ -10,7 +10,7 @@ namespace Bumbo.DataAccess.Repositories
 {
 	public class NormRepository : EFCoreRepository<Norm>, INormRepository
 	{
-		public ApplicationDbContext BumboContext { get; }
+		private ApplicationDbContext BumboContext { get; }
 
 		public NormRepository(ApplicationDbContext ctx) : base(ctx)
 		{

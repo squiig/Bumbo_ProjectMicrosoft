@@ -1,8 +1,10 @@
-﻿using Bumbo.Web.Data.Models;
-using Bumbo.Web.Helpers;
+﻿using System;
+using Bumbo.DataAccess.Helpers;
+using Bumbo.DataAccess.Models;
+using Bumbo.DataAccess.Repositories;
 using Microsoft.AspNetCore.Identity;
 
-namespace Bumbo.Web.Data
+namespace Bumbo.DataAccess
 {
     public static class ApplicationDbInitializer
     {
@@ -47,6 +49,15 @@ namespace Bumbo.Web.Data
                 if (result.Succeeded)
                 {
                     userManager.AddToRoleAsync(user, Constants.MANAGER_ROLE).Wait();
+                }
+
+                using (var unit = new UnitOfWork(new ContextFactory().CreateDbContext(null)))
+                {
+                    Branch branch = unit.Branches.Get(1);
+                    Function function = unit.Functions.Get("Manager");
+                    Employee employee = new Employee() { Id = Guid.NewGuid().ToString(), UserId = user.Id, FirstName = "Man", LastName = "Eger", Birthdate = DateTime.Today, PostalCode = "1234 AB", HouseNumber = "1", PhoneNumber = "0612345678", Email = "manager@example.com", EmploymentDate = DateTime.Today, Scale = 1, Function = function, Branch = branch, IsSick = false};
+                    unit.Employees.Add(employee);
+                    unit.Execute();
                 }
             }
         }

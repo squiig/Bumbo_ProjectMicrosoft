@@ -10,7 +10,7 @@ namespace Bumbo.DataAccess.Repositories
 {
 	public abstract class EFCoreRepository<TEntity> : IRepository<TEntity> where TEntity : class, IDataModel
 	{
-		protected DbContext Context { get; }
+		private DbContext Context { get; }
 
 		protected EFCoreRepository(DbContext ctx)
 		{
@@ -20,6 +20,11 @@ namespace Bumbo.DataAccess.Repositories
 		public TEntity Get(params object[] key)
 		{
 			return Context.Set<TEntity>().Find(key);
+		}
+
+		public TEntity GetFirst()
+		{
+			return Context.Set<TEntity>().FirstOrDefault();
 		}
 
 		public TEntity Add(TEntity entity)

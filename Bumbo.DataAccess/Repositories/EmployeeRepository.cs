@@ -1,0 +1,19 @@
+﻿using Bumbo.DataAccess.Models;
+using Bumbo.DataAccess.Repositories.Interfaces;
+using Microsoft.EntityFrameworkCore;
+
+namespace Bumbo.DataAccess.Repositories
+{
+    public class EmployeeRepository : EFCoreRepository<Employee>, IEmployeeRepository
+    {
+        private ApplicationDbContext BumboContext { get; }
+        
+        public EmployeeRepository(ApplicationDbContext ctx) : base(ctx)
+        {
+            BumboContext = ctx;
+        }
+
+        public Employee Get(string id) => base.Get(id);
+        public Employee GetFirst() => base.GetFirst();
+    }
+}

@@ -1,4 +1,4 @@
-﻿namespace Bumbo.Web.Helpers
+﻿namespace Bumbo.DataAccess.Helpers
 {
     public static class Constants
     {
