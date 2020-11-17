@@ -13,5 +13,17 @@ namespace Bumbo.Web.ViewModels
         public int Year { get; set; }
         public int PrevDay { get; set; }
         public int NextDay { get; set; }
+
+        public void RemoveEmptyDate()
+        {
+            foreach (ShiftPlanned plannedShift in PlannedShifts)
+            {
+                if (plannedShift.Begin.Equals(plannedShift.End))
+                {
+                    PlannedShifts.Remove(plannedShift);
+                    return;
+                }
+            }
+        }
     }
 }

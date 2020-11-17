@@ -20,7 +20,9 @@ namespace Bumbo.BusinessLogic
 
         public List<ShiftPlanned> GetShiftPlannedFromToday()
         {
-            return _shiftPlannedDataAccess.GetShiftPlannedFromToday();
+            DateTime time = DateTime.Today;
+            int minDays = 1 - (int) time.DayOfWeek;
+            return _shiftPlannedDataAccess.GetShiftPlannedFromToday(time.AddDays(minDays));
         }
 
         public List<ShiftPlanned> GetShiftsForDay(DateTime dateTime)

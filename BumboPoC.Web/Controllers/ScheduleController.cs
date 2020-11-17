@@ -51,7 +51,7 @@ namespace Bumbo.Web.Controllers
                 NextDay = dayNum + 1,
                 PrevDay = dayNum - 1
             };
-
+            scheduleDetailsViewModel.RemoveEmptyDate();
             return View(scheduleDetailsViewModel);
         }
 

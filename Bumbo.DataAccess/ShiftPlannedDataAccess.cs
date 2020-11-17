@@ -8,11 +8,9 @@ namespace Bumbo.DataAccess
 {
     public class ShiftPlannedDataAccess
     {
-        public List<ShiftPlanned> GetShiftPlannedFromToday()
+        public List<ShiftPlanned> GetShiftPlannedFromToday(DateTime time)
         {
-            DateTime time = DateTime.Today;
-            int minDays = 1 - (int) time.DayOfWeek;
-            time.AddDays(minDays);
+
             List<ShiftPlanned> shiftPlanned;
             using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
             {

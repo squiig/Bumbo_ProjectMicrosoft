@@ -6,6 +6,9 @@
     <link rel="stylesheet" href="~/css/schedule/detail.css"/>
 }
 
+<a href="/rooster" class="btn btn-primary float-left">Terug naar roosters</a>
+
+
 <div align="center">
     <h3 class="d-inline-block border border-dark">
         <a href="/rooster/@Model.Week/@Model.Year/@Model.PrevDay" class="btn btn-lg"><</a>
@@ -23,84 +26,101 @@
 
 
 <div class="row ">
-    <div class="col-sm schedule-content">
+    <div class="col-sm">
         <h1>Vers</h1>
+        <div class="schedule-content">
 
-        @foreach (ShiftPlanned shift in Model.PlannedShifts)
-        {
-            if (shift.DepartmentName.Equals("vers"))
+            @foreach (ShiftPlanned shift in Model.PlannedShifts)
             {
-                <div class="card">
-                    <div class="cad-body">
-                        <div class="inline">
-                            <img src="..." class="card-img-left">
-                            <p class="">@shift.Employee.FirstName</p>
-                            <small class="">Schaal 10</small>
-                        </div>
-                        <div class="inline">
-                            <p>
-                                @shift.Begin.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL")) -
-                                @shift.End.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL"))
-                            </p>
-                            <small>30 min pauze</small>
+                if (shift.DepartmentName.Equals("vers"))
+                {
+                    <div class="card">
+                        <div class="cad-body">
+                            <div class="inline">
+                                <img src="..." class="card-img-left">
+                                <p class="">@shift.Employee.FirstName</p>
+                                <small class="">Schaal 10</small>
+                            </div>
+                            <div class="inline">
+                                <p>
+                                    @shift.Begin.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL")) -
+                                    @shift.End.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL"))
+                                </p>
+                                <small>30 min pauze</small>
+                            </div>
                         </div>
                     </div>
-                </div>
+                }
             }
-        }
+        </div>
+
     </div>
-    <div class="col-sm schedule-content">
+    <div class="col-sm ">
         <h1>Vakkenvullen</h1>
 
-        @foreach (ShiftPlanned shift in Model.PlannedShifts)
-        {
-            if (shift.DepartmentName.Equals("vakkenvullen"))
+        <div class="schedule-content">
+            @foreach (ShiftPlanned shift in Model.PlannedShifts)
             {
-                <div class="card">
-                    <div class="cad-body">
-                        <div class="inline">
-                            <img src="..." class="card-img-left">
-                            <p class="">@shift.Employee.FirstName</p>
-                            <small class="">Schaal 10</small>
-                        </div>
-                        <div class="inline">
-                            <p>
-                                @shift.Begin.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL")) -
-                                @shift.End.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL"))
-                            </p>
-                            <small>30 min pauze</small>
+                if (shift.DepartmentName.Equals("vakkenvullen"))
+                {
+                    <div class="card">
+                        <div class="cad-body">
+                            <div class="inline">
+                                <img src="..." class="card-img-left">
+                                <p class="">@shift.Employee.FirstName</p>
+                                <small class="">Schaal 10</small>
+                            </div>
+                            <div class="inline">
+                                <p>
+                                    @shift.Begin.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL")) -
+                                    @shift.End.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL"))
+                                </p>
+                                <small>30 min pauze</small>
+                            </div>
                         </div>
                     </div>
-                </div>
+                }
             }
-        }
-    </div>
-    <div class="col-sm schedule-content">
-        <h1>Kassa</h1>
-        @foreach (ShiftPlanned shift in Model.PlannedShifts)
-        {
-            if (shift.DepartmentName.Equals("kassa"))
-            {
-                <div class="card">
-                    <div class="cad-body">
-                        <div class="inline">
-                            <img src="..." class="card-img-left">
-                            <p class="">@shift.Employee.FirstName</p>
-                            <small class="">Schaal 10</small>
-                        </div>
-                        <div class="inline">
-                            <p>
-                                @shift.Begin.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL")) -
-                                @shift.End.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL"))
-                            </p>
-                            <small>30 min pauze</small>
-                        </div>
-                    </div>
-                </div>
-            }
-        }
-    </div>
-    <div class="col-sm schedule-content">
+        </div>
 
+    </div>
+    <div class="col-sm">
+        <h1>Kassa</h1>
+
+        <div class="schedule-content">
+            @foreach (ShiftPlanned shift in Model.PlannedShifts)
+            {
+                if (shift.DepartmentName.Equals("kassa"))
+                {
+                    <div class="card">
+                        <div class="cad-body">
+                            <div class="inline">
+                                <img src="..." class="card-img-left">
+                                <p class="">@shift.Employee.FirstName</p>
+                                <small class="">Schaal 10</small>
+                            </div>
+                            <div class="inline">
+                                <p>
+                                    @shift.Begin.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL")) -
+                                    @shift.End.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL"))
+                                </p>
+                                <small>30 min pauze</small>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+
+    </div>
+    <div class="col-sm ">
+        <div>
+            <h4>Beschikbare medewerkers</h4>
+            <small>Hier komt een filter</small>
+        </div>
+
+        <div class="schedule-content">
+
+        </div>
     </div>
 </div>
