@@ -1,51 +1,48 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using Bumbo.DataAccess.Models;
-using Bumbo.Web.Helpers;
-using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace Bumbo.Web.ViewModels
 {
     public class EmployeeUserViewModel
     {
         [Display(Name = "Voornaam")]
-        [MaxLength(30)]
+        [StringLength(30), Required]
         public string FirstName { get; set; }
         [Display(Name = "Tussenvoegsel")]
-        [MaxLength(8)]
+        [StringLength(8)]
         public string Infix { get; set; }
         [Display(Name = "Achternaam")]
-        [MaxLength(30)]
+        [StringLength(30), Required]
         public string LastName { get; set; }
         [Display(Name = "Geboortedatum")]
         public DateTime BirthDate { get; set; }
         [Display(Name = "Postcode")]
-        [MaxLength(7)]
+        [StringLength(7), Required]
         public string PostalCode { get; set; }
         [Display(Name = "Huisnummer")]
-        [MaxLength(4)]
+        [StringLength(4), Required]
         public string HouseNumber { get; set; }
         [Display(Name = "Telefoonnummer")]
-        [MaxLength(12)]
+        [StringLength(12), Required]
         public string PhoneNumber { get; set; }
-        [MaxLength(45)]
+        [StringLength(45), Required]
         public string Email { get; set; }
         [Display(Name = "Datum indiensttreding")]
-        [DisplayFormat(ApplyFormatInEditMode = true, DataFormatString = "{0:dd-MM-yyyy}")]
+        [DisplayFormat(ApplyFormatInEditMode = true, DataFormatString = "{0:dd-MM-yyyy}"), Required]
         public DateTime EmploymentDate { get; set; }
         [Display(Name = "Schaal")]
-        [Range(0,99)]
-        public int Scale { get; set; }
-        [Display(Name = "Functie")]
+        [Range(0,99), Required]
+        public short Scale { get; set; }
+        [Display(Name = "Functie"), Required]
         public string Function { get; set; }
-        [Display(Name = "Wachtwoord")]
+        [Display(Name = "Wachtwoord"), Required]
         public string Password { get; set; }
-        [Display(Name = "Verifieer wachtwoord")]
+        [Display(Name = "Verifieer wachtwoord"), Required, Remote("VerifyPassword", "Employee", AdditionalFields = nameof(Password))]
         public string VerifyPassword { get; set; }
-        
+        [Required]
         public List<SelectListItem> Functions { get; set; } = new List<SelectListItem>();
     }
 }

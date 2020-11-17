@@ -7,5 +7,6 @@ namespace Bumbo.DataAccess.Repositories.Interfaces
     {
         Employee GetFirst();
         List<Employee> GetAll();
+        Employee GetByUserIdWithBranch(string id);
     }
 }

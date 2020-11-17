@@ -51,7 +51,7 @@ namespace Bumbo.DataAccess
                     userManager.AddToRoleAsync(user, Constants.MANAGER_ROLE).Wait();
                 }
 
-                using (var unit = new UnitOfWork(new ContextFactory().CreateDbContext(null)))
+                using (UnitOfWork unit = new UnitOfWork(new ContextFactory().CreateDbContext(null)))
                 {
                     Branch branch = unit.Branches.Get(1);
                     Function function = unit.Functions.Get("Manager");

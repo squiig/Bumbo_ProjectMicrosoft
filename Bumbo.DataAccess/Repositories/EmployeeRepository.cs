@@ -18,5 +18,6 @@ namespace Bumbo.DataAccess.Repositories
         public Employee Get(string id) => base.Get(id);
         public Employee GetFirst() => base.GetFirst();
         public List<Employee> GetAll() => BumboContext.Employees.ToList();
+        public Employee GetByUserIdWithBranch(string id) => BumboContext.Employees.Where(e => e.UserId == id).Include(e => e.Branch).FirstOrDefault();
     }
 }
