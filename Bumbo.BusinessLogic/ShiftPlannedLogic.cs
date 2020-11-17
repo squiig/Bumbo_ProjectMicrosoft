@@ -11,54 +11,31 @@ namespace Bumbo.BusinessLogic
 {
     public class ShiftPlannedLogic
     {
+        private readonly ShiftPlannedDataAccess _shiftPlannedDataAccess;
+
+        public ShiftPlannedLogic()
+        {
+            _shiftPlannedDataAccess = new ShiftPlannedDataAccess();
+        }
+
         public List<ShiftPlanned> GetShiftPlannedFromToday()
         {
-            DateTime time = DateTime.Today;
-            int minDays = 1 - (int) time.DayOfWeek;
-            time.AddDays(minDays);
-            List<ShiftPlanned> shiftPlanned;
-            using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
-            {
-                shiftPlanned = context.ShiftsPlanned
-                    .Where(s => s.Begin >= time)
-                    .OrderBy(s => s.Begin)
-                    .ToList();
-            }
-
-            return shiftPlanned;
+            return _shiftPlannedDataAccess.GetShiftPlannedFromToday();
         }
 
         public List<ShiftPlanned> GetShiftsForDay(DateTime dateTime)
         {
-            List<ShiftPlanned> shiftPlanned;
-            using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
-            {
-                shiftPlanned = context.ShiftsPlanned
-                    .Where(s => s.Begin.Date == dateTime.Date)
-                    .Include(s => s.Employee)
-                    .ThenInclude(s => s.Departments)
-                    .ToList();
-            }
-
-            return shiftPlanned;
+            return _shiftPlannedDataAccess.GetShiftsForDay(dateTime);
         }
 
         public ShiftPlanned GetLatestShiftPlanned()
         {
-            ShiftPlanned shiftPlanned;
-            using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
-            {
-                shiftPlanned = context.ShiftsPlanned
-                    .OrderByDescending(x => x.Begin)
-                    .Include(x => x.Department)
-                    .FirstOrDefault();
-            }
-
-            return shiftPlanned;
+            return _shiftPlannedDataAccess.GetLatestShiftPlanned();
         }
 
         public void CreateShiftForNewWeek()
         {
+
             ShiftPlanned latestShiftPlanned = GetLatestShiftPlanned();
             int day = (int) latestShiftPlanned.Begin.DayOfWeek;
             int plusDays = 8 - day;
@@ -67,18 +44,8 @@ namespace Bumbo.BusinessLogic
             {
                 plusDays = 1;
             }
+            _shiftPlannedDataAccess.CreateNewShiftForNewWeek(latestShiftPlanned, plusDays);
 
-            ShiftPlanned shiftPlanned = new ShiftPlanned();
-            shiftPlanned.Begin = latestShiftPlanned.Begin.AddDays(plusDays);
-            shiftPlanned.End = latestShiftPlanned.End.AddDays(plusDays);
-            shiftPlanned.DepartmentName = latestShiftPlanned.Department.Name;
-            shiftPlanned.EmployeeId = latestShiftPlanned.EmployeeId;
-
-            using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
-            {
-                context.ShiftsPlanned.Add(shiftPlanned);
-                context.SaveChanges();
-            }
         }
 
         public List<string> GetWeeksAndYear(List<ShiftPlanned> shiftPlanned)

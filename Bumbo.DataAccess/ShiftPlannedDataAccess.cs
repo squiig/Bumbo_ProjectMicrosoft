@@ -1,0 +1,72 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Bumbo.DataAccess.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace Bumbo.DataAccess
+{
+    public class ShiftPlannedDataAccess
+    {
+        public List<ShiftPlanned> GetShiftPlannedFromToday()
+        {
+            DateTime time = DateTime.Today;
+            int minDays = 1 - (int) time.DayOfWeek;
+            time.AddDays(minDays);
+            List<ShiftPlanned> shiftPlanned;
+            using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+            {
+                shiftPlanned = context.ShiftsPlanned
+                    .Where(s => s.Begin >= time)
+                    .OrderBy(s => s.Begin)
+                    .ToList();
+            }
+
+            return shiftPlanned;
+        }
+
+        public List<ShiftPlanned> GetShiftsForDay(DateTime dateTime)
+        {
+            List<ShiftPlanned> shiftPlanned;
+            using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+            {
+                shiftPlanned = context.ShiftsPlanned
+                    .Where(s => s.Begin.Date == dateTime.Date)
+                    .Include(s => s.Employee)
+                    .ThenInclude(s => s.Departments)
+                    .ToList();
+            }
+
+            return shiftPlanned;
+        }
+
+        public ShiftPlanned GetLatestShiftPlanned()
+        {
+            ShiftPlanned shiftPlanned;
+            using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+            {
+                shiftPlanned = context.ShiftsPlanned
+                    .OrderByDescending(x => x.Begin)
+                    .Include(x => x.Department)
+                    .FirstOrDefault();
+            }
+
+            return shiftPlanned;
+        }
+
+        public void CreateNewShiftForNewWeek(ShiftPlanned latestShiftPlanned, int plusDays)
+        {
+            ShiftPlanned shiftPlanned = new ShiftPlanned();
+            shiftPlanned.Begin = latestShiftPlanned.Begin.AddDays(plusDays);
+            shiftPlanned.End = latestShiftPlanned.End.AddDays(plusDays);
+            shiftPlanned.DepartmentName = latestShiftPlanned.Department.Name;
+            shiftPlanned.EmployeeId = latestShiftPlanned.EmployeeId;
+
+            using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+            {
+                context.ShiftsPlanned.Add(shiftPlanned);
+                context.SaveChanges();
+            }
+        }
+    }
+}
