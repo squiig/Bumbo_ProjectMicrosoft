@@ -6,7 +6,6 @@ namespace Bumbo.Web.ViewModels
 {
     public class ScheduleDetailsViewModel
     {
-        public List<Norm> Norms { get; set; }
         public DateTime Day { get; set; }
         public List<ShiftPlanned> PlannedShifts { get; set; }
         public int CurrentDay { get; set; }

@@ -2,18 +2,17 @@
 using System.Collections.Generic;
 using System.Linq;
 using Bumbo.DataAccess.Models;
-using Bumbo.DataAccess.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
-namespace Bumbo.DataAccess.Repositories
+namespace Bumbo.DataAccess
 {
-    public class ShiftPlannedRepository : EFCoreRepository<ShiftPlanned>, IShiftPlannedRepository
+    public class ShiftPlannedRepository
     {
         private ApplicationDbContext BumboContext { get; }
 
-        public ShiftPlannedRepository(ApplicationDbContext ctx) : base(ctx)
+        public ShiftPlannedRepository()
         {
-            BumboContext = ctx;
+            BumboContext = new ContextFactory().CreateDbContext(null);
         }
 
         public List<ShiftPlanned> GetShiftPlannedFromToday()

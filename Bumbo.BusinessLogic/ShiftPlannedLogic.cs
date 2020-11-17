@@ -1,14 +1,75 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Text;
+using Bumbo.DataAccess;
 using Bumbo.DataAccess.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace Bumbo.BusinessLogic
 {
     public class ShiftPlannedLogic
     {
-        //https://stackoverflow.com/questions/11154673/get-the-correct-week-number-of-a-given-date
+
+        private ApplicationDbContext _context;
+
+        public ShiftPlannedLogic()
+        {
+            _context = new ContextFactory().CreateDbContext(null);
+        }
+
+        public List<ShiftPlanned> GetShiftPlannedFromToday()
+        {
+            DateTime time = DateTime.Today;
+            int minDays = 1 - (int)time.DayOfWeek;
+            time.AddDays(minDays);
+            
+            return _context.ShiftsPlanned
+                .Where(s => s.Begin >= time)
+                .OrderBy(s => s.Begin)
+                .ToList();
+        }
+
+        public List<ShiftPlanned> GetShiftsForDay(DateTime dateTime)
+        {
+            return _context.ShiftsPlanned
+                .Where(s => s.Begin.Date == dateTime.Date)
+                .Include(s => s.Employee)
+                .ThenInclude(s => s.Departments)
+                .ToList();
+        }
+
+        public ShiftPlanned GetLatestShiftPlanned()
+        {
+            return _context.ShiftsPlanned
+                .OrderByDescending(x => x.Begin)
+                .Include(x => x.Department)
+                .FirstOrDefault();
+        }
+
+        public void CreateShiftForNewWeek()
+        {
+            ShiftPlanned latestShiftPlanned = GetLatestShiftPlanned();
+            int day = (int) latestShiftPlanned.Begin.DayOfWeek;
+            int plusDays = 8 - day;
+
+            if (day == 0)
+            {
+                plusDays = 1;
+            }
+            
+            //TODO: This code does not belong here, waiting for repository to refactor.
+            ShiftPlanned shiftPlanned = new ShiftPlanned();
+            shiftPlanned.Begin = latestShiftPlanned.Begin.AddDays(plusDays);
+            shiftPlanned.End = latestShiftPlanned.End.AddDays(plusDays);
+            shiftPlanned.DepartmentName = latestShiftPlanned.Department.Name;
+            shiftPlanned.EmployeeId = latestShiftPlanned.EmployeeId;
+
+            _context.ShiftsPlanned.Add(shiftPlanned);
+            _context.SaveChanges();
+        }
+
         public List<string> GetWeeksAndYear(List<ShiftPlanned> shiftPlanned)
         {
             List<string> weeks = new List<string>();
@@ -39,7 +100,7 @@ namespace Bumbo.BusinessLogic
                     weeks.Add(temp.ToString());
                 }
             }
-
+            //https://stackoverflow.com/questions/11154673/get-the-correct-week-number-of-a-given-date
             return weeks;
         }
 
