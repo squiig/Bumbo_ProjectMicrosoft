@@ -7,28 +7,28 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Bumbo.DataAccess
 {
-    public class ApplicationDbContext : IdentityDbContext
-    {
-        public DbSet<Branch> Branches { get; set; }
-        public DbSet<Department> Departments { get; set; }
-        public DbSet<Forecast> Forecasts { get; set; }
-        public DbSet<Norm> Norms { get; set; }
-        public DbSet<Token> Tokens { get; set; }
-        public DbSet<SchoolSchedule> SchoolSchedules { get; set; }
-        public DbSet<CheckIn> CheckIns { get; set; }
-        public DbSet<Function> Functions { get; set; }
-        public DbSet<Availability> Availability { get; set; }
-        public DbSet<Vacation> Vacations { get; set; }
-        public DbSet<OpeningHours> OpeningHours { get; set; }
-        public DbSet<ShiftPlanned> ShiftsPlanned { get; set; }
-        public DbSet<ShiftWorked> ShiftsWorked { get; set; }
-        public DbSet<Employee> Employees { get; set; }
+	public class ApplicationDbContext : IdentityDbContext
+	{
+		public DbSet<Branch> Branches { get; set; }
+		public DbSet<Department> Departments { get; set; }
+		public DbSet<Forecast> Forecasts { get; set; }
+		public DbSet<Norm> Norms { get; set; }
+		public DbSet<Token> Tokens { get; set; }
+		public DbSet<SchoolSchedule> SchoolSchedules { get; set; }
+		public DbSet<CheckIn> CheckIns { get; set; }
+		public DbSet<Function> Functions { get; set; }
+		public DbSet<Availability> Availability { get; set; }
+		public DbSet<Vacation> Vacations { get; set; }
+		public DbSet<OpeningHours> OpeningHours { get; set; }
+		public DbSet<ShiftPlanned> ShiftsPlanned { get; set; }
+		public DbSet<ShiftWorked> ShiftsWorked { get; set; }
+		public DbSet<Employee> Employees { get; set; }
 
 		public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
-            : base(options)
-        { }
+			: base(options)
+		{ }
 
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
+		protected override void OnModelCreating(ModelBuilder modelBuilder)
 		{
 			/*
 			 * Identifying Relationships
@@ -37,43 +37,43 @@ namespace Bumbo.DataAccess
 			 */
 			#region Branch
 			modelBuilder.Entity<Branch>()
-	            .HasMany(branch => branch.Forecasts)
-	            .WithOne(forecast => forecast.Branch)
-	            .HasForeignKey(forecast => forecast.BranchId);
+				.HasMany(branch => branch.Forecasts)
+				.WithOne(forecast => forecast.Branch)
+				.HasForeignKey(forecast => forecast.BranchId);
 
-            modelBuilder.Entity<Branch>()
-	            .HasMany(branch => branch.OpeningHours)
-	            .WithOne(openingHours => openingHours.Branch)
-	            .HasForeignKey(openingHours => openingHours.BranchId);
+			modelBuilder.Entity<Branch>()
+				.HasMany(branch => branch.OpeningHours)
+				.WithOne(openingHours => openingHours.Branch)
+				.HasForeignKey(openingHours => openingHours.BranchId);
 			#endregion
 
 			#region Department
 			modelBuilder.Entity<Department>()
-                .HasMany(department => department.Forecasts)
-                .WithOne(forecast => forecast.Department)
-                .HasForeignKey(forecast => forecast.DepartmentName);
+				.HasMany(department => department.Forecasts)
+				.WithOne(forecast => forecast.Department)
+				.HasForeignKey(forecast => forecast.DepartmentName);
 
-            modelBuilder.Entity<Department>()
-	            .HasMany(department => department.Employees)
-	            .WithOne(departmentEmployees => departmentEmployees.Department)
-	            .HasForeignKey(departmentEmployees => departmentEmployees.DepartmentName);
+			modelBuilder.Entity<Department>()
+				.HasMany(department => department.Employees)
+				.WithOne(departmentEmployees => departmentEmployees.Department)
+				.HasForeignKey(departmentEmployees => departmentEmployees.DepartmentName);
 
-            modelBuilder.Entity<Department>()
-	            .HasMany(department => department.ShiftsPlanned)
-	            .WithOne(shiftPlanned => shiftPlanned.Department)
-	            .HasForeignKey(shiftPlanned => shiftPlanned.DepartmentName);
+			modelBuilder.Entity<Department>()
+				.HasMany(department => department.ShiftsPlanned)
+				.WithOne(shiftPlanned => shiftPlanned.Department)
+				.HasForeignKey(shiftPlanned => shiftPlanned.DepartmentName);
 
-            modelBuilder.Entity<Department>()
-	            .HasMany(department => department.ShiftsWorked)
-	            .WithOne(shiftWorked => shiftWorked.Department)
-	            .HasForeignKey(shiftWorked => shiftWorked.DepartmentName);
+			modelBuilder.Entity<Department>()
+				.HasMany(department => department.ShiftsWorked)
+				.WithOne(shiftWorked => shiftWorked.Department)
+				.HasForeignKey(shiftWorked => shiftWorked.DepartmentName);
 			#endregion
 
 			#region Employee
 			modelBuilder.Entity<Employee>()
-                .HasMany(employee => employee.Departments)
-                .WithOne(departmentEmployees => departmentEmployees.Employee)
-                .HasForeignKey(departmentEmployees => departmentEmployees.EmployeeId);
+				.HasMany(employee => employee.Departments)
+				.WithOne(departmentEmployees => departmentEmployees.Employee)
+				.HasForeignKey(departmentEmployees => departmentEmployees.EmployeeId);
 
 			modelBuilder.Entity<Employee>()
 				.HasMany(employee => employee.Vacations)
@@ -81,30 +81,30 @@ namespace Bumbo.DataAccess
 				.HasForeignKey(vacation => vacation.EmployeeId);
 
 			modelBuilder.Entity<Employee>()
-                .HasMany(employee => employee.Availability)
-                .WithOne(availability => availability.Employee)
-                .HasForeignKey(availability => availability.EmployeeId);
-
-            modelBuilder.Entity<Employee>()
-                .HasMany(employee => employee.ShiftPlanned)
-                .WithOne(shiftPlanned => shiftPlanned.Employee)
-                .HasForeignKey(shiftPlanned => shiftPlanned.EmployeeId);
-
-            modelBuilder.Entity<Employee>()
-                .HasMany(employee => employee.ShiftWorked)
-                .WithOne(shiftWorked => shiftWorked.Employee)
-                .HasForeignKey(shiftWorked => shiftWorked.EmployeeId);
+				.HasMany(employee => employee.Availability)
+				.WithOne(availability => availability.Employee)
+				.HasForeignKey(availability => availability.EmployeeId);
 
 			modelBuilder.Entity<Employee>()
-	            .HasMany(employee => employee.SchoolSchedules)
-	            .WithOne(schoolSchedule => schoolSchedule.Employee)
-	            .HasForeignKey(schoolSchedule => schoolSchedule.EmployeeId);
+				.HasMany(employee => employee.ShiftPlanned)
+				.WithOne(shiftPlanned => shiftPlanned.Employee)
+				.HasForeignKey(shiftPlanned => shiftPlanned.EmployeeId);
+
+			modelBuilder.Entity<Employee>()
+				.HasMany(employee => employee.ShiftWorked)
+				.WithOne(shiftWorked => shiftWorked.Employee)
+				.HasForeignKey(shiftWorked => shiftWorked.EmployeeId);
+
+			modelBuilder.Entity<Employee>()
+				.HasMany(employee => employee.SchoolSchedules)
+				.WithOne(schoolSchedule => schoolSchedule.Employee)
+				.HasForeignKey(schoolSchedule => schoolSchedule.EmployeeId);
 			#endregion
 
 			modelBuilder.Entity<Token>()
-	            .HasMany(token => token.CheckIns)
-	            .WithOne(checkIn => checkIn.Token)
-	            .HasForeignKey(checkIn => checkIn.TokenUUID);
+				.HasMany(token => token.CheckIns)
+				.WithOne(checkIn => checkIn.Token)
+				.HasForeignKey(checkIn => checkIn.TokenUUID);
 
 			/*
 			 * Composite Keys
@@ -136,12 +136,11 @@ namespace Bumbo.DataAccess
 			Norm versNorm = new Norm() { Id = 4, Task = "Vers", Description = "1 medewerker per 100 klanten per uur", Amount = 100 };
 			Norm spiegelNorm = new Norm() { Id = 5, Task = "Spiegelen", Description = "30 seconde per meter", Minutes = 1, Amount = 2 };
 
-            modelBuilder.Entity<Department>().HasData(kassaDepartment, versDepartment, vakkenvullenDepartment);
-            modelBuilder.Entity<Branch>().HasData(testBranch);
-            modelBuilder.Entity<OpeningHours>().HasData(alwaysOpenHours);
-            modelBuilder.Entity<Norm>().HasData(uitlaadNorm, vulNorm, kassaNorm, versNorm, spiegelNorm);
-
-            base.OnModelCreating(modelBuilder);
-        }
-    }
+			modelBuilder.Entity<Department>().HasData(kassaDepartment, versDepartment, vakkenvullenDepartment);
+			modelBuilder.Entity<Branch>().HasData(testBranch);
+			modelBuilder.Entity<OpeningHours>().HasData(alwaysOpenHours);
+			modelBuilder.Entity<Norm>().HasData(uitlaadNorm, vulNorm, kassaNorm, versNorm, spiegelNorm);
+			base.OnModelCreating(modelBuilder);
+		}
+	}
 }
