@@ -10,12 +10,14 @@ namespace Bumbo.DataAccess.Repositories
 		private readonly ApplicationDbContext _context;
 
 		public INormRepository Norms { get; }
+		public IForecastRepository Forecasts { get; }
 
 		public UnitOfWork(ApplicationDbContext context)
 		{
 			_context = context;
 
 			Norms = new NormRepository(_context);
+			Forecasts = new ForecastRepository(_context);
 		}
 
 		public int Execute()

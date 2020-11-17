@@ -7,6 +7,7 @@ namespace Bumbo.DataAccess.Repositories.Interfaces
 	public interface IUnitOfWork : IDisposable
 	{
 		INormRepository Norms { get; }
+		IForecastRepository Forecasts { get; }
 
 		int Execute();
 	}
