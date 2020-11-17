@@ -37,6 +37,7 @@ namespace Bumbo.Web.Controllers
             {
                 dayNum = 6;
             }
+
             DateTime day = _shiftPlannedLogic.GetDateTimeFromWeekNumber(weekNum, year);
             day = day.AddDays(dayNum);
             List<ShiftPlanned> shiftsForToday = _shiftPlannedLogic.GetShiftsForDay(day);
@@ -58,8 +59,7 @@ namespace Bumbo.Web.Controllers
         [Route("/rooster/create")]
         public IActionResult Create()
         {
-
-            
+            _shiftPlannedLogic.CreateShiftForNewWeek();
             return Redirect("/rooster");
         }
     }

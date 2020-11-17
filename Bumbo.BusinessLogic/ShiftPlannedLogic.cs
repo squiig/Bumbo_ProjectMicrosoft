@@ -11,7 +11,6 @@ namespace Bumbo.BusinessLogic
 {
     public class ShiftPlannedLogic
     {
-
         private ApplicationDbContext _context;
 
         public ShiftPlannedLogic()
@@ -22,9 +21,9 @@ namespace Bumbo.BusinessLogic
         public List<ShiftPlanned> GetShiftPlannedFromToday()
         {
             DateTime time = DateTime.Today;
-            int minDays = 1 - (int)time.DayOfWeek;
+            int minDays = 1 - (int) time.DayOfWeek;
             time.AddDays(minDays);
-            
+
             return _context.ShiftsPlanned
                 .Where(s => s.Begin >= time)
                 .OrderBy(s => s.Begin)
@@ -58,8 +57,7 @@ namespace Bumbo.BusinessLogic
             {
                 plusDays = 1;
             }
-            
-            //TODO: This code does not belong here, waiting for repository to refactor.
+
             ShiftPlanned shiftPlanned = new ShiftPlanned();
             shiftPlanned.Begin = latestShiftPlanned.Begin.AddDays(plusDays);
             shiftPlanned.End = latestShiftPlanned.End.AddDays(plusDays);
@@ -88,18 +86,19 @@ namespace Bumbo.BusinessLogic
                     DayOfWeek.Monday);
 
                 StringBuilder temp = new StringBuilder(weekNumber.ToString() + year.ToString(), 6);
-                    
-                    
+
+
                 if (temp.Length == 5)
                 {
                     temp.Insert(0, "0");
                 }
-                
+
                 if (!weeks.Contains(temp.ToString()))
                 {
                     weeks.Add(temp.ToString());
                 }
             }
+
             //https://stackoverflow.com/questions/11154673/get-the-correct-week-number-of-a-given-date
             return weeks;
         }
