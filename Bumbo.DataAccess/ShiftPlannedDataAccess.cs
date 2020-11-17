@@ -10,7 +10,6 @@ namespace Bumbo.DataAccess
     {
         public List<ShiftPlanned> GetShiftPlannedFromToday(DateTime time)
         {
-
             List<ShiftPlanned> shiftPlanned;
             using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
             {
@@ -37,7 +36,7 @@ namespace Bumbo.DataAccess
 
             return shiftPlanned;
         }
-
+        
         public ShiftPlanned GetLatestShiftPlanned()
         {
             ShiftPlanned shiftPlanned;

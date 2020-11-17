@@ -8,7 +8,8 @@ namespace Bumbo.Web.ViewModels
     {
         public DateTime Day { get; set; }
         public List<ShiftPlanned> PlannedShifts { get; set; }
-
+        
+        public List<Availability> Availabilities { get; set; }
         public List<Employee> Employees { get; set; }
         public int CurrentDay { get; set; }
         public int Week { get; set; }

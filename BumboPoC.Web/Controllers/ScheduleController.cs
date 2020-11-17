@@ -37,14 +37,18 @@ namespace Bumbo.Web.Controllers
             {
                 dayNum = 6;
             }
+            
+            AvailabilityDataAcces availabilityDataAcces = new AvailabilityDataAcces();
 
             DateTime day = _shiftPlannedLogic.GetDateTimeFromWeekNumber(weekNum, year);
             day = day.AddDays(dayNum);
             List<ShiftPlanned> shiftsForToday = _shiftPlannedLogic.GetShiftsForDay(day);
+            List<Availability> availabilities = availabilityDataAcces.GetAvailabilitiesForDay(day);
             ScheduleDetailsViewModel scheduleDetailsViewModel = new ScheduleDetailsViewModel
             {
                 Day = day,
                 PlannedShifts = shiftsForToday,
+                Availabilities = availabilities,
                 CurrentDay = dayNum,
                 Week = weekNum,
                 Year = year,
