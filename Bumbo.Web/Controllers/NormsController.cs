@@ -18,6 +18,7 @@ namespace Bumbo.Web.Controllers
 		// GET: Norms
 		public IActionResult Index()
 		{
+
 			return View(_context.Norms);
 		}
 

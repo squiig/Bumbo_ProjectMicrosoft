@@ -126,11 +126,11 @@ namespace Bumbo.DataAccess
 			Department versDepartment = new Department() { Name = "vers" };
 			Department vakkenvullenDepartment = new Department() { Name = "vakkenvullen" };
 
-			Branch testBranch = new Branch() { Id = 1, City = "Den Bosch", PostalCode = "1234 AB", Address = "Sesamstraat", HouseNumber = "123", ShelfMeters = 200 };
+			Branch testBranch = new Branch() { Id = 1, Name = "Jumbo City", City = "Den Bosch", PostalCode = "1234 AB", Address = "Sesamstraat", HouseNumber = "123", ShelfMeters = 200 };
 
 			OpeningHours alwaysOpenHours = new OpeningHours() { BranchId = 1, TimeOpen = DateTime.Now, TimeClosed = null };
 
-			Norm uitlaadNorm = new Norm() { Id = 1, Task = "Coli uitladen", Description = "5 minuten", Minutes = 5, Amount = 1 };
+			Norm uitlaadNorm = new Norm() { Id = 1, BranchId = 1, Task = "Coli uitladen", Description = "5 minuten", Minutes = 5, Amount = 1 };
 			Norm vulNorm = new Norm() { Id = 2, Task = "Vakken vullen", Description = "30 minuten per coli", Minutes = 30, Amount = 1 };
 			Norm kassaNorm = new Norm() { Id = 3, Task = "Kassa", Description = "1 Kassiere 30 klanten per uur", Amount = 30 };
 			Norm versNorm = new Norm() { Id = 4, Task = "Vers", Description = "1 medewerker per 100 klanten per uur", Amount = 100 };
