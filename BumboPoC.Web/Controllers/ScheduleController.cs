@@ -49,7 +49,8 @@ namespace Bumbo.Web.Controllers
                 Week = weekNum,
                 Year = year,
                 NextDay = dayNum + 1,
-                PrevDay = dayNum - 1
+                PrevDay = dayNum - 1,
+                Employees = null
             };
             scheduleDetailsViewModel.RemoveEmptyDate();
             return View(scheduleDetailsViewModel);

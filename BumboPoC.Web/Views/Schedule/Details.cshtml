@@ -111,8 +111,8 @@
                 }
             }
         </div>
-
     </div>
+
     <div class="col-sm ">
         <div>
             <h4>Beschikbare medewerkers</h4>
@@ -120,7 +120,28 @@
         </div>
 
         <div class="schedule-content">
-
+        @if (Model.Employees != null)
+        {
+            @foreach (Employee employee in Model.Employees)
+            {
+                <div class="card">
+                    <div class="cad-body">
+                        <div class="inline">
+                            <img src="..." class="card-img-left">
+                            <p class="">@employee.FirstName</p>
+                            <small class="">Schaal 10</small>
+                        </div>
+                        <div class="inline">
+                            <p>
+                                @* @shift.Begin.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL")) - *@
+                                @* @shift.End.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL")) *@
+                            </p>
+                            <small>30 min pauze</small>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
         </div>
     </div>
 </div>
