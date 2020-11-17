@@ -1,4 +1,6 @@
-﻿using Bumbo.DataAccess.Models;
+﻿using System.Collections.Generic;
+using System.Linq;
+using Bumbo.DataAccess.Models;
 using Bumbo.DataAccess.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,5 +16,7 @@ namespace Bumbo.DataAccess.Repositories
         }
 
         public Function Get(string function) => base.Get(function);
+
+        public List<Function> GetAllFunctions() => BumboContext.Functions.ToList();
     }
 }

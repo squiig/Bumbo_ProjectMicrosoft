@@ -39,7 +39,7 @@ namespace Bumbo.DataAccess
             {
                 var user = new IdentityUser
                 {
-                    UserName = "TestManager",
+                    UserName = "manager@example.com",
                     Email = "manager@example.com",
                     EmailConfirmed = true
                 };

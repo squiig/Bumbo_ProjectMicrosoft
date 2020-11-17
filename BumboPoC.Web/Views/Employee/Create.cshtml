@@ -1,0 +1,60 @@
+﻿@model EmployeeUserViewModel
+@{
+    ViewBag.Title = "Account voor nieuwe werknemer";
+    Layout = "_Layout";
+}
+<style>
+    input {
+        width: 250px;
+    }
+    label {
+        width: 200px;
+    }
+</style>
+
+<h2>title</h2>
+
+<form asp-controller="Employee" asp-action="Create" method="post">
+    @Html.LabelFor(m => m.FirstName)
+    @Html.EditorFor(m => m.FirstName) <br />
+    
+    @Html.LabelFor(m => m.Infix)
+    @Html.EditorFor(m => m.Infix) <br />
+    
+    @Html.LabelFor(m => m.LastName)
+    @Html.EditorFor(m => m.LastName) <br />
+    
+    @Html.LabelFor(m => m.BirthDate)
+    <input type="date" asp-for="BirthDate" min="1900-01-01"/> <br />
+    
+    @Html.LabelFor(m => m.PostalCode)
+    @Html.EditorFor(m => m.PostalCode) <br />
+    
+    @Html.LabelFor(m => m.HouseNumber)
+    @Html.EditorFor(m => m.HouseNumber) <br />
+    
+    @Html.LabelFor(m => m.PhoneNumber)
+    <input type="tel" asp-for="PhoneNumber" /> <br />
+    
+    @Html.LabelFor(m => m.Email)
+    @Html.EditorFor(m => m.Email) <br />
+    
+    @Html.LabelFor(m => m.EmploymentDate)
+    <input type="date" asp-for="EmploymentDate" /> <br />
+    
+    @Html.LabelFor(m => m.Scale)
+    @Html.EditorFor(m => m.Scale) <br />
+
+    @Html.LabelFor(m => m.Function)
+    <select asp-for="Function" asp-items="Model.Functions"></select> <br />
+    
+    @Html.LabelFor(m => m.Password)
+    <input type="password" asp-for="Password" /> <br />
+    
+    @Html.LabelFor(m => m.VerifyPassword)
+    <input type="password" asp-for="VerifyPassword" /> <br />
+
+    @Html.AntiForgeryToken()
+    
+    <button type="submit" class="btn btn-primary">Opslaan</button>
+</form>
