@@ -9,46 +9,15 @@ namespace Bumbo.BusinessLogic
 {
 	class ForecastLogic
 	{
-		private readonly ApplicationDbContext context;
+		private readonly ForecastDataAccess _forecastDataAccess;
 
-		public ForecastLogic(ApplicationDbContext context)
+		public ForecastLogic()
 		{
-			this.context = context;
+			_forecastDataAccess = new ForecastDataAccess();
 		}
 		public float CalculateHours(string departmentName, int? branchId, int amount)
 		{
-			Branch branch = null;
-
-			if (branchId.HasValue)
-			{
-				branch = context.Branches.Find(branchId);
-			}
-
-			float hoursNeeded = 0;
-			if (departmentName == null)
-			{
-				throw new ArgumentNullException();
-			}
-			departmentName.ToLower();
-			if (departmentName.Equals("vakkenvullen"))
-			{
-				float minutes = 0;
-				float tempMin = context.Norms.Where(n => n.Branch.Equals(branch) && n.Task.Equals("Spiegelen")).Select(n => n.Minutes).FirstOrDefault().Value;
-				minutes += tempMin * branch.ShelfMeters.Value;
-				tempMin = context.Norms.Where(n => n.Branch.Equals(branch) && n.Task.Equals("Vakken vullen") || n.Task.Equals("Coli uitladen")).Sum(n => n.Minutes).Value;
-				minutes += tempMin * amount;
-				hoursNeeded += minutes / 60;
-			}
-			else if (departmentName.Equals("kassa"))
-			{
-				hoursNeeded += amount / context.Norms.Where(n => n.Branch.Equals(branch) && n.Task.Equals("Kassa")).Select(n => n.Amount).FirstOrDefault().Value;
-			}
-			else if (departmentName.Equals("vers"))
-			{
-				hoursNeeded += amount / context.Norms.Where(n => n.Branch.Equals(branch) && n.Task.Equals("Vers")).Select(n => n.Amount).FirstOrDefault().Value;
-			}
-
-			return hoursNeeded;
+			return _forecastDataAccess.CalculateHours(departmentName, branchId, amount);
 		}
 
 		public int CalculateEmployees(float hours)
@@ -60,70 +29,25 @@ namespace Bumbo.BusinessLogic
 
 		public Forecast AddForecast(int? branchId, DateTime date, string departmentName, int amount, float hours)
 		{
-			Forecast newForecast;
-
-
-			Branch branch = null;
-			Department department = null;
-			if (branchId.HasValue)
-			{
-				branch = context.Branches.Find(branchId);
-			}
-			if (departmentName != null)
-			{
-				department = context.Departments.Find(departmentName);
-			}
-			newForecast = new Forecast
-			{
-				BranchId = branchId.Value,
-				Date = date.Date,
-				DepartmentName = departmentName,
-				EstimatedHours = hours,
-				Branch = branch,
-				Department = department
-			};
-			departmentName = departmentName.ToLower();
-			if (departmentName.Equals("vakkenvullen"))
-			{
-				newForecast.ColiExpected = amount;
-			}
-			else if (departmentName.Equals("vers") || departmentName.Equals("kassa"))
-			{
-				newForecast.CustomersExpected = amount;
-			}
-			context.Forecasts.Add(newForecast);
-			context.SaveChanges();
-
-
-			return newForecast;
+			return _forecastDataAccess.AddForecast(branchId, date, departmentName, amount, hours);
 		}
 
 		public Forecast GetForecast(int branchId, DateTime date, string departmentName)
 		{
-			Forecast forecast;
-			date = date.Date;
-			forecast = context.Forecasts.Find(branchId, date, departmentName);
-			return forecast;
+			return _forecastDataAccess.GetForecast(branchId, date, departmentName);
 		}
 
 		public List<Forecast> GetForecastByBranch(int branchId)
 		{
-			List<Forecast> forecasts;
-			forecasts = context.Forecasts.Where(n => n.BranchId == branchId).ToList();
-			return forecasts;
+			return _forecastDataAccess.GetForecastByBranch(branchId);
 		}
 		public List<Forecast> GetForecastByBranchAndDate(int branchId, DateTime date)
 		{
-			List<Forecast> forecasts;
-			date = date.Date;
-			forecasts = context.Forecasts.Where(n => n.BranchId == branchId && n.Date == date).ToList();
-			return forecasts;
+			return _forecastDataAccess.GetForecastByBranchAndDate(branchId, date);
 		}
 		public List<Forecast> GetForecastByBranchAndDepartment(int branchId, string departmentName)
 		{
-			List<Forecast> forecasts;
-			forecasts = context.Forecasts.Where(n => n.BranchId == branchId && n.DepartmentName.Equals(departmentName)).ToList();
-			return forecasts;
+			return _forecastDataAccess.GetForecastByBranchAndDepartment(branchId, departmentName);
 		}
 	}
 }
