@@ -11,6 +11,7 @@
     <Content Remove="Models\**" />
     <EmbeddedResource Remove="Models\**" />
     <None Remove="Models\**" />
+    <None Include="appsettings.json" />
   </ItemGroup>
 
   <ItemGroup>
