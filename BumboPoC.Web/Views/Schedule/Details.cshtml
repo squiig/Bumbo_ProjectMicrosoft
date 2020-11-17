@@ -1,5 +1,6 @@
 ﻿@using Bumbo.DataAccess.Models
 @using System.Globalization
+@using System.ComponentModel.DataAnnotations
 @model ScheduleDetailsViewModel
 
 @section Head {
@@ -122,21 +123,77 @@
         <div class="schedule-content">
             @foreach (Availability availability in Model.Availabilities)
             {
-                <div class="card">
-                    <div class="cad-body">
-                        <div class="inline">
-                            <img src="..." class="card-img-left">
-                            <p class="">
-                                @availability.Employee.FirstName, @availability.Employee.LastName @availability.Employee.Infix
-                            </p>
-                            <small class="">Schaal 10</small>
+                <button data-target="#@availability.Employee.Id" data-toggle="modal" type="button" class="w-100">
+                    <div class="card">
+                        <div class="cad-body">
+                            <div class="inline">
+                                <img src="..." class="card-img-left">
+                                <p class="">
+                                    @availability.Employee.FirstName, @availability.Employee.LastName @availability.Employee.Infix
+                                </p>
+                                <small class="">Schaal: @availability.Employee.Scale</small>
+                            </div>
+                            <div class="inline">
+                                <p>
+                                    @availability.Start.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL")) -
+                                    @availability.End.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL"))
+                                </p>
+                                <small>x min pauze</small>
+                            </div>
                         </div>
-                        <div class="inline">
-                            <p>
-                                @availability.Start.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL")) -
-                                @availability.End.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL"))
-                            </p>
-                            <small>x min pauze</small>
+                    </div>
+                </button>
+
+                <div class="modal fade" id="@availability.Employee.Id" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="" >
+                                    @availability.Employee.FirstName
+                                    @availability.Employee.Infix
+                                    @availability.Employee.LastName
+                                </h5>
+                                <h5>
+                                    schaal: @availability.Employee.Scale
+                                </h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            @using (Html.BeginForm("Create", "ShiftPlanned", FormMethod.Post))
+                            {
+                                <div class="modal-body row">
+                                    <br>
+                                    <div class="col-sm">
+                                        Vers
+                                        @Html.EditorFor(x => x.ShiftForFresh.BeginTime) 
+                                        T/M
+                                        @Html.EditorFor(x => x.ShiftForFresh.EndTime)
+                                    </div>
+                                    <br>
+                                    <div class="col-sm">
+                                        Vakkenvullen
+                                        @Html.EditorFor(x => x.ShiftForShelves.BeginTime)
+                                        T/M
+                                        @Html.EditorFor(x => x.ShiftForShelves.EndTime)
+                                    </div>
+                                    <br>
+                                    <div class="col-sm">
+                                        Kassa
+                                        @Html.EditorFor(x => x.ShiftForCashDesk.BeginTime)
+                                        T/M
+                                        @Html.EditorFor(x => x.ShiftForCashDesk.EndTime)
+                                    </div>
+
+                                    Max werkuren vandaag: xx uur <br>
+                                    Pauze: x min
+
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                    <button type="submit" class="btn btn-primary">Opslaan</button>
+                                </div>
+                            }
                         </div>
                     </div>
                 </div>

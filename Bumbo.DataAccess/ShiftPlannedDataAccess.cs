@@ -8,6 +8,16 @@ namespace Bumbo.DataAccess
 {
     public class ShiftPlannedDataAccess
     {
+
+        public void CreateShiftPlanned(ShiftPlanned shiftPlanned)
+        {
+            using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+            {
+                context.ShiftsPlanned.Add(shiftPlanned);
+                context.SaveChanges();
+            }
+        }
+        
         public List<ShiftPlanned> GetShiftPlannedFromToday(DateTime time)
         {
             List<ShiftPlanned> shiftPlanned;

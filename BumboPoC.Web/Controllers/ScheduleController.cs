@@ -37,7 +37,7 @@ namespace Bumbo.Web.Controllers
             {
                 dayNum = 6;
             }
-            
+
             AvailabilityDataAcces availabilityDataAcces = new AvailabilityDataAcces();
 
             DateTime day = _shiftPlannedLogic.GetDateTimeFromWeekNumber(weekNum, year);
