@@ -36,4 +36,8 @@
     <ProjectReference Include="..\Bumbo.DataAccess\Bumbo.DataAccess.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <_ContentIncludedByDefault Remove="Views\Forecast\Edit.cshtml" />
+  </ItemGroup>
+
 </Project>
