@@ -23,6 +23,7 @@ namespace Bumbo.Web.ViewModels
 
 		public ShiftPlanned ShiftForShelves { get; set; }
 
+		//Remove the default empty plannedShift
 		public void RemoveEmptyDate()
 		{
 			foreach (ShiftPlanned plannedShift in PlannedShifts)
@@ -35,6 +36,7 @@ namespace Bumbo.Web.ViewModels
 			}
 		}
 
+		//Remove from availabilities if that employee is already planned in a shift
 		public void RemoveEmployeeAvailable()
 		{
 			foreach (ShiftPlanned shift in PlannedShifts)
