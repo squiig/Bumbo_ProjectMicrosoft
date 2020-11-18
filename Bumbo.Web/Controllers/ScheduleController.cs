@@ -57,6 +57,7 @@ namespace Bumbo.Web.Controllers
                 Employees = null
             };
             scheduleDetailsViewModel.RemoveEmptyDate();
+            scheduleDetailsViewModel.RemoveEmployeeAvailable();
             return View(scheduleDetailsViewModel);
         }
 

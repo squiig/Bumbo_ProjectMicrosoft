@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Text;
+using Bumbo.BusinessLogic.Helpers;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Models;
 
@@ -108,6 +110,17 @@ namespace Bumbo.BusinessLogic
 
             // Subtract 3 days from Thursday to get Monday, which is the first weekday in ISO8601
             return result.AddDays(-3);
+        }
+
+        public void CreateShift(ShiftPlanned shift, DateTime dateTime)
+        {
+	        DateTime startTime = DateTimeHelper.CreateDateFromTime(dateTime.Year, dateTime.Month, dateTime.Day, shift.BeginTime);
+	        DateTime endTime = DateTimeHelper.CreateDateFromTime(dateTime.Year, dateTime.Month, dateTime.Day, shift.EndTime);
+	        shift.Begin = startTime;
+	        shift.End = endTime;
+	        shift.EmployeeId = shift.Employee.Id;
+	        shift.Employee = null;
+	        _shiftPlannedDataAccess.CreateShiftPlanned(shift);
         }
     }
 }
