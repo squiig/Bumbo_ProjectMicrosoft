@@ -106,6 +106,10 @@ namespace Bumbo.DataAccess
 				.WithOne(checkIn => checkIn.Token)
 				.HasForeignKey(checkIn => checkIn.TokenUUID);
 
+			/*modelBuilder.Entity<Norm>()
+				.HasOne(norm => norm.Branch)
+				.WithMany(branch => branch.Norms)
+				.HasForeignKey(branch => branch.norms);*/
 			/*
 			 * Composite Keys
 			 */
