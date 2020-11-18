@@ -6,7 +6,7 @@ using NUnit.Framework;
 namespace BumboTests
 {
 	[TestFixture]
-    public class CalendarTests
+	public class CalendarTests
     {
 		private CalendarLogic calendar;
 
