@@ -33,7 +33,10 @@ namespace Bumbo.Web.Controllers
 		        detailsViewModel.ShiftForCashDesk.DepartmentName = "kassa";
 		        _shiftPlannedLogic.CreateShift(detailsViewModel.ShiftForCashDesk, detailsViewModel.Day);
 	        }
-	        return Redirect("/rooster");
+
+	        string returnRedirect = "/rooster/" + detailsViewModel.Week.ToString() + "/" + detailsViewModel.Year.ToString() +
+	                                "/" + detailsViewModel.CurrentDay;
+	        return Redirect(returnRedirect);
         }
     }
 }
