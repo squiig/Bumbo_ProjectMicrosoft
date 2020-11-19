@@ -29,7 +29,7 @@ namespace Bumbo.BusinessLogic
 
 			// Using the first Thursday as starting week ensures that we are starting in the right year
 			// then we add number of weeks multiplied with days
-			var result = firstThursday.AddDays(weekNum * 7);
+			DateTime result = firstThursday.AddDays(weekNum * 7);
 
 			// Subtract 3 days from Thursday to get Monday, which is the first weekday in ISO8601
 			return result.AddDays(-3);
