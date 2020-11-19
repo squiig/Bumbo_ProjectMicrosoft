@@ -1,0 +1,76 @@
+﻿using System;
+using System.Collections.Generic;
+using Bumbo.BusinessLogic;
+using Bumbo.DataAccess;
+using Bumbo.DataAccess.Helpers;
+using Bumbo.DataAccess.Models;
+using Bumbo.Web.ViewModels;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+
+namespace Bumbo.Web.Controllers
+{
+	public class EmployeeController : Controller
+	{
+		private readonly EmployeeLogic _employeeLogic;
+        private readonly FunctionLogic _functionLogic;
+        private readonly UserManager<IdentityUser> _userManager;
+
+        public EmployeeController(UserManager<IdentityUser> userManager)
+        {
+	        _userManager = userManager;
+	        _employeeLogic = new EmployeeLogic(userManager);
+            _functionLogic = new FunctionLogic();
+        }
+
+        [Authorize(Roles = Constants.MANAGER_ROLE)]
+        public IActionResult Index()
+        {
+            List<Employee> employees = _employeeLogic.GetAllEmployees();
+            return View(employees);
+        }
+
+        [Authorize(Roles = Constants.MANAGER_ROLE)]
+        public IActionResult Create()
+        {
+            List<Function> functions = _functionLogic.GetAllFunctions();
+            EmployeeUserViewModel model = new EmployeeUserViewModel();
+            foreach (Function function in functions)
+            {
+                SelectListItem item = new SelectListItem {Value = function.Name, Text = function.Name};
+                model.Functions.Add(item);
+            }
+            return View(model);
+        }
+
+        [HttpPost, ActionName("Create")]
+        [ValidateAntiForgeryToken]
+        [Authorize(Roles = Constants.MANAGER_ROLE)]
+        public IActionResult CreateEmployee(EmployeeUserViewModel employeeUserViewModel)
+        {
+            if (ModelState.IsValid && employeeUserViewModel.Password == employeeUserViewModel.VerifyPassword)
+            {
+                if (_userManager.FindByEmailAsync(employeeUserViewModel.Email).Result != null)
+                {
+                    ViewData["error"] = "Een account bestaat al met dit emailadres";
+                    return View(employeeUserViewModel);
+                }
+
+                bool createdUserSuccess = _employeeLogic.CreateEmployeeAndUser(employeeUserViewModel, User);
+
+                return RedirectToAction("Index");
+            }
+
+            List<Function> functions = _functionLogic.GetAllFunctions();
+            foreach (Function function in functions)
+            {
+                SelectListItem item = new SelectListItem {Value = function.Name, Text = function.Name};
+                employeeUserViewModel.Functions.Add(item);
+            }
+
+            return View(employeeUserViewModel);
+        }
+	}
+}

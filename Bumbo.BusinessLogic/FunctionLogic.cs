@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Models;
-using Bumbo.DataAccess.Repositories;
 
 namespace Bumbo.BusinessLogic
 {
@@ -11,9 +11,9 @@ namespace Bumbo.BusinessLogic
         {
             List<Function> functions;
 
-            using (UnitOfWork uow = new UnitOfWork(new ContextFactory().CreateDbContext(null)))
+            using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
             {
-                functions = uow.Functions.GetAllFunctions();
+                functions = context.Functions.ToList();
             }
 
             return functions;

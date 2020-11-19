@@ -1,7 +1,6 @@
 ﻿using System;
 using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
-using Bumbo.DataAccess.Repositories;
 using Microsoft.AspNetCore.Identity;
 
 namespace Bumbo.DataAccess
@@ -17,7 +16,7 @@ namespace Bumbo.DataAccess
                     Name = Constants.MANAGER_ROLE,
                     NormalizedName = Constants.MANAGER_ROLE.ToUpper()
                 };
-                
+
                 roleManager.CreateAsync(role).Wait();
             }
 
@@ -28,11 +27,11 @@ namespace Bumbo.DataAccess
                     Name = Constants.EMPLOYEE_ROLE,
                     NormalizedName = Constants.EMPLOYEE_ROLE.ToUpper()
                 };
-                
+
                 roleManager.CreateAsync(role).Wait();
             }
         }
-        
+
         public static void SeedUsers(UserManager<IdentityUser> userManager)
         {
             if (userManager.FindByEmailAsync("manager@example.com").Result==null)
@@ -51,13 +50,13 @@ namespace Bumbo.DataAccess
                     userManager.AddToRoleAsync(user, Constants.MANAGER_ROLE).Wait();
                 }
 
-                using (UnitOfWork unit = new UnitOfWork(new ContextFactory().CreateDbContext(null)))
+                using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
                 {
-                    Branch branch = unit.Branches.Get(1);
-                    Function function = unit.Functions.Get("Manager");
+                    Branch branch = context.Branches.Find(1);
+                    Function function = context.Functions.Find("Manager");
                     Employee employee = new Employee() { Id = Guid.NewGuid().ToString(), UserId = user.Id, FirstName = "Man", LastName = "Eger", Birthdate = DateTime.Today, PostalCode = "1234 AB", HouseNumber = "1", PhoneNumber = "0612345678", Email = "manager@example.com", EmploymentDate = DateTime.Today, Scale = 1, Function = function, Branch = branch, IsSick = false};
-                    unit.Employees.Add(employee);
-                    unit.Execute();
+                    context.Employees.Add(employee);
+                    context.SaveChanges();
                 }
             }
         }
