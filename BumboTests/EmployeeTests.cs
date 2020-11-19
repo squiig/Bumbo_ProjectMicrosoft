@@ -20,7 +20,7 @@ namespace BumboTests
 			_driver = new ChromeDriver();
 		}
 
-		[Test]
+		[Test, Ignore("Selenium Test")]
 		public void CreateEmployeeTestAssertAlreadyExists()
 		{
 			_driver.Navigate()
