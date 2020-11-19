@@ -44,6 +44,21 @@ namespace Bumbo.Web.Controllers
             day = day.AddDays(dayNum);
             List<ShiftPlanned> shiftsForToday = _shiftPlannedLogic.GetShiftsForDay(day);
             List<Availability> availabilities = availabilityDataAcces.GetAvailabilitiesForDay(day);
+            List<ShiftPlannedViewModel> shiftPlannedViewModels = new List<ShiftPlannedViewModel>();
+            foreach (ShiftPlanned shiftPlanned in shiftsForToday)
+            {
+	            ShiftPlannedViewModel temp = new ShiftPlannedViewModel
+	            {
+		            Begin = shiftPlanned.Begin,
+		            End = shiftPlanned.End,
+		            EmployeeId = shiftPlanned.EmployeeId,
+		            DepartmentName = shiftPlanned.DepartmentName,
+		            IsPublished = shiftPlanned.IsPublished,
+		            Employee = shiftPlanned.Employee,
+		            Department = shiftPlanned.Department
+	            };
+				shiftPlannedViewModels.Add(temp);
+            }
             ScheduleDetailsViewModel scheduleDetailsViewModel = new ScheduleDetailsViewModel
             {
                 Day = day,

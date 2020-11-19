@@ -17,7 +17,7 @@ namespace Bumbo.DataAccess
                 context.SaveChanges();
             }
         }
-        
+
         public List<ShiftPlanned> GetShiftPlannedFromToday(DateTime time)
         {
             List<ShiftPlanned> shiftPlanned;
@@ -46,7 +46,7 @@ namespace Bumbo.DataAccess
 
             return shiftPlanned;
         }
-        
+
         public ShiftPlanned GetLatestShiftPlanned()
         {
             ShiftPlanned shiftPlanned;

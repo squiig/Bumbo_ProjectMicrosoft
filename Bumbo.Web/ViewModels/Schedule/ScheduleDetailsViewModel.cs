@@ -16,7 +16,6 @@ namespace Bumbo.Web.ViewModels
 		public int Year { get; set; }
 		public int PrevDay { get; set; }
 		public int NextDay { get; set; }
-
 		public ShiftPlanned ShiftForFresh { get; set; }
 
 		public ShiftPlanned ShiftForCashDesk { get; set; }
