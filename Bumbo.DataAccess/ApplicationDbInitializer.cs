@@ -22,7 +22,7 @@ namespace Bumbo.DataAccess
 
             if (roleManager.RoleExistsAsync(Constants.EMPLOYEE_ROLE).Result == false)
             {
-                var role = new IdentityRole
+                IdentityRole role = new IdentityRole
                 {
                     Name = Constants.EMPLOYEE_ROLE,
                     NormalizedName = Constants.EMPLOYEE_ROLE.ToUpper()
@@ -36,14 +36,14 @@ namespace Bumbo.DataAccess
         {
             if (userManager.FindByEmailAsync("manager@example.com").Result==null)
             {
-                var user = new IdentityUser
+                IdentityUser user = new IdentityUser
                 {
                     UserName = "manager@example.com",
                     Email = "manager@example.com",
                     EmailConfirmed = true
                 };
 
-                var result = userManager.CreateAsync(user, "Test1234-").Result;
+                IdentityResult result = userManager.CreateAsync(user, "Test1234-").Result;
 
                 if (result.Succeeded)
                 {
