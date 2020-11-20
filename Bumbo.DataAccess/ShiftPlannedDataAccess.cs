@@ -98,5 +98,15 @@ namespace Bumbo.DataAccess
 		        context.SaveChanges();
 	        }
         }
+
+        public void PublishShift(ShiftPlanned shift)
+        {
+	        using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+	        {
+		        shift.IsPublished = true;
+		        context.Update(shift);
+		        context.SaveChanges();
+	        }
+        }
     }
 }

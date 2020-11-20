@@ -134,5 +134,17 @@ namespace Bumbo.BusinessLogic
         {
 	        _shiftPlannedDataAccess.DeleteShiftPlanned(shiftPlanned);
         }
+
+        public void PublishShift(in DateTime day)
+        {
+	        for (int i = 0; i < 6; i++)
+	        {
+		        List<ShiftPlanned> shifts = this.GetShiftsForDay(day.AddDays(i));
+		        foreach (ShiftPlanned shift in shifts)
+		        {
+			        _shiftPlannedDataAccess.PublishShift(shift);
+		        }
+	        }
+        }
     }
 }
