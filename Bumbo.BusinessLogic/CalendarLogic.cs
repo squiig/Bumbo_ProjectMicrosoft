@@ -35,7 +35,9 @@ namespace Bumbo.BusinessLogic
 			return result.AddDays(-3);
 		}
 
-		public int GetWeekOfYear(DateTime time)
+		// This presumes that weeks start with Monday.
+		// Week 1 is the 1st week of the year with a Thursday in it.
+		public int GetIso8601WeekOfYear(DateTime time)
 		{
 			// Seriously cheat.  If its Monday, Tuesday or Wednesday, then it'll 
 			// be the same week# as whatever Thursday, Friday or Saturday are,
@@ -56,6 +58,20 @@ namespace Bumbo.BusinessLogic
 			DateTime endDate = startDate.AddDays(7);
 			int numDays = (int)((endDate - startDate).TotalDays);
 			return Enumerable.Range(0, numDays).Select(x => startDate.AddDays(x)).ToList();
+		}
+
+		public int GetAgeInYears(DateTime dateOfBirth)
+		{
+			DateTime today = DateTime.Today;
+
+			// Doing it this way in attempt to avoid the shenanigans of the Gregorian calendar
+			int years = today.Year - dateOfBirth.Year;
+			if (today.Month >= dateOfBirth.Month && today.Day >= dateOfBirth.Day)
+			{
+				years++;
+			}
+
+			return years;
 		}
 	}
 }
