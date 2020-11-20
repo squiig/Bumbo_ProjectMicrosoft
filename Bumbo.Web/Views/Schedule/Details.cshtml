@@ -1,4 +1,4 @@
-﻿@using Bumbo.DataAccess.Models
+@using Bumbo.DataAccess.Models
 @using System.Globalization
 @model ScheduleDetailsViewModel
 
@@ -79,6 +79,12 @@
 										<input type="hidden" asp-for="@shift.EmployeeId">
 										<input type="hidden" asp-for="@shift.DepartmentName">
 										<input type="hidden" asp-for="@shift.IsPublished">
+										<input type="hidden" asp-for="@shift.Begin">
+										<input type="hidden" asp-for="@shift.End">
+										<input type="hidden" asp-for="Week" />
+										<input type="hidden" asp-for="Year" />
+										<input type="hidden" asp-for="CurrentDay" />
+
 
 										Vers
 										<input asp-for="@shift.Begin" type="time" name="begin">

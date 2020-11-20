@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Bumbo.BusinessLogic;
 using Bumbo.BusinessLogic.Helpers;
 using Bumbo.DataAccess.Models;
@@ -46,11 +46,39 @@ namespace Bumbo.Web.Controllers
 		[HttpPost]
 		public IActionResult Edit()
 		{
-			string begin = Request.Form["begin"];
-			string end = Request.Form["end"];
-			ShiftPlanned shiftPlanned = new ShiftPlanned();
-			shiftPlanned.Begin = new DateTime();
-			string returnRedirect = "/rooster/";
+			//TODO: check form values
+			DateTime begin = DateTime.Parse(Request.Form["begin"]);
+			DateTime shiftBegin = DateTime.Parse(Request.Form["shift.Begin"]);
+			DateTime end = DateTime.Parse(Request.Form["end"]);
+			DateTime shiftEnd = DateTime.Parse(Request.Form["shift.End"]);
+			string employeeId = Request.Form["shift.EmployeeId"];
+			string departmentName = Request.Form["shift.DepartmentName"];
+			string dayNum = Request.Form["CurrentDay"];
+			ShiftPlanned shiftPlanned = new ShiftPlanned
+			{
+				Begin = shiftBegin,
+				End = shiftEnd,
+				EmployeeId = employeeId,
+				DepartmentName = departmentName
+
+			};
+			_shiftPlannedLogic.EditShift(shiftPlanned, begin, end);
+
+			string returnRedirect = "/rooster/" + Request.Form["Week"] + "/" + Request.Form["Year"] + "/" + dayNum;
+			return Redirect(returnRedirect);
+		}
+
+		public IActionResult Delete()
+		{
+			DateTime begin = DateTime.Parse(Request.Form["begin"]);
+			DateTime shiftBegin = DateTime.Parse(Request.Form["shift.Begin"]);
+			DateTime end = DateTime.Parse(Request.Form["end"]);
+			DateTime shiftEnd = DateTime.Parse(Request.Form["shift.End"]);
+			string employeeId = Request.Form["shift.EmployeeId"];
+			string departmentName = Request.Form["shift.DepartmentName"];
+			string dayNum = Request.Form["CurrentDay"];
+
+			string returnRedirect = "/rooster/" + Request.Form["Week"] + "/" + Request.Form["Year"] + "/" + dayNum;
 			return Redirect(returnRedirect);
 		}
 	}

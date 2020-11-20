@@ -75,5 +75,19 @@ namespace Bumbo.DataAccess
                 context.SaveChanges();
             }
         }
+
+        public void EditShiftPlanned(ShiftPlanned oldShift, in DateTime newBegin, in DateTime newEnd)
+        {
+	        using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+	        {
+		        ShiftPlanned shift = context.ShiftsPlanned.First(x => x == oldShift);
+		        context.Remove(shift);
+                context.SaveChanges();
+		        shift.Begin = newBegin;
+		        shift.End = newEnd;
+		        context.Add(shift);
+		        context.SaveChanges();
+	        }
+        }
     }
 }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -121,6 +121,13 @@ namespace Bumbo.BusinessLogic
 	        shift.EmployeeId = shift.Employee.Id;
 	        shift.Employee = null;
 	        _shiftPlannedDataAccess.CreateShiftPlanned(shift);
+        }
+
+        public void EditShift(ShiftPlanned oldShift, DateTime newBegin, DateTime newEnd)
+        {
+	        DateTime newBeginTime = DateTimeHelper.CreateDateFromTime(oldShift.Begin.Year, oldShift.Begin.Month, oldShift.Begin.Day, newBegin);
+	        DateTime newEndTime = DateTimeHelper.CreateDateFromTime(oldShift.Begin.Year, oldShift.Begin.Month, oldShift.Begin.Day, newEnd);
+	        _shiftPlannedDataAccess.EditShiftPlanned(oldShift, newBeginTime, newEndTime);
         }
     }
 }
