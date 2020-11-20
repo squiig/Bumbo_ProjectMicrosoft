@@ -89,5 +89,14 @@ namespace Bumbo.DataAccess
 		        context.SaveChanges();
 	        }
         }
+
+        public void DeleteShiftPlanned(ShiftPlanned shiftPlanned)
+        {
+	        using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+	        {
+		        context.Remove(shiftPlanned);
+		        context.SaveChanges();
+	        }
+        }
     }
 }

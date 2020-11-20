@@ -129,5 +129,10 @@ namespace Bumbo.BusinessLogic
 	        DateTime newEndTime = DateTimeHelper.CreateDateFromTime(oldShift.Begin.Year, oldShift.Begin.Month, oldShift.Begin.Day, newEnd);
 	        _shiftPlannedDataAccess.EditShiftPlanned(oldShift, newBeginTime, newEndTime);
         }
+
+        public void DeleteShift(ShiftPlanned shiftPlanned)
+        {
+	        _shiftPlannedDataAccess.DeleteShiftPlanned(shiftPlanned);
+        }
     }
 }

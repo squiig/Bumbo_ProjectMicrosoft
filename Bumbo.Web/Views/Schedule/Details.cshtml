@@ -81,9 +81,9 @@
 										<input type="hidden" asp-for="@shift.IsPublished">
 										<input type="hidden" asp-for="@shift.Begin">
 										<input type="hidden" asp-for="@shift.End">
-										<input type="hidden" asp-for="Week" />
-										<input type="hidden" asp-for="Year" />
-										<input type="hidden" asp-for="CurrentDay" />
+										<input type="hidden" asp-for="Week"/>
+										<input type="hidden" asp-for="Year"/>
+										<input type="hidden" asp-for="CurrentDay"/>
 
 
 										Vers
@@ -98,6 +98,29 @@
 								<div class="modal-footer">
 									<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
 									<button type="submit" class="btn btn-primary">Opslaan</button>
+
+								</div>
+							}
+							@using (Html.BeginForm("Delete", "ShiftPlanned", FormMethod.Post))
+							{
+								<div class="modal-body row">
+
+									<br>
+									<div class="col-sm">
+										<input type="hidden" asp-for="@shift.EmployeeId">
+										<input type="hidden" asp-for="@shift.DepartmentName">
+										<input type="hidden" asp-for="@shift.IsPublished">
+										<input type="hidden" asp-for="@shift.Begin">
+										<input type="hidden" asp-for="@shift.End">
+										<input type="hidden" asp-for="Week"/>
+										<input type="hidden" asp-for="Year"/>
+										<input type="hidden" asp-for="CurrentDay"/>
+									</div>
+
+								</div>
+								<div class="modal-footer">
+									<button type="submit" class="btn btn-primary">Verwijder</button>
+
 								</div>
 							}
 						</div>

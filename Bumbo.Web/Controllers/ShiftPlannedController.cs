@@ -70,13 +70,21 @@ namespace Bumbo.Web.Controllers
 
 		public IActionResult Delete()
 		{
-			DateTime begin = DateTime.Parse(Request.Form["begin"]);
+			//TODO: check on values
 			DateTime shiftBegin = DateTime.Parse(Request.Form["shift.Begin"]);
-			DateTime end = DateTime.Parse(Request.Form["end"]);
 			DateTime shiftEnd = DateTime.Parse(Request.Form["shift.End"]);
 			string employeeId = Request.Form["shift.EmployeeId"];
 			string departmentName = Request.Form["shift.DepartmentName"];
 			string dayNum = Request.Form["CurrentDay"];
+			ShiftPlanned shiftPlanned = new ShiftPlanned
+			{
+				Begin = shiftBegin,
+				End = shiftEnd,
+				EmployeeId = employeeId,
+				DepartmentName = departmentName
+			};
+
+			_shiftPlannedLogic.DeleteShift(shiftPlanned);
 
 			string returnRedirect = "/rooster/" + Request.Form["Week"] + "/" + Request.Form["Year"] + "/" + dayNum;
 			return Redirect(returnRedirect);
