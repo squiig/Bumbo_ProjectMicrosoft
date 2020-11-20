@@ -9,6 +9,9 @@ namespace Bumbo.DataAccess
     public class ShiftPlannedDataAccess
     {
 
+	    //TODO: Database error handling
+	    //TODO: fetch shifts from user specific branch
+
         public void CreateShiftPlanned(ShiftPlanned shiftPlanned)
         {
             using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))

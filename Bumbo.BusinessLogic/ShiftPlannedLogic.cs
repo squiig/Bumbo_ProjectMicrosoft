@@ -114,6 +114,7 @@ namespace Bumbo.BusinessLogic
 
         public void CreateShift(ShiftPlanned shift, DateTime dateTime)
         {
+	        //TODO: check if other shifts of that day are published. If they are published set published true here
 	        DateTime startTime = DateTimeHelper.CreateDateFromTime(dateTime.Year, dateTime.Month, dateTime.Day, shift.BeginTime);
 	        DateTime endTime = DateTimeHelper.CreateDateFromTime(dateTime.Year, dateTime.Month, dateTime.Day, shift.EndTime);
 	        shift.Begin = startTime;

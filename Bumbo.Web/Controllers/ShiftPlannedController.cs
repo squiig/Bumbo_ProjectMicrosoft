@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Bumbo.Web.Controllers
 {
+	//TODO: add authentication to whole controller. Only manager can access this
 	public class ShiftPlannedController : Controller
 	{
 		private ShiftPlannedLogic _shiftPlannedLogic;
@@ -47,6 +48,7 @@ namespace Bumbo.Web.Controllers
 		public IActionResult Edit()
 		{
 			//TODO: check form values
+			//TODO: Date tryParse
 			DateTime begin = DateTime.Parse(Request.Form["begin"]);
 			DateTime shiftBegin = DateTime.Parse(Request.Form["shift.Begin"]);
 			DateTime end = DateTime.Parse(Request.Form["end"]);
