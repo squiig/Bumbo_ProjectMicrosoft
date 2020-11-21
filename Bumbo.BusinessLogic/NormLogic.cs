@@ -4,112 +4,93 @@ using System.Collections.Generic;
 using System.Linq;
 namespace Bumbo.BusinessLogic
 {
-	// voorbeeld gebruik hiervan in HomeController
+	// voorbeeld gebruik hiervan in HomeController.cs
 	public class NormLogic
 	{
 		public Norm AddNorm(int? branchId, string task, string description, int amount, int minutes)
 		{
-			Norm newNorm = null;
+			using ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null);
 
-			//Branch branch = null;
+			Norm newNorm = ctx.Norms.Add(new Norm
+			{
+				Task = task,
+				Description = description,
+				Amount = amount,
+				Minutes = minutes
+			}).Entity;
 
-			//using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
-			//{
-			//	if (branchId.HasValue)
-			//	{
-			//		// fetch branch from branch repo
-			//	}
+			if (branchId.HasValue)
+			{
+				newNorm.Branches.Add(new BranchNorms
+				{
+					Branch = ctx.Branches.Find(branchId),
+					Norm = newNorm,
+					Amount = newNorm.Amount,
+					Minutes = newNorm.Minutes
+				});
+			}
 
-			//	newNorm = ctx.Norms.Add(new Norm
-			//	{
-			//		Branch = branch,
-			//		Task = task,
-			//		Description = description,
-			//		Amount = amount,
-			//		Minutes = minutes
-			//	}).Entity;
-
-			//	ctx.SaveChanges();
-			//}
-
+			ctx.SaveChanges();
 			return newNorm;
 		}
 
 		public List<Norm> GetAllGeneralNorms()
 		{
-			List<Norm> norms;
-			using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
-			{
-				norms = ctx.Norms.ToList();
-			}
-
-			return norms;
+			using ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null);
+			return ctx.Norms.ToList();
 		}
 
 		public List<Norm> GetAllBranchSpecificNorms(int branchId)
 		{
-			List<Norm> norms= null;
-
-			/*using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
-			{
-				norms = ctx.Norms.Where(n => n.BranchId == branchId).ToList();
-			}*/
-
-			return norms;
+			using ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null);
+			return ctx.Norms.Where(n => n.Branches.Where(b => b.BranchId == branchId).Any()).ToList();
 		}
 
 		public Norm GetNorm(int id)
 		{
-			Norm norm;
-
-			using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
-			{
-				norm = ctx.Norms.Find(id);
-			}
-
-			return norm;
+			using ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null);
+			return ctx.Norms.Find(id);
 		}
 
 		public Norm UpdateNorm(int id, int? branchId, string task, string description, int amount, int minutes)
 		{
-			Norm norm = null;
+			using ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null);
 
-			//using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
-			//{
-			//	Branch branch = null;
+			Norm norm = ctx.Norms.Find(id);
+			norm.Task = task;
+			norm.Description = description;
+			norm.Amount = amount;
+			norm.Minutes = minutes;
 
-			//	if (branchId.HasValue)
-			//	{
-			//		fetch branch from branch repo
-			//	}
+			if (branchId.HasValue)
+			{
+				norm.Branches.Add(new BranchNorms
+				{
+					Branch = ctx.Branches.Find(branchId),
+					Norm = norm,
+					Amount = norm.Amount,
+					Minutes = norm.Minutes
+				});
+			}
 
-			//	norm = ctx.Norms.Find(id);
-			//	norm.Branches = branch;
-			//	norm.Task = task;
-			//	norm.Description = description;
-			//	norm.Amount = amount;
-			//	norm.Minutes = minutes;
-
-			//	ctx.SaveChanges();
-			//}
+			ctx.SaveChanges();
 
 			return norm;
 		}
 
 		public Norm DeleteNorm(int id)
 		{
-			Norm norm;
+			using ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null);
 
-			using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
+			Norm norm = ctx.Norms.Find(id);
+
+			if (norm == null)
 			{
-				norm = ctx.Norms.Find(id);
-
-				if (norm == null)
-					return null;
-
-				ctx.Norms.Remove(norm);
-				ctx.SaveChanges();
+				return null;
 			}
+
+			ctx.Norms.Remove(norm);
+			ctx.SaveChanges();
 
 			return norm;
 		}

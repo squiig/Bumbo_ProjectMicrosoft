@@ -413,7 +413,7 @@ namespace Bumbo.DataAccess.Migrations
             migrationBuilder.InsertData(
                 table: "OpeningHours",
                 columns: new[] { "BranchId", "TimeOpen", "TimeClosed" },
-                values: new object[] { 1, new DateTime(2020, 11, 20, 13, 54, 8, 690, DateTimeKind.Local).AddTicks(7339), null });
+                values: new object[] { 1, new DateTime(2020, 11, 21, 16, 55, 11, 498, DateTimeKind.Local).AddTicks(6088), null });
 
             migrationBuilder.CreateIndex(
                 name: "IX_BranchNorms_NormId",
