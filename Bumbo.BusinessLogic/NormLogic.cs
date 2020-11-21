@@ -9,28 +9,28 @@ namespace Bumbo.BusinessLogic
 	{
 		public Norm AddNorm(int? branchId, string task, string description, int amount, int minutes)
 		{
-			Norm newNorm;
+			Norm newNorm = null;
 
-			Branch branch = null;
+			//Branch branch = null;
 
-			using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
-			{
-				if (branchId.HasValue)
-				{
-					// fetch branch from branch repo
-				}
+			//using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
+			//{
+			//	if (branchId.HasValue)
+			//	{
+			//		// fetch branch from branch repo
+			//	}
 
-				newNorm = ctx.Norms.Add(new Norm
-				{
-					Branch = branch,
-					Task = task,
-					Description = description,
-					Amount = amount,
-					Minutes = minutes
-				}).Entity;
+			//	newNorm = ctx.Norms.Add(new Norm
+			//	{
+			//		Branch = branch,
+			//		Task = task,
+			//		Description = description,
+			//		Amount = amount,
+			//		Minutes = minutes
+			//	}).Entity;
 
-				ctx.SaveChanges();
-			}
+			//	ctx.SaveChanges();
+			//}
 
 			return newNorm;
 		}
@@ -40,8 +40,7 @@ namespace Bumbo.BusinessLogic
 			List<Norm> norms;
 			using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
 			{
-				norms = ctx.Norms.Where(n => n.BranchId == null).ToList();
-
+				norms = ctx.Norms.ToList();
 			}
 
 			return norms;
@@ -49,12 +48,12 @@ namespace Bumbo.BusinessLogic
 
 		public List<Norm> GetAllBranchSpecificNorms(int branchId)
 		{
-			List<Norm> norms;
+			List<Norm> norms= null;
 
-			using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
+			/*using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
 			{
 				norms = ctx.Norms.Where(n => n.BranchId == branchId).ToList();
-			}
+			}*/
 
 			return norms;
 		}
@@ -73,26 +72,26 @@ namespace Bumbo.BusinessLogic
 
 		public Norm UpdateNorm(int id, int? branchId, string task, string description, int amount, int minutes)
 		{
-			Norm norm;
+			Norm norm = null;
 
-			using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
-			{
-				Branch branch = null;
+			//using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
+			//{
+			//	Branch branch = null;
 
-				if (branchId.HasValue)
-				{
-					// fetch branch from branch repo
-				}
+			//	if (branchId.HasValue)
+			//	{
+			//		fetch branch from branch repo
+			//	}
 
-				norm = ctx.Norms.Find(id);
-				norm.Branch = branch;
-				norm.Task = task;
-				norm.Description = description;
-				norm.Amount = amount;
-				norm.Minutes = minutes;
+			//	norm = ctx.Norms.Find(id);
+			//	norm.Branches = branch;
+			//	norm.Task = task;
+			//	norm.Description = description;
+			//	norm.Amount = amount;
+			//	norm.Minutes = minutes;
 
-				ctx.SaveChanges();
-			}
+			//	ctx.SaveChanges();
+			//}
 
 			return norm;
 		}

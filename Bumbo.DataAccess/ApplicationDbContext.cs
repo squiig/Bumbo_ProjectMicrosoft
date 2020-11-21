@@ -106,10 +106,15 @@ namespace Bumbo.DataAccess
 				.WithOne(checkIn => checkIn.Token)
 				.HasForeignKey(checkIn => checkIn.TokenUUID);
 
-			/*modelBuilder.Entity<Norm>()
-				.HasOne(norm => norm.Branch)
+			modelBuilder.Entity<BranchNorms>()
+				.HasOne(branchNorm => branchNorm.Branch)
 				.WithMany(branch => branch.Norms)
-				.HasForeignKey(branch => branch.norms);*/
+				.HasForeignKey(branchNorm => branchNorm.BranchId);
+
+			modelBuilder.Entity<BranchNorms>()
+				.HasOne(branchNorm => branchNorm.Norm)
+				.WithMany(norm => norm.Branches)
+				.HasForeignKey(branchNorm => branchNorm.NormId);
 			/*
 			 * Composite Keys
 			 */
@@ -122,6 +127,7 @@ namespace Bumbo.DataAccess
 			modelBuilder.Entity<OpeningHours>().HasKey(openingHours => new { openingHours.BranchId, openingHours.TimeOpen });
 			modelBuilder.Entity<CheckIn>().HasKey(c => new { c.TokenUUID, c.In });
 			modelBuilder.Entity<SchoolSchedule>().HasKey(s => new { s.EmployeeId, s.Date });
+			modelBuilder.Entity<BranchNorms>().HasKey(branch => new { branch.BranchId, branch.NormId });
 
 			/*
 			 * Seed Data
@@ -131,19 +137,29 @@ namespace Bumbo.DataAccess
 			Department vakkenvullenDepartment = new Department() { Name = "vakkenvullen" };
 
 			Branch testBranch = new Branch() { Id = 1, Name = "Jumbo City", City = "Den Bosch", PostalCode = "1234 AB", Address = "Sesamstraat", HouseNumber = "123", ShelfMeters = 200 };
+			//Branch testBranch2 = new Branch() { Id = 2, Name = "Jan van Doornmalen", City = "Eindhoven", PostalCode = "5652 AC", Address = "Esamstraat", HouseNumber = "1234", ShelfMeters = 250 };
 
 			OpeningHours alwaysOpenHours = new OpeningHours() { BranchId = 1, TimeOpen = DateTime.Now, TimeClosed = null };
 
-			Norm uitlaadNorm = new Norm() { Id = 1, BranchId = 1, Task = "Coli uitladen", Description = "5 minuten", Minutes = 5, Amount = 1 };
+			Norm uitlaadNorm = new Norm() { Id = 1, Task = "Coli uitladen", Description = "5 minuten", Minutes = 5, Amount = 1 };
 			Norm vulNorm = new Norm() { Id = 2, Task = "Vakken vullen", Description = "30 minuten per coli", Minutes = 30, Amount = 1 };
 			Norm kassaNorm = new Norm() { Id = 3, Task = "Kassa", Description = "1 Kassiere 30 klanten per uur", Amount = 30 };
 			Norm versNorm = new Norm() { Id = 4, Task = "Vers", Description = "1 medewerker per 100 klanten per uur", Amount = 100 };
 			Norm spiegelNorm = new Norm() { Id = 5, Task = "Spiegelen", Description = "30 seconde per meter", Minutes = 1, Amount = 2 };
 
+			BranchNorms branchNorm = new BranchNorms
+			{
+				BranchId = testBranch.Id,
+				NormId = uitlaadNorm.Id,
+				Minutes = uitlaadNorm.Minutes * 2,
+				Amount = uitlaadNorm.Amount * 2
+			};
+
 			modelBuilder.Entity<Department>().HasData(kassaDepartment, versDepartment, vakkenvullenDepartment);
 			modelBuilder.Entity<Branch>().HasData(testBranch);
 			modelBuilder.Entity<OpeningHours>().HasData(alwaysOpenHours);
 			modelBuilder.Entity<Norm>().HasData(uitlaadNorm, vulNorm, kassaNorm, versNorm, spiegelNorm);
+			modelBuilder.Entity<BranchNorms>().HasData(branchNorm);
 			base.OnModelCreating(modelBuilder);
 		}
 	}
