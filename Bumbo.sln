@@ -9,7 +9,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Bumbo.BusinessLogic", "Bumb
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Bumbo.Web", "Bumbo.Web\Bumbo.Web.csproj", "{BA213118-6188-44C4-9352-E13F836BEC00}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BumboTests", "BumboTests\BumboTests.csproj", "{F76A2439-A2DA-4E74-AEDF-419C1A03B28B}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BumboTests", "BumboTests\BumboTests.csproj", "{F76A2439-A2DA-4E74-AEDF-419C1A03B28B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

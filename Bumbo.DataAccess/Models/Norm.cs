@@ -12,7 +12,7 @@ namespace Bumbo.DataAccess.Models
 		public int Id { get; set; }
 
 		[NotMapped]
-		public ICollection<BranchNorms> Branches { get; set; }
+		public ICollection<BranchNorms> BranchNorms { get; set; }
 
 		[Required]
 		[StringLength(45)]
@@ -26,12 +26,5 @@ namespace Bumbo.DataAccess.Models
 		public float? Minutes { get; set; }
 
 		public int? Amount { get; set; }
-
-		// these need to be moved to the logic layer later
-		public float? StockingShelvesHoursOfWork(int amount) => Minutes.HasValue ? amount * Minutes / 60 : null;
-
-		public float? HoursOfWorkOnDepartment(int customers) => Amount.HasValue ? customers / Amount : null;
-
-		public float? Mirroring(float meters) => Amount.HasValue && Minutes.HasValue ? meters / Amount * Minutes : null;
 	}
 }

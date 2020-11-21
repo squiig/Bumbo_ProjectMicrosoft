@@ -23,7 +23,7 @@ namespace Bumbo.DataAccess.Models
         public float? ShelfMeters { get; set; }
 
         public ICollection<Forecast> Forecasts { get; set; }
-        public ICollection<BranchNorms> Norms { get; set; }
+        public ICollection<BranchNorms> BranchNorms { get; set; }
         public ICollection<Employee> Employees { get; set; }
         public ICollection<OpeningHours> OpeningHours { get; set; }
 	}

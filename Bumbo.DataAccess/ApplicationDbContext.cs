@@ -13,6 +13,7 @@ namespace Bumbo.DataAccess
 		public DbSet<Department> Departments { get; set; }
 		public DbSet<Forecast> Forecasts { get; set; }
 		public DbSet<Norm> Norms { get; set; }
+		public DbSet<BranchNorms> BranchNorms { get; set; }
 		public DbSet<Token> Tokens { get; set; }
 		public DbSet<SchoolSchedule> SchoolSchedules { get; set; }
 		public DbSet<CheckIn> CheckIns { get; set; }
@@ -108,12 +109,13 @@ namespace Bumbo.DataAccess
 
 			modelBuilder.Entity<BranchNorms>()
 				.HasOne(branchNorm => branchNorm.Branch)
-				.WithMany(branch => branch.Norms)
-				.HasForeignKey(branchNorm => branchNorm.BranchId);
+				.WithMany(branch => branch.BranchNorms)
+				.HasForeignKey(branchNorm => branchNorm.BranchId)
+				.OnDelete(DeleteBehavior.Cascade);
 
 			modelBuilder.Entity<BranchNorms>()
 				.HasOne(branchNorm => branchNorm.Norm)
-				.WithMany(norm => norm.Branches)
+				.WithMany(norm => norm.BranchNorms)
 				.HasForeignKey(branchNorm => branchNorm.NormId);
 			/*
 			 * Composite Keys

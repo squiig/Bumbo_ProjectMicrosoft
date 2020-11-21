@@ -7,27 +7,16 @@ namespace Bumbo.BusinessLogic
 	// voorbeeld gebruik hiervan in HomeController.cs
 	public class NormLogic
 	{
-		public Norm AddNorm(int? branchId, string task, string description, int amount, int minutes)
+		public Norm AddNorm(int? branchId, Norm norm)
 		{
 			using ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null);
-
-			Norm newNorm = ctx.Norms.Add(new Norm
-			{
-				Task = task,
-				Description = description,
-				Amount = amount,
-				Minutes = minutes
-			}).Entity;
+			Norm newNorm = norm;
+			ctx.Norms.Add(norm);
 
 			if (branchId.HasValue)
 			{
-				newNorm.Branches.Add(new BranchNorms
-				{
-					Branch = ctx.Branches.Find(branchId),
-					Norm = newNorm,
-					Amount = newNorm.Amount,
-					Minutes = newNorm.Minutes
-				});
+				Branch branch = ctx.Branches.Find(branchId);
+				ctx.BranchNorms.Attach(new BranchNorms { Branch = branch, Norm = norm, Amount = norm.Amount.Value, Minutes = norm.Amount.Value });
 			}
 
 			ctx.SaveChanges();
@@ -43,7 +32,7 @@ namespace Bumbo.BusinessLogic
 		public List<Norm> GetAllBranchSpecificNorms(int branchId)
 		{
 			using ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null);
-			return ctx.Norms.Where(n => n.Branches.Where(b => b.BranchId == branchId).Any()).ToList();
+			return ctx.Norms.Where(n => n.BranchNorms.Where(b => b.BranchId == branchId).Any()).ToList();
 		}
 
 		public Norm GetNorm(int id)
@@ -52,29 +41,20 @@ namespace Bumbo.BusinessLogic
 			return ctx.Norms.Find(id);
 		}
 
-		public Norm UpdateNorm(int id, int? branchId, string task, string description, int amount, int minutes)
+		public Norm UpdateNorm(int? brancheId, Norm norm)
 		{
-			using ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null);
-
-			Norm norm = ctx.Norms.Find(id);
-			norm.Task = task;
-			norm.Description = description;
-			norm.Amount = amount;
-			norm.Minutes = minutes;
-
-			if (branchId.HasValue)
+			using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
 			{
-				norm.Branches.Add(new BranchNorms
+				if (brancheId.HasValue)
 				{
-					Branch = ctx.Branches.Find(branchId),
-					Norm = norm,
-					Amount = norm.Amount,
-					Minutes = norm.Minutes
-				});
-			}
-
-			ctx.SaveChanges();
-
+					BranchNorms branchnorm = ctx.BranchNorms.Find(brancheId, norm.Id);
+					ctx.Entry(branchnorm);
+					branchnorm.Amount = norm.Amount;
+					branchnorm.Minutes = norm.Minutes;
+					ctx.BranchNorms.Update(branchnorm);
+					ctx.SaveChanges();
+				}
+			};
 			return norm;
 		}
 
@@ -94,6 +74,11 @@ namespace Bumbo.BusinessLogic
 
 			return norm;
 		}
+
+		//Moved from Norm.cs to NormLogic.cs
+		//public float? StockingShelvesHoursOfWork(int amount) => Minutes.HasValue ? amount * Minutes / 60 : null;
+		//public float? HoursOfWorkOnDepartment(int customers) => Amount.HasValue ? customers / Amount : null;
+		//public float? Mirroring(float meters) => Amount.HasValue && Minutes.HasValue ? meters / Amount * Minutes : null;
 
 		/*public Norm GetNormByBranchAndTask(int branchId, string task)
 		{
