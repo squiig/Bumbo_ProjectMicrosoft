@@ -1,0 +1,127 @@
+@{
+	ViewData["Title"] = "Prognoses";
+}
+@using Bumbo.Web.ViewModels.Forecast
+@model WeeklyForecastViewModel
+
+<div>
+	<h1 class="text-center">Prognoses</h1>
+	@*<button class="btn btn-secondary">Gebruik vorige prognose</button>*@
+</div>
+<br />
+@using (Html.BeginForm("Edit", "Forecast", FormMethod.Post))
+{
+	<div class="forecast">
+		<div class="calendar">
+
+			<header>
+				<button class="secondary" style="align-self: flex-start; flex: 0 0 1">Deze Week</button>
+				<div class="calendar-title">
+					<div class="icon secondary">‹</div>
+					<h1 class="" style="flex: 1;"><strong>Week @Model._week</strong>, @Model.getMonth() @Model._year</h1>
+					<div class="icon secondary">›</div>
+				</div>
+				<div style="align-self: flex-start; flex: 0 0 1"></div>
+			</header>
+
+			<div class="outer">
+				<table>
+					<thead>
+						<tr>
+							<th class="headcol"></th>
+							@{ List<DateTime> days = Model._calendarLogic.GetDaysOfWeek(Model._week, Model._year);}
+							<th>Ma, @days[0].Day</th>
+							<th>Di, @days[1].Day</th>
+							<th>Wo, @days[2].Day</th>
+							<th>Do, @days[3].Day</th>
+							<th>Vr, @days[4].Day</th>
+							<th>Za, @days[5].Day</th>
+							<th>Zo, @days[6].Day</th>
+						</tr>
+					</thead>
+				</table>
+
+				<div class="wrap">
+					<table class="offset">
+						<tbody>
+							<tr>
+								<td class="headcol">Klanten</td>
+								@for (int i = 0; i < Model.weekForecast.Count; i++)
+								{
+									<td>
+										<div class="form-group row mb-3 mx-1">
+											@Html.EditorFor(m => m.weekForecast[i].CustomersExpected, new { htmlAttributes = new { @class = "form-control", @Value = Model.weekForecast[i].CustomersExpected } })
+										</div>
+									</td>
+								}
+							</tr>
+							<tr>
+								<td class="headcol">Coli</td>
+								@for (int i = 0; i < Model.weekForecast.Count; i++)
+								{
+									<td>
+										<div class="form-group row mb-3 mx-1">
+											@Html.EditorFor(m => m.weekForecast[i].ColiExpected, new { htmlAttributes = new { @class = "form-control", @Value = Model.weekForecast[i].ColiExpected } })
+										</div>
+									</td>
+								}
+							</tr>
+							<tr>
+								<td class="headcol">Kassa</td>
+								@for (int i = 0; i < Model.weekForecast.Count; i++)
+								{
+									<td>
+										<div class="form-group row mb-3 mx-1">
+											<label for="EstimatedHoursKassa">Werkuren*</label>
+											@Html.EditorFor(m => m.weekForecast[i].EstimatedHoursKassa, new { htmlAttributes = new { @class = "form-control" }, @Value = Model.weekForecast[i].EstimatedHoursKassa })
+										</div>
+										<div class="form-group row mb-3 mx-1">
+											<p class="form-text text-muted" style="font-size:11px"> =minstens @Model.weekForecast[i].MinPeopleNeededKassa werknemers*.</p>
+										</div>
+									</td>
+								}
+							</tr>
+							<tr>
+								<td class="headcol">Vakkenvullen</td>
+								@for (int i = 0; i < Model.weekForecast.Count; i++)
+								{
+									<td>
+										<div class="form-group row mb-3 mx-1">
+											<label for="EstimatedHoursVakkenvullen">Werkuren*</label>
+											@Html.EditorFor(m => m.weekForecast[i].EstimatedHoursVakkenvullen, new { htmlAttributes = new { @class = "form-control", @Value = Model.weekForecast[i].EstimatedHoursVakkenvullen } })
+										</div>
+										<div class="form-group row mb-3 mx-1">
+											<p class="form-text text-muted" style="font-size:11px"> =minstens @Model.weekForecast[i].MinPeopleNeededVakkenvullen werknemers*.</p>
+										</div>
+									</td>
+								}
+							</tr>
+							<tr>
+								<td class="headcol">Vers</td>
+								@for (int i = 0; i < Model.weekForecast.Count; i++)
+								{
+									<td>
+										<div class="form-group row mb-3 mx-1">
+											<label for="EstimatedHoursVers">Werkuren*</label>
+											@Html.EditorFor(m => m.weekForecast[i].EstimatedHoursVers, new { htmlAttributes = new { @class = "form-control", @Value = Model.weekForecast[i].EstimatedHoursVers } })
+										</div>
+										<div class="form-group row mb-3 mx-1">
+											<p class="form-text text-muted" style="font-size:11px"> =minstens @Model.weekForecast[i].MinPeopleNeededVers werknemers*.</p>
+										</div>
+									</td>
+								}
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+	<br />
+	<div class="float-right">
+		<button type="submit" class="btn btn-primary float-right">Opslaan</button>
+		<small class="form-text text-muted float-left mx-3 my-2">* Wordt berekend na het opslaan.</small>
+	</div>
+	@*@Html.HiddenFor(m => m.Date);
+		@Html.HiddenFor(m => m.BranchId);*@
+}

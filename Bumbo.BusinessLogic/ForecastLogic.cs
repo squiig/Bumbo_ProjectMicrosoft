@@ -7,7 +7,7 @@ using System.Linq;
 
 namespace Bumbo.BusinessLogic
 {
-	class ForecastLogic
+	public class ForecastLogic
 	{
 		private readonly ForecastDataAccess _forecastDataAccess;
 

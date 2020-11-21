@@ -28,7 +28,8 @@ namespace Bumbo.DataAccess
 				{
 					float minutes = 0;
 					float tempMin = context.Norms.Where(n => n.Branch.Equals(branch) && n.Task.Equals("Spiegelen")).Select(n => n.Minutes).FirstOrDefault().Value;
-					minutes += tempMin * branch.ShelfMeters.Value;
+					//minutes += tempMin * branch.ShelfMeters.Value;
+					minutes += tempMin * 50;
 					tempMin = context.Norms.Where(n => n.Branch.Equals(branch) && n.Task.Equals("Vakken vullen") || n.Task.Equals("Coli uitladen")).Sum(n => n.Minutes).Value;
 					minutes += tempMin * amount;
 					hoursNeeded += minutes / 60;
@@ -128,5 +129,7 @@ namespace Bumbo.DataAccess
 			}
 			return forecasts;
 		}
+
+
 	}
 }
