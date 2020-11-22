@@ -1,7 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Text;
+using Bumbo.BusinessLogic.Helpers;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Models;
 
@@ -91,10 +93,10 @@ namespace Bumbo.BusinessLogic
             // Use first Thursday in January to get first week of the year as
             // it will never be in Week 52/53
             DateTime firstThursday = jan1.AddDays(daysOffset);
-            var cal = CultureInfo.CurrentCulture.Calendar;
+            Calendar cal = CultureInfo.CurrentCulture.Calendar;
             int firstWeek = cal.GetWeekOfYear(firstThursday, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
 
-            var weekNum = weekNumber;
+            int weekNum = weekNumber;
             // As we're adding days to a date in Week 1,
             // we need to subtract 1 in order to get the right date for week #1
             if (firstWeek == 1)
@@ -108,6 +110,42 @@ namespace Bumbo.BusinessLogic
 
             // Subtract 3 days from Thursday to get Monday, which is the first weekday in ISO8601
             return result.AddDays(-3);
+        }
+
+        public void CreateShift(ShiftPlanned shift, DateTime dateTime)
+        {
+	        //TODO: check if other shifts of that day are published. If they are published set published true here
+	        DateTime startTime = DateTimeHelper.CreateDateFromTime(dateTime.Year, dateTime.Month, dateTime.Day, shift.BeginTime);
+	        DateTime endTime = DateTimeHelper.CreateDateFromTime(dateTime.Year, dateTime.Month, dateTime.Day, shift.EndTime);
+	        shift.Begin = startTime;
+	        shift.End = endTime;
+	        shift.EmployeeId = shift.Employee.Id;
+	        shift.Employee = null;
+	        _shiftPlannedDataAccess.CreateShiftPlanned(shift);
+        }
+
+        public void EditShift(ShiftPlanned oldShift, DateTime newBegin, DateTime newEnd)
+        {
+	        DateTime newBeginTime = DateTimeHelper.CreateDateFromTime(oldShift.Begin.Year, oldShift.Begin.Month, oldShift.Begin.Day, newBegin);
+	        DateTime newEndTime = DateTimeHelper.CreateDateFromTime(oldShift.Begin.Year, oldShift.Begin.Month, oldShift.Begin.Day, newEnd);
+	        _shiftPlannedDataAccess.EditShiftPlanned(oldShift, newBeginTime, newEndTime);
+        }
+
+        public void DeleteShift(ShiftPlanned shiftPlanned)
+        {
+	        _shiftPlannedDataAccess.DeleteShiftPlanned(shiftPlanned);
+        }
+
+        public void PublishShift(in DateTime day)
+        {
+	        for (int i = 0; i < 6; i++)
+	        {
+		        List<ShiftPlanned> shifts = this.GetShiftsForDay(day.AddDays(i));
+		        foreach (ShiftPlanned shift in shifts)
+		        {
+			        _shiftPlannedDataAccess.PublishShift(shift);
+		        }
+	        }
         }
     }
 }
