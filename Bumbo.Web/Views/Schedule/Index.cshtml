@@ -1,28 +1,26 @@
 ﻿@model ScheduleViewModel
 
 @section Head {
-	<link rel="stylesheet" href="~/css/schedule/style.css"/>
+    <link rel="stylesheet" href="~/css/schedule/style.css"/>
 }
 
 <h1 class="title">Roosters</h1>
 
 <div class="schedule-box">
 
-	@foreach (KeyValuePair<string, int> weeknum in Model.Weeks)
-	{
-		<div class="schedule-content">
-			<p class="week-number d-inline-block">week @weeknum.Key</p>
-			<a href="/rooster/@weeknum.Key/@weeknum.Value/0" class="d-inline-block btn btn-outline-warning">Rooster bewerken</a>
-			<form action="/rooster/publish/@weeknum.Key/@weeknum.Value">
-				<button type="submit" class="d-inline-block btn btn-outline-warning second-button">Rooster publiceren</button>
-			</form>
-		</div>
-	}
+    @foreach (KeyValuePair<string, int> weeknum in Model.Weeks)
+    {
+        <div class="schedule-content">
+            <p class="week-number d-inline-block">week @weeknum.Key</p>
+            <a href="/rooster/@weeknum.Key/@weeknum.Value/0" class="d-inline-block btn btn-outline-warning">Rooster bewerken</a>
+            <a href="#" class="d-inline-block btn btn-outline-warning second-button">Rooster publiceren</a>
+        </div>
+    }
 
 
-	<form asp-controller="Schedule" asp-action="Create" method="post">
-		<button type="sumbit" class="d-inline-block btn btn-outline-primary">Rooster week toevoegen </button>
-	</form>
-
+    <form asp-controller="Schedule" asp-action="Create" method="post">
+        <button type="sumbit" class="d-inline-block btn btn-outline-primary">Rooster week toevoegen </button>
+    </form>
+    
 
 </div>
