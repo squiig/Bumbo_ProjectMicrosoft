@@ -8,5 +8,15 @@ namespace Bumbo.BusinessLogic.Helpers
 		{
 			return new DateTime(y, m, d, t.Hour, t.Minute, 0);
 		}
+
+		public static DateTime StringToDateTime(string dateTime)
+		{
+			DateTime date;
+			if (!DateTime.TryParse(dateTime, out date))
+			{
+				return new DateTime();
+			}
+			return date;
+		}
 	}
 }

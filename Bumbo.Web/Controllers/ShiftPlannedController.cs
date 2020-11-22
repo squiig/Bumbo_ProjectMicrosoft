@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Bumbo.BusinessLogic;
 using Bumbo.BusinessLogic.Helpers;
 using Bumbo.DataAccess.Models;
@@ -47,48 +48,74 @@ namespace Bumbo.Web.Controllers
 		[HttpPost]
 		public IActionResult Edit()
 		{
-			//TODO: check form values
-			//TODO: Date tryParse
-			DateTime begin = DateTime.Parse(Request.Form["begin"]);
-			DateTime shiftBegin = DateTime.Parse(Request.Form["shift.Begin"]);
-			DateTime end = DateTime.Parse(Request.Form["end"]);
-			DateTime shiftEnd = DateTime.Parse(Request.Form["shift.End"]);
+			DateTime begin = DateTimeHelper.StringToDateTime(Request.Form["begin"]);
+			DateTime shiftBegin = DateTimeHelper.StringToDateTime(Request.Form["shift.Begin"]);
+			DateTime end = DateTimeHelper.StringToDateTime(Request.Form["end"]);
+			DateTime shiftEnd = DateTimeHelper.StringToDateTime(Request.Form["shift.End"]);
+
 			string employeeId = Request.Form["shift.EmployeeId"];
 			string departmentName = Request.Form["shift.DepartmentName"];
 			string dayNum = Request.Form["CurrentDay"];
-			ShiftPlanned shiftPlanned = new ShiftPlanned
-			{
-				Begin = shiftBegin,
-				End = shiftEnd,
-				EmployeeId = employeeId,
-				DepartmentName = departmentName
-
-			};
-			_shiftPlannedLogic.EditShift(shiftPlanned, begin, end);
-
 			string returnRedirect = "/rooster/" + Request.Form["Week"] + "/" + Request.Form["Year"] + "/" + dayNum;
+			if (returnRedirect.Contains("//"))
+			{
+				if (employeeId == null || departmentName == null || dayNum == null ||
+				    begin.ToString() == "1-1-0001 00:00:00" || shiftBegin.ToString() == "1-1-0001 00:00:00" ||
+				    end.ToString() == "1-1-0001 00:00:00" || shiftEnd.ToString() == "1-1-0001 00:00:00")
+				{
+					TempData["error"] = "Er is iets fout gegaan probeer het opnieuw";
+					string redirect = "/rooster/" + Request.Form["Week"] + "/" + Request.Form["Year"] + "/" + dayNum;
+					return Redirect(redirect);
+				}
+
+				ShiftPlanned shiftPlanned = new ShiftPlanned
+				{
+					Begin = shiftBegin,
+					End = shiftEnd,
+					EmployeeId = employeeId,
+					DepartmentName = departmentName
+				};
+				_shiftPlannedLogic.EditShift(shiftPlanned, begin, end);
+
+
+				return Redirect("/rooster");
+			}
+
 			return Redirect(returnRedirect);
 		}
 
 		public IActionResult Delete()
 		{
-			//TODO: check on values
 			DateTime shiftBegin = DateTime.Parse(Request.Form["shift.Begin"]);
 			DateTime shiftEnd = DateTime.Parse(Request.Form["shift.End"]);
 			string employeeId = Request.Form["shift.EmployeeId"];
 			string departmentName = Request.Form["shift.DepartmentName"];
 			string dayNum = Request.Form["CurrentDay"];
-			ShiftPlanned shiftPlanned = new ShiftPlanned
-			{
-				Begin = shiftBegin,
-				End = shiftEnd,
-				EmployeeId = employeeId,
-				DepartmentName = departmentName
-			};
-
-			_shiftPlannedLogic.DeleteShift(shiftPlanned);
 
 			string returnRedirect = "/rooster/" + Request.Form["Week"] + "/" + Request.Form["Year"] + "/" + dayNum;
+			if (returnRedirect.Contains("//"))
+			{
+				if (employeeId == null || departmentName == null || dayNum == null
+				    || shiftBegin.ToString() == "1-1-0001 00:00:00"
+				    || shiftEnd.ToString() == "1-1-0001 00:00:00")
+				{
+					TempData["error"] = "Er is iets fout gegaan probeer het opnieuw";
+					string redirect = "/rooster/" + Request.Form["Week"] + "/" + Request.Form["Year"] + "/" + dayNum;
+					return Redirect(redirect);
+				}
+
+				ShiftPlanned shiftPlanned = new ShiftPlanned
+				{
+					Begin = shiftBegin,
+					End = shiftEnd,
+					EmployeeId = employeeId,
+					DepartmentName = departmentName
+				};
+
+				_shiftPlannedLogic.DeleteShift(shiftPlanned);
+				return Redirect("/rooster");
+			}
+
 			return Redirect(returnRedirect);
 		}
 	}

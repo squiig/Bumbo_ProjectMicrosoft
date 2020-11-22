@@ -8,4 +8,8 @@
     <ProjectReference Include="..\Bumbo.DataAccess\Bumbo.DataAccess.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="3.1.9" />
+  </ItemGroup>
+
 </Project>
