@@ -110,8 +110,7 @@ namespace Bumbo.DataAccess
 			modelBuilder.Entity<BranchNorms>()
 				.HasOne(branchNorm => branchNorm.Branch)
 				.WithMany(branch => branch.BranchNorms)
-				.HasForeignKey(branchNorm => branchNorm.BranchId)
-				.OnDelete(DeleteBehavior.Cascade);
+				.HasForeignKey(branchNorm => branchNorm.BranchId);
 
 			modelBuilder.Entity<BranchNorms>()
 				.HasOne(branchNorm => branchNorm.Norm)

@@ -1,5 +1,6 @@
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Models;
+using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
 using System.Linq;
 namespace Bumbo.BusinessLogic
@@ -16,7 +17,7 @@ namespace Bumbo.BusinessLogic
 			if (branchId.HasValue)
 			{
 				Branch branch = ctx.Branches.Find(branchId);
-				ctx.BranchNorms.Attach(new BranchNorms { Branch = branch, Norm = norm, Amount = norm.Amount.Value, Minutes = norm.Amount.Value });
+				ctx.BranchNorms.Attach(new BranchNorms { Branch = branch, Norm = norm, Amount = norm.Amount, Minutes = norm.Minutes });
 			}
 
 			ctx.SaveChanges();
@@ -32,13 +33,40 @@ namespace Bumbo.BusinessLogic
 		public List<Norm> GetAllBranchSpecificNorms(int branchId)
 		{
 			using ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null);
-			return ctx.Norms.Where(n => n.BranchNorms.Where(b => b.BranchId == branchId).Any()).ToList();
+			List<BranchNorms> branchNorms = ctx.BranchNorms
+				.Include(branchNorms => branchNorms.Norm)
+				.ToList();
+
+			List<Norm> result = new List<Norm>();
+
+			foreach (BranchNorms branchNorm in branchNorms)
+			{
+				Norm norm = branchNorm.Norm;
+				norm.Amount = branchNorm.Amount;
+				norm.Minutes = branchNorm.Minutes;
+				result.Add(norm);
+			}
+
+			return result;
 		}
 
-		public Norm GetNorm(int id)
+		public Norm GetNorm(int brancheId, int id)
 		{
 			using ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null);
-			return ctx.Norms.Find(id);
+			BranchNorms branchNorm = ctx.BranchNorms
+				.Include(branchNorm => branchNorm.Norm)
+				.Where(branchNorm => branchNorm.BranchId == brancheId)
+				.FirstOrDefault(branchNorm => branchNorm.NormId == id);
+
+			if (branchNorm == null)
+			{
+				return null;
+			}
+
+			branchNorm.Norm.Amount = branchNorm.Amount;
+			branchNorm.Norm.Minutes = branchNorm.Minutes;
+
+			return branchNorm.Norm;
 		}
 
 		public Norm UpdateNorm(int? brancheId, Norm norm)
@@ -58,22 +86,29 @@ namespace Bumbo.BusinessLogic
 			return norm;
 		}
 
-		public Norm DeleteNorm(int id)
+		public Norm DeleteNorm(int brancheId, int id)
 		{
 			using ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null);
 
-			Norm norm = ctx.Norms.Find(id);
+			BranchNorms branchNorm = ctx.BranchNorms
+				.Include(branchNorm => branchNorm.Norm)
+				.Where(branchNorm => branchNorm.BranchId == brancheId)
+				.FirstOrDefault(branchNorm => branchNorm.NormId == id);
 
-			if (norm == null)
+			if (branchNorm == null)
 			{
 				return null;
 			}
 
-			ctx.Norms.Remove(norm);
+			ctx.BranchNorms.Remove(branchNorm);
 			ctx.SaveChanges();
 
-			return norm;
+			return branchNorm.Norm;
 		}
+
+		//Suggestie
+		//een methode om BrancheNorms aan te vullen wanneer er een nieuwe branch wordt toegevoegd
+		//public List<Norm> CopyDefaultNormSetForNewBranch(Branch branch);
 
 		//Moved from Norm.cs to NormLogic.cs
 		//public float? StockingShelvesHoursOfWork(int amount) => Minutes.HasValue ? amount * Minutes / 60 : null;

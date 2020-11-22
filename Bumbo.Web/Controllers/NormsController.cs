@@ -10,19 +10,19 @@ namespace Bumbo.Web.Controllers
 {
 	public class NormsController : Controller
 	{
-		private readonly NormLogic Repository;
-		//Afschermeen moet nog gebeuren
+		private readonly NormLogic NormLogic;
+		//TODO: Afschermen
 		private const int TESTBRANCHID = 1;
 
 		public NormsController()
 		{
-			Repository = new NormLogic();
+			NormLogic = new NormLogic();
 		}
 
 		// GET: Norms
 		public IActionResult Index()
 		{
-			return View(Repository.GetAllBranchSpecificNorms(TESTBRANCHID));
+			return View(NormLogic.GetAllBranchSpecificNorms(TESTBRANCHID));
 		}
 
 		// GET: Norms/Details/5
@@ -33,8 +33,8 @@ namespace Bumbo.Web.Controllers
 				return NotFound();
 			}
 
-			Norm norm = Repository.GetAllBranchSpecificNorms(TESTBRANCHID)
-				.FirstOrDefault(m => m.Id == id);
+			Norm norm = NormLogic.GetNorm(TESTBRANCHID, id.Value);
+
 			if (norm == null)
 			{
 				return NotFound();
@@ -58,7 +58,7 @@ namespace Bumbo.Web.Controllers
 		{
 			if (ModelState.IsValid)
 			{
-				Repository.AddNorm(TESTBRANCHID, norm);
+				NormLogic.AddNorm(TESTBRANCHID, norm);
 				return RedirectToAction(nameof(Index));
 			}
 			return View(norm);
@@ -72,7 +72,7 @@ namespace Bumbo.Web.Controllers
 				return NotFound();
 			}
 
-			Norm norm = Repository.GetNorm(id.Value);
+			Norm norm = NormLogic.GetNorm(TESTBRANCHID, id.Value);
 
 			if (norm == null)
 			{
@@ -97,7 +97,7 @@ namespace Bumbo.Web.Controllers
 			{
 				try
 				{
-					Repository.UpdateNorm(TESTBRANCHID, norm);
+					NormLogic.UpdateNorm(TESTBRANCHID, norm);
 				}
 				catch (DbUpdateConcurrencyException)
 				{
@@ -123,7 +123,7 @@ namespace Bumbo.Web.Controllers
 				return NotFound();
 			}
 
-			Norm norm = Repository.GetAllBranchSpecificNorms(TESTBRANCHID)
+			Norm norm = NormLogic.GetAllBranchSpecificNorms(TESTBRANCHID)
 				.FirstOrDefault(m => m.Id == id);
 			if (norm == null)
 			{
@@ -138,14 +138,13 @@ namespace Bumbo.Web.Controllers
 		[ValidateAntiForgeryToken]
 		public IActionResult DeleteConfirmed(int id)
 		{
-			Norm norm = Repository.DeleteNorm(id);
-			Repository.GetAllBranchSpecificNorms(TESTBRANCHID).Remove(norm);
+			Norm norm = NormLogic.DeleteNorm(TESTBRANCHID, id);
 			return RedirectToAction(nameof(Index));
 		}
 
 		private bool NormExists(int id)
 		{
-			return Repository.GetAllBranchSpecificNorms(TESTBRANCHID).Any(e => e.Id == id);
+			return NormLogic.GetAllBranchSpecificNorms(TESTBRANCHID).Any(e => e.Id == id);
 		}
 	}
 }
