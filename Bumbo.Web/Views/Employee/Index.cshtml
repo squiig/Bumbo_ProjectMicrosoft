@@ -1,0 +1,35 @@
+﻿@using Bumbo.DataAccess.Models
+@model System.Collections.Generic.List<Bumbo.DataAccess.Models.Employee>
+
+@{
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+}
+
+@section head {
+	<link rel="stylesheet" type="text/css" href="css/employee.css" />
+}
+
+<h2>title</h2>
+
+<a class="btn-primary btn" href="@Url.Action("Create", "Employee")">Nieuwe employee</a>
+
+<table>
+    <tr>
+        <td>Voornaam</td>
+        <td>Tussenvoegsel</td>
+        <td>Achternaam</td>
+        <td>Schaal</td>
+        <td>Email</td>
+    </tr>
+    @foreach (Employee employee in Model)
+    {
+        <tr>
+            <td>@employee.FirstName</td>
+            <td>@employee.Infix</td>
+            <td>@employee.LastName</td>
+            <td>@employee.Scale</td>
+            <td>@employee.Email</td>
+        </tr>
+    }
+</table>
