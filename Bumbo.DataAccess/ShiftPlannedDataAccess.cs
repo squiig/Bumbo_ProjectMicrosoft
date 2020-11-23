@@ -8,7 +8,6 @@ namespace Bumbo.DataAccess
 {
 	public class ShiftPlannedDataAccess : DataAccess
 	{
-		//TODO: fetch shifts from user specific branch
 		public bool CreateShiftPlanned(ShiftPlanned shiftPlanned)
 		{
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))

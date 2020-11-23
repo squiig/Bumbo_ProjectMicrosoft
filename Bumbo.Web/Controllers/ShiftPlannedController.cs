@@ -2,13 +2,15 @@ using System;
 using System.Collections.Generic;
 using Bumbo.BusinessLogic;
 using Bumbo.BusinessLogic.Helpers;
+using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
 using Bumbo.Web.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Bumbo.Web.Controllers
 {
-	//TODO: add authentication to whole controller. Only manager can access this
+	[Authorize(Roles = Constants.MANAGER_ROLE)]
 	public class ShiftPlannedController : Controller
 	{
 		private ShiftPlannedLogic _shiftPlannedLogic;

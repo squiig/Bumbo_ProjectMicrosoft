@@ -1,11 +1,15 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection.Metadata;
 using Bumbo.BusinessLogic;
 using Bumbo.BusinessLogic.Helpers;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Models;
 using Bumbo.Web.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.VisualBasic;
+using Constants = Bumbo.DataAccess.Helpers.Constants;
 
 namespace Bumbo.Web.Controllers
 {
@@ -18,6 +22,7 @@ namespace Bumbo.Web.Controllers
 			_shiftPlannedLogic = new ShiftPlannedLogic();
 		}
 
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
 		[Route("/rooster")]
 		public IActionResult Index()
 		{
@@ -27,6 +32,7 @@ namespace Bumbo.Web.Controllers
 			return View(scheduleViewModel);
 		}
 
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
 		[Route("/rooster/{weekNum}/{year}/{dayNum}")]
 		public IActionResult Details(int weekNum, int year, int dayNum)
 		{
@@ -63,6 +69,7 @@ namespace Bumbo.Web.Controllers
 		}
 
 		[HttpPost]
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
 		[Route("/rooster/create")]
 		public IActionResult Create()
 		{
