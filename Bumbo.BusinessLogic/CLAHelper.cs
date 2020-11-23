@@ -32,11 +32,11 @@ namespace Bumbo.BusinessLogic
 			int week = _calendar.GetIso8601WeekOfYear(shift.Begin);
 			return
 				ShiftHasEnoughBreaks(shift) &&
-				IsShiftLengthAllowed(shift) &&
-				IsShiftTimesAllowed(shift) &&
+				IsShiftLengthLegal(shift) &&
+				AreShiftTimesLegal(shift) &&
 				HasLegalWorkweek(shift.Employee, week) &&
 				HasLegalAverageHoursSoFar(shift) &&
-				HasAllowedWeeklyHourAmount(shift.Employee, week);
+				HasLegalWeeklyHourAmount(shift.Employee, week);
 		}
 
 		public double GetHoursPaid(IShift shift)
@@ -90,7 +90,7 @@ namespace Bumbo.BusinessLogic
 			return true;
 		}
 
-		public bool IsShiftLengthAllowed(IShift shift)
+		public bool IsShiftLengthLegal(IShift shift)
 		{
 			if (IsYoungerMinor(shift.Employee))
 			{
@@ -107,7 +107,7 @@ namespace Bumbo.BusinessLogic
 			return shift.End.Subtract(shift.Begin).Hours <= ADULT_MAX_HOURS;
 		}
 
-		public bool IsShiftTimesAllowed(IShift shift)
+		public bool AreShiftTimesLegal(IShift shift)
 		{
 			if (IsYoungerMinor(shift.Employee) && shift.End.TimeOfDay.TotalHours > YOUNGER_MINOR_MAX_SHIFT_HOUR)
 			{
@@ -117,7 +117,7 @@ namespace Bumbo.BusinessLogic
 			return true;
 		}
 
-		private bool HasAllowedWeeklyHourAmount(Employee employee, int week)
+		private bool HasLegalWeeklyHourAmount(Employee employee, int week)
 		{
 			// inner join employee with shifts that week and check if the sum of hours are below the max hours per week
 
