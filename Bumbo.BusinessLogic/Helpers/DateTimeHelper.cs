@@ -18,5 +18,12 @@ namespace Bumbo.BusinessLogic.Helpers
 			}
 			return date;
 		}
+
+		public static DateTime FirstDayInWeek(this DateTime dt)
+		{
+			while (dt.DayOfWeek != System.Threading.Thread.CurrentThread.CurrentCulture.DateTimeFormat.FirstDayOfWeek)
+				dt = dt.AddDays(-1);
+			return dt;
+		}
 	}
 }

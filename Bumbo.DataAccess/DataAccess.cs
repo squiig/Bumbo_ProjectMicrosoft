@@ -11,7 +11,7 @@ namespace Bumbo.DataAccess
 			{
 				applicationDbContext.SaveChanges();
 			}
-			catch (Exception e)
+			catch (Exception)
 			{
 				return false;
 			}

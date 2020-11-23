@@ -100,8 +100,8 @@ namespace Bumbo.Web.Controllers
 
 		public IActionResult Delete()
 		{
-			DateTime shiftBegin = DateTime.Parse(Request.Form["shift.Begin"]);
-			DateTime shiftEnd = DateTime.Parse(Request.Form["shift.End"]);
+			DateTime shiftBegin = DateTimeHelper.StringToDateTime(Request.Form["shift.Begin"]);
+			DateTime shiftEnd = DateTimeHelper.StringToDateTime(Request.Form["shift.End"]);
 			string employeeId = Request.Form["shift.EmployeeId"];
 			string departmentName = Request.Form["shift.DepartmentName"];
 			string dayNum = Request.Form["CurrentDay"];

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Bumbo.DataAccess.Models;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace Bumbo.DataAccess
@@ -17,13 +18,14 @@ namespace Bumbo.DataAccess
 			}
 		}
 
-		public List<ShiftPlanned> GetShiftPlannedFromToday(DateTime time)
+		public List<ShiftPlanned> GetShiftPlannedFromToday(DateTime time, Branch branch)
 		{
 			List<ShiftPlanned> shiftPlanned;
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
 				shiftPlanned = context.ShiftsPlanned
 					.Where(s => s.Begin >= time)
+					.Where(s => s.Employee.Branch == branch)
 					.OrderBy(s => s.Begin)
 					.ToList();
 			}
@@ -65,7 +67,7 @@ namespace Bumbo.DataAccess
 			ShiftPlanned shiftPlanned = new ShiftPlanned();
 			shiftPlanned.Begin = latestShiftPlanned.Begin.AddDays(plusDays);
 			shiftPlanned.End = latestShiftPlanned.End.AddDays(plusDays);
-			shiftPlanned.DepartmentName = latestShiftPlanned.Department.Name;
+			shiftPlanned.DepartmentName = latestShiftPlanned.DepartmentName;
 			shiftPlanned.EmployeeId = latestShiftPlanned.EmployeeId;
 
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))

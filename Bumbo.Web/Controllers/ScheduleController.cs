@@ -1,12 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection.Metadata;
+using System.Threading.Tasks;
 using Bumbo.BusinessLogic;
 using Bumbo.BusinessLogic.Helpers;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Models;
 using Bumbo.Web.ViewModels;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.VisualBasic;
 using Constants = Bumbo.DataAccess.Helpers.Constants;
@@ -15,18 +17,22 @@ namespace Bumbo.Web.Controllers
 {
 	public class ScheduleController : Controller
 	{
-		private ShiftPlannedLogic _shiftPlannedLogic;
+		private readonly ShiftPlannedLogic _shiftPlannedLogic;
+		private readonly UserManager<IdentityUser> _userManager;
 
-		public ScheduleController()
+
+		public ScheduleController(UserManager<IdentityUser> userManager)
 		{
 			_shiftPlannedLogic = new ShiftPlannedLogic();
+			_userManager = userManager;
 		}
 
 		[Authorize(Roles = Constants.MANAGER_ROLE)]
 		[Route("/rooster")]
-		public IActionResult Index()
+		public async Task<IActionResult> Index()
 		{
-			List<ShiftPlanned> shiftPlanned = _shiftPlannedLogic.GetShiftPlannedFromToday();
+			IdentityUser user = _userManager.GetUserAsync(User).Result;
+			List<ShiftPlanned> shiftPlanned = _shiftPlannedLogic.GetShiftPlannedFromToday(user);
 			ScheduleViewModel scheduleViewModel = new ScheduleViewModel();
 			scheduleViewModel.AddWeeks(_shiftPlannedLogic.GetWeeksAndYear(shiftPlanned));
 			return View(scheduleViewModel);
