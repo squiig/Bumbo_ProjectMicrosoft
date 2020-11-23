@@ -141,23 +141,13 @@ namespace Bumbo.DataAccess
 			Norm kassaNorm = new Norm() { Id = 3, Task = "Kassa", Description = "1 Kassiere 30 klanten per uur", Amount = 30 };
 			Norm versNorm = new Norm() { Id = 4, Task = "Vers", Description = "1 medewerker per 100 klanten per uur", Amount = 100 };
 			Norm spiegelNorm = new Norm() { Id = 5, Task = "Spiegelen", Description = "30 seconde per meter", Minutes = 1, Amount = 2 };
-			Employee employee = new Employee { Id = "bd18f87f-7340-44a1-a739-97e67b8a4226", FirstName = "Thomas", Infix = "van", LastName = "Gaalen",
-				Birthdate = DateTime.Now, Scale = 6, PhoneNumber = "0643980123", PostalCode = "4207MS", Email = "Thomas@example.com", HouseNumber = "1", IsSick = false,
-				EmploymentDate = DateTime.Today , BranchId = testBranch.Id, FunctionName = "Medewerker"};
-			
-			ShiftPlanned shiftOne = new ShiftPlanned { Begin = DateTime.Now, End = DateTime.Now, EmployeeId = employee.Id, DepartmentName = versDepartment.Name};
-			ShiftPlanned shiftTwo = new ShiftPlanned { Begin = DateTime.Parse("Nov 20 2020"), End =  DateTime.Parse("Nov 20 2020"), EmployeeId = employee.Id, DepartmentName = versDepartment.Name};
-			ShiftPlanned third = new ShiftPlanned { Begin = DateTime.Parse("Nov 30 2020"), End =  DateTime.Parse("Nov 30 2020"), EmployeeId = employee.Id, DepartmentName = versDepartment.Name};
-			
+
 			modelBuilder.Entity<Department>().HasData(kassaDepartment, versDepartment, vakkenvullenDepartment);
             modelBuilder.Entity<Branch>().HasData(testBranch);
             modelBuilder.Entity<OpeningHours>().HasData(alwaysOpenHours);
             modelBuilder.Entity<Norm>().HasData(uitlaadNorm, vulNorm, kassaNorm, versNorm, spiegelNorm);
-            
-            modelBuilder.Entity<Function>().HasData(function);
-            modelBuilder.Entity<Employee>().HasData(employee);
-            modelBuilder.Entity<ShiftPlanned>().HasData(shiftOne, shiftTwo, third);
 
+            modelBuilder.Entity<Function>().HasData(function);
 
             base.OnModelCreating(modelBuilder);
         }
