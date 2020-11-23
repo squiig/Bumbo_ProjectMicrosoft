@@ -43,7 +43,7 @@ namespace Bumbo.BusinessLogic
 
 	        if (result.Succeeded)
 	        {
-		        if (employeeUserViewModel.Function == "Manager")
+		        if (employeeUserViewModel.Function == Constants.MANAGER_ROLE)
 		        {
 			        _userManager.AddToRoleAsync(user, Constants.MANAGER_ROLE).Wait();
 		        }

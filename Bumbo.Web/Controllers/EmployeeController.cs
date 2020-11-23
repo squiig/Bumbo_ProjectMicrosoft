@@ -12,6 +12,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace Bumbo.Web.Controllers
 {
+	[Authorize]
 	public class EmployeeController : Controller
 	{
 		private readonly EmployeeLogic _employeeLogic;

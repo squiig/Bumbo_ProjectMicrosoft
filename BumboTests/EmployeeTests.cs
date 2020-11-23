@@ -21,7 +21,7 @@ namespace BumboTests
 		}
 
 		[Test]
-		[Ignore("Selenium Test")]
+		// [Ignore("Selenium Test")]
 		public void CreateEmployeeTestAssertAlreadyExists()
 		{
 			_driver.Navigate()
