@@ -72,7 +72,7 @@ namespace Bumbo.Web.Controllers
 				    begin.ToString() == "1-1-0001 00:00:00" || shiftBegin.ToString() == "1-1-0001 00:00:00" ||
 				    end.ToString() == "1-1-0001 00:00:00" || shiftEnd.ToString() == "1-1-0001 00:00:00")
 				{
-					TempData["error"] = "Er is iets fout gegaan probeer het opnieuw";
+					TempData["error"] = ViewErrors.FORM_VAL_WENT_WRONG;
 					string redirect = "/rooster/" + Request.Form["Week"] + "/" + Request.Form["Year"] + "/" + dayNum;
 					return Redirect(redirect);
 				}
