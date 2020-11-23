@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Identity;
 
 namespace Bumbo.DataAccess.Models
 {
@@ -11,7 +12,7 @@ namespace Bumbo.DataAccess.Models
         public string Id { get; set; }
 
 		[Required]
-        public int UserId { get; set; }
+        public string UserId { get; set; }
 
         [StringLength(30)]
         [Required]
@@ -75,5 +76,7 @@ namespace Bumbo.DataAccess.Models
     
         public ICollection<SchoolSchedule> SchoolSchedules { get; set; }
         public ICollection<Token> Tokens { get; set; }
+        
+        public virtual IdentityUser User { get; set; }
 	}
 }
