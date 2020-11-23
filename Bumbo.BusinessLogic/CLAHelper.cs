@@ -1,7 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
+using Bumbo.DataAccess;
 using Bumbo.DataAccess.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace Bumbo.BusinessLogic
 {
@@ -17,7 +20,8 @@ namespace Bumbo.BusinessLogic
 		public const int YOUNGER_MINOR_MAX_HOURS = 8;
 		public const int OLDER_MINOR_LIMIT = 18;
 		public const int OLDER_MINOR_MAX_HOURS = 9;
-		public const int OLDER_MINOR_MAX_AVERAGE_HOURS_PER_4_WEEKS = 40;
+		public const int OLDER_MINOR_MAX_AVERAGE_HOURS_WEEK_SPAN = 4;
+		public const int OLDER_MINOR_MAX_AVERAGE_HOURS_PER_WEEK_SPAN = 40;
 		public const int ADULT_AGE = 18;
 		public const int ADULT_MAX_HOURS = 12;
 		public const int MAX_HOURS_PER_WEEK = 60;
@@ -69,7 +73,30 @@ namespace Bumbo.BusinessLogic
 		{
 			if (IsOlderMinor(shift.Employee))
 			{
-				// inner join employee with shifts over the past 4 weeks and check if the average hours are below the max allowed
+				bool isLegal = false;
+				using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
+				{
+					List<ShiftWorked> recentShifts = ctx.ShiftsWorked
+						.Where(s => s.EmployeeId == shift.EmployeeId
+									&& s.IsApproved
+						            && DateTime.Today.Subtract(s.Begin).Days < OLDER_MINOR_MAX_AVERAGE_HOURS_WEEK_SPAN)
+						.ToList();
+
+					if (recentShifts == null || recentShifts.Count == 0)
+					{
+						isLegal = true;
+					}
+					else
+					{
+						double averageHours = recentShifts.Sum(s => s.End.Subtract(s.Begin).TotalHours) / OLDER_MINOR_MAX_AVERAGE_HOURS_WEEK_SPAN;
+						if (averageHours < OLDER_MINOR_MAX_AVERAGE_HOURS_PER_WEEK_SPAN)
+						{
+							isLegal = true;
+						}
+					}
+				}
+
+				return isLegal;
 			}
 
 			return true;
