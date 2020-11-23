@@ -28,26 +28,25 @@ namespace Bumbo.DataAccess
 				{
 					float minutes = 0;
 					float tempMin = context.Norms.Where(n => n.Branch.Equals(branch) && n.Task.Equals("Spiegelen")).Select(n => n.Minutes).FirstOrDefault().Value;
-					//minutes += tempMin * branch.ShelfMeters.Value;
-					minutes += tempMin * 50;
+					minutes += tempMin * branch.ShelfMeters.Value;
 					tempMin = context.Norms.Where(n => n.Branch.Equals(branch) && n.Task.Equals("Vakken vullen") || n.Task.Equals("Coli uitladen")).Sum(n => n.Minutes).Value;
 					minutes += tempMin * amount;
 					hoursNeeded += minutes / 60;
 				}
 				else if (departmentName.Equals("kassa"))
 				{
-					hoursNeeded += amount / context.Norms.Where(n => n.Branch.Equals(branch) && n.Task.Equals("Kassa")).Select(n => n.Amount).FirstOrDefault().Value;
+					hoursNeeded += (float)amount / context.Norms.Where(n => n.Branch.Equals(branch) && n.Task.Equals("Kassa")).Select(n => n.Amount).FirstOrDefault().Value;
 				}
 				else if (departmentName.Equals("vers"))
 				{
-					hoursNeeded += amount / context.Norms.Where(n => n.Branch.Equals(branch) && n.Task.Equals("Vers")).Select(n => n.Amount).FirstOrDefault().Value;
+					hoursNeeded += (float)amount / context.Norms.Where(n => n.Branch.Equals(branch) && n.Task.Equals("Vers")).Select(n => n.Amount).FirstOrDefault().Value;
 				}
 			}
 
 			return hoursNeeded;
 		}
 
-		public Forecast AddForecast(int? branchId, DateTime date, string departmentName, int amount, float hours)
+		public Forecast AddForecast(int? branchId, DateTime date, string departmentName, int customerAmount, int coliAmount, float hours)
 		{
 			Forecast newForecast;
 
@@ -64,25 +63,28 @@ namespace Bumbo.DataAccess
 				{
 					department = context.Departments.Find(departmentName);
 				}
-				newForecast = new Forecast
+				if (GetForecast(branchId.Value, date.Date, departmentName) != null)
 				{
-					BranchId = branchId.Value,
-					Date = date.Date,
-					DepartmentName = departmentName,
-					EstimatedHours = hours,
-					Branch = branch,
-					Department = department
-				};
-				departmentName = departmentName.ToLower();
-				if (departmentName.Equals("vakkenvullen"))
-				{
-					newForecast.ColiExpected = amount;
+					newForecast = context.Forecasts.Find(branchId.Value, date.Date, departmentName);
+					newForecast.EstimatedHours = hours;
+					newForecast.ColiExpected = coliAmount;
+					newForecast.CustomersExpected = customerAmount;
 				}
-				else if (departmentName.Equals("vers") || departmentName.Equals("kassa"))
+				else
 				{
-					newForecast.CustomersExpected = amount;
+					newForecast = new Forecast()
+					{
+						BranchId = branchId.Value,
+						Date = date.Date,
+						DepartmentName = departmentName,
+						EstimatedHours = hours,
+						Branch = branch,
+						Department = department,
+						ColiExpected = coliAmount,
+						CustomersExpected = customerAmount
+					};
+					context.Forecasts.Add(newForecast);
 				}
-				context.Forecasts.Add(newForecast);
 				context.SaveChanges();
 			}
 

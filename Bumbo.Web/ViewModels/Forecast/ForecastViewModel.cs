@@ -38,8 +38,8 @@ namespace Bumbo.Web.ViewModels.Forecast
 			}
 			else
 			{
-				CustomersExpected = temp[0].CustomersExpected.Value;
-				ColiExpected = temp[0].ColiExpected.Value;
+				CustomersExpected = temp[0].CustomersExpected.HasValue ? temp[0].CustomersExpected.Value : 0;
+				ColiExpected = temp[0].ColiExpected.HasValue ? temp[0].ColiExpected.Value : 0;
 				EstimatedHoursVers = temp.Where(n => n.DepartmentName.ToLower().Equals("vers")).Select(n => n.EstimatedHours).FirstOrDefault();
 				EstimatedHoursVakkenvullen = temp.Where(n => n.DepartmentName.ToLower().Equals("vakkenvullen")).Select(n => n.EstimatedHours).FirstOrDefault();
 				EstimatedHoursKassa = temp.Where(n => n.DepartmentName.ToLower().Equals("kassa")).Select(n => n.EstimatedHours).FirstOrDefault();

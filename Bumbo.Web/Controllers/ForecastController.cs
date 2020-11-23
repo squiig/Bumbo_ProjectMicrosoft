@@ -56,7 +56,7 @@ namespace Bumbo.Web.Controllers
 		public ActionResult Edit(int id)
 		{
 			WeeklyForecastViewModel temp = new WeeklyForecastViewModel();
-			temp._branchID = id;
+			temp._branchID = 1;
 			temp.populate();
 			return View(temp);
 		}
@@ -68,8 +68,8 @@ namespace Bumbo.Web.Controllers
 		{
 			try
 			{
+				weeklyForecastViewModel.updateForecasts(1);
 				ModelState.Clear();
-				weeklyForecastViewModel.updateForecasts(id);
 				return View(weeklyForecastViewModel);
 			}
 			catch
@@ -92,6 +92,25 @@ namespace Bumbo.Web.Controllers
 			try
 			{
 				return RedirectToAction(nameof(Index));
+			}
+			catch
+			{
+				return View();
+			}
+		}
+
+		public ActionResult Save(int id, WeeklyForecastViewModel weeklyForecastViewModel)
+		{
+			try
+			{
+				ModelState.Clear();
+				foreach(ForecastViewModel vm in weeklyForecastViewModel.weekForecast)
+				{
+					_forecastLogic.AddForecast(vm.BranchId, vm.Date, "kassa", vm.CustomersExpected, vm.ColiExpected, vm.EstimatedHoursKassa);
+					_forecastLogic.AddForecast(vm.BranchId, vm.Date, "vers", vm.CustomersExpected, vm.ColiExpected, vm.EstimatedHoursVers);
+					_forecastLogic.AddForecast(vm.BranchId, vm.Date, "vakkenvullen", vm.CustomersExpected, vm.ColiExpected, vm.EstimatedHoursVakkenvullen);
+				}
+				return RedirectToAction(nameof(Edit));
 			}
 			catch
 			{

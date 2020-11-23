@@ -27,9 +27,9 @@ namespace Bumbo.BusinessLogic
 			return employeesNeeded;
 		}
 
-		public Forecast AddForecast(int? branchId, DateTime date, string departmentName, int amount, float hours)
+		public Forecast AddForecast(int? branchId, DateTime date, string departmentName, int customerAmount,int coliAmount, float hours)
 		{
-			return _forecastDataAccess.AddForecast(branchId, date, departmentName, amount, hours);
+			return _forecastDataAccess.AddForecast(branchId, date, departmentName, customerAmount, coliAmount, hours);
 		}
 
 		public Forecast GetForecast(int branchId, DateTime date, string departmentName)
