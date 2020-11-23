@@ -29,7 +29,7 @@ namespace Bumbo.Web.Controllers
 
 		[Authorize(Roles = Constants.MANAGER_ROLE)]
 		[Route("/rooster")]
-		public async Task<IActionResult> Index()
+		public IActionResult Index()
 		{
 			IdentityUser user = _userManager.GetUserAsync(User).Result;
 			List<ShiftPlanned> shiftPlanned = _shiftPlannedLogic.GetShiftPlannedFromToday(user);
@@ -79,7 +79,8 @@ namespace Bumbo.Web.Controllers
 		[Route("/rooster/create")]
 		public IActionResult Create()
 		{
-			if (!_shiftPlannedLogic.CreateShiftForNewWeek())
+			IdentityUser user = _userManager.GetUserAsync(User).Result;
+			if (!_shiftPlannedLogic.CreateShiftForNewWeek(user))
 			{
 				TempData["DbError"] = ViewErrors.DATABASE_SAVE_ERROR;
 			}

@@ -21,7 +21,9 @@ namespace Bumbo.BusinessLogic
 
 		public List<ShiftPlanned> GetShiftPlannedFromToday(IdentityUser identityUser)
 		{
-			Employee employee = new EmployeeQueries().GetByUserIdWithBranch(identityUser.Id, new ContextFactory().CreateDbContext(null));
+			Employee employee =
+				new EmployeeQueries().GetByUserIdWithBranch(identityUser.Id,
+					new ContextFactory().CreateDbContext(null));
 			DateTime time = DateTime.Today;
 			int minDays = 1 - (int) time.DayOfWeek;
 			return _shiftPlannedDataAccess.GetShiftPlannedFromToday(time.AddDays(minDays), employee.Branch);
@@ -37,43 +39,36 @@ namespace Bumbo.BusinessLogic
 			return _shiftPlannedDataAccess.GetLatestShiftPlanned();
 		}
 
-		public bool CreateShiftForNewWeek()
+		public bool CreateShiftForNewWeek(IdentityUser identityUser)
 		{
 			ShiftPlanned latestShiftPlanned = GetLatestShiftPlanned();
 			ShiftPlanned shift = null;
 			int day;
 			if (latestShiftPlanned == null)
 			{
+				Employee employee =
+					new EmployeeQueries().GetByUserIdWithBranch(identityUser.Id,
+						new ContextFactory().CreateDbContext(null));
 				shift = new ShiftPlanned
 				{
 					Begin = DateTimeHelper.FirstDayInWeek(DateTime.Today),
 					End = DateTimeHelper.FirstDayInWeek(DateTime.Today),
-					//Deze id moet eigenlijk standaard erin komen te staan bij employee
-					EmployeeId = "2209e0db-ac61-49eb-81c5-7b9a0c680730",
+					EmployeeId = employee.Id,
 					DepartmentName = "vers",
 					IsPublished = false
 				};
 
 				return _shiftPlannedDataAccess.CreateNewShiftForNewWeek(shift, 0);
-
 			}
-			else
+
+			day = (int) latestShiftPlanned.Begin.DayOfWeek;
+			int plusDays = 8 - day;
+			if (day == 0)
 			{
-				day = (int) latestShiftPlanned.Begin.DayOfWeek;
-
-
-				int plusDays = 8 - day;
-
-				if (day == 0)
-				{
-					plusDays = 1;
-				}
-				return _shiftPlannedDataAccess.CreateNewShiftForNewWeek(latestShiftPlanned, plusDays);
-
+				plusDays = 1;
 			}
 
-
-
+			return _shiftPlannedDataAccess.CreateNewShiftForNewWeek(latestShiftPlanned, plusDays);
 		}
 
 		public List<string> GetWeeksAndYear(List<ShiftPlanned> shiftPlanned)
