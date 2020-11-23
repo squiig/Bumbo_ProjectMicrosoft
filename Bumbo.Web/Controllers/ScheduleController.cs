@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Bumbo.BusinessLogic;
+using Bumbo.BusinessLogic.Helpers;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Models;
 using Bumbo.Web.ViewModels;
@@ -65,7 +66,11 @@ namespace Bumbo.Web.Controllers
 		[Route("/rooster/create")]
 		public IActionResult Create()
 		{
-			_shiftPlannedLogic.CreateShiftForNewWeek();
+			if (!_shiftPlannedLogic.CreateShiftForNewWeek())
+			{
+				TempData["DbError"] = ViewErrors.DATABASE_SAVE_ERROR;
+			}
+
 			return Redirect("/rooster");
 		}
 
@@ -73,7 +78,11 @@ namespace Bumbo.Web.Controllers
 		public IActionResult Publish(int weekNummer, int year)
 		{
 			DateTime day = _shiftPlannedLogic.GetDateTimeFromWeekNumber(weekNummer, year);
-			_shiftPlannedLogic.PublishShift(day);
+			if (!_shiftPlannedLogic.PublishShift(day))
+			{
+				TempData["DbError"] = ViewErrors.DATABASE_SAVE_ERROR;
+			}
+
 			return Redirect("/rooster");
 		}
 	}

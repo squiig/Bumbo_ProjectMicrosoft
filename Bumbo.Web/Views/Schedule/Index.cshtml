@@ -4,6 +4,13 @@
 	<link rel="stylesheet" href="~/css/schedule/style.css"/>
 }
 
+@if (TempData["DbError"] != null)
+{
+	<div class="alert alert-danger" role="alert">
+		@TempData["DbError"]
+	</div>
+}
+
 <h1 class="title">Roosters</h1>
 
 <div class="schedule-box">

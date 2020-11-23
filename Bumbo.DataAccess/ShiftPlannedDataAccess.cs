@@ -6,110 +6,107 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Bumbo.DataAccess
 {
-    public class ShiftPlannedDataAccess
-    {
+	public class ShiftPlannedDataAccess : DataAccess
+	{
+		//TODO: fetch shifts from user specific branch
+		public bool CreateShiftPlanned(ShiftPlanned shiftPlanned)
+		{
+			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+			{
+				context.ShiftsPlanned.Add(shiftPlanned);
+				return SaveDbChanges(context);
+			}
+		}
 
-	    //TODO: Database error handling
-	    //TODO: fetch shifts from user specific branch
+		public List<ShiftPlanned> GetShiftPlannedFromToday(DateTime time)
+		{
+			List<ShiftPlanned> shiftPlanned;
+			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+			{
+				shiftPlanned = context.ShiftsPlanned
+					.Where(s => s.Begin >= time)
+					.OrderBy(s => s.Begin)
+					.ToList();
+			}
 
-        public void CreateShiftPlanned(ShiftPlanned shiftPlanned)
-        {
-            using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
-            {
-                context.ShiftsPlanned.Add(shiftPlanned);
-                context.SaveChanges();
-            }
-        }
+			return shiftPlanned;
+		}
 
-        public List<ShiftPlanned> GetShiftPlannedFromToday(DateTime time)
-        {
-            List<ShiftPlanned> shiftPlanned;
-            using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
-            {
-                shiftPlanned = context.ShiftsPlanned
-                    .Where(s => s.Begin >= time)
-                    .OrderBy(s => s.Begin)
-                    .ToList();
-            }
+		public List<ShiftPlanned> GetShiftsForDay(DateTime dateTime)
+		{
+			List<ShiftPlanned> shiftPlanned;
+			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+			{
+				shiftPlanned = context.ShiftsPlanned
+					.Where(s => s.Begin.Date == dateTime.Date)
+					.Include(s => s.Employee)
+					.ThenInclude(s => s.Departments)
+					.ToList();
+			}
 
-            return shiftPlanned;
-        }
+			return shiftPlanned;
+		}
 
-        public List<ShiftPlanned> GetShiftsForDay(DateTime dateTime)
-        {
-            List<ShiftPlanned> shiftPlanned;
-            using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
-            {
-                shiftPlanned = context.ShiftsPlanned
-                    .Where(s => s.Begin.Date == dateTime.Date)
-                    .Include(s => s.Employee)
-                    .ThenInclude(s => s.Departments)
-                    .ToList();
-            }
+		public ShiftPlanned GetLatestShiftPlanned()
+		{
+			ShiftPlanned shiftPlanned;
+			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+			{
+				shiftPlanned = context.ShiftsPlanned
+					.OrderByDescending(x => x.Begin)
+					.Include(x => x.Department)
+					.FirstOrDefault();
+			}
 
-            return shiftPlanned;
-        }
+			return shiftPlanned;
+		}
 
-        public ShiftPlanned GetLatestShiftPlanned()
-        {
-            ShiftPlanned shiftPlanned;
-            using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
-            {
-                shiftPlanned = context.ShiftsPlanned
-                    .OrderByDescending(x => x.Begin)
-                    .Include(x => x.Department)
-                    .FirstOrDefault();
-            }
+		public bool CreateNewShiftForNewWeek(ShiftPlanned latestShiftPlanned, int plusDays)
+		{
+			ShiftPlanned shiftPlanned = new ShiftPlanned();
+			shiftPlanned.Begin = latestShiftPlanned.Begin.AddDays(plusDays);
+			shiftPlanned.End = latestShiftPlanned.End.AddDays(plusDays);
+			shiftPlanned.DepartmentName = latestShiftPlanned.Department.Name;
+			shiftPlanned.EmployeeId = latestShiftPlanned.EmployeeId;
 
-            return shiftPlanned;
-        }
+			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+			{
+				context.ShiftsPlanned.Add(shiftPlanned);
+				return SaveDbChanges(context);
+			}
+		}
 
-        public void CreateNewShiftForNewWeek(ShiftPlanned latestShiftPlanned, int plusDays)
-        {
-            ShiftPlanned shiftPlanned = new ShiftPlanned();
-            shiftPlanned.Begin = latestShiftPlanned.Begin.AddDays(plusDays);
-            shiftPlanned.End = latestShiftPlanned.End.AddDays(plusDays);
-            shiftPlanned.DepartmentName = latestShiftPlanned.Department.Name;
-            shiftPlanned.EmployeeId = latestShiftPlanned.EmployeeId;
+		public bool EditShiftPlanned(ShiftPlanned oldShift, in DateTime newBegin, in DateTime newEnd)
+		{
+			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+			{
+				ShiftPlanned shift = context.ShiftsPlanned.First(x => x == oldShift);
+				context.Remove(shift);
+				if (!SaveDbChanges(context)) return false;
+				shift.Begin = newBegin;
+				shift.End = newEnd;
+				context.Add(shift);
+				return SaveDbChanges(context);
+			}
+		}
 
-            using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
-            {
-                context.ShiftsPlanned.Add(shiftPlanned);
-                context.SaveChanges();
-            }
-        }
+		public bool DeleteShiftPlanned(ShiftPlanned shiftPlanned)
+		{
+			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+			{
+				context.Remove(shiftPlanned);
+				return SaveDbChanges(context);
+			}
+		}
 
-        public void EditShiftPlanned(ShiftPlanned oldShift, in DateTime newBegin, in DateTime newEnd)
-        {
-	        using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
-	        {
-		        ShiftPlanned shift = context.ShiftsPlanned.First(x => x == oldShift);
-		        context.Remove(shift);
-                context.SaveChanges();
-		        shift.Begin = newBegin;
-		        shift.End = newEnd;
-		        context.Add(shift);
-		        context.SaveChanges();
-	        }
-        }
-
-        public void DeleteShiftPlanned(ShiftPlanned shiftPlanned)
-        {
-	        using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
-	        {
-		        context.Remove(shiftPlanned);
-		        context.SaveChanges();
-	        }
-        }
-
-        public void PublishShift(ShiftPlanned shift)
-        {
-	        using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
-	        {
-		        shift.IsPublished = true;
-		        context.Update(shift);
-		        context.SaveChanges();
-	        }
-        }
-    }
+		public bool PublishShift(ShiftPlanned shift)
+		{
+			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+			{
+				shift.IsPublished = true;
+				context.Update(shift);
+				return SaveDbChanges(context);
+			}
+		}
+	}
 }

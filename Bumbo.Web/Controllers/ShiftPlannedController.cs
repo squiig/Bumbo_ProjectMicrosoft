@@ -24,19 +24,28 @@ namespace Bumbo.Web.Controllers
 			if (detailsViewModel.ShiftForFresh.BeginTime != detailsViewModel.ShiftForFresh.EndTime)
 			{
 				detailsViewModel.ShiftForFresh.DepartmentName = "vers";
-				_shiftPlannedLogic.CreateShift(detailsViewModel.ShiftForFresh, detailsViewModel.Day);
+				if (!_shiftPlannedLogic.CreateShift(detailsViewModel.ShiftForFresh, detailsViewModel.Day))
+				{
+					TempData["DbError"] = ViewErrors.DATABASE_SAVE_ERROR;
+				}
 			}
 
 			if (detailsViewModel.ShiftForShelves.BeginTime != detailsViewModel.ShiftForShelves.EndTime)
 			{
 				detailsViewModel.ShiftForShelves.DepartmentName = "vakkenvullen";
-				_shiftPlannedLogic.CreateShift(detailsViewModel.ShiftForShelves, detailsViewModel.Day);
+				if (!_shiftPlannedLogic.CreateShift(detailsViewModel.ShiftForShelves, detailsViewModel.Day))
+				{
+					TempData["DbError"] = ViewErrors.DATABASE_SAVE_ERROR;
+				}
 			}
 
 			if (detailsViewModel.ShiftForCashDesk.BeginTime != detailsViewModel.ShiftForCashDesk.EndTime)
 			{
 				detailsViewModel.ShiftForCashDesk.DepartmentName = "kassa";
-				_shiftPlannedLogic.CreateShift(detailsViewModel.ShiftForCashDesk, detailsViewModel.Day);
+				if (!_shiftPlannedLogic.CreateShift(detailsViewModel.ShiftForCashDesk, detailsViewModel.Day))
+				{
+					TempData["DbError"] = ViewErrors.DATABASE_SAVE_ERROR;
+				}
 			}
 
 			string returnRedirect = "/rooster/" + detailsViewModel.Week.ToString() + "/" +
@@ -75,7 +84,10 @@ namespace Bumbo.Web.Controllers
 					EmployeeId = employeeId,
 					DepartmentName = departmentName
 				};
-				_shiftPlannedLogic.EditShift(shiftPlanned, begin, end);
+				if (!_shiftPlannedLogic.EditShift(shiftPlanned, begin, end))
+				{
+					TempData["DbError"] = ViewErrors.DATABASE_SAVE_ERROR;
+				}
 
 
 				return Redirect("/rooster");
@@ -112,7 +124,11 @@ namespace Bumbo.Web.Controllers
 					DepartmentName = departmentName
 				};
 
-				_shiftPlannedLogic.DeleteShift(shiftPlanned);
+				if (!_shiftPlannedLogic.DeleteShift(shiftPlanned))
+				{
+					TempData["DbError"] = ViewErrors.DATABASE_SAVE_ERROR;
+				}
+
 				return Redirect("/rooster");
 			}
 

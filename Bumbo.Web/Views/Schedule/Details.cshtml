@@ -12,6 +12,12 @@
 		@TempData["error"]
 	</div>
 }
+@if (TempData["DbError"] != null)
+{
+	<div class="alert alert-danger" role="alert">
+		@TempData["error"]
+	</div>
+}
 
 
 <a href="/rooster" class="btn btn-primary float-left">Terug naar roosters</a>
