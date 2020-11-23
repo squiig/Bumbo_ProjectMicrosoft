@@ -7,13 +7,17 @@ using NUnit.Framework;
 
 namespace BumboTests
 {
+	[TestFixture]
 	public class ScheduleTest
 	{
 		private ShiftPlanned _newShiftPlannedhift;
+		private DayOfWeek _actualDay;
+
 
 		[SetUp]
 		public void SetUp()
 		{
+			_actualDay = DateTimeHelper.FirstDayInWeek(DateTime.Today).DayOfWeek;
 		}
 
 		[Test]
@@ -32,6 +36,15 @@ namespace BumboTests
 
 			Assert.AreEqual(_newShiftPlannedhift.Begin.DayOfWeek, DayOfWeek.Monday);
 			Assert.AreEqual(_newShiftPlannedhift.End.DayOfWeek, DayOfWeek.Monday);
+		}
+
+		[Test]
+		public void FirstDayInTheWeek()
+		{
+			DayOfWeek dayOfWeek = DayOfWeek.Monday;
+
+			Assert.AreEqual(dayOfWeek, _actualDay);
+			Assert.AreNotEqual(DayOfWeek.Friday, _actualDay);
 		}
 
 
