@@ -132,6 +132,14 @@ namespace Bumbo.DataAccess
 			return forecasts;
 		}
 
-
+		public (List<Norm>, List<OpeningHours>) GetNormsAndOpeningHours(int branchId)
+		{
+			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+			{
+				List<Norm> normList = context.Norms.Where(n => n.Branch.Id == branchId).ToList();
+				List<OpeningHours> openingHoursList = context.OpeningHours.Where(n => n.BranchId == branchId).OrderBy(n => n.TimeOpen).ToList();
+				return (normList, openingHoursList);
+			}
+		}
 	}
 }

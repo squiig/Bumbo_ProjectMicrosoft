@@ -14,12 +14,15 @@ namespace Bumbo.Web.ViewModels.Forecast
 		public int _week { get; set; }
 		public int _year { get; set; }
 		public int _branchID { get; set; }
+		public List<List<string>> _norms { get; set; }
+		public List<List<DateTime>> _openingHours { get; set; }
 
 		public WeeklyForecastViewModel()
 		{
 			weekForecast = new List<ForecastViewModel>();
 			_forecastLogic = new ForecastLogic();
 			_calendarLogic = new CalendarLogic();
+			(_norms, _openingHours) = _forecastLogic.GetNormsAndOpeningHours(1);
 		}
 
 		public void populate()
@@ -40,17 +43,36 @@ namespace Bumbo.Web.ViewModels.Forecast
 			return _calendarLogic.GetWeekMonthYear(_calendarLogic.GetDateTimeFromWeekNumber(_week, _year))[1].ToString();
 		}
 
-		public void updateForecasts(int id)
+		public void updateForecasts(int id, bool saving)
 		{
 			foreach (ForecastViewModel f in weekForecast)
 			{
-				f.EstimatedHoursKassa = _forecastLogic.CalculateHours("kassa", id, f.CustomersExpected);
-				f.MinPeopleNeededKassa = _forecastLogic.CalculateEmployees(f.EstimatedHoursKassa);
-				f.EstimatedHoursVakkenvullen = _forecastLogic.CalculateHours("vakkenvullen", id, f.ColiExpected);
-				f.MinPeopleNeededVakkenvullen = _forecastLogic.CalculateEmployees(f.EstimatedHoursVakkenvullen);
-				f.EstimatedHoursVers = _forecastLogic.CalculateHours("vers", id, f.CustomersExpected);
-				f.MinPeopleNeededVers = _forecastLogic.CalculateEmployees(f.EstimatedHoursVers);
+				if((saving && f.EstimatedHoursKassa == 0) || !saving)
+				{
+					f.EstimatedHoursKassa = _forecastLogic.CalculateHours("kassa", id, f.CustomersExpected);
+				}
+				if ((saving && f.MinPeopleNeededKassa == 0) || !saving)
+				{
+					f.MinPeopleNeededKassa = _forecastLogic.CalculateEmployees(f.EstimatedHoursKassa);
+				}
+				if ((saving && f.EstimatedHoursVakkenvullen == 0) || !saving)
+				{
+					f.EstimatedHoursVakkenvullen = _forecastLogic.CalculateHours("vakkenvullen", id, f.ColiExpected);
+				}
+				if ((saving && f.MinPeopleNeededVakkenvullen == 0) || !saving)
+				{
+					f.MinPeopleNeededVakkenvullen = _forecastLogic.CalculateEmployees(f.EstimatedHoursVakkenvullen);
+				}
+				if ((saving && f.EstimatedHoursVers == 0) || !saving)
+				{
+					f.EstimatedHoursVers = _forecastLogic.CalculateHours("vers", id, f.CustomersExpected);
+				}
+				if ((saving && f.MinPeopleNeededVers == 0) || !saving)
+				{
+					f.MinPeopleNeededVers = _forecastLogic.CalculateEmployees(f.EstimatedHoursVers);
+				}
 			}
 		}
+
 	}
 }

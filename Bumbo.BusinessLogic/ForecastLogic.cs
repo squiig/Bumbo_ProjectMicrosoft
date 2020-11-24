@@ -49,5 +49,30 @@ namespace Bumbo.BusinessLogic
 		{
 			return _forecastDataAccess.GetForecastByBranchAndDepartment(branchId, departmentName);
 		}
+
+		public (List<List<string>>, List<List<DateTime>>) GetNormsAndOpeningHours(int branchId)
+		{
+			List<Norm> normList;
+			List<OpeningHours> openingHoursList;
+			(normList, openingHoursList) = _forecastDataAccess.GetNormsAndOpeningHours(branchId);
+			List<List<string>> norms = new List<List<string>>();
+			foreach(Norm n in normList)
+			{
+				norms.Add(new List<string> { n.Task, n.Description });
+			}
+			List<List<DateTime>> openingHours = new List<List<DateTime>>();
+			foreach (OpeningHours n in openingHoursList)
+			{
+				if (n.TimeClosed.HasValue)
+				{
+					openingHours.Add(new List<DateTime> { n.TimeOpen, n.TimeClosed.Value });
+				}
+				else
+				{
+					openingHours.Add(new List<DateTime> { n.TimeOpen, new DateTime() });
+				}
+			}
+			return (norms, openingHours);
+		}
 	}
 }

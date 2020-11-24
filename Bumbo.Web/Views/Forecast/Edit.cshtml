@@ -21,7 +21,34 @@
 	}
 	<div class="forecast">
 		<div class="calendar">
-
+			<div class="norms-hours">
+				<table>
+					<tr>
+						<th>Norm</th>
+						<th>Omschrijving</th>
+					</tr>
+					@foreach (List<string> norm in Model._norms)
+					{
+						<tr>
+							<td>@norm[0]</td>
+							<td>@norm[1]</td>
+						</tr>
+}
+				</table>
+				<table>
+					<tr>
+						<th>Open</th>
+						<th>Sluit</th>
+					</tr>
+					@foreach (List<DateTime> openingHours in Model._openingHours)
+					{
+						<tr>
+							<td>@openingHours[0].TimeOfDay</td>
+							<td>@openingHours[1].TimeOfDay</td>
+						</tr>
+}
+				</table>
+			</div>
 			<header>
 				<button class="secondary" style="align-self: flex-start; flex: 0 0 1">Deze Week</button>
 				<div class="calendar-title">
