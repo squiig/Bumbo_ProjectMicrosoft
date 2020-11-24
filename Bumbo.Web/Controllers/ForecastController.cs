@@ -6,6 +6,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Bumbo.BusinessLogic;
 using Bumbo.Web.ViewModels.Forecast;
+using Bumbo.Web.ViewModels;
 
 namespace Bumbo.Web.Controllers
 {
@@ -13,11 +14,13 @@ namespace Bumbo.Web.Controllers
 	{
 		private ForecastLogic _forecastLogic = new ForecastLogic();
 		private CalendarLogic _calendarLogic = new CalendarLogic();
+		private DateTime lookupDate;
 
 		public ForecastController()
 		{
 			_forecastLogic = new ForecastLogic();
 			_calendarLogic = new CalendarLogic();
+			lookupDate = DateTime.Now;
 		}
 		// GET: ForecastController
 		public ActionResult Index()
@@ -56,6 +59,8 @@ namespace Bumbo.Web.Controllers
 		public ActionResult Edit(int id)
 		{
 			WeeklyForecastViewModel temp = new WeeklyForecastViewModel();
+			temp._week = _calendarLogic.GetWeekOfYear(lookupDate);
+			temp._year = lookupDate.Year;
 			temp._branchID = 1;
 			temp.populate();
 			return View(temp);
@@ -74,7 +79,7 @@ namespace Bumbo.Web.Controllers
 			}
 			catch
 			{
-				return View();
+				return View(new ErrorViewModel());
 			}
 		}
 
@@ -110,12 +115,32 @@ namespace Bumbo.Web.Controllers
 					_forecastLogic.AddForecast(vm.BranchId, vm.Date, "vers", vm.CustomersExpected, vm.ColiExpected, vm.EstimatedHoursVers);
 					_forecastLogic.AddForecast(vm.BranchId, vm.Date, "vakkenvullen", vm.CustomersExpected, vm.ColiExpected, vm.EstimatedHoursVakkenvullen);
 				}
-				return RedirectToAction(nameof(Edit));
+				return View("Edit", weeklyForecastViewModel);
 			}
 			catch
 			{
-				return View();
+				return View(new ErrorViewModel());
 			}
+		}
+
+		public ActionResult NextWeek(WeeklyForecastViewModel weeklyForecastViewModel)
+		{
+			lookupDate = _calendarLogic.GetDateTimeFromWeekNumber(weeklyForecastViewModel._week, weeklyForecastViewModel._year).AddDays(7);
+			weeklyForecastViewModel._week = _calendarLogic.GetWeekOfYear(lookupDate);
+			weeklyForecastViewModel._year = lookupDate.Year;
+			weeklyForecastViewModel.populate();
+			ModelState.Clear();
+			return View("Edit", weeklyForecastViewModel);
+		}
+
+		public ActionResult PreviousWeek(WeeklyForecastViewModel weeklyForecastViewModel)
+		{
+			lookupDate = _calendarLogic.GetDateTimeFromWeekNumber(weeklyForecastViewModel._week, weeklyForecastViewModel._year).AddDays(-7);
+			weeklyForecastViewModel._week = _calendarLogic.GetWeekOfYear(lookupDate);
+			weeklyForecastViewModel._year = lookupDate.Year;
+			weeklyForecastViewModel.populate();
+			ModelState.Clear();
+			return View("Edit", weeklyForecastViewModel);
 		}
 
 	}

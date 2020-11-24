@@ -20,8 +20,6 @@ namespace Bumbo.Web.ViewModels.Forecast
 			weekForecast = new List<ForecastViewModel>();
 			_forecastLogic = new ForecastLogic();
 			_calendarLogic = new CalendarLogic();
-			_week = _calendarLogic.GetWeekOfYear(DateTime.Now);
-			_year = DateTime.Now.Year;
 		}
 
 		public void populate()

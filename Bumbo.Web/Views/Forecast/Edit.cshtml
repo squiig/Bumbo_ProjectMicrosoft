@@ -11,15 +11,27 @@
 <br />
 @using (Html.BeginForm("Edit", "Forecast", FormMethod.Post))
 {
+	@Html.HiddenFor(m => m._branchID);
+	@Html.HiddenFor(m => m._week);
+	@Html.HiddenFor(m => m._year);
+	@for (int i = 0; i < Model.weekForecast.Count; i++)
+	{
+		@Html.HiddenFor(m => m.weekForecast[i].BranchId);
+		@Html.HiddenFor(m => m.weekForecast[i].Date);
+	}
 	<div class="forecast">
 		<div class="calendar">
 
 			<header>
 				<button class="secondary" style="align-self: flex-start; flex: 0 0 1">Deze Week</button>
 				<div class="calendar-title">
-					<div class="icon secondary">‹</div>
+					<a href="@Url.Action("PreviousWeek", "Forecast", Model)">
+						<div class="icon secondary">‹</div>
+					</a>
 					<h1 class="" style="flex: 1;"><strong>Week @Model._week</strong>, @Model.getMonth() @Model._year</h1>
-					<div class="icon secondary">›</div>
+					<a href="@Url.Action("NextWeek", "Forecast", Model)">
+						<div class="icon secondary">›</div>
+					</a>
 				</div>
 				<div style="align-self: flex-start; flex: 0 0 1"></div>
 			</header>
@@ -123,10 +135,4 @@
 		<button type="submit" class="btn btn-primary float-right" asp-controller="Forecast" asp-action="Save">Opslaan</button>
 		<small class="form-text text-muted float-left mx-3 my-2">* Wordt berekend.</small>
 	</div>
-	@Html.HiddenFor(m => m._branchID);
-	@for (int i = 0; i < Model.weekForecast.Count; i++)
-	{
-		@Html.HiddenFor(m => m.weekForecast[i].BranchId);
-		@Html.HiddenFor(m => m.weekForecast[i].Date);
-	}
 }
