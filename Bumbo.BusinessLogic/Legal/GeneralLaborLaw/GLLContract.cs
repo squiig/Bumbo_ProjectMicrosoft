@@ -52,11 +52,38 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 
 			//TODO: look in historical employee data to check which hours were sick hours and perform calculation etc.
 
-			//TODO: factor in all allowance rules
 			if (shift.Begin.TimeOfDay.TotalHours < 6)
 			{
 				double earlyHours = 6 - shift.Begin.TimeOfDay.TotalHours;
 				finalPayoutHours += (decimal) earlyHours * _0_TO_6_ALLOWANCE;
+			}
+			else if (shift.End.TimeOfDay.TotalHours < 6) // unlikely, but whatever
+			{
+				double earlyHours = shift.End.TimeOfDay.TotalHours;
+				finalPayoutHours += (decimal)earlyHours * _0_TO_6_ALLOWANCE;
+			}
+
+			if (shift.Begin.DayOfWeek == DayOfWeek.Saturday)
+			{
+				if (shift.End.TimeOfDay.TotalHours > 18)
+				{
+					double lateHours = 24 - shift.End.TimeOfDay.TotalHours;
+					finalPayoutHours += (decimal) lateHours * SATURDAY_18_TO_24_ALLOWANCE;
+				}
+			}
+			else
+			{
+				// this part COULD be more precise... could
+				if (shift.Begin.TimeOfDay.TotalHours <= 20 && shift.End.TimeOfDay.TotalHours >= 21)
+				{
+					finalPayoutHours += _20_TO_21_ALLOWANCE;
+				}
+
+				if (shift.End.TimeOfDay.TotalHours > 21)
+				{
+					double lateHours = 24 - shift.End.TimeOfDay.TotalHours;
+					finalPayoutHours += (decimal) lateHours * _21_TO_24_ALLOWANCE;
+				}
 			}
 
 			if (shift.Begin.DayOfWeek == DayOfWeek.Sunday) //TODO: or holiday
