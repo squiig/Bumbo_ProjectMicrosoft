@@ -9,29 +9,47 @@ namespace BumboTests
 {
 	public class NormTests
 	{
-		private NormLogic NormLogic;
+		private NormLogic _normLogic;
 
 		[SetUp]
 		public void SetUp()
 		{
-			NormLogic = new NormLogic();
+			_normLogic = new NormLogic();
 		}
 
+		//Norm Logic
 		[Test]
-		public void NormLogicCreateTest() {
+		public void CreateNormTest()
+		{
 			//Arrange
-			Norm expectedNorm = NormLogic.GetNorm(0,0); //null
+			Norm expectedNorm = _normLogic.GetNorm(0, 0); //null
 
 			//Act
-			Norm testNorm = NormLogic.GetNorm(0,0); //null
+			Norm testNorm = _normLogic.GetNorm(0, 0); //null
+
+			//Assert
+			Assert.AreEqual(expectedNorm, testNorm);
+		}
+
+
+		//Selenium
+		[Test]
+		public void CreateNormTestAssertAlreadyExist()
+		{
+			//Arrange
+			Norm expectedNorm = _normLogic.GetNorm(0, 0); //null
+
+			//Act
+			Norm testNorm = _normLogic.GetNorm(0, 0); //null
 
 			//Assert
 			Assert.AreEqual(expectedNorm, testNorm);
 		}
 
 		[TearDown]
-		public void TearDown() {
-			NormLogic = null;
+		public void TearDown()
+		{
+			_normLogic = null;
 		}
 	}
 }

@@ -27,7 +27,7 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="Forecast" asp-action="Edit">Prognoses</a>
                         </li>
                         @* Manager nav items *@
-                         @if (User.IsInRole("Manager"))
+                        @if (User.IsInRole("Manager"))
                         {
                             <li class="nav-item">
 							    <a class="nav-link text-dark" asp-area="" asp-controller="Norms" asp-action="Index">Normeringen</a>
