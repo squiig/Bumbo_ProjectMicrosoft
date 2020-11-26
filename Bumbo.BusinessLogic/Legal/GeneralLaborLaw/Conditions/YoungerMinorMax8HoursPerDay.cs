@@ -10,12 +10,12 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw.Conditions
 
 		public WorkingConditionBreach Validate(IShift shift)
 		{
-			double hours = _gllHelper.GetTotalPlannedShiftHoursOnDay(shift.Employee, shift.Begin.Date, true);
-
 			if (!_gllHelper.IsYoungerMinor(shift.Employee))
 			{
 				return null;
 			}
+
+			double hours = _gllHelper.GetTotalPlannedShiftHoursOnDay(shift.Employee, shift.Begin.Date, true);
 
 			// TODO: Include school hours in the check
 			if (hours > YOUNGER_MINOR_MAX_HOURS)
