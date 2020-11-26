@@ -10,8 +10,16 @@ namespace Bumbo.Web.ViewModels.Forecast
 	{
 		public DateTime Date { get; set; }
 		public int BranchId { get; set; }
-		public int CustomersExpected { get; set; }
-		public int ColiExpected { get; set; }
+		private int _customersExpected;
+		public int CustomersExpected {
+			get { return _customersExpected; }
+			set { if (value < 0) _customersExpected = 0; else _customersExpected = value; }
+		}
+		private int _coliExpected;
+		public int ColiExpected {
+			get { return _coliExpected; }
+			set { if (value < 0) _coliExpected = 0; else _coliExpected = value; }
+		}
 		public float EstimatedHoursVers { get; set; }
 		public float EstimatedHoursVakkenvullen { get; set; }
 		public float EstimatedHoursKassa { get; set; }

@@ -8,6 +8,7 @@ using Bumbo.BusinessLogic;
 using Bumbo.Web.ViewModels.Forecast;
 using Bumbo.Web.ViewModels;
 using Bumbo.DataAccess.Models;
+//using Microsoft.AspNetCore.Identity;
 
 namespace Bumbo.Web.Controllers
 {
@@ -15,11 +16,13 @@ namespace Bumbo.Web.Controllers
 	{
 		private ForecastLogic _forecastLogic = new ForecastLogic();
 		private CalendarLogic _calendarLogic = new CalendarLogic();
+		//private readonly UserManager<IdentityUser> _userManager;
 		private DateTime lookupDate;
 		private bool saving;
 
 		public ForecastController()
 		{
+			//_userManager = userManager;
 			_forecastLogic = new ForecastLogic();
 			_calendarLogic = new CalendarLogic();
 			lookupDate = DateTime.Now;
