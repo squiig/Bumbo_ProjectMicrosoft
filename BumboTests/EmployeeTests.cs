@@ -18,6 +18,7 @@ namespace BumboTests
 		public EmployeeTests()
 		{
 			_driver = new ChromeDriver();
+			_driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(10);
 		}
 
 		[Test]
@@ -40,6 +41,7 @@ namespace BumboTests
 			_driver.FindElement(By.Name("Input.Email")).SendKeys("manager@example.com");
 			_driver.FindElement(By.Name("Input.Password")).SendKeys("Test1234-");
 			_driver.FindElement(By.Id("login-submit")).Click();
+
 			_driver.FindElement(By.LinkText("Werknemers")).Click();
 
 			FillEmployeeForm();
@@ -52,7 +54,7 @@ namespace BumboTests
 
 		private void FillEmployeeForm()
 		{
-			_driver.FindElement(By.LinkText("Nieuwe employee")).Click();
+			((IJavaScriptExecutor) _driver).ExecuteScript("document.getElementById('newEmployee').click();");
 			_driver.FindElement(By.Id("FirstName")).SendKeys("Tester");
 			_driver.FindElement(By.Id("Infix")).SendKeys("de");
 			_driver.FindElement(By.Id("LastName")).SendKeys("Tester");
