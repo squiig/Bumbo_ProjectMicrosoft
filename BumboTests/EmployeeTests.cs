@@ -69,6 +69,7 @@ namespace BumboTests
 			_driver.FindElement(By.Id("submit")).Click();
 		}
 
+		[TearDown]
 		public void Dispose()
 		{
 			_driver.Quit();
