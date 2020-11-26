@@ -66,6 +66,7 @@ namespace Bumbo.Web.Controllers
 			temp._year = lookupDate.Year;
 			temp._branchID = 1;
 			temp.populate();
+			temp.SetNormsAndOpeningHours();
 			return View(temp);
 		}
 
@@ -78,6 +79,7 @@ namespace Bumbo.Web.Controllers
 			{
 				saving = false;
 				weeklyForecastViewModel.updateForecasts(1, saving);
+				weeklyForecastViewModel.SetNormsAndOpeningHours();
 				ModelState.Clear();
 				return View(weeklyForecastViewModel);
 			}
@@ -115,7 +117,8 @@ namespace Bumbo.Web.Controllers
 				ModelState.Clear();
 				saving = true;
 				weeklyForecastViewModel.updateForecasts(1, saving);
-				foreach(ForecastViewModel vm in weeklyForecastViewModel.weekForecast)
+				weeklyForecastViewModel.SetNormsAndOpeningHours();
+				foreach (ForecastViewModel vm in weeklyForecastViewModel.weekForecast)
 				{
 					_forecastLogic.AddForecast(vm.BranchId, vm.Date, "kassa", vm.CustomersExpected, vm.ColiExpected, vm.EstimatedHoursKassa);
 					_forecastLogic.AddForecast(vm.BranchId, vm.Date, "vers", vm.CustomersExpected, vm.ColiExpected, vm.EstimatedHoursVers);
@@ -135,6 +138,7 @@ namespace Bumbo.Web.Controllers
 			weeklyForecastViewModel._week = _calendarLogic.GetWeekOfYear(lookupDate);
 			weeklyForecastViewModel._year = lookupDate.Year;
 			weeklyForecastViewModel.populate();
+			weeklyForecastViewModel.SetNormsAndOpeningHours();
 			ModelState.Clear();
 			return View("Edit", weeklyForecastViewModel);
 		}
@@ -145,6 +149,7 @@ namespace Bumbo.Web.Controllers
 			weeklyForecastViewModel._week = _calendarLogic.GetWeekOfYear(lookupDate);
 			weeklyForecastViewModel._year = lookupDate.Year;
 			weeklyForecastViewModel.populate();
+			weeklyForecastViewModel.SetNormsAndOpeningHours();
 			ModelState.Clear();
 			return View("Edit", weeklyForecastViewModel);
 		}

@@ -22,7 +22,7 @@ namespace Bumbo.Web.ViewModels.Forecast
 			weekForecast = new List<ForecastViewModel>();
 			_forecastLogic = new ForecastLogic();
 			_calendarLogic = new CalendarLogic();
-			(_norms, _openingHours) = _forecastLogic.GetNormsAndOpeningHours(1);
+			SetNormsAndOpeningHours();
 		}
 
 		public void populate()
@@ -74,5 +74,9 @@ namespace Bumbo.Web.ViewModels.Forecast
 			}
 		}
 
+		public void SetNormsAndOpeningHours()
+		{
+			(_norms, _openingHours) = _forecastLogic.GetNormsAndOpeningHours(_branchID);
+		}
 	}
 }

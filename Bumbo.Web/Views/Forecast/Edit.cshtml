@@ -19,35 +19,58 @@
 		@Html.HiddenFor(m => m.weekForecast[i].BranchId);
 		@Html.HiddenFor(m => m.weekForecast[i].Date);
 	}
+	@for (int i = 0; i < Model._norms.Count; i++)
+	{
+		@Html.HiddenFor(m => m._norms[i][0]);
+		@Html.HiddenFor(m => m._norms[i][1]);
+	}
+	@for (int i = 0; i < Model._openingHours.Count; i++)
+	{
+		@Html.HiddenFor(m => m._openingHours[i][0]);
+		@Html.HiddenFor(m => m._openingHours[i][1]);
+	}
 	<div class="forecast">
 		<div class="calendar">
 			<div class="norms-hours">
-				<table>
-					<tr>
-						<th>Norm</th>
-						<th>Omschrijving</th>
-					</tr>
-					@foreach (List<string> norm in Model._norms)
-					{
+				<div>
+					<table>
 						<tr>
-							<td>@norm[0]</td>
-							<td>@norm[1]</td>
+							<th>Norm</th>
+							<th>Omschrijving</th>
 						</tr>
-}
-				</table>
-				<table>
-					<tr>
-						<th>Open</th>
-						<th>Sluit</th>
-					</tr>
-					@foreach (List<DateTime> openingHours in Model._openingHours)
-					{
+						@foreach (List<string> norm in Model._norms)
+						{
+							<tr>
+								<td>@norm[0]</td>
+								<td>@norm[1]</td>
+							</tr>
+						}
+					</table>
+				</div>
+				<div>
+					<table>
 						<tr>
-							<td>@openingHours[0].TimeOfDay</td>
-							<td>@openingHours[1].TimeOfDay</td>
+							<th>Dag</th>
+							<th>Open</th>
+							<th>Sluit</th>
 						</tr>
-}
-				</table>
+						@for(int i = 0; i < Model._openingHours.Count(); i++)
+						{
+							<tr>
+								@if (Model._openingHours[i][1] == new DateTime())
+								{
+									<td colspan="3">24/7 open</td>
+									continue;
+								}
+								else {
+								<td>@Model._calendarLogic.GetDayName(i)</td>
+								<td>@Model._openingHours[i][0].TimeOfDay</td>
+								<td>@Model._openingHours[i][1].TimeOfDay</td>
+								}
+							</tr>
+						}
+					</table>
+				</div>
 			</div>
 			<header>
 				<button class="secondary" style="align-self: flex-start; flex: 0 0 1">Deze Week</button>
