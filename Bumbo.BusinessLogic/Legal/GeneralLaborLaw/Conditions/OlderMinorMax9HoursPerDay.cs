@@ -10,6 +10,7 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw.Conditions
 		public const int OLDER_MINOR_MAX_HOURS = 9;
 
 		private readonly GLLHelper _gllHelper = new GLLHelper();
+		private readonly TempEmployeeLogic _employeeLogic = new TempEmployeeLogic();
 
 		public WorkingConditionBreach Validate(IShift shift)
 		{
@@ -18,14 +19,15 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw.Conditions
 				return null;
 			}
 
-			double hours = _gllHelper.GetTotalPlannedShiftHoursOnDay(shift.Employee, shift.Begin.Date, true);
+			double plannedShiftHoursOnDay = _employeeLogic.GetTotalPlannedShiftHoursOnDay(shift.Employee, shift.Begin.Date, true);
+			float schoolHoursOnDay = _employeeLogic.GetSchoolHoursOnDay(shift.EmployeeId, shift.Begin.Date);
+			double totalWorkHours = plannedShiftHoursOnDay + schoolHoursOnDay;
 
-			// TODO: Include school hours in the check
-			if (hours > OLDER_MINOR_MAX_HOURS)
+			if (totalWorkHours > OLDER_MINOR_MAX_HOURS)
 			{
 				return new WorkingConditionBreach()
 				{
-					Message = $"Werknemer werkt deze dag {hours - OLDER_MINOR_MAX_HOURS} meer uur/uren dan de toegestane {OLDER_MINOR_MAX_HOURS} uur!"
+					Message = $"Werknemer werkt deze dag {totalWorkHours - OLDER_MINOR_MAX_HOURS} meer uur/uren (incl. school) dan de toegestane {OLDER_MINOR_MAX_HOURS} uur!"
 				};
 			}
 

@@ -13,7 +13,6 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw.Conditions
 		public const int HOURS_PER_WEEK_SPAN = 40;
 
 		private readonly GLLHelper _gllHelper = new GLLHelper();
-		private readonly CalendarLogic _calendar = new CalendarLogic();
 
 		public WorkingConditionBreach Validate(IShift shift)
 		{

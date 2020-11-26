@@ -14,53 +14,6 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 
 		private readonly CalendarLogic _calendar = new CalendarLogic();
 
-		public double GetTotalPlannedShiftHoursOnDay(Employee employee, DateTime day, bool publishedOnly)
-		{
-			double totalHours = 0;
-			using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
-			{
-				List<ShiftPlanned> shiftsPlanned = ctx.ShiftsPlanned.Where(s =>
-						(s.IsPublished || !publishedOnly) &&
-						s.EmployeeId == employee.Id &&
-						(s.Begin.Date.Equals(day.Date) || s.End.Date.Equals(day.Date)))
-					.ToList();
-
-				foreach (ShiftPlanned shift in shiftsPlanned)
-				{
-					totalHours += GetShiftPortionOnDate(shift, day);
-				}
-			}
-
-			return totalHours;
-		}
-
-		public double GetShiftPortionOnDate(IShift shift, DateTime day)
-		{
-			double shiftPortionToday = 0;
-			double fullShiftLength = shift.End.Subtract(shift.Begin).TotalHours;
-			bool shiftBegunToday = shift.Begin.Date.Equals(day.Date);
-			bool shiftEndedToday = shift.End.Date.Equals(day.Date);
-
-			if (shiftBegunToday && shiftEndedToday)
-			{
-				shiftPortionToday = fullShiftLength;
-			}
-			else
-			{
-				if (shiftBegunToday)
-				{
-					double timeNextDay = shift.End.TimeOfDay.TotalHours;
-					shiftPortionToday = fullShiftLength - timeNextDay;
-				}
-				else if (shiftEndedToday)
-				{
-					shiftPortionToday = shift.End.TimeOfDay.TotalHours;
-				}
-			}
-
-			return shiftPortionToday;
-		}
-
 		#region Age Checks
 		public bool IsYoungerMinor(Employee employee)
 		{
