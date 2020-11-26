@@ -1,6 +1,8 @@
 using Bumbo.BusinessLogic;
 using Bumbo.DataAccess;
+using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
@@ -8,6 +10,7 @@ using System.Linq;
 
 namespace Bumbo.Web.Controllers
 {
+	[Authorize(Roles = Constants.MANAGER_ROLE)]
 	public class NormsController : Controller
 	{
 		private readonly NormLogic NormLogic;
