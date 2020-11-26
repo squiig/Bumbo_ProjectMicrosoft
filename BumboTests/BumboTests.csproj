@@ -8,10 +8,13 @@
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="16.8.0" />
     <PackageReference Include="NUnit" Version="3.12.0" />
     <PackageReference Include="NUnit3TestAdapter" Version="3.12.0" />
+    <PackageReference Include="Selenium.WebDriver" Version="3.141.0" />
+    <PackageReference Include="Selenium.WebDriver.ChromeDriver" Version="87.0.4280.2000" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Bumbo.BusinessLogic\Bumbo.BusinessLogic.csproj" />
+    <ProjectReference Include="..\Bumbo.Web\Bumbo.Web.csproj" />
   </ItemGroup>
 
 </Project>
