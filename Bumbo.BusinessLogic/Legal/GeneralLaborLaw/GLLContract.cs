@@ -8,7 +8,7 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 	using Conditions;
 
 	/*
-	 * When possible, this class should use decimal for floating points
+	 * When possible, classes like these should use decimal for floating points
 	 * instead of float or double because we're talking about money,
 	 * which generally requires max precision.
 	 */
@@ -47,7 +47,7 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 
 		public decimal GetNormalizedShiftPayoutPercentage(IShift shift)
 		{
-			decimal basePayoutHours = (decimal) GetTotalPayoutHours(shift);
+			decimal basePayoutHours = (decimal) GetShiftHoursMinusBreaks(shift);
 			decimal finalPayoutHours = basePayoutHours;
 
 			//TODO: look in historical employee data to check which hours were sick hours and perform calculation etc.
@@ -67,7 +67,7 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 			return finalPayoutHours / basePayoutHours;
 		}
 
-		public double GetTotalPayoutHours(IShift shift)
+		public double GetShiftHoursMinusBreaks(IShift shift)
 		{
 			double totalHours = shift.End.Subtract(shift.Begin).TotalHours;
 			double payoutHours = totalHours;

@@ -9,6 +9,6 @@ namespace Bumbo.BusinessLogic.Legal
 	{
 		decimal GetNormalizedShiftPayoutPercentage(IShift shift);
 
-		double GetTotalPayoutHours(IShift shift);
+		double GetShiftHoursMinusBreaks(IShift shift);
 	}
 }
