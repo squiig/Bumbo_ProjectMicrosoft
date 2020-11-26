@@ -1,44 +1,64 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
+using Bumbo.DataAccess;
 using Bumbo.DataAccess.Models;
 
 namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 {
-	/*
-	 * When possible, this class should use decimal for floating points
-	 * instead of float or double because we're talking about money,
-	 * which generally requires max precision.
-	 */
-	class GLLHelper
+	internal class GLLHelper
 	{
 		public const int YOUNGER_MINOR_LIMIT = 16;
-		public const int YOUNGER_MINOR_MAX_SHIFT_HOUR = 19; // 7:00 pm
-		public const int YOUNGER_MINOR_MAX_DAYS_PER_WEEK = 5;
-		public const int OLDER_MINOR_LIMIT = 18;
-		public const int OLDER_MINOR_MAX_AVERAGE_HOURS_WEEK_SPAN = 4;
-		public const int OLDER_MINOR_MAX_AVERAGE_HOURS_PER_WEEK_SPAN = 40;
 		public const int ADULT_AGE = 18;
-		public const int MAX_HOURS_PER_WEEK = 60;
-		public const int MINUTES_UNTIL_FIRST_BREAK = 270; // 4.5 hours
-		public const int MINUTES_UNTIL_SECOND_BREAK = 480; // 8 hours
-		public const decimal NORMAL_SICK_PAYOUT_PERCENTAGE = 0.7m;
 
 		private readonly CalendarLogic _calendar = new CalendarLogic();
 
-		public decimal GetNormalizedShiftPayoutPercentage(IShift shift)
+		public double GetTotalPlannedShiftHoursOnDay(Employee employee, DateTime day, bool publishedOnly)
 		{
-			// look in historical employee data to check which hours were sick hours and perform calculation etc.
+			double totalHours = 0;
+			using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
+			{
+				List<ShiftPlanned> shiftsPlanned = ctx.ShiftsPlanned.Where(s =>
+						(s.IsPublished || !publishedOnly) &&
+						s.EmployeeId == employee.Id &&
+						(s.Begin.Date.Equals(day.Date) || s.End.Date.Equals(day.Date)))
+					.ToList();
 
-			// factor in all allowance rules
+				foreach (ShiftPlanned shift in shiftsPlanned)
+				{
+					totalHours += GetShiftPortionOnDate(shift, day);
+				}
+			}
 
-			return 1m;
+			return totalHours;
 		}
 
-		public double GetTotalPayoutHours(IShift shift)
+		public double GetShiftPortionOnDate(IShift shift, DateTime day)
 		{
-			//TODO: pauzes er vanaf halen
-			return shift.End.Subtract(shift.Begin).TotalHours;
+			double shiftPortionToday = 0;
+			double fullShiftLength = shift.End.Subtract(shift.Begin).TotalHours;
+			bool shiftBegunToday = shift.Begin.Date.Equals(day.Date);
+			bool shiftEndedToday = shift.End.Date.Equals(day.Date);
+
+			if (shiftBegunToday && shiftEndedToday)
+			{
+				shiftPortionToday = fullShiftLength;
+			}
+			else
+			{
+				if (shiftBegunToday)
+				{
+					double timeNextDay = shift.End.TimeOfDay.TotalHours;
+					shiftPortionToday = fullShiftLength - timeNextDay;
+				}
+				else if (shiftEndedToday)
+				{
+					shiftPortionToday = shift.End.TimeOfDay.TotalHours;
+				}
+			}
+
+			return shiftPortionToday;
 		}
 
 		#region Age Checks
@@ -50,7 +70,7 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 		public bool IsOlderMinor(Employee employee)
 		{
 			int age = _calendar.GetAgeInYears(employee.Birthdate);
-			return age >= YOUNGER_MINOR_LIMIT && age < OLDER_MINOR_LIMIT;
+			return age >= YOUNGER_MINOR_LIMIT && age < ADULT_AGE;
 		}
 
 		public bool IsAdult(Employee employee)

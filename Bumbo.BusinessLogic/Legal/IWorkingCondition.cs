@@ -7,6 +7,6 @@ namespace Bumbo.BusinessLogic.Legal
 {
 	public interface IWorkingCondition
 	{
-		public ICollection<WorkingConditionBreach> Validate(IShift shift);
+		public WorkingConditionBreach Validate(IShift shift);
 	}
 }
