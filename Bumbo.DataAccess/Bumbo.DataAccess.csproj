@@ -9,6 +9,10 @@
     <Compile Remove="Migrations\20201120125114_initial.Designer.cs" />
     <Compile Remove="Migrations\20201120125409_initial.cs" />
     <Compile Remove="Migrations\20201120125409_initial.Designer.cs" />
+    <Compile Remove="Migrations\20201126000949_initial.cs" />
+    <Compile Remove="Migrations\20201126000949_initial.Designer.cs" />
+    <Compile Remove="Migrations\20201126001653_second.cs" />
+    <Compile Remove="Migrations\20201126001653_second.Designer.cs" />
   </ItemGroup>
 
   <ItemGroup>

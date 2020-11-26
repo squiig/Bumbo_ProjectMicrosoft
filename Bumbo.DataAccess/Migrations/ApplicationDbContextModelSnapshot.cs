@@ -233,14 +233,17 @@ namespace Bumbo.DataAccess.Migrations
                     b.Property<short>("Scale")
                         .HasColumnType("smallint");
 
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
 
                     b.HasIndex("BranchId");
 
                     b.HasIndex("FunctionName");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Employees");
                 });
@@ -371,7 +374,7 @@ namespace Bumbo.DataAccess.Migrations
                         new
                         {
                             BranchId = 1,
-                            TimeOpen = new DateTime(2020, 11, 21, 16, 55, 11, 498, DateTimeKind.Local).AddTicks(6088)
+                            TimeOpen = new DateTime(2020, 11, 26, 1, 21, 58, 236, DateTimeKind.Local).AddTicks(444)
                         });
                 });
 
@@ -689,13 +692,13 @@ namespace Bumbo.DataAccess.Migrations
             modelBuilder.Entity("Bumbo.DataAccess.Models.BranchNorms", b =>
                 {
                     b.HasOne("Bumbo.DataAccess.Models.Branch", "Branch")
-                        .WithMany("Norms")
+                        .WithMany("BranchNorms")
                         .HasForeignKey("BranchId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("Bumbo.DataAccess.Models.Norm", "Norm")
-                        .WithMany("Branches")
+                        .WithMany("BranchNorms")
                         .HasForeignKey("NormId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -736,6 +739,12 @@ namespace Bumbo.DataAccess.Migrations
                     b.HasOne("Bumbo.DataAccess.Models.Function", "Function")
                         .WithMany()
                         .HasForeignKey("FunctionName")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
