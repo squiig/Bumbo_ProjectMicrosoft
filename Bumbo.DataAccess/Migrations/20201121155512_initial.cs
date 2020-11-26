@@ -3,7 +3,11 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace Bumbo.DataAccess.Migrations
 {
+<<<<<<< HEAD:Bumbo.DataAccess/Migrations/20201121155512_initial.cs
     public partial class initial : Migration
+=======
+    public partial class Initial : Migration
+>>>>>>> develop:Bumbo.DataAccess/Migrations/20201116113833_Initial.cs
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
@@ -86,6 +90,10 @@ namespace Bumbo.DataAccess.Migrations
                 {
                     Id = table.Column<int>(nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
+<<<<<<< HEAD:Bumbo.DataAccess/Migrations/20201121155512_initial.cs
+=======
+                    BranchId = table.Column<int>(nullable: true),
+>>>>>>> develop:Bumbo.DataAccess/Migrations/20201116113833_Initial.cs
                     Task = table.Column<string>(maxLength: 45, nullable: false),
                     Description = table.Column<string>(maxLength: 1024, nullable: false),
                     Minutes = table.Column<float>(nullable: true),
@@ -94,6 +102,15 @@ namespace Bumbo.DataAccess.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Norms", x => x.Id);
+<<<<<<< HEAD:Bumbo.DataAccess/Migrations/20201121155512_initial.cs
+=======
+                    table.ForeignKey(
+                        name: "FK_Norms_Branches_BranchId",
+                        column: x => x.BranchId,
+                        principalTable: "Branches",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+>>>>>>> develop:Bumbo.DataAccess/Migrations/20201116113833_Initial.cs
                 });
 
             migrationBuilder.CreateTable(
@@ -148,7 +165,11 @@ namespace Bumbo.DataAccess.Migrations
                 columns: table => new
                 {
                     Id = table.Column<string>(maxLength: 50, nullable: false),
+<<<<<<< HEAD:Bumbo.DataAccess/Migrations/20201121155512_initial.cs
                     UserId = table.Column<int>(nullable: false),
+=======
+                    UserId = table.Column<string>(nullable: false),
+>>>>>>> develop:Bumbo.DataAccess/Migrations/20201116113833_Initial.cs
                     FirstName = table.Column<string>(maxLength: 30, nullable: false),
                     LastName = table.Column<string>(maxLength: 30, nullable: false),
                     Infix = table.Column<string>(maxLength: 8, nullable: true),
@@ -178,6 +199,7 @@ namespace Bumbo.DataAccess.Migrations
                         principalTable: "Functions",
                         principalColumn: "Name",
                         onDelete: ReferentialAction.Cascade);
+<<<<<<< HEAD:Bumbo.DataAccess/Migrations/20201121155512_initial.cs
                 });
 
             migrationBuilder.CreateTable(
@@ -202,6 +224,12 @@ namespace Bumbo.DataAccess.Migrations
                         name: "FK_BranchNorms_Norms_NormId",
                         column: x => x.NormId,
                         principalTable: "Norms",
+=======
+                    table.ForeignKey(
+                        name: "FK_Employees_AspNetUsers_UserId",
+                        column: x => x.UserId,
+                        principalTable: "AspNetUsers",
+>>>>>>> develop:Bumbo.DataAccess/Migrations/20201116113833_Initial.cs
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -381,7 +409,11 @@ namespace Bumbo.DataAccess.Migrations
             migrationBuilder.InsertData(
                 table: "Branches",
                 columns: new[] { "Id", "Addition", "Address", "City", "HouseNumber", "Name", "PostalCode", "ShelfMeters" },
+<<<<<<< HEAD:Bumbo.DataAccess/Migrations/20201121155512_initial.cs
                 values: new object[] { 1, null, "Sesamstraat", "Den Bosch", "123", "Jumbo City", "1234 AB", 200f });
+=======
+                values: new object[] { 1, null, "Sesamstraat", "Den Bosch", "123", null, "1234 AB", 200f });
+>>>>>>> develop:Bumbo.DataAccess/Migrations/20201116113833_Initial.cs
 
             migrationBuilder.InsertData(
                 table: "Departments",
@@ -394,6 +426,7 @@ namespace Bumbo.DataAccess.Migrations
                 });
 
             migrationBuilder.InsertData(
+<<<<<<< HEAD:Bumbo.DataAccess/Migrations/20201121155512_initial.cs
                 table: "Norms",
                 columns: new[] { "Id", "Amount", "Description", "Minutes", "Task" },
                 values: new object[,]
@@ -419,6 +452,28 @@ namespace Bumbo.DataAccess.Migrations
                 name: "IX_BranchNorms_NormId",
                 table: "BranchNorms",
                 column: "NormId");
+=======
+                table: "Functions",
+                column: "Name",
+                value: "Manager");
+
+            migrationBuilder.InsertData(
+                table: "Norms",
+                columns: new[] { "Id", "Amount", "BranchId", "Description", "Minutes", "Task" },
+                values: new object[,]
+                {
+                    { 1, 1, null, "5 minuten", 5f, "Coli uitladen" },
+                    { 2, 1, null, "30 minuten per coli", 30f, "Vakken vullen" },
+                    { 3, 30, null, "1 Kassiere 30 klanten per uur", null, "Kassa" },
+                    { 4, 100, null, "1 medewerker per 100 klanten per uur", null, "Vers" },
+                    { 5, 2, null, "30 seconde per meter", 1f, "Spiegelen" }
+                });
+
+            migrationBuilder.InsertData(
+                table: "OpeningHours",
+                columns: new[] { "BranchId", "TimeOpen", "TimeClosed" },
+                values: new object[] { 1, new DateTime(2020, 11, 16, 12, 38, 32, 990, DateTimeKind.Local).AddTicks(5796), null });
+>>>>>>> develop:Bumbo.DataAccess/Migrations/20201116113833_Initial.cs
 
             migrationBuilder.CreateIndex(
                 name: "IX_DepartmentEmployees_DepartmentName",
@@ -436,11 +491,27 @@ namespace Bumbo.DataAccess.Migrations
                 column: "FunctionName");
 
             migrationBuilder.CreateIndex(
+<<<<<<< HEAD:Bumbo.DataAccess/Migrations/20201121155512_initial.cs
+=======
+                name: "IX_Employees_UserId",
+                table: "Employees",
+                column: "UserId");
+
+            migrationBuilder.CreateIndex(
+>>>>>>> develop:Bumbo.DataAccess/Migrations/20201116113833_Initial.cs
                 name: "IX_Forecasts_DepartmentName",
                 table: "Forecasts",
                 column: "DepartmentName");
 
             migrationBuilder.CreateIndex(
+<<<<<<< HEAD:Bumbo.DataAccess/Migrations/20201121155512_initial.cs
+=======
+                name: "IX_Norms_BranchId",
+                table: "Norms",
+                column: "BranchId");
+
+            migrationBuilder.CreateIndex(
+>>>>>>> develop:Bumbo.DataAccess/Migrations/20201116113833_Initial.cs
                 name: "IX_ShiftsPlanned_DepartmentName",
                 table: "ShiftsPlanned",
                 column: "DepartmentName");
@@ -472,9 +543,12 @@ namespace Bumbo.DataAccess.Migrations
                 name: "Availability");
 
             migrationBuilder.DropTable(
+<<<<<<< HEAD:Bumbo.DataAccess/Migrations/20201121155512_initial.cs
                 name: "BranchNorms");
 
             migrationBuilder.DropTable(
+=======
+>>>>>>> develop:Bumbo.DataAccess/Migrations/20201116113833_Initial.cs
                 name: "CheckIns");
 
             migrationBuilder.DropTable(
@@ -484,6 +558,12 @@ namespace Bumbo.DataAccess.Migrations
                 name: "Forecasts");
 
             migrationBuilder.DropTable(
+<<<<<<< HEAD:Bumbo.DataAccess/Migrations/20201121155512_initial.cs
+=======
+                name: "Norms");
+
+            migrationBuilder.DropTable(
+>>>>>>> develop:Bumbo.DataAccess/Migrations/20201116113833_Initial.cs
                 name: "OpeningHours");
 
             migrationBuilder.DropTable(
@@ -499,9 +579,12 @@ namespace Bumbo.DataAccess.Migrations
                 name: "Vacations");
 
             migrationBuilder.DropTable(
+<<<<<<< HEAD:Bumbo.DataAccess/Migrations/20201121155512_initial.cs
                 name: "Norms");
 
             migrationBuilder.DropTable(
+=======
+>>>>>>> develop:Bumbo.DataAccess/Migrations/20201116113833_Initial.cs
                 name: "Tokens");
 
             migrationBuilder.DropTable(

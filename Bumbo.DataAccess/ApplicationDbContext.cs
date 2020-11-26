@@ -138,7 +138,7 @@ namespace Bumbo.DataAccess
 			Department vakkenvullenDepartment = new Department() { Name = "vakkenvullen" };
 
 			Branch testBranch = new Branch() { Id = 1, Name = "Jumbo City", City = "Den Bosch", PostalCode = "1234 AB", Address = "Sesamstraat", HouseNumber = "123", ShelfMeters = 200 };
-			//Branch testBranch2 = new Branch() { Id = 2, Name = "Jan van Doornmalen", City = "Eindhoven", PostalCode = "5652 AC", Address = "Esamstraat", HouseNumber = "1234", ShelfMeters = 250 };
+			Function function = new Function() {Name = "Manager"};
 
 			OpeningHours alwaysOpenHours = new OpeningHours() { BranchId = 1, TimeOpen = DateTime.Now, TimeClosed = null };
 
