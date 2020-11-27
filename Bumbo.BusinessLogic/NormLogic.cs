@@ -95,12 +95,19 @@ namespace Bumbo.BusinessLogic
 				.Where(branchNorm => branchNorm.BranchId == brancheId)
 				.FirstOrDefault(branchNorm => branchNorm.NormId == id);
 
+
 			if (branchNorm == null)
 			{
 				return null;
 			}
 
 			ctx.BranchNorms.Remove(branchNorm);
+
+			if (!(ctx.BranchNorms
+				.Count(branchNorm => branchNorm.NormId == id) > 0))
+			{
+				ctx.Norms.Remove(ctx.Norms.Find(id));
+			}
 			ctx.SaveChanges();
 
 			return branchNorm.Norm;
