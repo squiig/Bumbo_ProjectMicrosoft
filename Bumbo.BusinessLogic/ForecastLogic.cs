@@ -35,7 +35,7 @@ namespace Bumbo.BusinessLogic
 			return employeesNeeded;
 		}
 
-		public Forecast AddForecast(int? branchId, DateTime date, string departmentName, int customerAmount,int coliAmount, float hours)
+		public Forecast AddForecast(int? branchId, DateTime date, string departmentName, int customerAmount, int coliAmount, float hours)
 		{
 			return _forecastDataAccess.AddForecast(branchId, date, departmentName, customerAmount, coliAmount, hours);
 		}
@@ -64,7 +64,7 @@ namespace Bumbo.BusinessLogic
 			List<OpeningHours> openingHoursList;
 			(normList, openingHoursList) = _forecastDataAccess.GetNormsAndOpeningHours(branchId);
 			List<List<string>> norms = new List<List<string>>();
-			foreach(Norm n in normList)
+			foreach (Norm n in normList)
 			{
 				norms.Add(new List<string> { n.Task, n.Description });
 			}
@@ -90,6 +90,29 @@ namespace Bumbo.BusinessLogic
 			{
 				return queries.GetByUserIdWithBranch(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id, context).Branch.Id;
 			}
+		}
+
+		public List<DateTime> GetPastForecastWeeks(int branchID, DateTime curWeek)
+		{
+			CalendarLogic calendarLogic = new CalendarLogic();
+			List<DateTime> weeks = _forecastDataAccess.GetPastForecastWeeks(branchID, curWeek);
+			int week = 0;
+			int year = 0;
+			for (int i = 0; i < weeks.Count; i++)
+			{
+				int checkWeek = calendarLogic.GetWeekOfYear(weeks[i]);
+				int checkYear = weeks[i].Year;
+				if (checkWeek == week && checkYear == year)
+				{
+					weeks.RemoveAt(i);
+					i--;
+				}else if((checkWeek > week && checkYear >= year) || (checkWeek <= week && checkYear > year))
+				{
+					week = checkWeek;
+					year = checkYear;
+				}
+			}
+			return weeks;
 		}
 	}
 }

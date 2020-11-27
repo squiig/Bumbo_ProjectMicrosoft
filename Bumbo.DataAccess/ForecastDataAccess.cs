@@ -141,5 +141,14 @@ namespace Bumbo.DataAccess
 				return (normList, openingHoursList);
 			}
 		}
+
+		public List<DateTime> GetPastForecastWeeks(int branchID, DateTime curWeek)
+		{
+			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+			{
+				List<DateTime> weeks = context.Forecasts.Where(f => f.Date < curWeek).Select(f => f.Date).OrderBy(f => f).ToList();
+				return weeks;
+			}
+		}
 	}
 }

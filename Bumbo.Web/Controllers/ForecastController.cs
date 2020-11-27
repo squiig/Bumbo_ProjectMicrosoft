@@ -32,7 +32,7 @@ namespace Bumbo.Web.Controllers
 			_calendarLogic = new CalendarLogic();
 			lookupDate = DateTime.Now;
 			saving = false;
-			_branchID = _forecastLogic.GetUserBranchID(User);
+			//_branchID = _forecastLogic.GetUserBranchID(User);
 		}
 		// GET: ForecastController
 		[Authorize(Roles = Constants.MANAGER_ROLE)]
@@ -75,6 +75,7 @@ namespace Bumbo.Web.Controllers
 		[Authorize(Roles = Constants.MANAGER_ROLE)]
 		public ActionResult Edit(int id)
 		{
+			_branchID = _forecastLogic.GetUserBranchID(User);
 			WeeklyForecastViewModel temp = new WeeklyForecastViewModel();
 			temp._week = _calendarLogic.GetWeekOfYear(lookupDate);
 			temp._year = lookupDate.Year;
@@ -93,6 +94,7 @@ namespace Bumbo.Web.Controllers
 			try
 			{
 				saving = false;
+				_branchID = _forecastLogic.GetUserBranchID(User);
 				weeklyForecastViewModel.updateForecasts(_branchID, saving);
 				weeklyForecastViewModel.SetNormsAndOpeningHours();
 				ModelState.Clear();
@@ -134,6 +136,7 @@ namespace Bumbo.Web.Controllers
 			{
 				ModelState.Clear();
 				saving = true;
+				_branchID = _forecastLogic.GetUserBranchID(User);
 				weeklyForecastViewModel.updateForecasts(_branchID, saving);
 				weeklyForecastViewModel.SetNormsAndOpeningHours();
 				foreach (ForecastViewModel vm in weeklyForecastViewModel.weekForecast)
@@ -174,5 +177,17 @@ namespace Bumbo.Web.Controllers
 			return View("Edit", weeklyForecastViewModel);
 		}
 
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		[Route("/prognose/{curWeek}/{curYear}/{week}/{year}")]
+		public ActionResult CopyWeek(WeeklyForecastViewModel weeklyForecastViewModel,int curWeek, int curYear, int week, int year)
+		{
+			weeklyForecastViewModel._branchID = _forecastLogic.GetUserBranchID(User);
+			weeklyForecastViewModel._week = curWeek;
+			weeklyForecastViewModel._year = curYear;
+			weeklyForecastViewModel.populateCopy(week, year);
+			weeklyForecastViewModel.SetNormsAndOpeningHours();
+			ModelState.Clear();
+			return View("Edit", weeklyForecastViewModel);
+		}
 	}
 }

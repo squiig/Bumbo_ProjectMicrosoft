@@ -38,6 +38,22 @@ namespace Bumbo.Web.ViewModels.Forecast
 
 		}
 
+		public void populateCopy(int week, int year)
+		{
+			int i = 0;
+			foreach (DateTime weekday in _calendarLogic.GetDaysOfWeek(_week, _year))
+			{
+				ForecastViewModel temp = new ForecastViewModel();
+				temp.BranchId = _branchID;
+				temp.Date = _calendarLogic.GetDaysOfWeek(week, year)[i];
+				temp.populate(_forecastLogic);
+				temp.Date = weekday;
+				weekForecast.Add(temp);
+				i++;
+			}
+
+		}
+
 		public string getMonth()
 		{
 			return _calendarLogic.GetWeekMonthYear(_calendarLogic.GetDateTimeFromWeekNumber(_week, _year))[_branchID].ToString();
@@ -77,6 +93,11 @@ namespace Bumbo.Web.ViewModels.Forecast
 		public void SetNormsAndOpeningHours()
 		{
 			(_norms, _openingHours) = _forecastLogic.GetNormsAndOpeningHours(_branchID);
+		}
+
+		public List<DateTime> GetPastForecastWeeks()
+		{
+			return _forecastLogic.GetPastForecastWeeks(_branchID, _calendarLogic.GetDateTimeFromWeekNumber(_week, _year));
 		}
 	}
 }

@@ -3,10 +3,32 @@
 }
 @using Bumbo.Web.ViewModels.Forecast
 @model WeeklyForecastViewModel
-
+<script type="text/javascript">
+	function toggle_visibility(id) {
+		var e = document.getElementById(id);
+		if (e.style.display == 'block')
+			e.style.display = 'none';
+		else
+			e.style.display = 'block';
+	}
+</script>
 <div>
 	<h1 class="text-center">Prognoses</h1>
-	@*<button class="btn btn-secondary">Gebruik vorige prognose</button>*@
+	<button class="btn btn-secondary" onclick="toggle_visibility('pastTable');">Gebruik vorige prognose</button>
+	<table id="pastTable" style="display: none">
+		@{List<DateTime> pastForecastWeeks = Model.GetPastForecastWeeks();
+				foreach(DateTime week in pastForecastWeeks)
+			{
+				<tr>
+							<td>
+								<a href="/prognose/@Model._week/@Model._year/@Model._calendarLogic.GetWeekOfYear(week)/@week.Year">
+									Week @Model._calendarLogic.GetWeekOfYear(week), @week.Year
+								</a>
+							</td>
+				</tr>
+			}
+		}
+	</table>
 </div>
 <br />
 @using (Html.BeginForm("Edit", "Forecast", FormMethod.Post))
@@ -54,19 +76,20 @@
 							<th>Open</th>
 							<th>Sluit</th>
 						</tr>
-						@for(int i = 0; i < Model._openingHours.Count(); i++)
+						@for (int i = 0; i < Model._openingHours.Count(); i++)
 						{
 							<tr>
 								@if (Model._openingHours[i][1] == new DateTime())
 								{
 									<td colspan="3">24/7 open</td>
-									continue;
+ continue;
 								}
-								else {
-								<td>@Model._calendarLogic.GetDayName(i)</td>
-								<td>@Model._openingHours[i][0].TimeOfDay</td>
-								<td>@Model._openingHours[i][1].TimeOfDay</td>
-								}
+								else
+								{
+									<td>@Model._calendarLogic.GetDayName(i)</td>
+									<td>@Model._openingHours[i][0].TimeOfDay</td>
+									<td>@Model._openingHours[i][1].TimeOfDay</td>
+}
 							</tr>
 						}
 					</table>
