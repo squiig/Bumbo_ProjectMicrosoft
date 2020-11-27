@@ -31,8 +31,6 @@ namespace BumboTests
 			Assert.AreEqual(expectedNorm, testNorm);
 		}
 
-
-		//Selenium
 		[Test]
 		public void CreateNormTestAssertAlreadyExist()
 		{
@@ -44,6 +42,29 @@ namespace BumboTests
 
 			//Assert
 			Assert.AreEqual(expectedNorm, testNorm);
+		}
+
+		[Test]
+		public void SeleniumNormCreateTest()
+		{
+
+		}
+		[Test]
+		public void SeleniumNormReadTest()
+		{
+
+		}
+
+		[Test]
+		public void SeleniumNormUpdateTest()
+		{
+
+		}
+
+		[Test]
+		public void SeleniumNormDeleteTest()
+		{
+
 		}
 
 		[TearDown]
