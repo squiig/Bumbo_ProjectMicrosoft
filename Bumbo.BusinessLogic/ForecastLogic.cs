@@ -4,13 +4,21 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Linq;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Identity;
 
 namespace Bumbo.BusinessLogic
 {
 	public class ForecastLogic
 	{
 		private readonly ForecastDataAccess _forecastDataAccess;
+		private UserManager<IdentityUser> _userManager;
 
+		public ForecastLogic(UserManager<IdentityUser> userManager)
+		{
+			_userManager = userManager;
+			_forecastDataAccess = new ForecastDataAccess();
+		}
 		public ForecastLogic()
 		{
 			_forecastDataAccess = new ForecastDataAccess();
@@ -73,6 +81,15 @@ namespace Bumbo.BusinessLogic
 				}
 			}
 			return (norms, openingHours);
+		}
+
+		public int GetUserBranchID(ClaimsPrincipal currentUser)
+		{
+			EmployeeQueries queries = new EmployeeQueries();
+			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+			{
+				return queries.GetByUserIdWithBranch(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id, context).Branch.Id;
+			}
 		}
 	}
 }

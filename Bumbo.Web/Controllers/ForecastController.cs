@@ -8,45 +8,55 @@ using Bumbo.BusinessLogic;
 using Bumbo.Web.ViewModels.Forecast;
 using Bumbo.Web.ViewModels;
 using Bumbo.DataAccess.Models;
-//using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity;
+using Bumbo.DataAccess;
+using Microsoft.AspNetCore.Authorization;
+using Bumbo.DataAccess.Helpers;
 
 namespace Bumbo.Web.Controllers
 {
+	[Authorize]
 	public class ForecastController : Controller
 	{
-		private ForecastLogic _forecastLogic = new ForecastLogic();
-		private CalendarLogic _calendarLogic = new CalendarLogic();
-		//private readonly UserManager<IdentityUser> _userManager;
+		private ForecastLogic _forecastLogic;
+		private CalendarLogic _calendarLogic;
+		private readonly UserManager<IdentityUser> _userManager;
 		private DateTime lookupDate;
 		private bool saving;
+		private int _branchID;
 
-		public ForecastController()
+		public ForecastController(UserManager<IdentityUser> userManager)
 		{
-			//_userManager = userManager;
-			_forecastLogic = new ForecastLogic();
+			_userManager = userManager;
+			_forecastLogic = new ForecastLogic(_userManager);
 			_calendarLogic = new CalendarLogic();
 			lookupDate = DateTime.Now;
 			saving = false;
+			_branchID = _forecastLogic.GetUserBranchID(User);
 		}
 		// GET: ForecastController
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
 		public ActionResult Index()
 		{
 			return View();
 		}
 
 		// GET: ForecastController/Details/5
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
 		public ActionResult Details(int id)
 		{
 			return View();
 		}
 
 		// GET: ForecastController/Create
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
 		public ActionResult Create()
 		{
 			return View();
 		}
 
 		// POST: ForecastController/Create
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
 		[HttpPost]
 		[ValidateAntiForgeryToken]
 		public ActionResult Create(IFormCollection collection)
@@ -62,18 +72,20 @@ namespace Bumbo.Web.Controllers
 		}
 
 		// GET: ForecastController/Edit/5
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
 		public ActionResult Edit(int id)
 		{
 			WeeklyForecastViewModel temp = new WeeklyForecastViewModel();
 			temp._week = _calendarLogic.GetWeekOfYear(lookupDate);
 			temp._year = lookupDate.Year;
-			temp._branchID = 1;
+			temp._branchID = _branchID;
 			temp.populate();
 			temp.SetNormsAndOpeningHours();
 			return View(temp);
 		}
 
 		// POST: ForecastController/Edit/5
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
 		[HttpPost]
 		[ValidateAntiForgeryToken]
 		public ActionResult Edit(int id, IFormCollection collection, WeeklyForecastViewModel weeklyForecastViewModel)
@@ -81,7 +93,7 @@ namespace Bumbo.Web.Controllers
 			try
 			{
 				saving = false;
-				weeklyForecastViewModel.updateForecasts(1, saving);
+				weeklyForecastViewModel.updateForecasts(_branchID, saving);
 				weeklyForecastViewModel.SetNormsAndOpeningHours();
 				ModelState.Clear();
 				return View(weeklyForecastViewModel);
@@ -93,12 +105,14 @@ namespace Bumbo.Web.Controllers
 		}
 
 		// GET: ForecastController/Delete/5
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
 		public ActionResult Delete(int id)
 		{
 			return View();
 		}
 
 		// POST: ForecastController/Delete/5
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
 		[HttpPost]
 		[ValidateAntiForgeryToken]
 		public ActionResult Delete(int id, IFormCollection collection)
@@ -113,13 +127,14 @@ namespace Bumbo.Web.Controllers
 			}
 		}
 
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
 		public ActionResult Save(int id, WeeklyForecastViewModel weeklyForecastViewModel)
 		{
 			try
 			{
 				ModelState.Clear();
 				saving = true;
-				weeklyForecastViewModel.updateForecasts(1, saving);
+				weeklyForecastViewModel.updateForecasts(_branchID, saving);
 				weeklyForecastViewModel.SetNormsAndOpeningHours();
 				foreach (ForecastViewModel vm in weeklyForecastViewModel.weekForecast)
 				{
@@ -135,6 +150,7 @@ namespace Bumbo.Web.Controllers
 			}
 		}
 
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
 		public ActionResult NextWeek(WeeklyForecastViewModel weeklyForecastViewModel)
 		{
 			lookupDate = _calendarLogic.GetDateTimeFromWeekNumber(weeklyForecastViewModel._week, weeklyForecastViewModel._year).AddDays(7);
@@ -146,6 +162,7 @@ namespace Bumbo.Web.Controllers
 			return View("Edit", weeklyForecastViewModel);
 		}
 
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
 		public ActionResult PreviousWeek(WeeklyForecastViewModel weeklyForecastViewModel)
 		{
 			lookupDate = _calendarLogic.GetDateTimeFromWeekNumber(weeklyForecastViewModel._week, weeklyForecastViewModel._year).AddDays(-7);

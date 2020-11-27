@@ -40,7 +40,7 @@ namespace Bumbo.Web.ViewModels.Forecast
 
 		public string getMonth()
 		{
-			return _calendarLogic.GetWeekMonthYear(_calendarLogic.GetDateTimeFromWeekNumber(_week, _year))[1].ToString();
+			return _calendarLogic.GetWeekMonthYear(_calendarLogic.GetDateTimeFromWeekNumber(_week, _year))[_branchID].ToString();
 		}
 
 		public void updateForecasts(int id, bool saving)
