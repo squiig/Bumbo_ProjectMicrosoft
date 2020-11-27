@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
+using Bumbo.DataAccess;
+using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
 
 namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
@@ -20,7 +23,7 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 		public const int SECOND_BREAK_MINUTES = 30;
 
 		// Normalized percentages
-		public const decimal SICK_PAYOUT = 0.7m;
+		public const decimal SICK_PAYOUT_FRACTION = 0.7m;
 		public const decimal _0_TO_6_ALLOWANCE = 0.5m;
 		public const decimal _20_TO_21_ALLOWANCE = 1 / 3m;
 		public const decimal _21_TO_24_ALLOWANCE = 0.5m;
@@ -50,7 +53,17 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 			decimal basePayoutHours = (decimal) GetShiftHoursMinusBreaks(shift);
 			decimal finalPayoutHours = basePayoutHours;
 
-			//TODO: look in historical employee data to check which hours were sick hours and perform calculation etc.
+			using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
+			{
+				Employee historicalEmployee = ctx.Employees
+					.USP_GetHistoricalEmployees(shift.Begin)
+					.FirstOrDefault(e => e.Id == shift.EmployeeId);
+
+				if (historicalEmployee != null && historicalEmployee.IsSick)
+				{
+					return SICK_PAYOUT_FRACTION;
+				}
+			}
 
 			if (shift.Begin.TimeOfDay.TotalHours < 6)
 			{
