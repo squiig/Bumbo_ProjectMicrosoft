@@ -259,6 +259,10 @@ namespace Bumbo.DataAccess.Migrations
                         new
                         {
                             Name = "Manager"
+                        },
+                        new
+                        {
+                            Name = "Employee"
                         });
                 });
 
@@ -354,7 +358,7 @@ namespace Bumbo.DataAccess.Migrations
                         new
                         {
                             BranchId = 1,
-                            TimeOpen = new DateTime(2020, 11, 16, 12, 38, 32, 990, DateTimeKind.Local).AddTicks(5796)
+                            TimeOpen = new DateTime(2020, 11, 30, 10, 17, 57, 888, DateTimeKind.Local).AddTicks(8620)
                         });
                 });
 

@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿@using Bumbo.DataAccess.Helpers
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -27,11 +28,17 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="Forecast" asp-action="Edit">Prognoses</a>
                         </li>
                         @* Manager nav items *@
-                        @if (User.IsInRole("Manager"))
+                        @if (User.IsInRole(Constants.MANAGER_ROLE))
                         {
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Employee" asp-action="Index">Werknemers</a>
                             </li>
+                        }
+                        @if (User.IsInRole(Constants.EMPLOYEE_ROLE))
+                        {
+	                        <li class="nav-item">
+		                        <a class="nav-link text-dark" asp-controller="Employee" asp-action="WorkedHoursIndex">Gewerkte Uren</a>
+	                        </li>
                         }
                     </ul>
                 </div>

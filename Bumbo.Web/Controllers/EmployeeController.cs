@@ -73,5 +73,10 @@ namespace Bumbo.Web.Controllers
 
             return View(employeeUserViewModel);
         }
+
+        public IActionResult WorkedHoursIndex()
+        {
+	        return View();
+        }
 	}
 }

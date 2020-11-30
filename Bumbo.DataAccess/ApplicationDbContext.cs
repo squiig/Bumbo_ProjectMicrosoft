@@ -128,6 +128,7 @@ namespace Bumbo.DataAccess
 
 			Branch testBranch = new Branch() { Id = 1, City = "Den Bosch", PostalCode = "1234 AB", Address = "Sesamstraat", HouseNumber = "123", ShelfMeters = 200 };
 			Function function = new Function() {Name = "Manager"};
+			Function functionEmployee = new Function() {Name = "Employee"};
 
 			OpeningHours alwaysOpenHours = new OpeningHours() { BranchId = 1, TimeOpen = DateTime.Now, TimeClosed = null };
 
@@ -140,6 +141,7 @@ namespace Bumbo.DataAccess
             modelBuilder.Entity<Department>().HasData(kassaDepartment, versDepartment, vakkenvullenDepartment);
             modelBuilder.Entity<Branch>().HasData(testBranch);
             modelBuilder.Entity<Function>().HasData(function);
+            modelBuilder.Entity<Function>().HasData(functionEmployee);
             modelBuilder.Entity<OpeningHours>().HasData(alwaysOpenHours);
             modelBuilder.Entity<Norm>().HasData(uitlaadNorm, vulNorm, kassaNorm, versNorm, spiegelNorm);
 
