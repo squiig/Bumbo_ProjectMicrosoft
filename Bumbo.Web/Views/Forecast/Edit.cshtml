@@ -63,8 +63,8 @@
 						@foreach (List<string> norm in Model.Norms)
 						{
 							<tr>
-								<td>@norm[0]</td>
-								<td>@norm[1]</td>
+								<td class="text-left">@norm[0]</td>
+								<td class="text-left">@norm[1]</td>
 							</tr>
 						}
 					</table>
@@ -81,7 +81,7 @@
 							<tr>
 								@if (Model.OpeningHours[i][1] == new DateTime())
 								{
-									<td colspan="3">24/7 open</td>
+									<td class="text-left" colspan="3">24/7 open</td>
 									continue;
 								}
 								else
