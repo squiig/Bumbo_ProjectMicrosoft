@@ -21,8 +21,8 @@
 			{
 				<tr>
 							<td>
-								<a href="/prognose/@Model._week/@Model._year/@Model._calendarLogic.GetWeekOfYear(week)/@week.Year">
-									Week @Model._calendarLogic.GetWeekOfYear(week), @week.Year
+								<a href="/prognose/@Model.Week/@Model.Year/@Model.CalendarLogic.GetWeekOfYear(week)/@week.Year">
+									Week @Model.CalendarLogic.GetWeekOfYear(week), @week.Year
 								</a>
 							</td>
 				</tr>
@@ -33,23 +33,23 @@
 <br />
 @using (Html.BeginForm("Edit", "Forecast", FormMethod.Post))
 {
-	@Html.HiddenFor(m => m._branchID);
-	@Html.HiddenFor(m => m._week);
-	@Html.HiddenFor(m => m._year);
-	@for (int i = 0; i < Model.weekForecast.Count; i++)
+	@Html.HiddenFor(m => m.BranchId);
+	@Html.HiddenFor(m => m.Week);
+	@Html.HiddenFor(m => m.Year);
+	@for (int i = 0; i < Model.WeekForecast.Count; i++)
 	{
-		@Html.HiddenFor(m => m.weekForecast[i].BranchId);
-		@Html.HiddenFor(m => m.weekForecast[i].Date);
+		@Html.HiddenFor(m => m.WeekForecast[i].BranchId);
+		@Html.HiddenFor(m => m.WeekForecast[i].Date);
 	}
-	@for (int i = 0; i < Model._norms.Count; i++)
+	@for (int i = 0; i < Model.Norms.Count; i++)
 	{
-		@Html.HiddenFor(m => m._norms[i][0]);
-		@Html.HiddenFor(m => m._norms[i][1]);
+		@Html.HiddenFor(m => m.Norms[i][0]);
+		@Html.HiddenFor(m => m.Norms[i][1]);
 	}
-	@for (int i = 0; i < Model._openingHours.Count; i++)
+	@for (int i = 0; i < Model.OpeningHours.Count; i++)
 	{
-		@Html.HiddenFor(m => m._openingHours[i][0]);
-		@Html.HiddenFor(m => m._openingHours[i][1]);
+		@Html.HiddenFor(m => m.OpeningHours[i][0]);
+		@Html.HiddenFor(m => m.OpeningHours[i][1]);
 	}
 	<div class="forecast">
 		<div class="calendar">
@@ -60,7 +60,7 @@
 							<th>Norm</th>
 							<th>Omschrijving</th>
 						</tr>
-						@foreach (List<string> norm in Model._norms)
+						@foreach (List<string> norm in Model.Norms)
 						{
 							<tr>
 								<td>@norm[0]</td>
@@ -76,19 +76,19 @@
 							<th>Open</th>
 							<th>Sluit</th>
 						</tr>
-						@for (int i = 0; i < Model._openingHours.Count(); i++)
+						@for (int i = 0; i < Model.OpeningHours.Count(); i++)
 						{
 							<tr>
-								@if (Model._openingHours[i][1] == new DateTime())
+								@if (Model.OpeningHours[i][1] == new DateTime())
 								{
 									<td colspan="3">24/7 open</td>
  continue;
 								}
 								else
 								{
-									<td>@Model._calendarLogic.GetDayName(i)</td>
-									<td>@Model._openingHours[i][0].TimeOfDay</td>
-									<td>@Model._openingHours[i][1].TimeOfDay</td>
+									<td>@Model.CalendarLogic.GetDayName(i)</td>
+									<td>@Model.OpeningHours[i][0].TimeOfDay</td>
+									<td>@Model.OpeningHours[i][1].TimeOfDay</td>
 }
 							</tr>
 						}
@@ -101,7 +101,7 @@
 					<a href="@Url.Action("PreviousWeek", "Forecast", Model)">
 						<div class="icon secondary">‹</div>
 					</a>
-					<h1 class="" style="flex: 1;"><strong>Week @Model._week</strong>, @Model.getMonth() @Model._year</h1>
+					<h1 class="" style="flex: 1;"><strong>Week @Model.Week</strong>, @Model.GetMonth() @Model.Year</h1>
 					<a href="@Url.Action("NextWeek", "Forecast", Model)">
 						<div class="icon secondary">›</div>
 					</a>
@@ -114,7 +114,7 @@
 					<thead>
 						<tr>
 							<th class="headcol"></th>
-							@{ List<DateTime> days = Model._calendarLogic.GetDaysOfWeek(Model._week, Model._year);}
+							@{ List<DateTime> days = Model.CalendarLogic.GetDaysOfWeek(Model.Week, Model.Year);}
 							<th>Ma, @days[0].Day</th>
 							<th>Di, @days[1].Day</th>
 							<th>Wo, @days[2].Day</th>
@@ -131,67 +131,67 @@
 						<tbody>
 							<tr>
 								<td class="headcol">Klanten</td>
-								@for (int i = 0; i < Model.weekForecast.Count; i++)
+								@for (int i = 0; i < Model.WeekForecast.Count; i++)
 								{
 									<td>
 										<div class="form-group row mb-3 mx-1">
-											@Html.EditorFor(m => m.weekForecast[i].CustomersExpected, new { htmlAttributes = new { @class = "form-control", @Value = Model.weekForecast[i].CustomersExpected } })
+											@Html.EditorFor(m => m.WeekForecast[i].CustomersExpected, new { htmlAttributes = new { @class = "form-control", @Value = Model.WeekForecast[i].CustomersExpected } })
 										</div>
 									</td>
 								}
 							</tr>
 							<tr>
 								<td class="headcol">Coli</td>
-								@for (int i = 0; i < Model.weekForecast.Count; i++)
+								@for (int i = 0; i < Model.WeekForecast.Count; i++)
 								{
 									<td>
 										<div class="form-group row mb-3 mx-1">
-											@Html.EditorFor(m => m.weekForecast[i].ColiExpected, new { htmlAttributes = new { @class = "form-control", @Value = Model.weekForecast[i].ColiExpected } })
+											@Html.EditorFor(m => m.WeekForecast[i].ColiExpected, new { htmlAttributes = new { @class = "form-control", @Value = Model.WeekForecast[i].ColiExpected } })
 										</div>
 									</td>
 								}
 							</tr>
 							<tr>
 								<td class="headcol">Kassa</td>
-								@for (int i = 0; i < Model.weekForecast.Count; i++)
+								@for (int i = 0; i < Model.WeekForecast.Count; i++)
 								{
 									<td>
 										<div class="form-group row mb-3 mx-1">
 											<label for="EstimatedHoursKassa">Werkuren*</label>
-											@Html.EditorFor(m => m.weekForecast[i].EstimatedHoursKassa, new { htmlAttributes = new { @class = "form-control" }, @Value = Model.weekForecast[i].EstimatedHoursKassa })
+											@Html.EditorFor(m => m.WeekForecast[i].EstimatedHoursKassa, new { htmlAttributes = new { @class = "form-control" }, @Value = Model.WeekForecast[i].EstimatedHoursKassa })
 										</div>
 										<div class="form-group row mb-3 mx-1">
-											<p class="form-text text-muted" style="font-size:11px"> =minstens @Model.weekForecast[i].MinPeopleNeededKassa werknemers*.</p>
+											<p class="form-text text-muted" style="font-size:11px"> =minstens @Model.WeekForecast[i].MinPeopleNeededKassa werknemers*.</p>
 										</div>
 									</td>
 								}
 							</tr>
 							<tr>
 								<td class="headcol">Vakkenvullen</td>
-								@for (int i = 0; i < Model.weekForecast.Count; i++)
+								@for (int i = 0; i < Model.WeekForecast.Count; i++)
 								{
 									<td>
 										<div class="form-group row mb-3 mx-1">
 											<label for="EstimatedHoursVakkenvullen">Werkuren*</label>
-											@Html.EditorFor(m => m.weekForecast[i].EstimatedHoursVakkenvullen, new { htmlAttributes = new { @class = "form-control", @Value = Model.weekForecast[i].EstimatedHoursVakkenvullen } })
+											@Html.EditorFor(m => m.WeekForecast[i].EstimatedHoursVakkenvullen, new { htmlAttributes = new { @class = "form-control", @Value = Model.WeekForecast[i].EstimatedHoursVakkenvullen } })
 										</div>
 										<div class="form-group row mb-3 mx-1">
-											<p class="form-text text-muted" style="font-size:11px"> =minstens @Model.weekForecast[i].MinPeopleNeededVakkenvullen werknemers*.</p>
+											<p class="form-text text-muted" style="font-size:11px"> =minstens @Model.WeekForecast[i].MinPeopleNeededVakkenvullen werknemers*.</p>
 										</div>
 									</td>
 								}
 							</tr>
 							<tr>
 								<td class="headcol">Vers</td>
-								@for (int i = 0; i < Model.weekForecast.Count; i++)
+								@for (int i = 0; i < Model.WeekForecast.Count; i++)
 								{
 									<td>
 										<div class="form-group row mb-3 mx-1">
 											<label for="EstimatedHoursVers">Werkuren*</label>
-											@Html.EditorFor(m => m.weekForecast[i].EstimatedHoursVers, new { htmlAttributes = new { @class = "form-control", @Value = Model.weekForecast[i].EstimatedHoursVers } })
+											@Html.EditorFor(m => m.WeekForecast[i].EstimatedHoursVers, new { htmlAttributes = new { @class = "form-control", @Value = Model.WeekForecast[i].EstimatedHoursVers } })
 										</div>
 										<div class="form-group row mb-3 mx-1">
-											<p class="form-text text-muted" style="font-size:11px"> =minstens @Model.weekForecast[i].MinPeopleNeededVers werknemers*.</p>
+											<p class="form-text text-muted" style="font-size:11px"> =minstens @Model.WeekForecast[i].MinPeopleNeededVers werknemers*.</p>
 										</div>
 									</td>
 								}

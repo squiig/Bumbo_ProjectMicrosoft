@@ -10,16 +10,19 @@ namespace Bumbo.Web.ViewModels.Forecast
 	{
 		public DateTime Date { get; set; }
 		public int BranchId { get; set; }
+
 		private int _customersExpected;
 		public int CustomersExpected {
 			get { return _customersExpected; }
 			set { if (value < 0) _customersExpected = 0; else _customersExpected = value; }
 		}
+
 		private int _coliExpected;
 		public int ColiExpected {
 			get { return _coliExpected; }
 			set { if (value < 0) _coliExpected = 0; else _coliExpected = value; }
 		}
+
 		public float EstimatedHoursVers { get; set; }
 		public float EstimatedHoursVakkenvullen { get; set; }
 		public float EstimatedHoursKassa { get; set; }
@@ -28,9 +31,7 @@ namespace Bumbo.Web.ViewModels.Forecast
 		public int MinPeopleNeededVakkenvullen { get; set; }
 		public int MinPeopleNeededKassa { get; set; }
 
-		
-
-		public void populate(ForecastLogic forecastLogic)
+		public void Populate(ForecastLogic forecastLogic)
 		{
 			List<DataAccess.Models.Forecast> temp = forecastLogic.GetForecastByBranchAndDate(BranchId, Date);
 			if (!temp.Any())
@@ -46,8 +47,8 @@ namespace Bumbo.Web.ViewModels.Forecast
 			}
 			else
 			{
-				CustomersExpected = temp[0].CustomersExpected.HasValue ? temp[0].CustomersExpected.Value : 0;
-				ColiExpected = temp[0].ColiExpected.HasValue ? temp[0].ColiExpected.Value : 0;
+				CustomersExpected = temp[0].CustomersExpected ?? 0;
+				ColiExpected = temp[0].ColiExpected ?? 0;
 				EstimatedHoursVers = temp.Where(n => n.DepartmentName.ToLower().Equals("vers")).Select(n => n.EstimatedHours).FirstOrDefault();
 				EstimatedHoursVakkenvullen = temp.Where(n => n.DepartmentName.ToLower().Equals("vakkenvullen")).Select(n => n.EstimatedHours).FirstOrDefault();
 				EstimatedHoursKassa = temp.Where(n => n.DepartmentName.ToLower().Equals("kassa")).Select(n => n.EstimatedHours).FirstOrDefault();

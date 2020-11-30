@@ -77,10 +77,10 @@ namespace Bumbo.Web.Controllers
 		{
 			_branchID = _forecastLogic.GetUserBranchID(User);
 			WeeklyForecastViewModel temp = new WeeklyForecastViewModel();
-			temp._week = _calendarLogic.GetWeekOfYear(lookupDate);
-			temp._year = lookupDate.Year;
-			temp._branchID = _branchID;
-			temp.populate();
+			temp.Week = _calendarLogic.GetWeekOfYear(lookupDate);
+			temp.Year = lookupDate.Year;
+			temp.BranchId = _branchID;
+			temp.Populate();
 			temp.SetNormsAndOpeningHours();
 			return View(temp);
 		}
@@ -95,7 +95,7 @@ namespace Bumbo.Web.Controllers
 			{
 				saving = false;
 				_branchID = _forecastLogic.GetUserBranchID(User);
-				weeklyForecastViewModel.updateForecasts(_branchID, saving);
+				weeklyForecastViewModel.UpdateForecasts(_branchID, saving);
 				weeklyForecastViewModel.SetNormsAndOpeningHours();
 				ModelState.Clear();
 				return View(weeklyForecastViewModel);
@@ -137,9 +137,9 @@ namespace Bumbo.Web.Controllers
 				ModelState.Clear();
 				saving = true;
 				_branchID = _forecastLogic.GetUserBranchID(User);
-				weeklyForecastViewModel.updateForecasts(_branchID, saving);
+				weeklyForecastViewModel.UpdateForecasts(_branchID, saving);
 				weeklyForecastViewModel.SetNormsAndOpeningHours();
-				foreach (ForecastViewModel vm in weeklyForecastViewModel.weekForecast)
+				foreach (ForecastViewModel vm in weeklyForecastViewModel.WeekForecast)
 				{
 					_forecastLogic.AddForecast(vm.BranchId, vm.Date, "kassa", vm.CustomersExpected, vm.ColiExpected, vm.EstimatedHoursKassa);
 					_forecastLogic.AddForecast(vm.BranchId, vm.Date, "vers", vm.CustomersExpected, vm.ColiExpected, vm.EstimatedHoursVers);
@@ -156,10 +156,10 @@ namespace Bumbo.Web.Controllers
 		[Authorize(Roles = Constants.MANAGER_ROLE)]
 		public ActionResult NextWeek(WeeklyForecastViewModel weeklyForecastViewModel)
 		{
-			lookupDate = _calendarLogic.GetDateTimeFromWeekNumber(weeklyForecastViewModel._week, weeklyForecastViewModel._year).AddDays(7);
-			weeklyForecastViewModel._week = _calendarLogic.GetWeekOfYear(lookupDate);
-			weeklyForecastViewModel._year = lookupDate.Year;
-			weeklyForecastViewModel.populate();
+			lookupDate = _calendarLogic.GetDateTimeFromWeekNumber(weeklyForecastViewModel.Week, weeklyForecastViewModel.Year).AddDays(7);
+			weeklyForecastViewModel.Week = _calendarLogic.GetWeekOfYear(lookupDate);
+			weeklyForecastViewModel.Year = lookupDate.Year;
+			weeklyForecastViewModel.Populate();
 			weeklyForecastViewModel.SetNormsAndOpeningHours();
 			ModelState.Clear();
 			return View("Edit", weeklyForecastViewModel);
@@ -168,10 +168,10 @@ namespace Bumbo.Web.Controllers
 		[Authorize(Roles = Constants.MANAGER_ROLE)]
 		public ActionResult PreviousWeek(WeeklyForecastViewModel weeklyForecastViewModel)
 		{
-			lookupDate = _calendarLogic.GetDateTimeFromWeekNumber(weeklyForecastViewModel._week, weeklyForecastViewModel._year).AddDays(-7);
-			weeklyForecastViewModel._week = _calendarLogic.GetWeekOfYear(lookupDate);
-			weeklyForecastViewModel._year = lookupDate.Year;
-			weeklyForecastViewModel.populate();
+			lookupDate = _calendarLogic.GetDateTimeFromWeekNumber(weeklyForecastViewModel.Week, weeklyForecastViewModel.Year).AddDays(-7);
+			weeklyForecastViewModel.Week = _calendarLogic.GetWeekOfYear(lookupDate);
+			weeklyForecastViewModel.Year = lookupDate.Year;
+			weeklyForecastViewModel.Populate();
 			weeklyForecastViewModel.SetNormsAndOpeningHours();
 			ModelState.Clear();
 			return View("Edit", weeklyForecastViewModel);
@@ -181,10 +181,10 @@ namespace Bumbo.Web.Controllers
 		[Route("/prognose/{curWeek}/{curYear}/{week}/{year}")]
 		public ActionResult CopyWeek(WeeklyForecastViewModel weeklyForecastViewModel,int curWeek, int curYear, int week, int year)
 		{
-			weeklyForecastViewModel._branchID = _forecastLogic.GetUserBranchID(User);
-			weeklyForecastViewModel._week = curWeek;
-			weeklyForecastViewModel._year = curYear;
-			weeklyForecastViewModel.populateCopy(week, year);
+			weeklyForecastViewModel.BranchId = _forecastLogic.GetUserBranchID(User);
+			weeklyForecastViewModel.Week = curWeek;
+			weeklyForecastViewModel.Year = curYear;
+			weeklyForecastViewModel.PopulateCopy(week, year);
 			weeklyForecastViewModel.SetNormsAndOpeningHours();
 			ModelState.Clear();
 			return View("Edit", weeklyForecastViewModel);
