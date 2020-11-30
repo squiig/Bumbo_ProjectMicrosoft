@@ -4,6 +4,7 @@ using Bumbo.BusinessLogic;
 using Bumbo.BusinessLogic.Helpers;
 using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
+using Bumbo.Web.Helpers;
 using Bumbo.Web.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -68,7 +69,7 @@ namespace Bumbo.Web.Controllers
 			string departmentName = Request.Form["shift.DepartmentName"];
 			string dayNum = Request.Form["CurrentDay"];
 			string returnRedirect = "/rooster/" + Request.Form["Week"] + "/" + Request.Form["Year"] + "/" + dayNum;
-			if (returnRedirect.Contains("//"))
+			if (!returnRedirect.Contains("//"))
 			{
 				if (employeeId == null || departmentName == null || dayNum == null ||
 				    begin.ToString() == "1-1-0001 00:00:00" || shiftBegin.ToString() == "1-1-0001 00:00:00" ||
@@ -91,11 +92,10 @@ namespace Bumbo.Web.Controllers
 					TempData["DbError"] = ViewErrors.DATABASE_SAVE_ERROR;
 				}
 
-
-				return Redirect("/rooster");
+				return Redirect(returnRedirect);
 			}
 
-			return Redirect(returnRedirect);
+			return Redirect("/rooster");
 		}
 
 		public IActionResult Delete()
@@ -107,7 +107,7 @@ namespace Bumbo.Web.Controllers
 			string dayNum = Request.Form["CurrentDay"];
 
 			string returnRedirect = "/rooster/" + Request.Form["Week"] + "/" + Request.Form["Year"] + "/" + dayNum;
-			if (returnRedirect.Contains("//"))
+			if (!returnRedirect.Contains("//"))
 			{
 				if (employeeId == null || departmentName == null || dayNum == null
 				    || shiftBegin.ToString() == "1-1-0001 00:00:00"
@@ -131,10 +131,10 @@ namespace Bumbo.Web.Controllers
 					TempData["DbError"] = ViewErrors.DATABASE_SAVE_ERROR;
 				}
 
-				return Redirect("/rooster");
+				return Redirect(returnRedirect);
 			}
 
-			return Redirect(returnRedirect);
+			return Redirect("/rooster");
 		}
 	}
 }

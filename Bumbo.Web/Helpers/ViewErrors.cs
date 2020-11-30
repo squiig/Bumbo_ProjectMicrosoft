@@ -1,4 +1,4 @@
-﻿namespace Bumbo.BusinessLogic.Helpers
+﻿namespace Bumbo.Web.Helpers
 {
 	public static class ViewErrors
 	{

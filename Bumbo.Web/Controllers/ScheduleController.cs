@@ -1,17 +1,14 @@
 using System;
 using System.Collections.Generic;
-using System.Reflection.Metadata;
-using System.Threading.Tasks;
 using Bumbo.BusinessLogic;
-using Bumbo.BusinessLogic.Helpers;
 using Bumbo.DataAccess;
+using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
+using Bumbo.Web.Helpers;
 using Bumbo.Web.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.VisualBasic;
-using Constants = Bumbo.DataAccess.Helpers.Constants;
 
 namespace Bumbo.Web.Controllers
 {
@@ -53,7 +50,7 @@ namespace Bumbo.Web.Controllers
 
 			AvailabilityDataAcces availabilityDataAcces = new AvailabilityDataAcces();
 
-			DateTime day = _shiftPlannedLogic.GetDateTimeFromWeekNumber(weekNum, year);
+			DateTime day = new CalendarLogic().GetDateTimeFromWeekNumber(weekNum, year);
 			day = day.AddDays(dayNum);
 			List<ShiftPlanned> shiftsForToday = _shiftPlannedLogic.GetShiftsForDay(day);
 			IdentityUser user = _userManager.GetUserAsync(User).Result;
@@ -92,8 +89,8 @@ namespace Bumbo.Web.Controllers
 		[Route("/rooster/publish/{weekNummer}/{year}")]
 		public IActionResult Publish(int weekNummer, int year)
 		{
-			DateTime day = _shiftPlannedLogic.GetDateTimeFromWeekNumber(weekNummer, year);
-			if (!_shiftPlannedLogic.PublishShift(day))
+			DateTime day = new CalendarLogic().GetDateTimeFromWeekNumber(weekNummer, year);
+			if (!_shiftPlannedLogic.PublishWeek(day))
 			{
 				TempData["DbError"] = ViewErrors.DATABASE_SAVE_ERROR;
 			}
