@@ -166,7 +166,7 @@ namespace Bumbo.BusinessLogic
 			return _shiftPlannedDataAccess.DeleteShiftPlanned(shiftPlanned);
 		}
 
-		public bool PublishShift(in DateTime day)
+		public bool PublishWeek(in DateTime day)
 		{
 			for (int i = 0; i < 6; i++)
 			{
