@@ -82,14 +82,14 @@
 								@if (Model.OpeningHours[i][1] == new DateTime())
 								{
 									<td colspan="3">24/7 open</td>
- continue;
+									continue;
 								}
 								else
 								{
-									<td>@Model.CalendarLogic.GetDayName(i)</td>
-									<td>@Model.OpeningHours[i][0].TimeOfDay</td>
-									<td>@Model.OpeningHours[i][1].TimeOfDay</td>
-}
+									<td class="text-left">@Model.CalendarLogic.GetDayName(i)</td>
+									<td class="text-left">@Model.OpeningHours[i][0].TimeOfDay</td>
+									<td class="text-left">@Model.OpeningHours[i][1].TimeOfDay</td>
+								}
 							</tr>
 						}
 					</table>
