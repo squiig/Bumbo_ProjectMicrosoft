@@ -7,7 +7,7 @@ namespace Bumbo.Web.ViewModels
 {
     public class ScheduleViewModel
     {
-        public Dictionary<string, int> Weeks;
+        public Dictionary<string, int> Weeks { get; set; }
 
 
         public void AddWeeks(List<string> weeksAndYear)
