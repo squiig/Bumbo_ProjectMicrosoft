@@ -124,6 +124,7 @@ namespace Bumbo.DataAccess
 				.HasOne(branchNorm => branchNorm.Norm)
 				.WithMany(norm => norm.BranchNorms)
 				.HasForeignKey(branchNorm => branchNorm.NormId);
+
 			/*
 			 * Composite Keys
 			 */
@@ -178,35 +179,6 @@ namespace Bumbo.DataAccess
 				Amount = vulNorm.Amount * 2
 			};
 
-			BranchNorms branchNorm2 = new BranchNorms
-			{
-				BranchId = testBranch.Id,
-				NormId = uitlaadNorm.Id,
-				Minutes = uitlaadNorm.Minutes * 2,
-				Amount = uitlaadNorm.Amount * 2
-			};
-			BranchNorms branchNorm3 = new BranchNorms
-			{
-				BranchId = testBranch.Id,
-				NormId = kassaNorm.Id,
-				Minutes = kassaNorm.Minutes * 2,
-				Amount = kassaNorm.Amount * 2
-			};
-			BranchNorms branchNorm4 = new BranchNorms
-			{
-				BranchId = testBranch.Id,
-				NormId = versNorm.Id,
-				Minutes = versNorm.Minutes * 2,
-				Amount = versNorm.Amount * 2
-			};
-
-			BranchNorms branchNorm5 = new BranchNorms
-			{
-				BranchId = testBranch.Id,
-				NormId = spiegelNorm.Id,
-				Minutes = spiegelNorm.Minutes * 2,
-				Amount = spiegelNorm.Amount * 2
-			};
 			modelBuilder.Entity<Department>().HasData(kassaDepartment, versDepartment, vakkenvullenDepartment);
 			modelBuilder.Entity<Branch>().HasData(testBranch);
 			modelBuilder.Entity<OpeningHours>().HasData(alwaysOpenHours);
