@@ -5,6 +5,17 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Migrations\20201120125114_initial.cs" />
+    <Compile Remove="Migrations\20201120125114_initial.Designer.cs" />
+    <Compile Remove="Migrations\20201120125409_initial.cs" />
+    <Compile Remove="Migrations\20201120125409_initial.Designer.cs" />
+    <Compile Remove="Migrations\20201126000949_initial.cs" />
+    <Compile Remove="Migrations\20201126000949_initial.Designer.cs" />
+    <Compile Remove="Migrations\20201126001653_second.cs" />
+    <Compile Remove="Migrations\20201126001653_second.Designer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="3.1.9" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="3.1.9" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="3.1.9" />
@@ -12,6 +23,7 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="3.1.9" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="3.1.9" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="3.1.9" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="3.1.9">
@@ -21,6 +33,10 @@
     <PackageReference Include="Microsoft.Extensions.Configuration.FileExtensions" Version="3.1.10" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="3.1.10" />
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Repositories" />
   </ItemGroup>
 
   <ItemGroup>
