@@ -108,6 +108,11 @@ namespace Bumbo.DataAccess
 				.WithOne(schoolSchedule => schoolSchedule.Employee)
 				.HasForeignKey(schoolSchedule => schoolSchedule.EmployeeId);
 
+			modelBuilder.Entity<Employee>()
+				.HasOne(e => e.Function)
+				.WithMany(f => f.Employees)
+				.HasForeignKey(e => e.FunctionName);
+
 			#endregion
 
 			modelBuilder.Entity<Token>()
@@ -155,7 +160,8 @@ namespace Bumbo.DataAccess
 			};
 			//Branch testBranch2 = new Branch() { Id = 2, Name = "Jan van Doornmalen", City = "Eindhoven", PostalCode = "5652 AC", Address = "Esamstraat", HouseNumber = "1234", ShelfMeters = 250 };
 
-			Function function = new Function() {Name = "Manager"};
+			Function managerFunction = new Function() {Name = "Manager"};
+			Function employeeFunction = new Function() { Name = "Employee" };
 
 			OpeningHours alwaysOpenHours = new OpeningHours()
 				{BranchId = 1, TimeOpen = DateTime.Now, TimeClosed = null};
@@ -184,6 +190,7 @@ namespace Bumbo.DataAccess
 			modelBuilder.Entity<OpeningHours>().HasData(alwaysOpenHours);
 			modelBuilder.Entity<Norm>().HasData(uitlaadNorm, vulNorm, kassaNorm, versNorm, spiegelNorm);
 			modelBuilder.Entity<BranchNorms>().HasData(branchNorm);
+			modelBuilder.Entity<Function>().HasData(managerFunction, employeeFunction);
 			base.OnModelCreating(modelBuilder);
 		}
 	}

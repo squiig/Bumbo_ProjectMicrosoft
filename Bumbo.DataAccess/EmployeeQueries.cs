@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using Bumbo.DataAccess.Models;
 using Microsoft.EntityFrameworkCore;

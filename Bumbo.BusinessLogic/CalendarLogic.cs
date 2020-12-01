@@ -57,5 +57,80 @@ namespace Bumbo.BusinessLogic
 			int numDays = (int)((endDate - startDate).TotalDays);
 			return Enumerable.Range(0, numDays).Select(x => startDate.AddDays(x)).ToList();
 		}
+
+		public List<Object> GetWeekMonthYear(DateTime time)
+		{
+			List<Object> weekMonthYearList = new List<object>();
+			weekMonthYearList.Add(GetWeekOfYear(time));
+			int month = time.Month;
+			switch (month)
+			{
+				case 1:
+					weekMonthYearList.Add("Januari");
+					break;
+				case 2:
+					weekMonthYearList.Add("Februari");
+					break;
+				case 3:
+					weekMonthYearList.Add("Maart");
+					break;
+				case 4:
+					weekMonthYearList.Add("April");
+					break;
+				case 5:
+					weekMonthYearList.Add("Mei");
+					break;
+				case 6:
+					weekMonthYearList.Add("Juni");
+					break;
+				case 7:
+					weekMonthYearList.Add("Juli");
+					break;
+				case 8:
+					weekMonthYearList.Add("Augustus");
+					break;
+				case 9:
+					weekMonthYearList.Add("September");
+					break;
+				case 10:
+					weekMonthYearList.Add("Oktober");
+					break;
+				case 11:
+					weekMonthYearList.Add("November");
+					break;
+				case 12:
+					weekMonthYearList.Add("December");
+					break;
+				default:
+					weekMonthYearList.Add("Onbekend");
+					break;
+			}
+			weekMonthYearList.Add(time.Year);
+			
+			return weekMonthYearList;
+		}
+
+		public string GetDayName(int i)
+		{
+			switch (i)
+			{
+				case 0:
+					return "Ma, ";
+				case 1:
+					return "Di, ";
+				case 2:
+					return "Wo, ";
+				case 3:
+					return "Do, ";
+				case 4:
+					return "Vr, ";
+				case 5:
+					return "Za, ";
+				case 6:
+					return "Zo, ";
+				default:
+					return "onbekend";
+			}
+		}
 	}
 }

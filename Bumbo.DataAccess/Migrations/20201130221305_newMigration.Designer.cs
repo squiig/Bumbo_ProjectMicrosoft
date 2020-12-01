@@ -10,8 +10,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Bumbo.DataAccess.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20201123144934_TestMigration")]
-    partial class TestMigration
+    [Migration("20201130221305_newMigration")]
+    partial class newMigration
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -81,8 +81,39 @@ namespace Bumbo.DataAccess.Migrations
                             Address = "Sesamstraat",
                             City = "Den Bosch",
                             HouseNumber = "123",
+                            Name = "Jumbo City",
                             PostalCode = "1234 AB",
                             ShelfMeters = 200f
+                        });
+                });
+
+            modelBuilder.Entity("Bumbo.DataAccess.Models.BranchNorms", b =>
+                {
+                    b.Property<int>("BranchId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("NormId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Amount")
+                        .HasColumnType("int");
+
+                    b.Property<float?>("Minutes")
+                        .HasColumnType("real");
+
+                    b.HasKey("BranchId", "NormId");
+
+                    b.HasIndex("NormId");
+
+                    b.ToTable("BranchNorms");
+
+                    b.HasData(
+                        new
+                        {
+                            BranchId = 1,
+                            NormId = 2,
+                            Amount = 2,
+                            Minutes = 60f
                         });
                 });
 
@@ -256,12 +287,6 @@ namespace Bumbo.DataAccess.Migrations
                     b.HasKey("Name");
 
                     b.ToTable("Functions");
-
-                    b.HasData(
-                        new
-                        {
-                            Name = "Manager"
-                        });
                 });
 
             modelBuilder.Entity("Bumbo.DataAccess.Models.Norm", b =>
@@ -272,9 +297,6 @@ namespace Bumbo.DataAccess.Migrations
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
                     b.Property<int?>("Amount")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("BranchId")
                         .HasColumnType("int");
 
                     b.Property<string>("Description")
@@ -291,8 +313,6 @@ namespace Bumbo.DataAccess.Migrations
                         .HasMaxLength(45);
 
                     b.HasKey("Id");
-
-                    b.HasIndex("BranchId");
 
                     b.ToTable("Norms");
 
@@ -356,7 +376,7 @@ namespace Bumbo.DataAccess.Migrations
                         new
                         {
                             BranchId = 1,
-                            TimeOpen = new DateTime(2020, 11, 23, 15, 49, 33, 736, DateTimeKind.Local).AddTicks(429)
+                            TimeOpen = new DateTime(2020, 11, 30, 23, 13, 4, 685, DateTimeKind.Local).AddTicks(9036)
                         });
                 });
 
@@ -671,6 +691,21 @@ namespace Bumbo.DataAccess.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Bumbo.DataAccess.Models.BranchNorms", b =>
+                {
+                    b.HasOne("Bumbo.DataAccess.Models.Branch", "Branch")
+                        .WithMany("BranchNorms")
+                        .HasForeignKey("BranchId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Bumbo.DataAccess.Models.Norm", "Norm")
+                        .WithMany("BranchNorms")
+                        .HasForeignKey("NormId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Bumbo.DataAccess.Models.CheckIn", b =>
                 {
                     b.HasOne("Bumbo.DataAccess.Models.Token", "Token")
@@ -729,13 +764,6 @@ namespace Bumbo.DataAccess.Migrations
                         .HasForeignKey("DepartmentName")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-                });
-
-            modelBuilder.Entity("Bumbo.DataAccess.Models.Norm", b =>
-                {
-                    b.HasOne("Bumbo.DataAccess.Models.Branch", "Branch")
-                        .WithMany("Norms")
-                        .HasForeignKey("BranchId");
                 });
 
             modelBuilder.Entity("Bumbo.DataAccess.Models.OpeningHours", b =>

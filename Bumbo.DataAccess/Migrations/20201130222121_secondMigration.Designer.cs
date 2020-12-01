@@ -10,8 +10,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Bumbo.DataAccess.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20201126002159_initial")]
-    partial class initial
+    [Migration("20201130222121_secondMigration")]
+    partial class secondMigration
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -111,9 +111,9 @@ namespace Bumbo.DataAccess.Migrations
                         new
                         {
                             BranchId = 1,
-                            NormId = 1,
+                            NormId = 2,
                             Amount = 2,
-                            Minutes = 10f
+                            Minutes = 60f
                         });
                 });
 
@@ -237,15 +237,13 @@ namespace Bumbo.DataAccess.Migrations
 
                     b.Property<string>("UserId")
                         .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
                     b.HasIndex("BranchId");
 
                     b.HasIndex("FunctionName");
-
-                    b.HasIndex("UserId");
 
                     b.ToTable("Employees");
                 });
@@ -376,7 +374,7 @@ namespace Bumbo.DataAccess.Migrations
                         new
                         {
                             BranchId = 1,
-                            TimeOpen = new DateTime(2020, 11, 26, 1, 21, 58, 236, DateTimeKind.Local).AddTicks(444)
+                            TimeOpen = new DateTime(2020, 11, 30, 23, 21, 21, 131, DateTimeKind.Local).AddTicks(4691)
                         });
                 });
 
@@ -732,21 +730,15 @@ namespace Bumbo.DataAccess.Migrations
 
             modelBuilder.Entity("Bumbo.DataAccess.Models.Employee", b =>
                 {
-                    b.HasOne("Bumbo.DataAccess.Models.Branch", "Branch")
+                    b.HasOne("Bumbo.DataAccess.Models.Branch", null)
                         .WithMany("Employees")
                         .HasForeignKey("BranchId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("Bumbo.DataAccess.Models.Function", "Function")
-                        .WithMany()
+                        .WithMany("Employees")
                         .HasForeignKey("FunctionName")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
