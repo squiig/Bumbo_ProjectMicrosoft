@@ -6,6 +6,7 @@ using System.Text;
 using System.Linq;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace Bumbo.BusinessLogic
 {
@@ -13,19 +14,57 @@ namespace Bumbo.BusinessLogic
 	{
 		private readonly ForecastDataAccess _forecastDataAccess;
 		private UserManager<IdentityUser> _userManager;
+		private NormLogic _normLogic;
 
 		public ForecastLogic(UserManager<IdentityUser> userManager)
 		{
 			_userManager = userManager;
 			_forecastDataAccess = new ForecastDataAccess();
+			_normLogic = new NormLogic();
 		}
 		public ForecastLogic()
 		{
 			_forecastDataAccess = new ForecastDataAccess();
+			_normLogic = new NormLogic();
 		}
+
 		public float CalculateHours(string departmentName, int? branchId, int amount)
 		{
-			return _forecastDataAccess.CalculateHours(departmentName, branchId, amount);
+			Branch branch = null;
+			float hoursNeeded = 0;
+			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+			{
+				if (branchId.HasValue)
+				{
+					branch = context.Branches.Find(branchId);
+				}
+
+				if (departmentName == null)
+				{
+					throw new ArgumentNullException();
+				}
+				departmentName.ToLower();
+				if (departmentName.Equals("vakkenvullen"))
+				{
+					float minutes = 0;
+					float tempMin = _normLogic.GetNormByBranchAndTask(branchId ?? 1, "Spiegelen").Minutes.Value;
+					minutes += tempMin * branch.ShelfMeters.Value;
+					tempMin = _normLogic.GetNormByBranchAndTask(branchId ?? 1, "Vakken vullen").Minutes.Value;
+					tempMin += _normLogic.GetNormByBranchAndTask(branchId ?? 1, "Coli uitladen").Minutes.Value;
+					minutes += tempMin * amount;
+					hoursNeeded += minutes / 60;
+				}
+				else if (departmentName.Equals("kassa"))
+				{
+					hoursNeeded += (float)amount / _normLogic.GetNormByBranchAndTask(branchId ?? 1, "Kassa").Amount.Value;
+				}
+				else if (departmentName.Equals("vers"))
+				{
+					hoursNeeded += (float)amount / _normLogic.GetNormByBranchAndTask(branchId ?? 1, "Vers").Amount.Value;
+				}
+			}
+
+			return hoursNeeded;
 		}
 
 		public int CalculateEmployees(float hours)
@@ -58,11 +97,21 @@ namespace Bumbo.BusinessLogic
 			return _forecastDataAccess.GetForecastByBranchAndDepartment(branchId, departmentName);
 		}
 
+		public (List<Norm>, List<OpeningHours>) GetNormsAndOpeningHoursDB(int branchId)
+		{
+			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+			{
+				List<Norm> normList = _normLogic.GetAllBranchNorms(branchId);
+				List<OpeningHours> openingHoursList = context.OpeningHours.Where(n => n.BranchId == branchId).OrderBy(n => n.TimeOpen).ToList();
+				return (normList, openingHoursList);
+			}
+		}
+
 		public (List<List<string>>, List<List<DateTime>>) GetNormsAndOpeningHours(int branchId)
 		{
 			List<Norm> normList;
 			List<OpeningHours> openingHoursList;
-			(normList, openingHoursList) = _forecastDataAccess.GetNormsAndOpeningHours(branchId);
+			(normList, openingHoursList) = GetNormsAndOpeningHoursDB(branchId);
 			List<List<string>> norms = new List<List<string>>();
 			foreach (Norm n in normList)
 			{
@@ -88,7 +137,9 @@ namespace Bumbo.BusinessLogic
 			EmployeeQueries queries = new EmployeeQueries();
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
-				return queries.GetByUserIdWithBranch(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id, context).Branch.Id;
+				string userId = _userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id;
+				//return queries.GetByUserIdWithBranch(userId, context).Branch.Id;
+				return context.Employees.Where(e => e.UserId == userId).FirstOrDefault().BranchId;
 			}
 		}
 

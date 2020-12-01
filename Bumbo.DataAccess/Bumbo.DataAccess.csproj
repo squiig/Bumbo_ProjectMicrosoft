@@ -5,14 +5,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Migrations\20201120125114_initial.cs" />
-    <Compile Remove="Migrations\20201120125114_initial.Designer.cs" />
-    <Compile Remove="Migrations\20201120125409_initial.cs" />
-    <Compile Remove="Migrations\20201120125409_initial.Designer.cs" />
-    <Compile Remove="Migrations\20201126000949_initial.cs" />
-    <Compile Remove="Migrations\20201126000949_initial.Designer.cs" />
-    <Compile Remove="Migrations\20201126001653_second.cs" />
-    <Compile Remove="Migrations\20201126001653_second.Designer.cs" />
+    <Compile Remove="Migrations\20201130214309_newMigration.cs" />
+    <Compile Remove="Migrations\20201130214309_newMigration.Designer.cs" />
   </ItemGroup>
 
   <ItemGroup>
@@ -36,6 +30,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Migrations\" />
     <Folder Include="Repositories" />
   </ItemGroup>
 

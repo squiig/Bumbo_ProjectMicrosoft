@@ -8,43 +8,6 @@ namespace Bumbo.DataAccess
 {
 	public class ForecastDataAccess
 	{
-		public float CalculateHours(string departmentName, int? branchId, int amount)
-		{
-			Branch branch = null;
-			float hoursNeeded = 0;
-			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
-			{
-				if (branchId.HasValue)
-				{
-					branch = context.Branches.Find(branchId);
-				}
-
-				if (departmentName == null)
-				{
-					throw new ArgumentNullException();
-				}
-				departmentName.ToLower();
-				if (departmentName.Equals("vakkenvullen"))
-				{
-					float minutes = 0;
-					float tempMin = context.Norms.Where(n => n.Branch.Equals(branch) && n.Task.Equals("Spiegelen")).Select(n => n.Minutes).FirstOrDefault().Value;
-					minutes += tempMin * branch.ShelfMeters.Value;
-					tempMin = context.Norms.Where(n => n.Branch.Equals(branch) && n.Task.Equals("Vakken vullen") || n.Task.Equals("Coli uitladen")).Sum(n => n.Minutes).Value;
-					minutes += tempMin * amount;
-					hoursNeeded += minutes / 60;
-				}
-				else if (departmentName.Equals("kassa"))
-				{
-					hoursNeeded += (float)amount / context.Norms.Where(n => n.Branch.Equals(branch) && n.Task.Equals("Kassa")).Select(n => n.Amount).FirstOrDefault().Value;
-				}
-				else if (departmentName.Equals("vers"))
-				{
-					hoursNeeded += (float)amount / context.Norms.Where(n => n.Branch.Equals(branch) && n.Task.Equals("Vers")).Select(n => n.Amount).FirstOrDefault().Value;
-				}
-			}
-
-			return hoursNeeded;
-		}
 
 		public Forecast AddForecast(int? branchId, DateTime date, string departmentName, int customerAmount, int coliAmount, float hours)
 		{
@@ -130,16 +93,6 @@ namespace Bumbo.DataAccess
 				forecasts = context.Forecasts.Where(n => n.BranchId == branchId && n.DepartmentName.Equals(departmentName)).ToList();
 			}
 			return forecasts;
-		}
-
-		public (List<Norm>, List<OpeningHours>) GetNormsAndOpeningHours(int branchId)
-		{
-			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
-			{
-				List<Norm> normList = context.Norms.Where(n => n.Branch.Id == branchId).ToList();
-				List<OpeningHours> openingHoursList = context.OpeningHours.Where(n => n.BranchId == branchId).OrderBy(n => n.TimeOpen).ToList();
-				return (normList, openingHoursList);
-			}
 		}
 
 		public List<DateTime> GetPastForecastWeeks(int branchID, DateTime curWeek)

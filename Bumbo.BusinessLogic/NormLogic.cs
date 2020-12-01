@@ -34,6 +34,7 @@ namespace Bumbo.BusinessLogic
 		{
 			using ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null);
 			List<BranchNorms> branchNorms = ctx.BranchNorms
+				.Where(b => b.BranchId == branchId)
 				.Include(branchNorms => branchNorms.Norm)
 				.ToList();
 
@@ -44,6 +45,29 @@ namespace Bumbo.BusinessLogic
 				Norm norm = branchNorm.Norm;
 				norm.Amount = branchNorm.Amount;
 				norm.Minutes = branchNorm.Minutes;
+				result.Add(norm);
+			}
+
+			return result;
+		}
+
+		public List<Norm> GetAllBranchNorms(int branchId)
+		{
+			using ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null);
+			List<Norm> norms = ctx.Norms
+				.ToList();
+
+			List<Norm> result = new List<Norm>();
+
+			foreach (Norm norm in norms)
+			{
+				BranchNorms branchNorm = ctx.BranchNorms.Where(bn => bn.NormId == norm.Id && bn.BranchId == branchId).FirstOrDefault();
+				if (branchNorm != null)
+				{
+					norm.Minutes = branchNorm.Minutes;
+					norm.Amount = branchNorm.Amount;
+				}
+
 				result.Add(norm);
 			}
 
@@ -67,6 +91,19 @@ namespace Bumbo.BusinessLogic
 			branchNorm.Norm.Minutes = branchNorm.Minutes;
 
 			return branchNorm.Norm;
+		}
+
+		public Norm GetNormByBranchAndTask(int branchId, string task)
+		{
+			Norm norm;
+
+			using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
+			{
+				Norm generalNorm = ctx.Norms.Where(n => n.Task.Equals(task)).FirstOrDefault();
+				norm = GetNorm(branchId, generalNorm.Id) ?? generalNorm;
+			}
+
+			return norm;
 		}
 
 		public Norm UpdateNorm(int? brancheId, Norm norm)
