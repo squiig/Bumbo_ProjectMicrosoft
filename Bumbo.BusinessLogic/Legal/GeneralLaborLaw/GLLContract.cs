@@ -80,7 +80,7 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 			{
 				if (shift.End.TimeOfDay.TotalHours > 18)
 				{
-					double lateHours = 24 - shift.End.TimeOfDay.TotalHours;
+					double lateHours = shift.End.TimeOfDay.TotalHours - 18;
 					finalPayoutHours += (decimal) lateHours * SATURDAY_18_TO_24_ALLOWANCE;
 				}
 			}
@@ -94,7 +94,7 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 
 				if (shift.End.TimeOfDay.TotalHours > 21)
 				{
-					double lateHours = 24 - shift.End.TimeOfDay.TotalHours;
+					double lateHours = shift.End.TimeOfDay.TotalHours - 21;
 					finalPayoutHours += (decimal) lateHours * _21_TO_24_ALLOWANCE;
 				}
 			}
