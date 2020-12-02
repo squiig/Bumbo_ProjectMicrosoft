@@ -14,11 +14,10 @@ namespace Bumbo.DataAccess.Models
 		public string EmployeeId { get; set; }
 
 		[Key]
-		[DataType(DataType.Date)]
-		public DateTime Date { get; set; }
+		public DateTime Start { get; set; }
 
 		[Required]
-		public float Hours { get; set; }
+		public DateTime End { get; set; }
 
 		[NotMapped]
 		public Employee Employee { get; set; }
