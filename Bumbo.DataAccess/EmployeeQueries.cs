@@ -9,7 +9,7 @@ namespace Bumbo.DataAccess
 	{
 		public static Employee GetByUserIdWithBranch(this DbSet<Employee> employees, string userId)
 		{
-			return employees.Where(e => e.UserId == userId).Include(e => e.Branch).FirstOrDefault();
+			return employees.Where(e => e.UserId == userId).FirstOrDefault();
 		}
 	}
 }
