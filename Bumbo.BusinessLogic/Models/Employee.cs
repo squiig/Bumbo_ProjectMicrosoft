@@ -32,5 +32,23 @@ namespace Bumbo.BusinessLogic.Models
 		public string Function { get; set; }
 
 		public string Password { get; set; }
+
+		public static implicit operator Bumbo.DataAccess.Models.Employee(Employee employee)
+		{
+			return new Bumbo.DataAccess.Models.Employee()
+			{
+				FirstName = employee.FirstName,
+				Infix = employee.Infix,
+				LastName = employee.LastName,
+				Birthdate = employee.Birthdate,
+				Email = employee.Email,
+				EmploymentDate = employee.EmploymentDate,
+				FunctionName = employee.Function,
+				HouseNumber = employee.HouseNumber,
+				PhoneNumber = employee.PhoneNumber,
+				PostalCode = employee.PostalCode,
+				Scale = employee.Scale
+			};
+		}
 	}
 }

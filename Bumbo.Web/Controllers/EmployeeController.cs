@@ -75,5 +75,52 @@ namespace Bumbo.Web.Controllers
 
             return View(employeeUserViewModel);
         }
+
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		public IActionResult Edit(string id)
+		{
+			Employee employee = _employeeLogic.GetEmployee(id);
+			if (employee == null) {
+				return RedirectToAction("Index");
+			}
+
+			List<Function> functions = _functionLogic.GetAllFunctions();
+			EmployeeViewModel model = new EmployeeViewModel(employee);
+			foreach (Function function in functions)
+			{
+				SelectListItem item = new SelectListItem { Value = function.Name, Text = function.Name };
+				model.Functions.Add(item);
+			}
+			return View(model);
+		}
+
+		[HttpPost, ActionName("Edit")]
+		[ValidateAntiForgeryToken]
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		public IActionResult EditEmployee(EmployeeViewModel employeeViewModel)
+		{
+			if (ModelState.IsValid)
+			{/*
+				if (_userManager.FindByEmailAsync(employeeUserViewModel.Email).Result != null)
+				{
+					ViewData["error"] = "Een account bestaat al met dit emailadres";
+					return View(employeeUserViewModel);
+				}*/
+
+				//_userLogic.CreateEmployeeAndUser(employeeUserViewModel, User);
+
+				_employeeLogic.EditEmployee(employeeViewModel);
+				return RedirectToAction("Index");
+			}
+
+			List<Function> functions = _functionLogic.GetAllFunctions();
+			foreach (Function function in functions)
+			{
+				SelectListItem item = new SelectListItem { Value = function.Name, Text = function.Name };
+				employeeViewModel.Functions.Add(item);
+			}
+
+			return View(employeeViewModel);
+		}
 	}
 }

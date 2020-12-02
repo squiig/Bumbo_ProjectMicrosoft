@@ -1,9 +1,9 @@
-﻿@using Bumbo.DataAccess.Models
+@using Bumbo.DataAccess.Models
 @model System.Collections.Generic.List<Bumbo.DataAccess.Models.Employee>
 
 @{
-    ViewBag.Title = "title";
-    Layout = "_Layout";
+	ViewBag.Title = "title";
+	Layout = "_Layout";
 }
 
 @section head {
@@ -15,21 +15,27 @@
 <a id="newEmployee" class="btn-primary btn" href="@Url.Action("Create", "Employee")">Nieuwe employee</a>
 
 <table>
-    <tr>
-        <td>Voornaam</td>
-        <td>Tussenvoegsel</td>
-        <td>Achternaam</td>
-        <td>Schaal</td>
-        <td>Email</td>
-    </tr>
-    @foreach (Employee employee in Model)
-    {
-        <tr>
-            <td>@employee.FirstName</td>
-            <td>@employee.Infix</td>
-            <td>@employee.LastName</td>
-            <td>@employee.Scale</td>
-            <td>@employee.Email</td>
-        </tr>
-    }
+	<thead>
+		<tr>
+			<th>Voornaam</th>
+			<th>Tussenvoegsel</th>
+			<th>Achternaam</th>
+			<th>Schaal</th>
+			<th>Email</th>
+			<th>Aanpassen</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (Employee employee in Model)
+		{
+		<tr>
+			<td>@employee.FirstName</td>
+			<td>@employee.Infix</td>
+			<td>@employee.LastName</td>
+			<td>@employee.Scale</td>
+			<td>@employee.Email</td>
+			<td><a class="btn-primary btn" asp-action="Edit" asp-controller="Employee" asp-route-id="@employee.Id">Werknemer aanpassen</a></td>
+		</tr>
+		}
+	</tbody>
 </table>

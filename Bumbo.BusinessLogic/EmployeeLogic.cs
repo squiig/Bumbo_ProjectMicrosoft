@@ -42,5 +42,11 @@ namespace Bumbo.BusinessLogic
 
             return employees;
 		}
+
+		public void EditEmployee(Bumbo.Web.ViewModels.EmployeeViewModel employeeViewModel)
+		{
+
+			throw new NotImplementedException();
+		}
 	}
 }
