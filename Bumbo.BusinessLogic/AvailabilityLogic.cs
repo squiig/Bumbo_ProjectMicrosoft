@@ -1,0 +1,42 @@
+using Bumbo.DataAccess;
+using Bumbo.DataAccess.Models;
+using Microsoft.AspNetCore.Identity;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Security.Claims;
+using System.Text;
+
+namespace Bumbo.BusinessLogic
+{
+	class AvailabilityLogic
+	{
+		private UserManager<IdentityUser> _userManager;
+		private CalendarLogic _calendarLogic;
+		private EmployeeQueries _queries;
+
+		public AvailabilityLogic(UserManager<IdentityUser> userManager)
+		{
+			_userManager = userManager;
+			_calendarLogic = new CalendarLogic();
+			_queries = new EmployeeQueries();
+		}
+
+		public void GetAvailabilities(int week, int year, ClaimsPrincipal currentUser, out List<DateTime> startTimes, out List<DateTime> endTimes)
+		{
+			List<DateTime> weekDates = _calendarLogic.GetDaysOfWeek(week, year);
+			startTimes = new List<DateTime>();
+			endTimes = new List<DateTime>();
+			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+			{
+				string currentEmployeeId = _queries.GetByUserIdWithBranch(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id, context).Id;
+				foreach(DateTime checkDate in weekDates)
+				{
+					startTimes.AddRange(context.Availability.Where(a => a.EmployeeId.Equals(currentEmployeeId) && a.Start.Date == checkDate).Select(a => a.Start));
+					endTimes.AddRange(context.Availability.Where(a => a.EmployeeId.Equals(currentEmployeeId) && a.Start.Date == checkDate).Select(a => a.End));
+					startTimes.AddRange(context.SchoolSchedules.Where(s => s.EmployeeId.Equals(currentEmployeeId) && s.Date.Date == checkDate).Select(s => s.Date));
+				}
+			}
+		}
+	}
+}
