@@ -37,7 +37,7 @@ namespace Bumbo.BusinessLogic
 					GetAvailabilitiesForDay(checkDate, currentEmployeeId, out startTimes, out endTimes);
 					allStartTimes.AddRange(startTimes);
 					allEndTimes.AddRange(endTimes);
-					allStartTimes.AddRange(context.SchoolSchedules.Where(s => s.EmployeeId.Equals(currentEmployeeId) && s.Date.Date == checkDate).Select(s => s.Date));
+					allStartTimes.AddRange(context.SchoolSchedules.Where(s => s.EmployeeId.Equals(currentEmployeeId) && s.Start.Date == checkDate).Select(s => s.Start));
 				}
 			}
 		}
