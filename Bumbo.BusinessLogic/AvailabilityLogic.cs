@@ -18,31 +18,36 @@ namespace Bumbo.BusinessLogic
 			List<Availability> availabilities = new List<Availability>();
 
 			//Loop through every shift and check it with every availability
-			bool add = false;
 			foreach (Availability availability in unsortedAvailabilities)
 			{
-				//If a shift time does not match the availability time add it to the list that will be returned
-				foreach (ShiftPlanned shift in shifts)
+				if (shifts.Count != 0)
 				{
-					if (availability.Start.TimeOfDay <= shift.End.TimeOfDay &&
-					    availability.End.TimeOfDay >= shift.Begin.TimeOfDay ||
-					    availability.Start.TimeOfDay <= shift.End.TimeOfDay &&
-					    availability.End.TimeOfDay >= shift.Begin.TimeOfDay)
+					//If a shift time does not match the availability time add it to the list that will be returned
+					foreach (ShiftPlanned shift in shifts)
 					{
-						add = false;
-						break;
+						if (availability.Start.TimeOfDay <= shift.End.TimeOfDay &&
+						    availability.End.TimeOfDay >= shift.Begin.TimeOfDay ||
+						    availability.Start.TimeOfDay <= shift.End.TimeOfDay &&
+						    availability.End.TimeOfDay >= shift.Begin.TimeOfDay)
+						{
+							break;
+						}
+
+						if (!availabilities.Contains(availability))
+						{
+							availabilities.Add(availability);
+						}
 					}
-					else
+				}
+				else
+				{
+					if (!availabilities.Contains(availability))
 					{
-						add = true;
+						availabilities.Add(availability);
 					}
 				}
 
-				//TODO: check add bug
-				if (!availabilities.Contains(availability) || add)
-				{
-					availabilities.Add(availability);
-				}
+
 			}
 
 			return availabilities;
