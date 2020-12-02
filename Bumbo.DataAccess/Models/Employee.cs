@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.AspNetCore.Identity;
 
 namespace Bumbo.DataAccess.Models
@@ -54,9 +55,15 @@ namespace Bumbo.DataAccess.Models
         public short Scale { get; set; }
 
 		[Required]
+		public string FunctionName { get; set; }
+
+		[NotMapped]
         public Function Function { get; set; }
 
-		[Required]
+        [Required]
+        public int BranchId { get; set; }
+
+		[NotMapped]
         public Branch Branch { get; set; }
 
         public bool IsSick { get; set; }
@@ -72,7 +79,8 @@ namespace Bumbo.DataAccess.Models
     
         public ICollection<SchoolSchedule> SchoolSchedules { get; set; }
         public ICollection<Token> Tokens { get; set; }
-        
-        public virtual IdentityUser User { get; set; }
+
+		[NotMapped]
+        public IdentityUser User { get; set; }
 	}
 }
