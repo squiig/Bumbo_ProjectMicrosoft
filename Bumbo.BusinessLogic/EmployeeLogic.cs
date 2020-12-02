@@ -13,9 +13,12 @@ namespace Bumbo.BusinessLogic
     public class EmployeeLogic
     {
 	    private UserManager<IdentityUser> _userManager;
+	    private CalendarLogic _calendarLogic;
+
 	    public EmployeeLogic(UserManager<IdentityUser> userManager)
 	    {
 		    _userManager = userManager;
+		    _calendarLogic = new CalendarLogic();
 	    }
 
         public List<Employee> GetAllEmployees()
@@ -85,6 +88,64 @@ namespace Bumbo.BusinessLogic
 	        }
 
 	        return false;
+        }
+
+        public Employee GetEmployeeByUser(ClaimsPrincipal claimsPrincipal)
+        {
+	        IdentityUser user = _userManager.FindByNameAsync(claimsPrincipal.Identity.Name).Result;
+	        Employee employee;
+	        using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+	        {
+		        employee = context.Employees.FirstOrDefault(e => e.UserId == user.Id);
+	        }
+
+	        return employee;
+        }
+
+        public List<string> GetWeeksWithShiftsWorked(ClaimsPrincipal user)
+        {
+	        Dictionary<string, List<ShiftWorked>> shifts = ShiftsWorkedByEmployee(user);
+	        return shifts.Keys.ToList();
+        }
+
+        public List<string> GetWeeksWithShiftsWorked(Dictionary<string, List<ShiftWorked>> shifts) => shifts.Keys.ToList();
+
+	        public Dictionary<string, List<ShiftWorked>> ShiftsWorkedByEmployee(ClaimsPrincipal user)
+        {
+	        List<ShiftWorked> shiftsWorked;
+	        Dictionary<string, List<ShiftWorked>> shiftsWorkedPerWeek = new Dictionary<string, List<ShiftWorked>>();
+	        Employee employee = GetEmployeeByUser(user);
+	        using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+	        {
+		        shiftsWorked = context.ShiftsWorked.Where(s => s.EmployeeId == employee.Id).ToList();
+		        context.Dispose();
+	        }
+
+	        foreach (ShiftWorked shiftWorked in shiftsWorked)
+	        {
+		        string key = "";
+		        int week = _calendarLogic.GetWeekOfYear(shiftWorked.Begin);
+		        if (shiftWorked.Begin.Year != DateTime.Now.Year)
+		        {
+			        key = $"{week.ToString()} - {shiftWorked.Begin.Year}";
+		        }
+		        else
+		        {
+			        key = week.ToString();
+		        }
+
+		        if (shiftsWorkedPerWeek.ContainsKey(key))
+		        {
+			        shiftsWorkedPerWeek[key].Add(shiftWorked);
+		        }
+		        else
+		        {
+			        shiftsWorkedPerWeek.Add(key, new List<ShiftWorked>());
+			        shiftsWorkedPerWeek[key].Add(shiftWorked);
+		        }
+	        }
+
+	        return shiftsWorkedPerWeek;
         }
     }
 }

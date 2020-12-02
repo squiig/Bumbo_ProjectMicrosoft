@@ -12,6 +12,10 @@
 	float: left;
 }
 
+#container {
+	width: 100%;
+}
+
 #weekSelector {
 	position: relative;
 }
@@ -19,24 +23,22 @@
 #weekSelector, #weekForward {
 	float: left;
 	text-align: center;
-	margin-left: 25px;
 }
 
 #weekControls {
-	width: 250px;
 	height: 40px;
-	margin: auto auto auto calc(50% + 15px);
-	transform: translateX(-50%);
+	margin: auto;
 }
 
 #weekDropdown {
 	visibility: hidden;
 	position: absolute;
-	left: -60px;
+	left: -35px;
 	width: 250px;
 	border: solid 1px black;
 	max-height: 300px;
 	overflow: auto;
+	background-color: white;
 }
 
 #weekDropdown:hover, #weeknumber:hover, #weekBack:hover, #weekForward:hover {
@@ -50,6 +52,10 @@
 	height: 50px;
 	padding-top: 10px;
 	margin: 0;
+}
+
+#weekDropdown p a {
+	color: black;
 }
 
 .days, .day {

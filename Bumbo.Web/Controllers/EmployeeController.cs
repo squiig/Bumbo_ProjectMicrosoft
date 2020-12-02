@@ -18,12 +18,14 @@ namespace Bumbo.Web.Controllers
 		private readonly EmployeeLogic _employeeLogic;
         private readonly FunctionLogic _functionLogic;
         private readonly UserManager<IdentityUser> _userManager;
+        private CalendarLogic _calendarLogic;
 
         public EmployeeController(UserManager<IdentityUser> userManager)
         {
 	        _userManager = userManager;
 	        _employeeLogic = new EmployeeLogic(userManager);
             _functionLogic = new FunctionLogic();
+            _calendarLogic = new CalendarLogic();
         }
 
         [Authorize(Roles = Constants.MANAGER_ROLE)]
@@ -74,9 +76,19 @@ namespace Bumbo.Web.Controllers
             return View(employeeUserViewModel);
         }
 
-        public IActionResult WorkedHoursIndex()
+        public IActionResult WorkedHoursIndex([FromQuery] string week)
         {
-	        return View();
+	        if (week == null)
+	        {
+		        week = _calendarLogic.GetWeekOfYear(DateTime.Now).ToString();
+	        }
+	        ShiftsWorkedViewModel viewModel = new ShiftsWorkedViewModel
+	        {
+		        ShiftsWorked = _employeeLogic.ShiftsWorkedByEmployee(User),
+		        ShowShiftsOfWeek = week
+	        };
+	        viewModel.ShiftWeeks = _employeeLogic.GetWeeksWithShiftsWorked(viewModel.ShiftsWorked);
+	        return View(viewModel);
         }
 	}
 }
