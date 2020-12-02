@@ -143,7 +143,7 @@ namespace Bumbo.DataAccess
 			modelBuilder.Entity<OpeningHours>()
 				.HasKey(openingHours => new {openingHours.BranchId, openingHours.TimeOpen});
 			modelBuilder.Entity<CheckIn>().HasKey(c => new {c.TokenUUID, c.In});
-			modelBuilder.Entity<SchoolSchedule>().HasKey(s => new {s.EmployeeId, s.Date});
+			modelBuilder.Entity<SchoolSchedule>().HasKey(s => new {s.EmployeeId, s.Start});
 			modelBuilder.Entity<BranchNorms>().HasKey(branch => new {branch.BranchId, branch.NormId});
 
 			/*
