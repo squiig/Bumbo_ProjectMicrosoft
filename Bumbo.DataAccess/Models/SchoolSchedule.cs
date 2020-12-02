@@ -16,7 +16,7 @@ namespace Bumbo.DataAccess.Models
 		[Key]
 		public DateTime Start { get; set; }
 
-		[Required]
+		[Key]
 		public DateTime End { get; set; }
 
 		[NotMapped]
