@@ -156,5 +156,19 @@ namespace Bumbo.BusinessLogic
 
 			return true;
 		}
+
+		public void RemoveEmptyDate(List<ShiftPlanned> PlannedShifts)
+		{
+			foreach (ShiftPlanned plannedShift in PlannedShifts.ToList())
+			{
+				if (plannedShift.Begin.TimeOfDay.Equals(plannedShift.End.TimeOfDay))
+				{
+					PlannedShifts.Remove(plannedShift);
+				}
+			}
+
+		}
+
+
 	}
 }
