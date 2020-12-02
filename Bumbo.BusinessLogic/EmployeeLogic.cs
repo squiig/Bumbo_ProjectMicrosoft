@@ -43,10 +43,26 @@ namespace Bumbo.BusinessLogic
             return employees;
 		}
 
-		public void EditEmployee(Bumbo.Web.ViewModels.EmployeeViewModel employeeViewModel)
+		public void UpdateEmployee(string employeeId, Bumbo.BusinessLogic.Models.Employee employee)
 		{
-
-			throw new NotImplementedException();
+			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+			{
+				Employee oldEmployee = context.Employees.Find(employeeId);
+				context.Entry(oldEmployee);
+				oldEmployee.FirstName = employee.FirstName;
+				oldEmployee.Infix = employee.Infix;
+				oldEmployee.LastName = employee.LastName;
+				oldEmployee.Birthdate = employee.Birthdate;
+				oldEmployee.PostalCode = employee.PostalCode;
+				oldEmployee.HouseNumber = employee.HouseNumber;
+				oldEmployee.PhoneNumber = employee.PhoneNumber;
+				oldEmployee.Email = employee.Email;
+				oldEmployee.EmploymentDate = employee.EmploymentDate;
+				oldEmployee.Scale = employee.Scale;
+				oldEmployee.Function = context.Functions.Find(employee.Function);
+				context.Employees.Update(oldEmployee);
+				context.SaveChanges();
+			}
 		}
 	}
 }

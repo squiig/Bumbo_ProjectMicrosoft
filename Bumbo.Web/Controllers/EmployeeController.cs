@@ -100,16 +100,9 @@ namespace Bumbo.Web.Controllers
 		public IActionResult EditEmployee(EmployeeViewModel employeeViewModel)
 		{
 			if (ModelState.IsValid)
-			{/*
-				if (_userManager.FindByEmailAsync(employeeUserViewModel.Email).Result != null)
-				{
-					ViewData["error"] = "Een account bestaat al met dit emailadres";
-					return View(employeeUserViewModel);
-				}*/
-
-				//_userLogic.CreateEmployeeAndUser(employeeUserViewModel, User);
-
-				_employeeLogic.EditEmployee(employeeViewModel);
+			{
+				Bumbo.BusinessLogic.Models.Employee employee = employeeViewModel;
+				_employeeLogic.UpdateEmployee(employeeViewModel.Id, employee);
 				return RedirectToAction("Index");
 			}
 
