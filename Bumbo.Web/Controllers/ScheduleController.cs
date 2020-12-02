@@ -18,12 +18,13 @@ namespace Bumbo.Web.Controllers
 	public class ScheduleController : Controller
 	{
 		private readonly ShiftPlannedLogic _shiftPlannedLogic;
+		private readonly AvailabilityLogic _availabilityLogic;
 		private readonly UserManager<IdentityUser> _userManager;
-
 
 		public ScheduleController(UserManager<IdentityUser> userManager)
 		{
 			_shiftPlannedLogic = new ShiftPlannedLogic();
+			_availabilityLogic = new AvailabilityLogic();
 			_userManager = userManager;
 		}
 
@@ -51,16 +52,14 @@ namespace Bumbo.Web.Controllers
 				dayNum = 6;
 			}
 
-			AvailabilityDataAcces availabilityDataAcces = new AvailabilityDataAcces();
-
-			DateTime day = _shiftPlannedLogic.GetDateTimeFromWeekNumber(weekNum, year);
-			day = day.AddDays(dayNum);
-			List<ShiftPlanned> shiftsForToday = _shiftPlannedLogic.GetShiftsForDay(day);
+			DateTime currentDay = _shiftPlannedLogic.GetFirstDayOfWeek(weekNum, year);
+			currentDay = currentDay.AddDays(dayNum);
+			List<ShiftPlanned> shiftsForToday = _shiftPlannedLogic.GetShiftsForDay(currentDay);
 			IdentityUser user = _userManager.GetUserAsync(User).Result;
-			List<Availability> availabilities = availabilityDataAcces.GetAvailabilitiesForDay(day, user);
+			List<Availability> availabilities = _availabilityLogic.GetAvailabilitiesForDay(currentDay, user);
 			ScheduleDetailsViewModel scheduleDetailsViewModel = new ScheduleDetailsViewModel
 			{
-				Day = day,
+				Day = currentDay,
 				PlannedShifts = shiftsForToday,
 				Availabilities = availabilities,
 				CurrentDay = dayNum,
@@ -92,7 +91,7 @@ namespace Bumbo.Web.Controllers
 		[Route("/rooster/publish/{weekNummer}/{year}")]
 		public IActionResult Publish(int weekNummer, int year)
 		{
-			DateTime day = _shiftPlannedLogic.GetDateTimeFromWeekNumber(weekNummer, year);
+			DateTime day = _shiftPlannedLogic.GetFirstDayOfWeek(weekNummer, year);
 			if (!_shiftPlannedLogic.PublishShift(day))
 			{
 				TempData["DbError"] = ViewErrors.DATABASE_SAVE_ERROR;

@@ -13,17 +13,22 @@ namespace Bumbo.BusinessLogic
 	public class ShiftPlannedLogic
 	{
 		private readonly ShiftPlannedDataAccess _shiftPlannedDataAccess;
+		private readonly EmployeeLogic _employeeLogic;
 
 		public ShiftPlannedLogic()
 		{
 			_shiftPlannedDataAccess = new ShiftPlannedDataAccess();
+			_employeeLogic = new EmployeeLogic();
 		}
 
 		public List<ShiftPlanned> GetShiftPlannedFromToday(IdentityUser identityUser)
 		{
-			Employee employee =
-				new EmployeeQueries().GetByUserIdWithBranch(identityUser.Id,
-					new ContextFactory().CreateDbContext(null));
+			Employee employee;
+			using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
+			{
+				employee = ctx.Employees.GetByUserIdWithBranch(identityUser.Id);
+			}
+
 			DateTime time = DateTime.Today;
 			int minDays = 1 - (int) time.DayOfWeek;
 			return _shiftPlannedDataAccess.GetShiftPlannedFromToday(time.AddDays(minDays), employee.Branch);
@@ -42,18 +47,16 @@ namespace Bumbo.BusinessLogic
 		public bool CreateShiftForNewWeek(IdentityUser identityUser)
 		{
 			ShiftPlanned latestShiftPlanned = GetLatestShiftPlanned();
-			ShiftPlanned shift = null;
-			int day;
+
 			if (latestShiftPlanned == null)
 			{
-				Employee employee =
-					new EmployeeQueries().GetByUserIdWithBranch(identityUser.Id,
-						new ContextFactory().CreateDbContext(null));
-				shift = new ShiftPlanned
+				string employeeId = _employeeLogic.GetEmployeeByUserId(identityUser.Id).Id;
+
+				ShiftPlanned shift = new ShiftPlanned
 				{
-					Begin = DateTimeHelper.FirstDayInWeek(DateTime.Today),
-					End = DateTimeHelper.FirstDayInWeek(DateTime.Today),
-					EmployeeId = employee.Id,
+					Begin = DateTime.Today.FirstDayInWeek(),
+					End = DateTime.Today.FirstDayInWeek(),
+					EmployeeId = employeeId,
 					DepartmentName = "vers",
 					IsPublished = false
 				};
@@ -61,7 +64,7 @@ namespace Bumbo.BusinessLogic
 				return _shiftPlannedDataAccess.CreateNewShiftForNewWeek(shift, 0);
 			}
 
-			day = (int) latestShiftPlanned.Begin.DayOfWeek;
+			int day = (int) latestShiftPlanned.Begin.DayOfWeek;
 			int plusDays = 8 - day;
 			if (day == 0)
 			{
@@ -106,7 +109,7 @@ namespace Bumbo.BusinessLogic
 			return weeks;
 		}
 
-		public DateTime GetDateTimeFromWeekNumber(int weekNumber, int year)
+		public DateTime GetFirstDayOfWeek(int weekNumber, int year)
 		{
 			DateTime jan1 = new DateTime(year, 1, 1);
 			int daysOffset = DayOfWeek.Thursday - jan1.DayOfWeek;
@@ -127,7 +130,7 @@ namespace Bumbo.BusinessLogic
 
 			// Using the first Thursday as starting week ensures that we are starting in the right year
 			// then we add number of weeks multiplied with days
-			var result = firstThursday.AddDays(weekNum * 7);
+			DateTime result = firstThursday.AddDays(weekNum * 7);
 
 			// Subtract 3 days from Thursday to get Monday, which is the first weekday in ISO8601
 			return result.AddDays(-3);
