@@ -126,13 +126,13 @@ namespace Bumbo.BusinessLogic
 			return _shiftPlannedDataAccess.CreateShiftPlanned(shift);
 		}
 
-		public bool EditShift(ShiftPlanned oldShift, DateTime newBegin, DateTime newEnd)
+		public bool EditShift(ShiftPlanned oldShift, DateTime newBegin, DateTime newEnd, string newDepartment)
 		{
 			DateTime newBeginTime = DateTimeHelper.CreateDateFromTime(oldShift.Begin.Year, oldShift.Begin.Month,
 				oldShift.Begin.Day, newBegin);
 			DateTime newEndTime = DateTimeHelper.CreateDateFromTime(oldShift.Begin.Year, oldShift.Begin.Month,
 				oldShift.Begin.Day, newEnd);
-			return _shiftPlannedDataAccess.EditShiftPlanned(oldShift, newBeginTime, newEndTime);
+			return _shiftPlannedDataAccess.EditShiftPlanned(oldShift, newBeginTime, newEndTime, newDepartment);
 		}
 
 		public bool DeleteShift(ShiftPlanned shiftPlanned)

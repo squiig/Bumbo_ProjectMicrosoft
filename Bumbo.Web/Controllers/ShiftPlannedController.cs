@@ -67,6 +67,7 @@ namespace Bumbo.Web.Controllers
 
 			string employeeId = Request.Form["shift.EmployeeId"];
 			string departmentName = Request.Form["shift.DepartmentName"];
+			string newDepartment = Request.Form["department"];
 			string dayNum = Request.Form["CurrentDay"];
 			string returnRedirect = "/rooster/" + Request.Form["Week"] + "/" + Request.Form["Year"] + "/" + dayNum;
 			if (!returnRedirect.Contains("//"))
@@ -87,7 +88,7 @@ namespace Bumbo.Web.Controllers
 					EmployeeId = employeeId,
 					DepartmentName = departmentName
 				};
-				if (!_shiftPlannedLogic.EditShift(shiftPlanned, begin, end))
+				if (!_shiftPlannedLogic.EditShift(shiftPlanned, begin, end, newDepartment))
 				{
 					TempData["DbError"] = ViewErrors.DATABASE_SAVE_ERROR;
 				}
