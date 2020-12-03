@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Bumbo.DataAccess
 {
-    public class AvailabilityDataAcces
+    public class AvailabilityDataAccess
     {
         public List<Availability> GetAvailabilitiesForDay(DateTime dateTime, IdentityUser identityUser)
         {

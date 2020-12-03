@@ -48,13 +48,13 @@ namespace Bumbo.Web.Controllers
 				dayNum = 6;
 			}
 
-			AvailabilityDataAcces availabilityDataAcces = new AvailabilityDataAcces();
+			AvailabilityDataAccess availabilityDataAccess = new AvailabilityDataAccess();
 
 			DateTime day = new CalendarLogic().GetDateTimeFromWeekNumber(weekNum, year);
 			day = day.AddDays(dayNum);
 			List<ShiftPlanned> shiftsForToday = _shiftPlannedLogic.GetShiftsForDay(day);
 			IdentityUser user = _userManager.GetUserAsync(User).Result;
-			List<Availability> availabilities = new AvailabilityLogic().GetAvailablityListForSchedule(shiftsForToday, day, user);
+			List<Availability> availabilities = new AvailabilityLogic().GetAvailabilityListForSchedule(shiftsForToday, day, user);
 			ScheduleDetailsViewModel scheduleDetailsViewModel = new ScheduleDetailsViewModel
 			{
 				Day = day,
