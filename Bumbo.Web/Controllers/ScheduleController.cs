@@ -56,7 +56,7 @@ namespace Bumbo.Web.Controllers
 			currentDay = currentDay.AddDays(dayNum);
 			List<ShiftPlanned> shiftsForToday = _shiftPlannedLogic.GetShiftsForDay(currentDay);
 			IdentityUser user = _userManager.GetUserAsync(User).Result;
-			List<Availability> availabilities = _availabilityLogic.GetAvailabilitiesForDay(currentDay, user);
+			List<Availability> availabilities = _availabilityLogic.GetAvailabilitiesByDay(currentDay, user);
 			ScheduleDetailsViewModel scheduleDetailsViewModel = new ScheduleDetailsViewModel
 			{
 				Day = currentDay,
