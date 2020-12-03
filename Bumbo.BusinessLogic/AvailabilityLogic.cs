@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Models;
 using Microsoft.AspNetCore.Identity;
@@ -20,6 +21,7 @@ namespace Bumbo.BusinessLogic
 			//Loop through every shift and check it with every availability
 			foreach (Availability availability in unsortedAvailabilities)
 			{
+				bool add = true;
 				if (shifts.Count != 0)
 				{
 					//If a shift time does not match the availability time add it to the list that will be returned
@@ -30,13 +32,16 @@ namespace Bumbo.BusinessLogic
 						    availability.Start.TimeOfDay <= shift.End.TimeOfDay &&
 						    availability.End.TimeOfDay >= shift.Begin.TimeOfDay)
 						{
+							add = false;
 							break;
 						}
 
-						if (!availabilities.Contains(availability))
-						{
-							availabilities.Add(availability);
-						}
+
+					}
+
+					if (!availabilities.Contains(availability) && add)
+					{
+						availabilities.Add(availability);
 					}
 				}
 				else

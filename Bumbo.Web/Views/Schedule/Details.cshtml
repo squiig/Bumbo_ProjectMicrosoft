@@ -1,5 +1,6 @@
 @using Bumbo.DataAccess.Models
 @using System.Globalization
+@using Bumbo.DataAccess.Helpers
 @model ScheduleDetailsViewModel
 
 @section Head {
@@ -108,6 +109,13 @@
 
 									</div>
 
+									<label for="department">Verander afdeling</label>
+									<select name="department">
+										<option value="@Constants.DEPARTMENT_NAME_FRESH" selected>vers</option>
+										<option value="@Constants.DEPARTMENT_NAME_CASHDESK">kassa</option>
+										<option value="@Constants.DEPARTMENT_NAME_SHELVES">vakkenvullen</option>
+									</select>
+
 								</div>
 								<div class="modal-footer">
 									<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
@@ -213,6 +221,13 @@
 
 									</div>
 
+									<label for="department">Verander afdeling</label>
+									<select name="department">
+										<option value="@Constants.DEPARTMENT_NAME_FRESH">vers</option>
+										<option value="@Constants.DEPARTMENT_NAME_CASHDESK">kassa</option>
+										<option value="@Constants.DEPARTMENT_NAME_SHELVES" selected>vakkenvullen</option>
+									</select>
+
 								</div>
 								<div class="modal-footer">
 									<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
@@ -317,6 +332,13 @@
 
 
 									</div>
+
+									<label for="department">Verander afdeling</label>
+									<select name="department">
+										<option value="@Constants.DEPARTMENT_NAME_FRESH">vers</option>
+										<option value="@Constants.DEPARTMENT_NAME_CASHDESK" selected>kassa</option>
+										<option value="@Constants.DEPARTMENT_NAME_SHELVES">vakkenvullen</option>
+									</select>
 
 								</div>
 								<div class="modal-footer">
