@@ -9,7 +9,7 @@ namespace Bumbo.BusinessLogic
 {
 	public class AvailabilityLogic
 	{
-		public List<Availability> GetAvailablityList(List<ShiftPlanned> shifts, DateTime day, IdentityUser user)
+		public List<Availability> GetAvailablityListForSchedule(List<ShiftPlanned> shifts, DateTime day, IdentityUser user)
 		{
 			new ShiftPlannedLogic().RemoveEmptyDate(shifts);
 			//get all the availabilities for specific day
