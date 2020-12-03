@@ -60,8 +60,8 @@ namespace Bumbo.BusinessLogic
 					EmploymentDate = newEmployeeData.EmploymentDate,
 					Scale = newEmployeeData.Scale,
 					Function = ctx.Functions.Find(newEmployeeData.Function),
-					BranchId = ctx.Employees.GetByUserIdWithBranch(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id).BranchId,
-					//Branch = ctx.Employees.GetByUserIdWithBranch(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id).Branch,
+					BranchId = ctx.Employees.GetByUserId(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id).BranchId,
+					//Branch = ctx.Employees.GetByUserId(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id).Branch,
 					IsSick = false
 				};
 

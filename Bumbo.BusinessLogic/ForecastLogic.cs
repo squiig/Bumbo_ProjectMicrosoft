@@ -137,7 +137,7 @@ namespace Bumbo.BusinessLogic
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
 				string userId = _userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id;
-				//return queries.GetByUserIdWithBranch(userId, context).Branch.Id;
+				//return queries.GetByUserId(userId, context).Branch.Id;
 				return context.Employees.Where(e => e.UserId == userId).FirstOrDefault().BranchId;
 			}
 		}

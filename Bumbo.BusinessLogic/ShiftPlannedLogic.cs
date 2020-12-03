@@ -26,12 +26,12 @@ namespace Bumbo.BusinessLogic
 			Employee employee;
 			using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
 			{
-				employee = ctx.Employees.GetByUserIdWithBranch(identityUser.Id);
+				employee = ctx.Employees.GetByUserId(identityUser.Id);
 			}
 
 			DateTime time = DateTime.Today;
 			int minDays = 1 - (int) time.DayOfWeek;
-			return _shiftPlannedDataAccess.GetShiftPlannedFromToday(time.AddDays(minDays), employee.Branch);
+			return _shiftPlannedDataAccess.GetShiftsPlannedSince(time.AddDays(minDays), employee.BranchId);
 		}
 
 		public List<ShiftPlanned> GetShiftsForDay(DateTime dateTime)
