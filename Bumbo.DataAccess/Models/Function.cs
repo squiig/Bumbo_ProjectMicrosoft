@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace Bumbo.DataAccess.Models
@@ -7,5 +8,7 @@ namespace Bumbo.DataAccess.Models
         [Key]
         [StringLength(45)]
         public string Name { get; set; }
+
+		public IEnumerable<Employee> Employees { get; set; }
     }
 }

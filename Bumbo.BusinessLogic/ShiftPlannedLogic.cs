@@ -14,20 +14,25 @@ namespace Bumbo.BusinessLogic
 	public class ShiftPlannedLogic
 	{
 		private readonly ShiftPlannedDataAccess _shiftPlannedDataAccess;
+		private readonly EmployeeLogic _employeeLogic;
 
 		public ShiftPlannedLogic()
 		{
 			_shiftPlannedDataAccess = new ShiftPlannedDataAccess();
+			_employeeLogic = new EmployeeLogic();
 		}
 
 		public List<ShiftPlanned> GetShiftPlannedFromToday(IdentityUser identityUser)
 		{
-			Employee employee =
-				new EmployeeQueries().GetByUserIdWithBranch(identityUser.Id,
-					new ContextFactory().CreateDbContext(null));
+			Employee employee;
+			using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
+			{
+				employee = ctx.Employees.GetByUserId(identityUser.Id);
+			}
+
 			DateTime time = DateTime.Today;
 			int minDays = 1 - (int) time.DayOfWeek;
-			return _shiftPlannedDataAccess.GetShiftPlannedFromToday(time.AddDays(minDays), employee.Branch);
+			return _shiftPlannedDataAccess.GetShiftsPlannedSince(time.AddDays(minDays), employee.BranchId);
 		}
 
 		public List<ShiftPlanned> GetShiftsForDay(DateTime dateTime)
@@ -43,18 +48,16 @@ namespace Bumbo.BusinessLogic
 		public bool CreateShiftForNewWeek(IdentityUser identityUser)
 		{
 			ShiftPlanned latestShiftPlanned = GetLatestShiftPlanned();
-			ShiftPlanned shift = null;
-			int day;
+
 			if (latestShiftPlanned == null)
 			{
-				Employee employee =
-					new EmployeeQueries().GetByUserIdWithBranch(identityUser.Id,
-						new ContextFactory().CreateDbContext(null));
-				shift = new ShiftPlanned
+				string employeeId = _employeeLogic.GetEmployeeByUserId(identityUser.Id).Id;
+
+				ShiftPlanned shift = new ShiftPlanned
 				{
-					Begin = DateTimeHelper.FirstDayInWeek(DateTime.Today),
-					End = DateTimeHelper.FirstDayInWeek(DateTime.Today),
-					EmployeeId = employee.Id,
+					Begin = DateTime.Today.FirstDayInWeek(),
+					End = DateTime.Today.FirstDayInWeek(),
+					EmployeeId = employeeId,
 					DepartmentName = Constants.DEPARTMENT_NAME_FRESH,
 					IsPublished = false
 				};
@@ -62,7 +65,7 @@ namespace Bumbo.BusinessLogic
 				return _shiftPlannedDataAccess.CreateNewShiftForNewWeek(shift, 0);
 			}
 
-			day = (int) latestShiftPlanned.Begin.DayOfWeek;
+			int day = (int) latestShiftPlanned.Begin.DayOfWeek;
 			int plusDays = 8 - day;
 			if (day == 0)
 			{
@@ -113,8 +116,8 @@ namespace Bumbo.BusinessLogic
 				DateTimeHelper.CreateDateFromTime(dateTime.Year, dateTime.Month, dateTime.Day, shift.BeginTime);
 			DateTime endTime =
 				DateTimeHelper.CreateDateFromTime(dateTime.Year, dateTime.Month, dateTime.Day, shift.EndTime);
-			ShiftPlanned dayShift = _shiftPlannedDataAccess.GetShiftsForDay(dateTime).First();
-			if (dayShift.IsPublished)
+			ShiftPlanned dayShift = _shiftPlannedDataAccess.GetShiftsForDay(dateTime).FirstOrDefault();
+			if (dayShift?.IsPublished ?? false)
 			{
 				shift.IsPublished = true;
 			}

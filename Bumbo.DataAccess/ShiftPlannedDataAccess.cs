@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Bumbo.DataAccess.Models;
@@ -18,19 +18,20 @@ namespace Bumbo.DataAccess
 			}
 		}
 
-		public List<ShiftPlanned> GetShiftPlannedFromToday(DateTime time, Branch branch)
+		public List<ShiftPlanned> GetShiftsPlannedSince(DateTime time, int branchId)
 		{
-			List<ShiftPlanned> shiftPlanned;
+			List<ShiftPlanned> shiftsPlanned;
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
-				shiftPlanned = context.ShiftsPlanned
-					.Where(s => s.Begin >= time)
-					.Where(s => s.Employee.Branch == branch)
+				shiftsPlanned = context.ShiftsPlanned
+					.Where(s =>
+						s.Begin >= time &&
+						s.Employee.BranchId == branchId)
 					.OrderBy(s => s.Begin)
 					.ToList();
 			}
 
-			return shiftPlanned;
+			return shiftsPlanned;
 		}
 
 		public List<ShiftPlanned> GetShiftsForDay(DateTime dateTime)

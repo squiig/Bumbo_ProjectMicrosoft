@@ -12,12 +12,12 @@ namespace Bumbo.DataAccess.Models
 	{
 		[Key]
 		public int BranchId { get; set; }
+		[NotMapped]
+		public Branch Branch { get; set; }
 		[Key]
 		public DateTime TimeOpen { get; set; }
 
 		public DateTime? TimeClosed { get; set; }
 
-		[NotMapped]
-		public Branch Branch { get; set; }
 	}
 }

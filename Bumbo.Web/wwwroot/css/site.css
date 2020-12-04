@@ -109,6 +109,13 @@ body {
 	align-items: center;
 }
 
+.forecast .norms-hours {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: nowrap;
+	flex-basis: 50%;
+}
+
 .forecast .wrap {
 	overflow-x: hidden;
 	overflow-y: scroll;
