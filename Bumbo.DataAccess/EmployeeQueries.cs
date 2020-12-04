@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Bumbo.DataAccess
 {
-	public class EmployeeQueries
+	public static class EmployeeQueries
 	{
-		public Employee GetByUserIdWithBranch(string id, ApplicationDbContext context)
+		public static Employee GetByUserId(this DbSet<Employee> employees, string userId)
 		{
-			return context.Employees.Where(e => e.UserId == id).Include(e => e.Branch).FirstOrDefault();
+			return employees.FirstOrDefault(e => e.UserId == userId);
 		}
 	}
 }

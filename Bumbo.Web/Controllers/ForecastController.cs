@@ -156,7 +156,7 @@ namespace Bumbo.Web.Controllers
 		[Authorize(Roles = Constants.MANAGER_ROLE)]
 		public ActionResult NextWeek(WeeklyForecastViewModel weeklyForecastViewModel)
 		{
-			lookupDate = _calendarLogic.GetDateTimeFromWeekNumber(weeklyForecastViewModel.Week, weeklyForecastViewModel.Year).AddDays(7);
+			lookupDate = _calendarLogic.GetFirstDayOfWeek(weeklyForecastViewModel.Week, weeklyForecastViewModel.Year).AddDays(7);
 			weeklyForecastViewModel.Week = _calendarLogic.GetWeekOfYear(lookupDate);
 			weeklyForecastViewModel.Year = lookupDate.Year;
 			weeklyForecastViewModel.Populate();
@@ -168,7 +168,7 @@ namespace Bumbo.Web.Controllers
 		[Authorize(Roles = Constants.MANAGER_ROLE)]
 		public ActionResult PreviousWeek(WeeklyForecastViewModel weeklyForecastViewModel)
 		{
-			lookupDate = _calendarLogic.GetDateTimeFromWeekNumber(weeklyForecastViewModel.Week, weeklyForecastViewModel.Year).AddDays(-7);
+			lookupDate = _calendarLogic.GetFirstDayOfWeek(weeklyForecastViewModel.Week, weeklyForecastViewModel.Year).AddDays(-7);
 			weeklyForecastViewModel.Week = _calendarLogic.GetWeekOfYear(lookupDate);
 			weeklyForecastViewModel.Year = lookupDate.Year;
 			weeklyForecastViewModel.Populate();

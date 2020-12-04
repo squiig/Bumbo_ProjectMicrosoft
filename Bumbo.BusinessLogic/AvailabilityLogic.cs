@@ -1,58 +1,41 @@
-using Bumbo.DataAccess;
-using Bumbo.DataAccess.Models;
-using Microsoft.AspNetCore.Identity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Claims;
 using System.Text;
+using Bumbo.DataAccess;
+using Bumbo.DataAccess.Models;
+using Microsoft.AspNetCore.Identity;
 
 namespace Bumbo.BusinessLogic
 {
 	public class AvailabilityLogic
 	{
-		private UserManager<IdentityUser> _userManager;
-		private CalendarLogic _calendarLogic;
-		private EmployeeQueries _queries;
+		private readonly AvailabilityDataAccess _dataAccess;
+		private readonly CalendarLogic _calendarLogic;
+		private readonly EmployeeLogic _employeeLogic;
+		private readonly ShiftPlannedLogic _shiftPlannedLogic;
 
 		public AvailabilityLogic()
 		{
+			_dataAccess = new AvailabilityDataAccess();
+			_employeeLogic = new EmployeeLogic();
 			_calendarLogic = new CalendarLogic();
-			_queries = new EmployeeQueries();
+			_shiftPlannedLogic = new ShiftPlannedLogic();
 		}
 
-		public AvailabilityLogic(UserManager<IdentityUser> userManager)
+		public List<Availability> GetAvailabilitiesByDay(DateTime day, IdentityUser user)
 		{
-			_userManager = userManager;
-			_calendarLogic = new CalendarLogic();
-			_queries = new EmployeeQueries();
+			int branchId = _employeeLogic.GetEmployeeByUserId(user.Id).BranchId;
+			return _dataAccess.GetAvailabilitiesByDay(day, branchId);
 		}
 
-		public void GetAllAvailabilities(int week, int year, ClaimsPrincipal currentUser, out List<DateTime> allStartTimes, out List<DateTime> allEndTimes)
+		public List<Availability> GetAvailabilitiesForSchedule(List<ShiftPlanned> shifts, DateTime day, int branchId)
 		{
-			List<DateTime> weekDates = _calendarLogic.GetDaysOfWeek(week, year);
-			allStartTimes = new List<DateTime>();
-			allEndTimes = new List<DateTime>();
-			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
-			{
-				string currentEmployeeId = _queries.GetByUserIdWithBranch(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id, context).Id;
-				foreach (DateTime checkDate in weekDates)
-				{
-					List<DateTime> startTimes;
-					List<DateTime> endTimes;
-					GetAvailabilitiesForDay(checkDate, currentEmployeeId, out startTimes, out endTimes);
-					allStartTimes.AddRange(startTimes);
-					allEndTimes.AddRange(endTimes);
-					allStartTimes.AddRange(context.SchoolSchedules.Where(s => s.EmployeeId.Equals(currentEmployeeId) && s.Start.Date == checkDate).Select(s => s.Start));
-				}
-			}
-		}
+			_shiftPlannedLogic.RemoveEmptyDate(shifts);
 
-		public List<Availability> GetAvailabilityListForSchedule(List<ShiftPlanned> shifts, DateTime day, IdentityUser user)
-		{
-			new ShiftPlannedLogic().RemoveEmptyDate(shifts);
 			//get all the availabilities for specific day
-			List<Availability> unsortedAvailabilities = new AvailabilityDataAccess().GetAvailabilitiesForDay(day, user);
+			List<Availability> unsortedAvailabilities =_dataAccess.GetAvailabilitiesByDay(day, branchId);
 
 			//This list will be returned with the relevant availabilities
 			List<Availability> availabilities = new List<Availability>();
@@ -74,8 +57,6 @@ namespace Bumbo.BusinessLogic
 							add = false;
 							break;
 						}
-
-
 					}
 
 					if (!availabilities.Contains(availability) && add)
@@ -97,28 +78,17 @@ namespace Bumbo.BusinessLogic
 			return availabilities;
 		}
 
-		public void GetAvailabilitiesForDay(DateTime day, string currentEmployeeId, out List<DateTime> startTimes, out List<DateTime> endTimes)
+		public List<Availability> GetAvailabilitiesByWeek(int week, int year, IdentityUser user)
 		{
-			startTimes = new List<DateTime>();
-			endTimes = new List<DateTime>();
-			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+			List<DateTime> weekDates = _calendarLogic.GetDaysOfWeek(week, year);
+			List<Availability> availabilities = new List<Availability>();
+
+			foreach (DateTime day in weekDates)
 			{
-				startTimes.AddRange(context.Availability.Where(a => a.EmployeeId.Equals(currentEmployeeId) && a.Start.Date == day.Date).Select(a => a.Start));
-				endTimes.AddRange(context.Availability.Where(a => a.EmployeeId.Equals(currentEmployeeId) && a.Start.Date == day.Date).Select(a => a.End));
-
+				availabilities.AddRange(GetAvailabilitiesByDay(day, user));
 			}
-		}
 
-		public void GetAvailabilitiesForDayFromSchoolSchedule(DateTime day, string currentEmployeeId, out List<DateTime> startTimes, out List<DateTime> endTimes)
-		{
-			startTimes = new List<DateTime>();
-			endTimes = new List<DateTime>();
-			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
-			{
-				startTimes.AddRange(context.Availability.Where(a => a.EmployeeId.Equals(currentEmployeeId) && a.Start.Date == day.Date).Select(a => a.Start));
-				endTimes.AddRange(context.Availability.Where(a => a.EmployeeId.Equals(currentEmployeeId) && a.Start.Date == day.Date).Select(a => a.End));
-
-			}
+			return availabilities;
 		}
 	}
 }
