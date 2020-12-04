@@ -35,8 +35,8 @@ namespace BumboTests
 			};
 
 			//Act
-			DateTime dateFromWeek = calendar.GetDateTimeFromWeekNumber(week53, year);
 			int weekFromDateTime = calendar.GetIso8601WeekOfYear(december31);
+			DateTime dateFromWeek = calendar.GetFirstDayOfWeek(week53, year);
 			List<DateTime> daysFromWeek = calendar.GetDaysOfWeek(week53, year);
 
 			//Assert

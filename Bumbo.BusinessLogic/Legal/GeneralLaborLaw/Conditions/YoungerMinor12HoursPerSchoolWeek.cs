@@ -22,7 +22,7 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw.Conditions
 			{
 				bool isSchoolWeek = ctx.SchoolSchedules.Any(s =>
 					s.EmployeeId == shift.EmployeeId &&
-					_calendar.GetIso8601WeekOfYear(s.Date) == _calendar.GetIso8601WeekOfYear(shift.Begin));
+					_calendar.GetIso8601WeekOfYear(s.Start) == _calendar.GetIso8601WeekOfYear(shift.Begin));
 
 				if (!isSchoolWeek)
 				{

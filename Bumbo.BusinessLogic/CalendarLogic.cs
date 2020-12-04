@@ -8,7 +8,7 @@ namespace Bumbo.BusinessLogic
 {
 	public class CalendarLogic
 	{
-		public DateTime GetDateTimeFromWeekNumber(int weekNumber, int year)
+		public DateTime GetFirstDayOfWeek(int weekNumber, int year)
 		{
 			DateTime jan1 = new DateTime(year, 1, 1);
 			int daysOffset = DayOfWeek.Thursday - jan1.DayOfWeek;
@@ -54,7 +54,7 @@ namespace Bumbo.BusinessLogic
 
 		public List<DateTime> GetDaysOfWeek(int weekNumber, int year)
 		{
-			DateTime startDate = GetDateTimeFromWeekNumber(weekNumber, year);
+			DateTime startDate = GetFirstDayOfWeek(weekNumber, year);
 			DateTime endDate = startDate.AddDays(7);
 			int numDays = (int)((endDate - startDate).TotalDays);
 			return Enumerable.Range(0, numDays).Select(x => startDate.AddDays(x)).ToList();

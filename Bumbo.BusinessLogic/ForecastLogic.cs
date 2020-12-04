@@ -38,30 +38,32 @@ namespace Bumbo.BusinessLogic
 				{
 					branch = context.Branches.Find(branchId);
 				}
+			}
 
-				if (departmentName == null)
-				{
-					throw new ArgumentNullException();
-				}
-				departmentName.ToLower();
-				if (departmentName.Equals("vakkenvullen"))
-				{
-					float minutes = 0;
-					float tempMin = _normLogic.GetNormByBranchAndTask(branchId ?? 1, "Spiegelen").Minutes.Value;
-					minutes += tempMin * branch.ShelfMeters.Value;
-					tempMin = _normLogic.GetNormByBranchAndTask(branchId ?? 1, "Vakken vullen").Minutes.Value;
-					tempMin += _normLogic.GetNormByBranchAndTask(branchId ?? 1, "Coli uitladen").Minutes.Value;
-					minutes += tempMin * amount;
-					hoursNeeded += minutes / 60;
-				}
-				else if (departmentName.Equals("kassa"))
-				{
-					hoursNeeded += (float)amount / _normLogic.GetNormByBranchAndTask(branchId ?? 1, "Kassa").Amount.Value;
-				}
-				else if (departmentName.Equals("vers"))
-				{
-					hoursNeeded += (float)amount / _normLogic.GetNormByBranchAndTask(branchId ?? 1, "Vers").Amount.Value;
-				}
+			if (departmentName == null)
+			{
+				throw new ArgumentNullException();
+			}
+
+			departmentName = departmentName.ToLower();
+
+			if (departmentName.Equals("vakkenvullen"))
+			{
+				float minutes = 0;
+				float tempMin = _normLogic.GetNormByBranchAndTask(branchId ?? 1, "Spiegelen").Minutes.Value;
+				minutes += tempMin * branch.ShelfMeters.Value;
+				tempMin = _normLogic.GetNormByBranchAndTask(branchId ?? 1, "Vakken vullen").Minutes.Value;
+				tempMin += _normLogic.GetNormByBranchAndTask(branchId ?? 1, "Coli uitladen").Minutes.Value;
+				minutes += tempMin * amount;
+				hoursNeeded += minutes / 60;
+			}
+			else if (departmentName.Equals("kassa"))
+			{
+				hoursNeeded += (float)amount / _normLogic.GetNormByBranchAndTask(branchId ?? 1, "Kassa").Amount.Value;
+			}
+			else if (departmentName.Equals("vers"))
+			{
+				hoursNeeded += (float)amount / _normLogic.GetNormByBranchAndTask(branchId ?? 1, "Vers").Amount.Value;
 			}
 
 			return hoursNeeded;
@@ -134,11 +136,10 @@ namespace Bumbo.BusinessLogic
 
 		public int GetUserBranchID(ClaimsPrincipal currentUser)
 		{
-			EmployeeQueries queries = new EmployeeQueries();
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
 				string userId = _userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id;
-				//return queries.GetByUserIdWithBranch(userId, context).Branch.Id;
+				//return queries.GetByUserId(userId, context).Branch.Id;
 				return context.Employees.Where(e => e.UserId == userId).FirstOrDefault().BranchId;
 			}
 		}

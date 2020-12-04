@@ -7,11 +7,11 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw.Conditions
 		public const int ADULT_MAX_HOURS = 12;
 
 		private readonly GLLHelper _gllHelper = new GLLHelper();
-		private readonly TempEmployeeLogic _employeeLogic = new TempEmployeeLogic();
+		private readonly EmployeeLogic _employeeLogic = new EmployeeLogic();
 
 		public WorkingConditionBreach Validate(IShift shift)
 		{
-			double hours = _employeeLogic.GetTotalPlannedShiftHoursOnDay(shift.Employee, shift.Begin.Date, true);
+			double hours = _employeeLogic.GetTotalPlannedShiftHoursOnDay(shift.EmployeeId, shift.Begin.Date, true);
 
 			if (hours > ADULT_MAX_HOURS)
 			{

@@ -11,7 +11,7 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw.Conditions
 		public const int YOUNGER_MINOR_MAX_HOURS = 8;
 
 		private readonly GLLHelper _gllHelper = new GLLHelper();
-		private readonly TempEmployeeLogic _employeeLogic = new TempEmployeeLogic();
+		private readonly EmployeeLogic _employeeLogic = new EmployeeLogic();
 
 		public WorkingConditionBreach Validate(IShift shift)
 		{
@@ -20,8 +20,8 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw.Conditions
 				return null;
 			}
 
-			double plannedShiftHoursOnDay = _employeeLogic.GetTotalPlannedShiftHoursOnDay(shift.Employee, shift.Begin.Date, true);
-			float schoolHoursOnDay = _employeeLogic.GetSchoolHoursOnDay(shift.EmployeeId, shift.Begin.Date);
+			double plannedShiftHoursOnDay = _employeeLogic.GetTotalPlannedShiftHoursOnDay(shift.EmployeeId, shift.Begin.Date, true);
+			double schoolHoursOnDay = _employeeLogic.GetSchoolHoursOnDay(shift.EmployeeId, shift.Begin.Date);
 			double totalWorkHours = plannedShiftHoursOnDay + schoolHoursOnDay;
 
 			if (totalWorkHours > YOUNGER_MINOR_MAX_HOURS)
