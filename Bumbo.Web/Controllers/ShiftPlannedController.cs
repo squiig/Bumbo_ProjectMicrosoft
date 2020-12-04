@@ -4,6 +4,7 @@ using Bumbo.BusinessLogic;
 using Bumbo.BusinessLogic.Helpers;
 using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
+using Bumbo.Web.Helpers;
 using Bumbo.Web.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -66,9 +67,10 @@ namespace Bumbo.Web.Controllers
 
 			string employeeId = Request.Form["shift.EmployeeId"];
 			string departmentName = Request.Form["shift.DepartmentName"];
+			string newDepartment = Request.Form["department"];
 			string dayNum = Request.Form["CurrentDay"];
 			string returnRedirect = "/rooster/" + Request.Form["Week"] + "/" + Request.Form["Year"] + "/" + dayNum;
-			if (returnRedirect.Contains("//"))
+			if (!returnRedirect.Contains("//"))
 			{
 				if (employeeId == null || departmentName == null || dayNum == null ||
 				    begin.ToString() == "1-1-0001 00:00:00" || shiftBegin.ToString() == "1-1-0001 00:00:00" ||
@@ -86,16 +88,15 @@ namespace Bumbo.Web.Controllers
 					EmployeeId = employeeId,
 					DepartmentName = departmentName
 				};
-				if (!_shiftPlannedLogic.EditShift(shiftPlanned, begin, end))
+				if (!_shiftPlannedLogic.EditShift(shiftPlanned, begin, end, newDepartment))
 				{
 					TempData["DbError"] = ViewErrors.DATABASE_SAVE_ERROR;
 				}
 
-
-				return Redirect("/rooster");
+				return Redirect(returnRedirect);
 			}
 
-			return Redirect(returnRedirect);
+			return Redirect("/rooster");
 		}
 
 		public IActionResult Delete()
@@ -107,13 +108,13 @@ namespace Bumbo.Web.Controllers
 			string dayNum = Request.Form["CurrentDay"];
 
 			string returnRedirect = "/rooster/" + Request.Form["Week"] + "/" + Request.Form["Year"] + "/" + dayNum;
-			if (returnRedirect.Contains("//"))
+			if (!returnRedirect.Contains("//"))
 			{
 				if (employeeId == null || departmentName == null || dayNum == null
 				    || shiftBegin.ToString() == "1-1-0001 00:00:00"
 				    || shiftEnd.ToString() == "1-1-0001 00:00:00")
 				{
-					TempData["error"] = "Er is iets fout gegaan probeer het opnieuw";
+					TempData["error"] = ViewErrors.SOMETHING_WENT_WRONG;
 					string redirect = "/rooster/" + Request.Form["Week"] + "/" + Request.Form["Year"] + "/" + dayNum;
 					return Redirect(redirect);
 				}
@@ -131,10 +132,10 @@ namespace Bumbo.Web.Controllers
 					TempData["DbError"] = ViewErrors.DATABASE_SAVE_ERROR;
 				}
 
-				return Redirect("/rooster");
+				return Redirect(returnRedirect);
 			}
 
-			return Redirect(returnRedirect);
+			return Redirect("/rooster");
 		}
 	}
 }

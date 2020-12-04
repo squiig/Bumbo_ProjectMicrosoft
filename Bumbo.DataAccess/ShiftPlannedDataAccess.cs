@@ -78,13 +78,19 @@ namespace Bumbo.DataAccess
 			}
 		}
 
-		public bool EditShiftPlanned(ShiftPlanned oldShift, in DateTime newBegin, in DateTime newEnd)
+		public bool EditShiftPlanned(ShiftPlanned oldShift, in DateTime newBegin, in DateTime newEnd,
+			string newDepartment)
 		{
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
 				ShiftPlanned shift = context.ShiftsPlanned.First(x => x == oldShift);
 				context.Remove(shift);
 				if (!SaveDbChanges(context)) return false;
+				if (!shift.DepartmentName.Equals(newDepartment))
+				{
+					shift.DepartmentName = newDepartment;
+				}
+
 				shift.Begin = newBegin;
 				shift.End = newEnd;
 				context.Add(shift);
