@@ -1,0 +1,106 @@
+using Bumbo.BusinessLogic;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace Bumbo.Web.Controllers
+{
+	public class AvailabilitiesController : Controller
+	{
+		private CalendarLogic _calendarLogic;
+		// GET: AvailabilitiesController
+		public ActionResult Index(int week, int year)
+		{
+			_calendarLogic = new CalendarLogic();
+			if (week == 0)
+			{
+				ViewBag.week = _calendarLogic.GetWeekOfYear(DateTime.Now);
+			}
+			else
+			{
+				ViewBag.week = week;
+			}
+			if (year == 0)
+			{
+				ViewBag.year = DateTime.Now.Year;
+			}
+			else
+			{
+				ViewBag.year = year;
+			}
+			return View(_calendarLogic);
+		}
+
+		// GET: AvailabilitiesController/Details/5
+		public ActionResult Details(int id)
+		{
+			return View();
+		}
+
+		// GET: AvailabilitiesController/Create
+		public ActionResult Create()
+		{
+			return View();
+		}
+
+		// POST: AvailabilitiesController/Create
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		public ActionResult Create(IFormCollection collection)
+		{
+			try
+			{
+				return RedirectToAction(nameof(Index));
+			}
+			catch
+			{
+				return View();
+			}
+		}
+
+		// GET: AvailabilitiesController/Edit/5
+		public ActionResult Edit(int id)
+		{
+			return View();
+		}
+
+		// POST: AvailabilitiesController/Edit/5
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		public ActionResult Edit(int id, IFormCollection collection)
+		{
+			try
+			{
+				return RedirectToAction(nameof(Index));
+			}
+			catch
+			{
+				return View();
+			}
+		}
+
+		// GET: AvailabilitiesController/Delete/5
+		public ActionResult Delete(int id)
+		{
+			return View();
+		}
+
+		// POST: AvailabilitiesController/Delete/5
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		public ActionResult Delete(int id, IFormCollection collection)
+		{
+			try
+			{
+				return RedirectToAction(nameof(Index));
+			}
+			catch
+			{
+				return View();
+			}
+		}
+	}
+}

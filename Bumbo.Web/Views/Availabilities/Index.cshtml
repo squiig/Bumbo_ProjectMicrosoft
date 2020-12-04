@@ -1,0 +1,29 @@
+@using Bumbo.BusinessLogic
+@model CalendarLogic
+
+@{
+	ViewBag.Title = "title";
+	Layout = "_Layout";
+}
+
+@section head {
+	@*<link rel="stylesheet" type="text/css" href="css/employee.css" />*@
+}
+
+<h2>title</h2>
+
+@*<a id="newEmployee" class="btn-primary btn" href="@Url.Action("Create", "Employee")">Nieuwe employee</a>*@
+
+<table>
+	<tr>
+		<th>Week @ViewBag.week, @ViewBag.year</th>
+	</tr>
+	@{List<DateTime> days = new List<DateTime>();}
+	@{days.AddRange(Model.GetDaysOfWeek(ViewBag.week, ViewBag.year));}
+	@for (int i = 0; i < days.Count; i++)
+	{
+		<tr>
+			<td>@Model.GetDayName(i)@days[i].ToString("dd-MM")</td>
+		</tr>
+	}
+</table>
