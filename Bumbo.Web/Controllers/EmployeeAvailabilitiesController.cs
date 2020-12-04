@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Bumbo.Web.Controllers
 {
-	public class AvailabilitiesController : Controller
+	public class EmployeeAvailabilitiesController : Controller
 	{
 		private CalendarLogic _calendarLogic;
 		// GET: AvailabilitiesController

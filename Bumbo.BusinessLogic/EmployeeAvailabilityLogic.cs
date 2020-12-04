@@ -9,13 +9,13 @@ using System.Text;
 
 namespace Bumbo.BusinessLogic
 {
-	public class AvailabilityLogic
+	public class EmployeeAvailabilityLogic
 	{
 		private UserManager<IdentityUser> _userManager;
 		private CalendarLogic _calendarLogic;
 		private EmployeeQueries _queries;
 
-		public AvailabilityLogic(UserManager<IdentityUser> userManager)
+		public EmployeeAvailabilityLogic(UserManager<IdentityUser> userManager)
 		{
 			_userManager = userManager;
 			_calendarLogic = new CalendarLogic();

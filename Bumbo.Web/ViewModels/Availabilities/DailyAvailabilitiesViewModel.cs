@@ -11,7 +11,7 @@ namespace Bumbo.Web.ViewModels.Availabilities
 	public class DailyAvailabilitiesViewModel
 	{
 		public CalendarLogic CalendarLogic;
-		public AvailabilityLogic AvailabilityLogic;
+		public EmployeeAvailabilityLogic AvailabilityLogic;
 
 		public List<AvailabilityViewModel> DayAvailabilities { get; set; }
 		public List<SchoolScheduleViewModel> DaySchoolSchedules { get; set; }
@@ -21,7 +21,7 @@ namespace Bumbo.Web.ViewModels.Availabilities
 		public void populate(UserManager<IdentityUser> userManager)
 		{
 			CalendarLogic = new CalendarLogic();
-			AvailabilityLogic = new AvailabilityLogic(userManager);
+			AvailabilityLogic = new EmployeeAvailabilityLogic(userManager);
 			List<DateTime> availabilitiesStart = new List<DateTime>();
 			List<DateTime> availabilitiesEnd = new List<DateTime>();
 			List<DateTime> schoolSchedulesStart = new List<DateTime>();

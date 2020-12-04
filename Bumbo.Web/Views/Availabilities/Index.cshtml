@@ -1,4 +1,5 @@
 @using Bumbo.BusinessLogic
+@using System.Globalization
 @model CalendarLogic
 
 @{
@@ -23,7 +24,7 @@
 	@for (int i = 0; i < days.Count; i++)
 	{
 		<tr>
-			<td>@Model.GetDayName(i)@days[i].ToString("dd-MM")</td>
+			<td>@Model.GetDayName(i)@days[i].ToString("dd-MMMM", CultureInfo.CreateSpecificCulture("nl-NL"))</td>
 		</tr>
 	}
 </table>
