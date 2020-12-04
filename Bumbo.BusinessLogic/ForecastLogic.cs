@@ -134,11 +134,10 @@ namespace Bumbo.BusinessLogic
 
 		public int GetUserBranchID(ClaimsPrincipal currentUser)
 		{
-			EmployeeQueries queries = new EmployeeQueries();
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
 				string userId = _userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id;
-				//return queries.GetByUserIdWithBranch(userId, context).Branch.Id;
+				//return queries.GetByUserId(userId, context).Branch.Id;
 				return context.Employees.Where(e => e.UserId == userId).FirstOrDefault().BranchId;
 			}
 		}
