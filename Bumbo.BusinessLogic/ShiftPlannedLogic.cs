@@ -116,8 +116,8 @@ namespace Bumbo.BusinessLogic
 				DateTimeHelper.CreateDateFromTime(dateTime.Year, dateTime.Month, dateTime.Day, shift.BeginTime);
 			DateTime endTime =
 				DateTimeHelper.CreateDateFromTime(dateTime.Year, dateTime.Month, dateTime.Day, shift.EndTime);
-			ShiftPlanned dayShift = _shiftPlannedDataAccess.GetShiftsForDay(dateTime).First();
-			if (dayShift.IsPublished)
+			ShiftPlanned dayShift = _shiftPlannedDataAccess.GetShiftsForDay(dateTime).FirstOrDefault();
+			if (dayShift?.IsPublished ?? false)
 			{
 				shift.IsPublished = true;
 			}
