@@ -34,7 +34,7 @@ namespace Bumbo.Web.Controllers
 		public IActionResult Index()
 		{
 			IdentityUser user = _userManager.GetUserAsync(User).Result;
-			List<ShiftPlanned> shiftPlanned = _shiftPlannedLogic.GetShiftPlannedFromToday(user);
+			List<ShiftPlanned> shiftPlanned = _shiftPlannedLogic.GetShiftsPlannedFromToday(user);
 			ScheduleViewModel scheduleViewModel = new ScheduleViewModel();
 			scheduleViewModel.AddWeeks(_shiftPlannedLogic.GetWeeksAndYear(shiftPlanned));
 			return View(scheduleViewModel);

@@ -5,7 +5,7 @@ using System.Security.Cryptography;
 
 namespace Bumbo.DataAccess.Models
 {
-    public class ShiftWorked : IDataModel
+    public class ShiftWorked : IShift
 	{
         [Key]
         public DateTime Begin { get; set; }

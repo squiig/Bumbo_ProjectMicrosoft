@@ -8,6 +8,13 @@ namespace Bumbo.BusinessLogic
 {
     public class EmployeeLogic
     {
+	    private readonly ShiftPlannedLogic _shiftPlannedLogic;
+
+	    public EmployeeLogic()
+	    {
+		    _shiftPlannedLogic = new ShiftPlannedLogic();
+	    }
+
 	    public Employee GetEmployee(string id)
 		{
 			Employee employee;
@@ -41,6 +48,44 @@ namespace Bumbo.BusinessLogic
             }
 
             return employees;
+		}
+
+		public double GetTotalPlannedShiftHoursOnDay(string employeeId, DateTime day, bool publishedOnly)
+		{
+			double totalHours = 0;
+			using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
+			{
+				List<ShiftPlanned> shiftsPlanned = ctx.ShiftsPlanned.Where(s =>
+						(s.IsPublished || !publishedOnly) &&
+						s.EmployeeId == employeeId &&
+						(s.Begin.Date.Equals(day.Date) || s.End.Date.Equals(day.Date)))
+					.ToList();
+
+				foreach (ShiftPlanned shift in shiftsPlanned)
+				{
+					totalHours += _shiftPlannedLogic.GetShiftPortionOnDate(shift, day);
+				}
+			}
+
+			return totalHours;
+		}
+
+		public double GetSchoolHoursOnDay(string employeeId, DateTime day)
+		{
+			double schoolHoursOnDay;
+
+			using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
+			{
+				List<SchoolSchedule> schoolBlocks = ctx.SchoolSchedules
+					.Where(s =>
+						s.Start.Date.Equals(day.Date) &&
+						s.EmployeeId == employeeId)
+					.ToList();
+
+				schoolHoursOnDay = schoolBlocks.Sum(s => s.End.Subtract(s.Start).TotalHours);
+			}
+
+			return schoolHoursOnDay;
 		}
 	}
 }

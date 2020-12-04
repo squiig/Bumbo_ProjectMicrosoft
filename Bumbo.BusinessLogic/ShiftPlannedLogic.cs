@@ -11,7 +11,7 @@ using Constants = Bumbo.DataAccess.Helpers.Constants;
 
 namespace Bumbo.BusinessLogic
 {
-	public class ShiftPlannedLogic
+	public class ShiftPlannedLogic : ShiftLogic
 	{
 		private readonly ShiftPlannedDataAccess _shiftPlannedDataAccess;
 		private readonly EmployeeLogic _employeeLogic;
@@ -22,7 +22,7 @@ namespace Bumbo.BusinessLogic
 			_employeeLogic = new EmployeeLogic();
 		}
 
-		public List<ShiftPlanned> GetShiftPlannedFromToday(IdentityUser identityUser)
+		public List<ShiftPlanned> GetShiftsPlannedFromToday(IdentityUser identityUser)
 		{
 			Employee employee;
 			using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
@@ -160,13 +160,13 @@ namespace Bumbo.BusinessLogic
 			return true;
 		}
 
-		public void RemoveEmptyDate(List<ShiftPlanned> PlannedShifts)
+		public void RemoveEmptyDate(List<ShiftPlanned> plannedShifts)
 		{
-			foreach (ShiftPlanned plannedShift in PlannedShifts.ToList())
+			foreach (ShiftPlanned plannedShift in plannedShifts.ToList())
 			{
 				if (plannedShift.Begin.TimeOfDay.Equals(plannedShift.End.TimeOfDay))
 				{
-					PlannedShifts.Remove(plannedShift);
+					plannedShifts.Remove(plannedShift);
 				}
 			}
 
