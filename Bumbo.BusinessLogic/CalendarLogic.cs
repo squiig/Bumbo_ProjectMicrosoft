@@ -148,5 +148,18 @@ namespace Bumbo.BusinessLogic
 					return "onbekend";
 			}
 		}
+
+		public Dictionary<int, int> GetNextTenWeeks()
+		{
+			Dictionary<int, int> weeks = new Dictionary<int, int>();
+			DateTime thisWeek = DateTime.Now;
+			for(int i = 0; i < 10; i++)
+			{
+				weeks.Add(GetIso8601WeekOfYear(thisWeek), thisWeek.Year);
+				thisWeek.AddDays(7);
+			}
+
+			return weeks;
+		}
 	}
 }

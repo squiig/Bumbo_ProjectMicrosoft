@@ -12,6 +12,7 @@ namespace Bumbo.Web.Controllers
 	{
 		private CalendarLogic _calendarLogic;
 		// GET: AvailabilitiesController
+		[Route("/beschikbaarheid/{week}/{year}")]
 		public ActionResult Index(int week, int year)
 		{
 			_calendarLogic = new CalendarLogic();

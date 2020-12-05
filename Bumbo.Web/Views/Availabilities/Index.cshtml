@@ -1,30 +1,68 @@
 @using Bumbo.BusinessLogic
 @using System.Globalization
 @model CalendarLogic
-
 @{
-	ViewBag.Title = "title";
+	ViewBag.Title = "Gewerkte uren in zien.";
 	Layout = "_Layout";
+	string width = 270 + "px";
 }
 
 @section head {
-	@*<link rel="stylesheet" type="text/css" href="css/employee.css" />*@
+	<link rel="stylesheet" type="text/css" href="../css/workedhours.css" />
 }
 
-<h2>title</h2>
-
-@*<a id="newEmployee" class="btn-primary btn" href="@Url.Action("Create", "Employee")">Nieuwe employee</a>*@
-
-<table>
-	<tr>
-		<th>Week @ViewBag.week, @ViewBag.year</th>
-	</tr>
-	@{List<DateTime> days = new List<DateTime>();}
-	@{days.AddRange(Model.GetDaysOfWeek(ViewBag.week, ViewBag.year));}
-	@for (int i = 0; i < days.Count; i++)
+<h1 id="title">Gewerkte uren</h1>
+<div id="container">
+	<div id="weekControls" style="width: @width">
+		<h3 id="weekBack"><</h3>
+		<div id="weekSelector">
+			<h3 id="weeknumber">Week @ViewBag.week</h3>
+			<div id="weekDropdown">
+				@foreach (KeyValuePair<int, int> week in Model.GetNextTenWeeks())
+				{
+					<p><a href="/beschikbaarheid/@week.Key/@week.Value">Week @week.Key</a></p>
+				}
+			</div>
+		</div>
+		<h3 id="weekForward">></h3>
+	</div>
+</div>
+<div id="days">
+	@foreach (DateTime day in Model.GetDaysOfWeek(ViewBag.week, ViewBag.year))
 	{
-		<tr>
-			<td>@Model.GetDayName(i)@days[i].ToString("dd-MMMM", CultureInfo.CreateSpecificCulture("nl-NL"))</td>
-		</tr>
+		<div class="day">
+			<div>
+				<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="43" height="43" viewBox="0 0 43 43">
+					<defs>
+						<clipPath id="clip-path">
+							<path id="Path_16" data-name="Path 16" d="M21.5,0A21.5,21.5,0,1,1,6.8,5.809,21.245,21.245,0,0,1,21.5,0Z" transform="translate(45 92)" fill="#fff" stroke="#707070" stroke-width="1" />
+						</clipPath>
+					</defs>
+					<g id="Mask_Group_4" data-name="Mask Group 4" transform="translate(-45 -92)" clip-path="url(#clip-path)">
+						<g id="bread" transform="translate(41.876 88.934)">
+							<path id="Path_13" data-name="Path 13" d="M44,8.646l-.829-.829A16.109,16.109,0,0,0,22.114,6.281l7.172,11.256a.6.6,0,0,1-.814.814L17.046,11.164l-.461.461,7.248,11.41a.6.6,0,0,1-.814.814L11.625,16.585l-.461.461,7.264,11.41a.6.6,0,0,1-.814.814L6.281,22.052A14.282,14.282,0,0,0,7.294,41.094l3.071,3.071a6.434,6.434,0,0,0,4.607,1.889,6.527,6.527,0,0,0,4.607-1.92L44.15,18.029a6.465,6.465,0,0,0,1.92-5.482A6.8,6.8,0,0,0,44,8.646Z" />
+							<path id="Path_14" data-name="Path 14" d="M6.051,11.471l4.208,6.634,2.426-2.411Z" fill="none" />
+							<path id="Path_15" data-name="Path 15" d="M15.71,12.7l2.426-2.411L11.471,6.051Z" fill="none" />
+						</g>
+					</g>
+				</svg>
+				<p class="center">@day.ToString("dddd dd MMMM", CultureInfo.CreateSpecificCulture("nl-NL"))</p>
+			</div>
+		</div>
 	}
-</table>
+</div>
+@section Scripts
+{
+	<script>
+		let dropdown = document.getElementById('weekDropdown');
+		dropdown.scrollTop = dropdown.scrollHeight;
+		dropdown.style.visibility = 'hidden';
+		document.getElementById('weeknumber').addEventListener('click', () => {
+			if (dropdown.style.visibility === 'hidden') {
+				dropdown.style.visibility = 'visible';
+			} else if (dropdown.style.visibility === 'visible') {
+				dropdown.style.visibility = 'hidden';
+			}
+		});
+	</script>
+}

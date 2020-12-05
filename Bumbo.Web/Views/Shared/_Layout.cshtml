@@ -40,12 +40,12 @@
 							</li>
 						}
 						<li class="nav-item">
-							<a class="nav-link text-dark" asp-area="" asp-controller="Availabilities" asp-action="Index">Beschikbaarheid</a>
+							<a class="nav-link text-dark" asp-area="" asp-controller="EmployeeAvailabilities" asp-action="Index">Beschikbaarheid</a>
 						</li>
 						@if (User.IsInRole("Employee"))
 						{
 							<li class="nav-item">
-								<a class="nav-link text-dark" asp-area="" asp-controller="Availabilities" asp-action="Index">Beschikbaarheid</a>
+								<a class="nav-link text-dark" asp-area="" asp-controller="EmployeeAvailabilities" asp-action="Index">Beschikbaarheid</a>
 							</li>
 						}
 					</ul>
