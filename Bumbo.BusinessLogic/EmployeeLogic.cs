@@ -1,24 +1,44 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Security.Claims;
 using Bumbo.DataAccess;
-using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
-using Bumbo.Web.ViewModels;
-using Microsoft.AspNetCore.Identity;
 
 namespace Bumbo.BusinessLogic
 {
     public class EmployeeLogic
     {
-	    private UserManager<IdentityUser> _userManager;
-	    public EmployeeLogic(UserManager<IdentityUser> userManager)
+	    private readonly ShiftPlannedLogic _shiftPlannedLogic;
+
+	    public EmployeeLogic()
 	    {
-		    _userManager = userManager;
+		    _shiftPlannedLogic = new ShiftPlannedLogic();
 	    }
 
-        public List<Employee> GetAllEmployees()
+	    public Employee GetEmployee(string id)
+		{
+			Employee employee;
+
+			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+			{
+				employee = context.Employees.Find(id);
+			}
+
+			return employee;
+		}
+	    public Employee GetEmployeeByUserId(string userId)
+	    {
+		    Employee employee;
+
+		    using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+		    {
+			    employee = context.Employees.FirstOrDefault(e => e.UserId.Equals(userId));
+		    }
+
+		    return employee;
+	    }
+
+		public List<Employee> GetAllEmployees()
         {
             List<Employee> employees;
 
@@ -28,63 +48,44 @@ namespace Bumbo.BusinessLogic
             }
 
             return employees;
-        }
+		}
 
-        public bool CreateEmployeeAndUser(EmployeeUserViewModel employeeUserViewModel, ClaimsPrincipal currentUser)
-        {
-	        IdentityUser user = new IdentityUser
-	        {
-		        UserName = employeeUserViewModel.Email,
-		        Email = employeeUserViewModel.Email,
-		        EmailConfirmed = true
-	        };
+		public double GetTotalPlannedShiftHoursOnDay(string employeeId, DateTime day, bool publishedOnly)
+		{
+			double totalHours = 0;
+			using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
+			{
+				List<ShiftPlanned> shiftsPlanned = ctx.ShiftsPlanned.Where(s =>
+						(s.IsPublished || !publishedOnly) &&
+						s.EmployeeId == employeeId &&
+						(s.Begin.Date.Equals(day.Date) || s.End.Date.Equals(day.Date)))
+					.ToList();
 
-	        IdentityResult result = _userManager.CreateAsync(user, employeeUserViewModel.Password).Result;
+				foreach (ShiftPlanned shift in shiftsPlanned)
+				{
+					totalHours += _shiftPlannedLogic.GetShiftPortionOnDate(shift, day);
+				}
+			}
 
-	        if (result.Succeeded)
-	        {
-		        if (employeeUserViewModel.Function == Constants.MANAGER_ROLE)
-		        {
-			        _userManager.AddToRoleAsync(user, Constants.MANAGER_ROLE).Wait();
-		        }
-		        else
-		        {
-			        _userManager.AddToRoleAsync(user, Constants.EMPLOYEE_ROLE).Wait();
-		        }
+			return totalHours;
+		}
 
-		        using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
-		        {
-			        EmployeeQueries queries = new EmployeeQueries();
-			        Employee employee = new Employee()
-			        {
-				        Id = Guid.NewGuid().ToString(),
-				        UserId = user.Id,
-				        FirstName = employeeUserViewModel.FirstName,
-				        Infix = employeeUserViewModel.Infix,
-				        LastName = employeeUserViewModel.LastName,
-				        Birthdate = employeeUserViewModel.BirthDate,
-				        PostalCode = employeeUserViewModel.PostalCode,
-				        HouseNumber = employeeUserViewModel.HouseNumber,
-				        PhoneNumber = employeeUserViewModel.PhoneNumber,
-				        Email = employeeUserViewModel.Email,
-				        EmploymentDate = employeeUserViewModel.EmploymentDate,
-				        Scale = employeeUserViewModel.Scale,
-				        Function = context.Functions.Find(employeeUserViewModel.Function),
-				        Branch = queries
-					        .GetByUserIdWithBranch(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id,
-						        context).Branch,
-				        IsSick = false
-			        };
+		public double GetSchoolHoursOnDay(string employeeId, DateTime day)
+		{
+			double schoolHoursOnDay;
 
-			        context.Employees.Add(employee);
-			        context.SaveChanges();
-			        context.Dispose();
-		        }
+			using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
+			{
+				List<SchoolSchedule> schoolBlocks = ctx.SchoolSchedules
+					.Where(s =>
+						s.Start.Date.Equals(day.Date) &&
+						s.EmployeeId == employeeId)
+					.ToList();
 
-		        return true;
-	        }
+				schoolHoursOnDay = schoolBlocks.Sum(s => s.End.Subtract(s.Start).TotalHours);
+			}
 
-	        return false;
-        }
-    }
+			return schoolHoursOnDay;
+		}
+	}
 }

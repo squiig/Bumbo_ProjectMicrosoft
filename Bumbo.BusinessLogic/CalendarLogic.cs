@@ -8,7 +8,7 @@ namespace Bumbo.BusinessLogic
 {
 	public class CalendarLogic
 	{
-		public DateTime GetDateTimeFromWeekNumber(int weekNumber, int year)
+		public DateTime GetFirstDayOfWeek(int weekNumber, int year)
 		{
 			DateTime jan1 = new DateTime(year, 1, 1);
 			int daysOffset = DayOfWeek.Thursday - jan1.DayOfWeek;
@@ -35,7 +35,9 @@ namespace Bumbo.BusinessLogic
 			return result.AddDays(-3);
 		}
 
-		public int GetWeekOfYear(DateTime time)
+		// This presumes that weeks start with Monday.
+		// Week 1 is the 1st week of the year with a Thursday in it.
+		public int GetIso8601WeekOfYear(DateTime time)
 		{
 			// Seriously cheat.  If its Monday, Tuesday or Wednesday, then it'll 
 			// be the same week# as whatever Thursday, Friday or Saturday are,
@@ -52,16 +54,30 @@ namespace Bumbo.BusinessLogic
 
 		public List<DateTime> GetDaysOfWeek(int weekNumber, int year)
 		{
-			DateTime startDate = GetDateTimeFromWeekNumber(weekNumber, year);
+			DateTime startDate = GetFirstDayOfWeek(weekNumber, year);
 			DateTime endDate = startDate.AddDays(7);
 			int numDays = (int)((endDate - startDate).TotalDays);
 			return Enumerable.Range(0, numDays).Select(x => startDate.AddDays(x)).ToList();
 		}
 
+		public int GetAgeInYears(DateTime dateOfBirth)
+		{
+			DateTime today = DateTime.Today;
+
+			// Doing it this way in attempt to avoid the shenanigans of the Gregorian calendar
+			int years = today.Year - dateOfBirth.Year;
+			if (today.Month >= dateOfBirth.Month && today.Day >= dateOfBirth.Day)
+			{
+				years++;
+			}
+
+			return years;
+		}
+
 		public List<Object> GetWeekMonthYear(DateTime time)
 		{
 			List<Object> weekMonthYearList = new List<object>();
-			weekMonthYearList.Add(GetWeekOfYear(time));
+			weekMonthYearList.Add(GetIso8601WeekOfYear(time));
 			int month = time.Month;
 			switch (month)
 			{

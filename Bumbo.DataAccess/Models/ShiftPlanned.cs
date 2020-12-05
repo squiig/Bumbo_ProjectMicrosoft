@@ -5,7 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Bumbo.DataAccess.Models
 {
-    public class ShiftPlanned : IDataModel
+    public class ShiftPlanned : IShift
 	{
         [Key]
         public DateTime Begin { get; set; }
