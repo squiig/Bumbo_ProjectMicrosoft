@@ -35,6 +35,28 @@ namespace Bumbo.Web.Controllers
 			return View(_calendarLogic);
 		}
 
+		[Route("/beschikbaarheid/vorige/{week}/{year}")]
+		public ActionResult IndexPrevious(int week, int year)
+		{
+			_calendarLogic = new CalendarLogic();
+			DateTime temp = _calendarLogic.GetFirstDayOfWeek(week, year).AddDays(-7);
+			ViewBag.week = _calendarLogic.GetIso8601WeekOfYear(temp);
+			ViewBag.year = temp.Year;
+
+			return View("Index", _calendarLogic);
+		}
+
+		[Route("/beschikbaarheid/volgende/{week}/{year}")]
+		public ActionResult IndexNext(int week, int year)
+		{
+			_calendarLogic = new CalendarLogic();
+			DateTime temp = _calendarLogic.GetFirstDayOfWeek(week, year).AddDays(7);
+			ViewBag.week = _calendarLogic.GetIso8601WeekOfYear(temp);
+			ViewBag.year = temp.Year;
+
+			return View("Index", _calendarLogic);
+		}
+
 		// GET: AvailabilitiesController/Details/5
 		public ActionResult Details(int id)
 		{
