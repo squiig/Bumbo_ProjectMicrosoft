@@ -13,13 +13,11 @@ namespace Bumbo.BusinessLogic
 	{
 		private UserManager<IdentityUser> _userManager;
 		private CalendarLogic _calendarLogic;
-		private EmployeeQueries _queries;
 
 		public EmployeeAvailabilityLogic(UserManager<IdentityUser> userManager)
 		{
 			_userManager = userManager;
 			_calendarLogic = new CalendarLogic();
-			_queries = new EmployeeQueries();
 		}
 
 		//public void GetAllAvailabilities(int week, int year, ClaimsPrincipal currentUser, out List<DateTime> allStartTimes, out List<DateTime> allEndTimes)
@@ -29,7 +27,7 @@ namespace Bumbo.BusinessLogic
 		//	allEndTimes = new List<DateTime>();
 		//	using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 		//	{
-		//		Employee currentEmployee = _queries.GetByUserIdWithBranch(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id, context);
+		//		Employee currentEmployee = _queries.GetByUserId(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id, context);
 		//		foreach (DateTime checkDate in weekDates)
 		//		{
 		//			List<DateTime> startTimesAvailability;
@@ -91,7 +89,7 @@ namespace Bumbo.BusinessLogic
 			}
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
-				Employee currentEmployee = _queries.GetByUserIdWithBranch(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id, context);
+				Employee currentEmployee = context.Employees.GetByUserId(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id);
 				if (context.Availability.Find(currentEmployee.Id, startTime, endTime) == null)
 				{
 					context.Availability.Add(new Availability() { Employee = currentEmployee, Start = startTime, End = endTime });
@@ -112,7 +110,7 @@ namespace Bumbo.BusinessLogic
 			}
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
-				Employee currentEmployee = _queries.GetByUserIdWithBranch(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id, context);
+				Employee currentEmployee = context.Employees.GetByUserId(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id);
 				if (context.SchoolSchedules.Find(currentEmployee.Id, startTime, endTime) == null)
 				{
 					context.SchoolSchedules.Add(new SchoolSchedule() { Employee = currentEmployee, Start = startTime, End = endTime });
@@ -129,7 +127,7 @@ namespace Bumbo.BusinessLogic
 			endTimes = new List<DateTime>();
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
-				//Employee currentEmployee = _queries.GetByUserIdWithBranch(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id, context);
+				//Employee currentEmployee = _queries.GetByUserId(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id, context);
 				startTimes.AddRange(context.Availability.Where(a => a.EmployeeId.Equals(employeeId) && a.Start.Date == day.Date).Select(a => a.Start));
 				endTimes.AddRange(context.Availability.Where(a => a.EmployeeId.Equals(employeeId) && a.Start.Date == day.Date).Select(a => a.End));
 
@@ -142,7 +140,7 @@ namespace Bumbo.BusinessLogic
 			endTimes = new List<DateTime>();
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
-				//Employee currentEmployee = _queries.GetByUserIdWithBranch(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id, context);
+				//Employee currentEmployee = _queries.GetByUserId(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id, context);
 				startTimes.AddRange(context.Availability.Where(a => a.EmployeeId.Equals(employeeId) && a.Start.Date == day.Date).Select(a => a.Start));
 				endTimes.AddRange(context.Availability.Where(a => a.EmployeeId.Equals(employeeId) && a.Start.Date == day.Date).Select(a => a.End));
 
@@ -163,7 +161,7 @@ namespace Bumbo.BusinessLogic
 			}
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
-				Employee currentEmployee = _queries.GetByUserIdWithBranch(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id, context);
+				Employee currentEmployee = context.Employees.GetByUserId(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id);
 				Availability availability = context.Availability.Find(currentEmployee.Id, oldStartTime, oldEndTime);
 				context.Entry(availability);
 				if (context.Availability.Find(currentEmployee.Id, newStartTime, newEndTime) == null)
@@ -188,7 +186,7 @@ namespace Bumbo.BusinessLogic
 			}
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
-				Employee currentEmployee = _queries.GetByUserIdWithBranch(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id, context);
+				Employee currentEmployee = context.Employees.GetByUserId(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id);
 				SchoolSchedule schoolSchedule = context.SchoolSchedules.Find(currentEmployee.Id, oldStartTime, oldEndTime);
 				context.Entry(schoolSchedule);
 				if (context.SchoolSchedules.Find(currentEmployee.Id, newStartTime, newEndTime) == null)
@@ -207,7 +205,7 @@ namespace Bumbo.BusinessLogic
 		{
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
-				Employee currentEmployee = _queries.GetByUserIdWithBranch(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id, context);
+				Employee currentEmployee = context.Employees.GetByUserId(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id);
 				Availability availability = context.Availability.Find(currentEmployee.Id, startTime, endTime);
 				if (availability != null)
 				{
@@ -220,7 +218,7 @@ namespace Bumbo.BusinessLogic
 		{
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
-				Employee currentEmployee = _queries.GetByUserIdWithBranch(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id, context);
+				Employee currentEmployee = context.Employees.GetByUserId(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id);
 				SchoolSchedule schoolSchedule = context.SchoolSchedules.Find(currentEmployee.Id, startTime, endTime);
 				if (schoolSchedule != null)
 				{

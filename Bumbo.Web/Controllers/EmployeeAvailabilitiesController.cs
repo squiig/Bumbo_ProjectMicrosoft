@@ -17,7 +17,7 @@ namespace Bumbo.Web.Controllers
 			_calendarLogic = new CalendarLogic();
 			if (week == 0)
 			{
-				ViewBag.week = _calendarLogic.GetWeekOfYear(DateTime.Now);
+				ViewBag.week = _calendarLogic.GetIso8601WeekOfYear(DateTime.Now);
 			}
 			else
 			{
