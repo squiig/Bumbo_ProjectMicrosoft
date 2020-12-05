@@ -1,0 +1,56 @@
+@using Bumbo.Web.ViewModels.Availabilities
+@using System.Globalization
+@model DailyAvailabilitiesViewModel
+@{
+	ViewBag.Title = "Beschikbaarheden in zien.";
+	Layout = "_Layout";
+	string width = 270 + "px";
+}
+
+@section head {
+	<link rel="stylesheet" type="text/css" href="~/css/employeeAvailabilities.css" />
+}
+
+<h1 id="title">Beschikbaarheden</h1>
+<div id="container">
+	<div id="weekControls" style="width: @width">
+		<h3 id="weekBack"><a href="/dagBeschikbaarheid/@Model.Date.AddDays(-1)"><</a></h3>
+		<div id="weekSelector">
+			<h3 id="weeknumber">@Model.Date.ToString("dddd dd MMMM", CultureInfo.CreateSpecificCulture("nl-NL"))</h3>
+		</div>
+		<h3 id="weekForward"><a href="/dagBeschikbaarheid/@Model.Date.AddDays(1)">></a></h3>
+	</div>
+</div>
+<div id="days">
+	@foreach (AvailabilityViewModel availability in Model.DayAvailabilities)
+	{
+		<div class="day">
+			<div>
+				<p class="center">@availability.Start - @availability.End</p>
+			</div>
+		</div>
+	}
+	@foreach (SchoolScheduleViewModel schoolSchedule in Model.DaySchoolSchedules)
+	{
+		<div class="day">
+			<div>
+				<p class="center">@schoolSchedule.Start - @schoolSchedule.End</p>
+			</div>
+		</div>
+	}
+</div>
+@section Scripts
+{
+	<script>
+		let dropdown = document.getElementById('weekDropdown');
+		dropdown.scrollTop = dropdown.scrollHeight;
+		dropdown.style.visibility = 'hidden';
+		document.getElementById('weeknumber').addEventListener('click', () => {
+			if (dropdown.style.visibility === 'hidden') {
+				dropdown.style.visibility = 'visible';
+			} else if (dropdown.style.visibility === 'visible') {
+				dropdown.style.visibility = 'hidden';
+			}
+		});
+	</script>
+}

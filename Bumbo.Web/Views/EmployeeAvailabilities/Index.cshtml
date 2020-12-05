@@ -2,7 +2,7 @@
 @using System.Globalization
 @model CalendarLogic
 @{
-	ViewBag.Title = "Gewerkte uren in zien.";
+	ViewBag.Title = "Beschikbaarheden in zien.";
 	Layout = "_Layout";
 	string width = 270 + "px";
 }
@@ -11,7 +11,7 @@
 	<link rel="stylesheet" type="text/css" href="~/css/employeeAvailabilities.css" />
 }
 
-<h1 id="title">Gewerkte uren</h1>
+@*<h1 id="title">Gewerkte uren</h1>*@
 <div id="container">
 	<div id="weekControls" style="width: @width">
 		<h3 id="weekBack"><a href="/beschikbaarheid/vorige/@ViewBag.week/@ViewBag.year"><</a></h3>

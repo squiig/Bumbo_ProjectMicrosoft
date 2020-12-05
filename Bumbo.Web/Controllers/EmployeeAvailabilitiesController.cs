@@ -1,5 +1,7 @@
 using Bumbo.BusinessLogic;
+using Bumbo.Web.ViewModels.Availabilities;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
@@ -10,12 +12,21 @@ namespace Bumbo.Web.Controllers
 {
 	public class EmployeeAvailabilitiesController : Controller
 	{
-		private CalendarLogic _calendarLogic;
+		private readonly CalendarLogic _calendarLogic;
+		private readonly EmployeeLogic _employeeLogic;
+		private readonly UserManager<IdentityUser> _userManager;
+
+		public EmployeeAvailabilitiesController(UserManager<IdentityUser> userManager)
+		{
+			_calendarLogic = new CalendarLogic();
+			_employeeLogic = new EmployeeLogic();
+			_userManager = userManager;
+		}
+
 		// GET: AvailabilitiesController
 		[Route("/beschikbaarheid/{week}/{year}")]
 		public ActionResult Index(int week, int year)
 		{
-			_calendarLogic = new CalendarLogic();
 			if (week == 0)
 			{
 				ViewBag.week = _calendarLogic.GetIso8601WeekOfYear(DateTime.Now);
@@ -38,7 +49,6 @@ namespace Bumbo.Web.Controllers
 		[Route("/beschikbaarheid/vorige/{week}/{year}")]
 		public ActionResult IndexPrevious(int week, int year)
 		{
-			_calendarLogic = new CalendarLogic();
 			DateTime temp = _calendarLogic.GetFirstDayOfWeek(week, year).AddDays(-7);
 			ViewBag.week = _calendarLogic.GetIso8601WeekOfYear(temp);
 			ViewBag.year = temp.Year;
@@ -49,7 +59,6 @@ namespace Bumbo.Web.Controllers
 		[Route("/beschikbaarheid/volgende/{week}/{year}")]
 		public ActionResult IndexNext(int week, int year)
 		{
-			_calendarLogic = new CalendarLogic();
 			DateTime temp = _calendarLogic.GetFirstDayOfWeek(week, year).AddDays(7);
 			ViewBag.week = _calendarLogic.GetIso8601WeekOfYear(temp);
 			ViewBag.year = temp.Year;
@@ -57,11 +66,18 @@ namespace Bumbo.Web.Controllers
 			return View("Index", _calendarLogic);
 		}
 
-		// GET: AvailabilitiesController/Details/5
-		public ActionResult Details(int id)
+		[Route("/dagBeschikbaarheid/{day}")]
+		public ActionResult Details(DateTime day)
 		{
-			return View();
+			DailyAvailabilitiesViewModel availabilitiesViewModel = new DailyAvailabilitiesViewModel();
+			availabilitiesViewModel.Date = day;
+			availabilitiesViewModel.EmployeeId = _employeeLogic.GetEmployeeByUserId(_userManager.GetUserId(User)).Id;
+			availabilitiesViewModel.populate(_userManager);
+
+			return View(availabilitiesViewModel);
 		}
+
+		
 
 		// GET: AvailabilitiesController/Create
 		public ActionResult Create()
