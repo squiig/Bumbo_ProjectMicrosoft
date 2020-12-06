@@ -9,7 +9,7 @@ namespace Bumbo.DataAccess
 {
     public class AvailabilityDataAccess : DataAccess
     {
-        public List<Availability> GetAvailabilitiesForDay(DateTime dateTime, int branchId)
+        public List<Availability> GetAvailabilitiesByDay(DateTime dateTime, int branchId)
         {
             List<Availability> availabilities;
 
