@@ -44,10 +44,10 @@
 					string classValue = employee.IsSick ? "btn btn-outline-success" : "btn btn-outline-danger";
 					string text = employee.IsSick ? "Beter Melden": "Ziek Melden";
 				}
-				<a class="@classValue" asp-action="updateIsSick" asp-controller="Employee" asp-route-id="@employee.Id">@text</a>
+				<a class="@classValue" asp-action="UpdateIsSick" asp-controller="Employee" asp-route-id="@employee.Id">@text</a>
 			</td>
 			<td>
-				<a class="btn-outline-primary  btn" asp-action="Edit" asp-controller="Employee" asp-route-id="@employee.Id">Vakantie registreren</a>
+				<a class="btn-outline-primary btn" asp-action="Vacation" asp-controller="Employee" asp-route-id="@employee.Id">Vakantie registreren</a>
 			</td>
 		</tr>
 	}

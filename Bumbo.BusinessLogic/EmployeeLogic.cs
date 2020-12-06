@@ -6,16 +6,16 @@ using Bumbo.DataAccess.Models;
 
 namespace Bumbo.BusinessLogic
 {
-    public class EmployeeLogic
-    {
-	    private readonly ShiftPlannedLogic _shiftPlannedLogic;
+	public class EmployeeLogic
+	{
+		private readonly ShiftPlannedLogic _shiftPlannedLogic;
 
-	    public EmployeeLogic()
-	    {
-		    _shiftPlannedLogic = new ShiftPlannedLogic();
-	    }
+		public EmployeeLogic()
+		{
+			_shiftPlannedLogic = new ShiftPlannedLogic();
+		}
 
-	    public Employee GetEmployee(string employeeId)
+		public Employee GetEmployee(string employeeId)
 		{
 			Employee employee;
 
@@ -26,28 +26,29 @@ namespace Bumbo.BusinessLogic
 
 			return employee;
 		}
-	    public Employee GetEmployeeByUserId(string userId)
-	    {
-		    Employee employee;
 
-		    using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
-		    {
-			    employee = context.Employees.FirstOrDefault(e => e.UserId.Equals(userId));
-		    }
+		public Employee GetEmployeeByUserId(string userId)
+		{
+			Employee employee;
 
-		    return employee;
-	    }
+			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+			{
+				employee = context.Employees.FirstOrDefault(e => e.UserId.Equals(userId));
+			}
+
+			return employee;
+		}
 
 		public List<Employee> GetAllEmployees()
-        {
-            List<Employee> employees;
+		{
+			List<Employee> employees;
 
-            using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
-            {
-                employees = context.Employees.ToList();
-            }
+			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+			{
+				employees = context.Employees.ToList();
+			}
 
-            return employees;
+			return employees;
 		}
 
 		public void UpdateEmployee(string employeeId, Bumbo.BusinessLogic.Models.Employee employee)
@@ -72,11 +73,22 @@ namespace Bumbo.BusinessLogic
 			}
 		}
 
-		public void updateEmployeeIsSick(string employeeId)
+		public void UpdateEmployeeIsSick(string employeeId)
 		{
 			using ApplicationDbContext context = new ContextFactory().CreateDbContext(null);
 			Employee employee = context.Employees.FirstOrDefault(e => e.Id == employeeId);
-			employee.IsSick = !employee.IsSick;
+			if (employee != null)
+			{
+				employee.IsSick = !employee.IsSick;
+			}
+
+			context.SaveChanges();
+		}
+
+		public void RegisterVacation(Vacation vacation)
+		{
+			using ApplicationDbContext context = new ContextFactory().CreateDbContext(null);
+			context.Vacations.Add(vacation);
 			context.SaveChanges();
 		}
 

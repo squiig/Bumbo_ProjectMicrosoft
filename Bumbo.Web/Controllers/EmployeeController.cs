@@ -121,7 +121,34 @@ namespace Bumbo.Web.Controllers
 		{
 			if (ModelState.IsValid)
 			{
-				_employeeLogic.updateEmployeeIsSick(id);
+				_employeeLogic.UpdateEmployeeIsSick(id);
+			}
+
+			return RedirectToAction("Index");
+		}
+
+		[ActionName("Vacation")]
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		public IActionResult RegisterVacation(string id)
+		{
+			RegisterVacationViewModel registerVacationViewModel = new RegisterVacationViewModel();
+			var employee = _employeeLogic.GetEmployee(id);
+			registerVacationViewModel.EmployeeId = employee.Id;
+			registerVacationViewModel.EmployeeFullName = $"{employee.Infix} {employee.LastName}, {employee.FirstName}";
+			registerVacationViewModel.Start = DateTime.Today;
+			registerVacationViewModel.End = DateTime.Today;
+			return View(registerVacationViewModel);
+		}
+
+
+		[HttpPost, ActionName("Vacation")]
+		[ValidateAntiForgeryToken]
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		public IActionResult RegisterVacation(RegisterVacationViewModel registerVacationViewModel)
+		{
+			if (ModelState.IsValid)
+			{
+				_employeeLogic.RegisterVacation(registerVacationViewModel.ToVacation());
 			}
 
 			return RedirectToAction("Index");
