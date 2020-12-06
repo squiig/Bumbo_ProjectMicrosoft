@@ -23,6 +23,7 @@ namespace Bumbo.Web.Controllers
 			_userManager = userManager;
 		}
 
+		#region Index-Details
 		// GET: AvailabilitiesController
 		[Route("/beschikbaarheid/{week}/{year}")]
 		public ActionResult Index(int week, int year)
@@ -76,19 +77,21 @@ namespace Bumbo.Web.Controllers
 
 			return View(availabilitiesViewModel);
 		}
+		#endregion
 
-		
-
+		#region Create
 		// GET: AvailabilitiesController/Create
-		public ActionResult Create()
+		[Route("/beschikbaarheidToevoegen/{availabilityViewModel}")]
+		public ActionResult CreateAvailability(AvailabilityViewModel availabilityViewModel)
 		{
-			return View();
+			return View(availabilityViewModel);
 		}
 
 		// POST: AvailabilitiesController/Create
 		[HttpPost]
+		[Route("/beschikbaarheidToevoegen/opslaan/{availabilityViewModel}")]
 		[ValidateAntiForgeryToken]
-		public ActionResult Create(IFormCollection collection)
+		public ActionResult CreateAvailability(IFormCollection collection, AvailabilityViewModel availabilityViewModel)
 		{
 			try
 			{
@@ -100,6 +103,30 @@ namespace Bumbo.Web.Controllers
 			}
 		}
 
+		// GET: AvailabilitiesController/Create
+		[Route("/schoolroosterToevoegen/{schoolScheduleViewModel}")]
+		public ActionResult CreateSchoolSchedule(SchoolScheduleViewModel schoolScheduleViewModel)
+		{
+			return View(schoolScheduleViewModel);
+		}
+
+		// POST: AvailabilitiesController/Create
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		public ActionResult CreateSchoolSchedule(IFormCollection collection)
+		{
+			try
+			{
+				return RedirectToAction(nameof(Index));
+			}
+			catch
+			{
+				return View();
+			}
+		}
+		#endregion
+
+		#region Edit
 		// GET: AvailabilitiesController/Edit/5
 		public ActionResult Edit(int id)
 		{
@@ -120,7 +147,9 @@ namespace Bumbo.Web.Controllers
 				return View();
 			}
 		}
+		#endregion
 
+		#region Delete
 		// GET: AvailabilitiesController/Delete/5
 		public ActionResult Delete(int id)
 		{
@@ -141,5 +170,6 @@ namespace Bumbo.Web.Controllers
 				return View();
 			}
 		}
+		#endregion
 	}
 }

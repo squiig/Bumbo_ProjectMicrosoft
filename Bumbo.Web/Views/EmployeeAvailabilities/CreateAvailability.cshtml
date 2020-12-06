@@ -1,41 +1,37 @@
 @model Bumbo.Web.ViewModels.Availabilities.AvailabilityViewModel
 
 @{
-    ViewData["Title"] = "CreateAvailability";
+    ViewData["Title"] = "Beschikbaarheid toevoegen";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
+@Html.HiddenFor(m => m.EmployeeId)
+<h1>Beschikbaarheid toevoegen</h1>
 
-<h1>CreateAvailability</h1>
-
-<h4>Availability</h4>
+<h4>Beschikbaarheid</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
         <form asp-action="CreateAvailability">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="form-group">
-                <label asp-for="EmployeeId" class="control-label"></label>
-                <select asp-for="EmployeeId" class ="form-control" asp-items="ViewBag.EmployeeId"></select>
-            </div>
-            <div class="form-group">
                 <label asp-for="Start" class="control-label"></label>
-                <input asp-for="Start" class="form-control" />
+                <input asp-for="Start" type="time" class="form-control" />
                 <span asp-validation-for="Start" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="End" class="control-label"></label>
-                <input asp-for="End" class="form-control" />
+                <input asp-for="End" type="time" class="form-control" />
                 <span asp-validation-for="End" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+                <input type="submit" value="Toevoegen" class="btn btn-primary" />
             </div>
         </form>
     </div>
 </div>
 
 <div>
-    <a asp-action="Index">Back to List</a>
+	<a asp-action="Details" asp-route-day="@Model.Start">Terug naar beschikbaarheden</a>
 </div>
 
 @section Scripts {

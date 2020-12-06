@@ -1,13 +1,13 @@
 @model Bumbo.Web.ViewModels.Availabilities.SchoolScheduleViewModel
 
 @{
-    ViewData["Title"] = "EditSchoolSchedule";
+    ViewData["Title"] = "Schoolrooster aanpassen";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h1>EditSchoolSchedule</h1>
+<h1>Schoolrooster aanpassen</h1>
 
-<h4>SchoolSchedule</h4>
+<h4>Schoolrooster</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
@@ -17,14 +17,14 @@
             <input type="hidden" asp-for="Start" />
             <input type="hidden" asp-for="End" />
             <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
+                <input type="submit" value="Opslaan" class="btn btn-primary" />
             </div>
         </form>
     </div>
 </div>
 
 <div>
-    <a asp-action="Index">Back to List</a>
+	<a asp-action="Details" asp-route-day="@Model.Start">Terug naar beschikbaarheden</a>
 </div>
 
 @section Scripts {
