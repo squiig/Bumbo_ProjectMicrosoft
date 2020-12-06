@@ -2,12 +2,12 @@
 @model System.Collections.Generic.List<Bumbo.DataAccess.Models.Employee>
 
 @{
-	ViewBag.Title = "title";
+	ViewBag.Title = "Alle werknemers";
 	Layout = "_Layout";
 }
 
 @section head {
-	<link rel="stylesheet" type="text/css" href="css/employee.css" />
+	<link rel="stylesheet" type="text/css" href="css/employee.css"/>
 }
 
 <h2>Alle werknemers</h2>
@@ -16,26 +16,40 @@
 
 <table>
 	<thead>
-		<tr>
-			<th>Voornaam</th>
-			<th>Tussenvoegsel</th>
-			<th>Achternaam</th>
-			<th>Schaal</th>
-			<th>Email</th>
-			<th>Aanpassen</th>
-		</tr>
+	<tr>
+		<th>Voornaam</th>
+		<th>Tussenvoegsel</th>
+		<th>Achternaam</th>
+		<th>Schaal</th>
+		<th>Email</th>
+		<th>Gegevens aanpassen</th>
+		<th>Ziekte registeren</th>
+		<th>Vakantie registeren</th>
+	</tr>
 	</thead>
 	<tbody>
-		@foreach (Employee employee in Model)
-		{
+	@foreach (Employee employee in Model)
+	{
 		<tr>
 			<td>@employee.FirstName</td>
 			<td>@employee.Infix</td>
 			<td>@employee.LastName</td>
 			<td>@employee.Scale</td>
 			<td>@employee.Email</td>
-			<td><a class="btn-primary btn" asp-action="Edit" asp-controller="Employee" asp-route-id="@employee.Id">Werknemer aanpassen</a></td>
+			<td>
+				<a class="btn-outline-primary btn" asp-action="Edit" asp-controller="Employee" asp-route-id="@employee.Id">Aanpassen</a>
+			</td>
+			<td>
+				@{
+					string classValue = employee.IsSick ? "btn btn-outline-danger" : "btn btn-outline-success";
+					string text = employee.IsSick ? "Ziek Melden" : "Beter Melden";
+				}
+				<a class="@classValue" asp-action="Edit" asp-controller="Employee" asp-route-id="@employee.Id">@text</a>
+			</td>
+			<td>
+				<a class="btn-outline-primary  btn" asp-action="Edit" asp-controller="Employee" asp-route-id="@employee.Id">Vakantie registreren</a>
+			</td>
 		</tr>
-		}
+	}
 	</tbody>
 </table>
