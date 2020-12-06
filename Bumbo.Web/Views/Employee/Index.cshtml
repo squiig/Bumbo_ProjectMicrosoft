@@ -1,35 +1,55 @@
-﻿@using Bumbo.DataAccess.Models
+@using Bumbo.DataAccess.Models
 @model System.Collections.Generic.List<Bumbo.DataAccess.Models.Employee>
 
 @{
-    ViewBag.Title = "title";
-    Layout = "_Layout";
+	ViewBag.Title = "Alle werknemers";
+	Layout = "_Layout";
 }
 
 @section head {
-	<link rel="stylesheet" type="text/css" href="css/employee.css" />
+	<link rel="stylesheet" type="text/css" href="css/employee.css"/>
 }
 
-<h2>title</h2>
+<h2>Alle werknemers</h2>
 
 <a id="newEmployee" class="btn-primary btn" href="@Url.Action("Create", "Employee")">Nieuwe employee</a>
 
-<table>
-    <tr>
-        <td>Voornaam</td>
-        <td>Tussenvoegsel</td>
-        <td>Achternaam</td>
-        <td>Schaal</td>
-        <td>Email</td>
-    </tr>
-    @foreach (Employee employee in Model)
-    {
-        <tr>
-            <td>@employee.FirstName</td>
-            <td>@employee.Infix</td>
-            <td>@employee.LastName</td>
-            <td>@employee.Scale</td>
-            <td>@employee.Email</td>
-        </tr>
-    }
+<table class="table table-dark">
+	<thead>
+	<tr>
+		<th scope="col">Voornaam</th>
+		<th scope="col">Tussenvoegsel</th>
+		<th scope="col">Achternaam</th>
+		<th scope="col">Schaal</th>
+		<th scope="col">Email</th>
+		<th scope="col">Gegevens aanpassen</th>
+		<th scope="col">Ziekte registeren</th>
+		<th scope="col">Vakantie registeren</th>
+	</tr>
+	</thead>
+	<tbody>
+	@foreach (Employee employee in Model)
+	{
+		<tr scope="row">
+			<td>@employee.FirstName</td>
+			<td>@employee.Infix</td>
+			<td>@employee.LastName</td>
+			<td>@employee.Scale</td>
+			<td>@employee.Email</td>
+			<td>
+				<a class="btn-outline-primary btn" asp-action="Edit" asp-controller="Employee" asp-route-id="@employee.Id">Aanpassen</a>
+			</td>
+			<td>
+				@{
+					string classValue = employee.IsSick ? "btn btn-outline-success" : "btn btn-outline-danger";
+					string text = employee.IsSick ? "Beter Melden": "Ziek Melden";
+				}
+				<a class="@classValue" asp-action="UpdateIsSick" asp-controller="Employee" asp-route-id="@employee.Id">@text</a>
+			</td>
+			<td>
+				<a class="btn-outline-primary btn" asp-action="Vacation" asp-controller="Employee" asp-route-id="@employee.Id">Vakantie registreren</a>
+			</td>
+		</tr>
+	}
+	</tbody>
 </table>
