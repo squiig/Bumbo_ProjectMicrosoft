@@ -70,6 +70,8 @@ namespace Bumbo.BusinessLogic
 				context.Employees.Update(oldEmployee);
 				context.SaveChanges();
 			}
+		}
+
 		public double GetTotalPlannedShiftHoursOnDay(string employeeId, DateTime day, bool publishedOnly)
 		{
 			double totalHours = 0;
