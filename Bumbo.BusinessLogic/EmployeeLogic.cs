@@ -15,13 +15,13 @@ namespace Bumbo.BusinessLogic
 		    _shiftPlannedLogic = new ShiftPlannedLogic();
 	    }
 
-	    public Employee GetEmployee(string id)
+	    public Employee GetEmployee(string employeeId)
 		{
 			Employee employee;
 
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
-				employee = context.Employees.Find(id);
+				employee = context.Employees.Find(employeeId);
 			}
 
 			return employee;
@@ -70,6 +70,14 @@ namespace Bumbo.BusinessLogic
 				context.Employees.Update(oldEmployee);
 				context.SaveChanges();
 			}
+		}
+
+		public void updateEmployeeIsSick(string employeeId)
+		{
+			using ApplicationDbContext context = new ContextFactory().CreateDbContext(null);
+			Employee employee = context.Employees.FirstOrDefault(e => e.Id == employeeId);
+			employee.IsSick = !employee.IsSick;
+			context.SaveChanges();
 		}
 
 		public double GetTotalPlannedShiftHoursOnDay(string employeeId, DateTime day, bool publishedOnly)

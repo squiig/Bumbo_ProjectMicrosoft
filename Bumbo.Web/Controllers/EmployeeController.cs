@@ -115,5 +115,16 @@ namespace Bumbo.Web.Controllers
 
 			return View(employeeViewModel);
 		}
+
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		public IActionResult UpdateIsSick(string id)
+		{
+			if (ModelState.IsValid)
+			{
+				_employeeLogic.updateEmployeeIsSick(id);
+			}
+
+			return RedirectToAction("Index");
+		}
 	}
 }
