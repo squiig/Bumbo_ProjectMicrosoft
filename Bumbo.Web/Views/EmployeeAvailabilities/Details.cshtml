@@ -4,21 +4,23 @@
 @{
 	ViewBag.Title = "Beschikbaarheden in zien.";
 	Layout = "_Layout";
-	string width = 270 + "px";
+	string width = 320 + "px";
 }
 
 @section head {
 	<link rel="stylesheet" type="text/css" href="~/css/employeeAvailabilities.css" />
 }
+@*@Html.HiddenFor(m => m.Date)
+@Html.HiddenFor(m => m.EmployeeId)*@
 
 <h1 id="title">Beschikbaarheden</h1>
 <div id="container">
 	<div id="weekControls" style="width: @width">
-		<h3 id="weekBack"><a href="/dagBeschikbaarheid/@Model.Date.AddDays(-1)"><</a></h3>
+		<h3 id="weekBack"><a href="/dagBeschikbaarheid/@Model.Date.AddDays(-1).Ticks"><</a></h3>
 		<div id="weekSelector">
-			<h3 id="weeknumber">@Model.Date.ToString("dddd dd MMMM", CultureInfo.CreateSpecificCulture("nl-NL"))</h3>
+			<h4 id="weeknumber">@Model.Date.ToString("dddd dd MMMM", CultureInfo.CreateSpecificCulture("nl-NL"))</h4>
 		</div>
-		<h3 id="weekForward"><a href="/dagBeschikbaarheid/@Model.Date.AddDays(1)">></a></h3>
+		<h3 id="weekForward"><a href="/dagBeschikbaarheid/@Model.Date.AddDays(1).Ticks">></a></h3>
 	</div>
 </div>
 <div id="days">
@@ -27,7 +29,9 @@
 	{
 		<div class="day">
 			<div>
-				<p class="center">@availability.Start - @availability.End</p>
+				<p class="center">
+					@availability.Start.ToString("HH:mm") - @availability.End.ToString("HH:mm") <a href="/beschikbaarheidAanpassen/@availability.Start.Ticks/@availability.End.Ticks/@availability.EmployeeId">Aanpassen</a> | <a href="/beschikbaarheidVerwijderen/@availability">Verwijderen</a>
+				</p>
 			</div>
 		</div>
 	}
@@ -36,13 +40,22 @@
 	{
 		<div class="day">
 			<div>
-				<p class="center">@schoolSchedule.Start - @schoolSchedule.End</p>
+				<p class="center">@schoolSchedule.Start.ToString("HH:mm") - @schoolSchedule.End.ToString("HH:mm") <a href="/schoolroosterAanpassen/@schoolSchedule.Start.Ticks/@schoolSchedule.End.Ticks/@schoolSchedule.EmployeeId">Aanpassen</a> | <a href="/schoolroosterVerwijderen/@schoolSchedule">Verwijderen</a></p>
 			</div>
 		</div>
 	}
 </div>
 <div id="buttons">
-
+	<a href="/beschikbaarheidToevoegen/@Model.Date.Ticks/@Model.EmployeeId">
+		<div id="button">
+			Beschikbaarheid toevoegen.
+		</div>
+	</a>
+	<a href="/schoolroosterToevoegen/@Model.Date.Ticks/@Model.EmployeeId">
+		<div id="button">
+			Schoolrooster toevoegen.
+		</div>
+	</a>
 </div>
 @section Scripts
 {

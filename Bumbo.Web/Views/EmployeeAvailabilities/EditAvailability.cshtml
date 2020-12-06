@@ -11,20 +11,30 @@
 <hr />
 <div class="row">
     <div class="col-md-4">
-        <form asp-action="EditAvailability">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="EmployeeId" />
-            <input type="hidden" asp-for="Start" />
-            <input type="hidden" asp-for="End" />
-            <div class="form-group">
-                <input type="submit" value="Opslaan" class="btn btn-primary" />
-            </div>
-        </form>
+		<form asp-controller="EmployeeAvailabilities" asp-action="EditA" method="post">
+			<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+			<input asp-for="EmployeeId" type="hidden" />
+			<div class="form-group">
+				<label asp-for="Start" class="control-label"></label>
+				<input asp-for="Start" type="hidden" />
+				<input asp-for="Start" type="time" value="@Model.Start.ToString("HH:mm")" class="form-control" />
+				<span asp-validation-for="Start" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="End" class="control-label"></label>
+				<input asp-for="End" type="hidden" />
+				<input asp-for="End" type="time" value="@Model.End.ToString("HH:mm")" class="form-control" />
+				<span asp-validation-for="End" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<input type="submit" value="Opslaan" class="btn btn-primary" />
+			</div>
+		</form>
     </div>
 </div>
 
 <div>
-	<a asp-action="Details" asp-route-day="@Model.Start">Terug naar beschikbaarheden</a>
+	<a asp-action="Details" asp-route-day="@Model.Start.Ticks">Terug naar beschikbaarheden</a>
 </div>
 
 @section Scripts {

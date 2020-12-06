@@ -26,6 +26,8 @@ namespace Bumbo.Web.ViewModels.Availabilities
 			List<DateTime> availabilitiesEnd = new List<DateTime>();
 			List<DateTime> schoolSchedulesStart = new List<DateTime>();
 			List<DateTime> schoolSchedulesEnd = new List<DateTime>();
+			DayAvailabilities = new List<AvailabilityViewModel>();
+			DaySchoolSchedules = new List<SchoolScheduleViewModel>();
 			AvailabilityLogic.GetAvailabilitiesForDay(Date, EmployeeId, out availabilitiesStart, out availabilitiesEnd);
 			AvailabilityLogic.GetSchoolScheduleForDay(Date, EmployeeId, out schoolSchedulesStart, out schoolSchedulesEnd);
 			for(int i = 0; i < availabilitiesStart.Count; i++)

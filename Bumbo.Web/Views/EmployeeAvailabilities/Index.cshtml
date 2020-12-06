@@ -30,11 +30,13 @@
 <div id="days">
 	@foreach (DateTime day in Model.GetDaysOfWeek(ViewBag.week, ViewBag.year))
 	{
+	<a href="/dagBeschikbaarheid/@day.Ticks">
 		<div class="day">
 			<div>
 				<p class="center">@day.ToString("dddd dd MMMM", CultureInfo.CreateSpecificCulture("nl-NL"))</p>
 			</div>
 		</div>
+	</a>
 	}
 </div>
 @section Scripts

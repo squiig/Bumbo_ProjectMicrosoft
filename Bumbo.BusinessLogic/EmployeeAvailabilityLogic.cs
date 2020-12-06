@@ -141,8 +141,8 @@ namespace Bumbo.BusinessLogic
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
 				//Employee currentEmployee = _queries.GetByUserId(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id, context);
-				startTimes.AddRange(context.Availability.Where(a => a.EmployeeId.Equals(employeeId) && a.Start.Date == day.Date).Select(a => a.Start));
-				endTimes.AddRange(context.Availability.Where(a => a.EmployeeId.Equals(employeeId) && a.Start.Date == day.Date).Select(a => a.End));
+				startTimes.AddRange(context.SchoolSchedules.Where(a => a.EmployeeId.Equals(employeeId) && a.Start.Date == day.Date).Select(a => a.Start));
+				endTimes.AddRange(context.SchoolSchedules.Where(a => a.EmployeeId.Equals(employeeId) && a.Start.Date == day.Date).Select(a => a.End));
 
 			}
 		}
@@ -163,13 +163,11 @@ namespace Bumbo.BusinessLogic
 			{
 				Employee currentEmployee = context.Employees.Find(employeeId);
 				Availability availability = context.Availability.Find(currentEmployee.Id, oldStartTime, oldEndTime);
-				context.Entry(availability);
 				if (context.Availability.Find(currentEmployee.Id, newStartTime, newEndTime) == null)
 				{
-					availability.Start = newStartTime;
-					availability.End = newEndTime;
+					AddAvailability(newStartTime, newEndTime, employeeId);
+					context.Availability.Remove(availability);
 				}
-				context.Availability.Update(availability);
 				context.SaveChanges();
 			}
 		}
@@ -188,13 +186,11 @@ namespace Bumbo.BusinessLogic
 			{
 				Employee currentEmployee = context.Employees.Find(employeeId);
 				SchoolSchedule schoolSchedule = context.SchoolSchedules.Find(currentEmployee.Id, oldStartTime, oldEndTime);
-				context.Entry(schoolSchedule);
 				if (context.SchoolSchedules.Find(currentEmployee.Id, newStartTime, newEndTime) == null)
 				{
-					schoolSchedule.Start = newStartTime;
-					schoolSchedule.End = newEndTime;
+					AddSchoolSchedule(newStartTime, newEndTime, employeeId);
+					context.SchoolSchedules.Remove(schoolSchedule);
 				}
-				context.SchoolSchedules.Update(schoolSchedule);
 				context.SaveChanges();
 			}
 		}

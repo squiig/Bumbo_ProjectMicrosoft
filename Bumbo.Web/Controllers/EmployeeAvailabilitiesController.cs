@@ -14,6 +14,7 @@ namespace Bumbo.Web.Controllers
 	{
 		private readonly CalendarLogic _calendarLogic;
 		private readonly EmployeeLogic _employeeLogic;
+		private readonly EmployeeAvailabilityLogic _employeeAvailabilityLogic;
 		private readonly UserManager<IdentityUser> _userManager;
 
 		public EmployeeAvailabilitiesController(UserManager<IdentityUser> userManager)
@@ -21,6 +22,7 @@ namespace Bumbo.Web.Controllers
 			_calendarLogic = new CalendarLogic();
 			_employeeLogic = new EmployeeLogic();
 			_userManager = userManager;
+			_employeeAvailabilityLogic = new EmployeeAvailabilityLogic(_userManager);
 		}
 
 		#region Index-Details
@@ -68,10 +70,10 @@ namespace Bumbo.Web.Controllers
 		}
 
 		[Route("/dagBeschikbaarheid/{day}")]
-		public ActionResult Details(DateTime day)
+		public ActionResult Details(long day)
 		{
 			DailyAvailabilitiesViewModel availabilitiesViewModel = new DailyAvailabilitiesViewModel();
-			availabilitiesViewModel.Date = day;
+			availabilitiesViewModel.Date = new DateTime(day);
 			availabilitiesViewModel.EmployeeId = _employeeLogic.GetEmployeeByUserId(_userManager.GetUserId(User)).Id;
 			availabilitiesViewModel.populate(_userManager);
 
@@ -81,21 +83,27 @@ namespace Bumbo.Web.Controllers
 
 		#region Create
 		// GET: AvailabilitiesController/Create
-		[Route("/beschikbaarheidToevoegen/{availabilityViewModel}")]
-		public ActionResult CreateAvailability(AvailabilityViewModel availabilityViewModel)
+		[Route("/beschikbaarheidToevoegen/{date}/{employeeId}")]
+		public ActionResult CreateAvailability(long date, string employeeId)
 		{
+			AvailabilityViewModel availabilityViewModel = new AvailabilityViewModel();
+			availabilityViewModel.Start = new DateTime(date);
+			availabilityViewModel.End = new DateTime(date);
+			availabilityViewModel.EmployeeId = employeeId;
 			return View(availabilityViewModel);
 		}
 
 		// POST: AvailabilitiesController/Create
-		[HttpPost]
-		[Route("/beschikbaarheidToevoegen/opslaan/{availabilityViewModel}")]
 		[ValidateAntiForgeryToken]
+		[HttpPost, ActionName("CreateA")]
 		public ActionResult CreateAvailability(IFormCollection collection, AvailabilityViewModel availabilityViewModel)
 		{
 			try
 			{
-				return RedirectToAction(nameof(Index));
+				availabilityViewModel.Start += TimeSpan.Parse(collection["Start"][1]);
+				availabilityViewModel.End += TimeSpan.Parse(collection["End"][1]);
+				_employeeAvailabilityLogic.AddAvailability(availabilityViewModel.Start, availabilityViewModel.End, availabilityViewModel.EmployeeId);
+				return RedirectToAction("Details", new { day = availabilityViewModel.Start.Ticks});
 			}
 			catch
 			{
@@ -104,20 +112,27 @@ namespace Bumbo.Web.Controllers
 		}
 
 		// GET: AvailabilitiesController/Create
-		[Route("/schoolroosterToevoegen/{schoolScheduleViewModel}")]
-		public ActionResult CreateSchoolSchedule(SchoolScheduleViewModel schoolScheduleViewModel)
+		[Route("/schoolroosterToevoegen/{date}/{employeeId}")]
+		public ActionResult CreateSchoolSchedule(long date, string employeeId)
 		{
+			SchoolScheduleViewModel schoolScheduleViewModel = new SchoolScheduleViewModel();
+			schoolScheduleViewModel.Start = new DateTime(date);
+			schoolScheduleViewModel.End = new DateTime(date);
+			schoolScheduleViewModel.EmployeeId = employeeId;
 			return View(schoolScheduleViewModel);
 		}
 
 		// POST: AvailabilitiesController/Create
-		[HttpPost]
+		[HttpPost, ActionName("CreateS")]
 		[ValidateAntiForgeryToken]
-		public ActionResult CreateSchoolSchedule(IFormCollection collection)
+		public ActionResult CreateSchoolSchedule(IFormCollection collection, SchoolScheduleViewModel schoolScheduleViewModel)
 		{
 			try
 			{
-				return RedirectToAction(nameof(Index));
+				schoolScheduleViewModel.Start += TimeSpan.Parse(collection["Start"][1]);
+				schoolScheduleViewModel.End += TimeSpan.Parse(collection["End"][1]);
+				_employeeAvailabilityLogic.AddSchoolSchedule(schoolScheduleViewModel.Start, schoolScheduleViewModel.End, schoolScheduleViewModel.EmployeeId);
+				return RedirectToAction("Details", new { day = schoolScheduleViewModel.Start.Ticks });
 			}
 			catch
 			{
@@ -128,19 +143,66 @@ namespace Bumbo.Web.Controllers
 
 		#region Edit
 		// GET: AvailabilitiesController/Edit/5
-		public ActionResult Edit(int id)
+		[Route("/beschikbaarheidAanpassen/{start}/{end}/{employeeId}")]
+		public ActionResult EditAvailability(int id, long start, long end, string employeeId)
 		{
-			return View();
+			AvailabilityViewModel availabilityViewModel = new AvailabilityViewModel();
+			availabilityViewModel.EmployeeId = employeeId;
+			availabilityViewModel.Start = new DateTime(start);
+			availabilityViewModel.End = new DateTime(end);
+			TempData.Clear();
+			TempData.Add("oldStart", new DateTime(start));
+			TempData.Add("oldEnd", new DateTime(end));
+			return View(availabilityViewModel);
 		}
 
 		// POST: AvailabilitiesController/Edit/5
-		[HttpPost]
+		[HttpPost, ActionName("EditA")]
 		[ValidateAntiForgeryToken]
-		public ActionResult Edit(int id, IFormCollection collection)
+		public ActionResult EditAvailability(int id, IFormCollection collection, AvailabilityViewModel availabilityViewModel)
 		{
 			try
 			{
-				return RedirectToAction(nameof(Index));
+				availabilityViewModel.Start = new DateTime(long.Parse(collection["Start"][0])).Date + TimeSpan.Parse(collection["Start"][1]);
+				availabilityViewModel.End = new DateTime(long.Parse(collection["End"][0])).Date + TimeSpan.Parse(collection["End"][1]);
+
+				_employeeAvailabilityLogic.UpdateAvailability((DateTime)TempData["oldStart"], (DateTime)TempData["oldEnd"], availabilityViewModel.Start, availabilityViewModel.End, availabilityViewModel.EmployeeId);
+				TempData.Clear();
+				return RedirectToAction("Details", new { day = availabilityViewModel.Start.Ticks });
+			}
+			catch
+			{
+				return View();
+			}
+		}
+
+		// GET: AvailabilitiesController/Edit/5
+		[Route("/schoolroosterAanpassen/{start}/{end}/{employeeId}")]
+		public ActionResult EditSchoolSchedule(int id, long start, long end, string employeeId)
+		{
+			SchoolScheduleViewModel schoolScheduleViewModel = new SchoolScheduleViewModel();
+			schoolScheduleViewModel.EmployeeId = employeeId;
+			schoolScheduleViewModel.Start = new DateTime(start);
+			schoolScheduleViewModel.End = new DateTime(end);
+			TempData.Clear();
+			TempData.Add("oldStart", new DateTime(start));
+			TempData.Add("oldEnd", new DateTime(end));
+			return View(schoolScheduleViewModel);
+		}
+
+		// POST: AvailabilitiesController/Edit/5
+		[HttpPost, ActionName("EditS")]
+		[ValidateAntiForgeryToken]
+		public ActionResult EditSchoolSchedule(int id, IFormCollection collection, SchoolScheduleViewModel schoolScheduleViewModel)
+		{
+			try
+			{
+				schoolScheduleViewModel.Start = new DateTime(long.Parse(collection["Start"][0])).Date + TimeSpan.Parse(collection["Start"][1]);
+				schoolScheduleViewModel.End = new DateTime(long.Parse(collection["End"][0])).Date + TimeSpan.Parse(collection["End"][1]);
+
+				_employeeAvailabilityLogic.UpdateSchoolSchedule((DateTime)TempData["oldStart"], (DateTime)TempData["oldEnd"], schoolScheduleViewModel.Start, schoolScheduleViewModel.End, schoolScheduleViewModel.EmployeeId);
+				TempData.Clear();
+				return RedirectToAction("Details", new { day = schoolScheduleViewModel.Start.Ticks });
 			}
 			catch
 			{
@@ -151,19 +213,46 @@ namespace Bumbo.Web.Controllers
 
 		#region Delete
 		// GET: AvailabilitiesController/Delete/5
-		public ActionResult Delete(int id)
+		[Route("/beschikbaarheidVerwijderen/{availabilityViewModel}")]
+		public ActionResult DeleteAvailability(int id, AvailabilityViewModel availabilityViewModel)
 		{
-			return View();
+			return View(availabilityViewModel);
 		}
 
 		// POST: AvailabilitiesController/Delete/5
 		[HttpPost]
+		[Route("/beschikbaarheidVerwijderen/toepassen/{availabilityViewModel}")]
 		[ValidateAntiForgeryToken]
-		public ActionResult Delete(int id, IFormCollection collection)
+		public ActionResult DeleteAvailability(int id, IFormCollection collection, AvailabilityViewModel availabilityViewModel)
 		{
 			try
 			{
-				return RedirectToAction(nameof(Index));
+				_employeeAvailabilityLogic.DeleteAvailability(availabilityViewModel.Start, availabilityViewModel.End, availabilityViewModel.EmployeeId);
+				return RedirectToAction("Details", new { day = availabilityViewModel.Start.Ticks });
+			}
+			catch
+			{
+				return View();
+			}
+		}
+
+		// GET: AvailabilitiesController/Delete/5
+		[Route("/schoolroosterVerwijderen/{availabilityViewModel}")]
+		public ActionResult DeleteSchoolSchedule(int id, SchoolScheduleViewModel schoolScheduleViewModel)
+		{
+			return View(schoolScheduleViewModel);
+		}
+
+		// POST: AvailabilitiesController/Delete/5
+		[HttpPost]
+		[Route("/schoolroosterVerwijderen/toepassen/{availabilityViewModel}")]
+		[ValidateAntiForgeryToken]
+		public ActionResult DeleteSchoolSchedule(int id, IFormCollection collection, SchoolScheduleViewModel schoolScheduleViewModel)
+		{
+			try
+			{
+				_employeeAvailabilityLogic.DeleteSchoolSchedule(schoolScheduleViewModel.Start, schoolScheduleViewModel.End, schoolScheduleViewModel.EmployeeId);
+				return RedirectToAction("Details", new { day = schoolScheduleViewModel.Start.Ticks });
 			}
 			catch
 			{
