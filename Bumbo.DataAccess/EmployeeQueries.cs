@@ -1,12 +1,15 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using Bumbo.DataAccess.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace Bumbo.DataAccess
 {
-	public class EmployeeQueries
+	public static class EmployeeQueries
 	{
-		public Employee GetByUserIdWithBranch(string id, ApplicationDbContext context) => context.Employees.Where(e => e.UserId == id).Include(e => e.Branch).FirstOrDefault();
+		public static Employee GetByUserId(this DbSet<Employee> employees, string userId)
+		{
+			return employees.FirstOrDefault(e => e.UserId == userId);
+		}
 	}
 }

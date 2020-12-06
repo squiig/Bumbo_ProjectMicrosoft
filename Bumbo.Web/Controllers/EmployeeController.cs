@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Bumbo.BusinessLogic;
 using Bumbo.DataAccess;
@@ -15,6 +15,7 @@ namespace Bumbo.Web.Controllers
 	[Authorize]
 	public class EmployeeController : Controller
 	{
+		private readonly UserLogic _userLogic;
 		private readonly EmployeeLogic _employeeLogic;
         private readonly FunctionLogic _functionLogic;
         private readonly UserManager<IdentityUser> _userManager;
@@ -23,7 +24,8 @@ namespace Bumbo.Web.Controllers
         public EmployeeController(UserManager<IdentityUser> userManager)
         {
 	        _userManager = userManager;
-	        _employeeLogic = new EmployeeLogic(userManager);
+			_userLogic = new UserLogic(userManager);
+	        _employeeLogic = new EmployeeLogic();
             _functionLogic = new FunctionLogic();
             _calendarLogic = new CalendarLogic();
         }
@@ -61,7 +63,7 @@ namespace Bumbo.Web.Controllers
                     return View(employeeUserViewModel);
                 }
 
-                bool createdUserSuccess = _employeeLogic.CreateEmployeeAndUser(employeeUserViewModel, User);
+                _userLogic.CreateEmployeeAndUser(employeeUserViewModel, User);
 
                 return RedirectToAction("Index");
             }

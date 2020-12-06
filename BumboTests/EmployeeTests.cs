@@ -22,7 +22,7 @@ namespace BumboTests
 		}
 
 		[Test]
-		// [Ignore("Selenium Test")]
+		[Ignore("Selenium Test")]
 		public void CreateEmployeeTestAssertAlreadyExists()
 		{
 			_driver.Navigate()
@@ -33,7 +33,7 @@ namespace BumboTests
 				_driver.FindElement(By.Id("details-button")).Click();
 				_driver.FindElement(By.Id("proceed-link")).Click();
 			}
-			catch (NoSuchElementException e)
+			catch (NoSuchElementException)
 			{ }
 
 			_driver.FindElement(By.LinkText("Login")).Click();
@@ -71,6 +71,7 @@ namespace BumboTests
 			_driver.FindElement(By.Id("submit")).Click();
 		}
 
+		[TearDown]
 		public void Dispose()
 		{
 			_driver.Quit();

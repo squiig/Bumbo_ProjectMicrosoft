@@ -1,0 +1,479 @@
+@using Bumbo.DataAccess.Models
+@using System.Globalization
+@using Bumbo.DataAccess.Helpers
+@model ScheduleDetailsViewModel
+
+@section Head {
+	<link rel="stylesheet" href="~/css/schedule/detail.css"/>
+}
+
+@if (TempData["error"] != null)
+{
+	<div class="alert alert-danger" role="alert">
+		@TempData["error"]
+	</div>
+}
+@if (TempData["DbError"] != null)
+{
+	<div class="alert alert-danger" role="alert">
+		@TempData["error"]
+	</div>
+}
+
+
+<a href="/rooster" class="btn btn-primary float-left">Terug naar roosters</a>
+
+
+<div align="center">
+	<h3 class="d-inline-block border border-dark">
+		<a href="/rooster/@Model.Week/@Model.Year/@Model.PrevDay" class="btn btn-lg"><</a>
+	</h3>
+
+	<h3 class="d-inline-block">
+		@Model.Day.ToString("dddd dd MMMM", CultureInfo.CreateSpecificCulture("nl-NL"))
+	</h3>
+
+	<h3 class="d-inline-block border border-dark">
+		<a href="/rooster/@Model.Week/@Model.Year/@Model.NextDay" class="btn btn-lg">></a>
+	</h3>
+
+</div>
+
+
+<div class="row ">
+<div class="col-sm">
+	<h1>Vers</h1>
+	<div class="schedule-content">
+
+		@foreach (ShiftPlanned shift in Model.PlannedShifts)
+		{
+			if (shift.DepartmentName.Equals("vers"))
+			{
+				<button data-target="#@shift.EmployeeId-vers-@shift.Begin.Hour-@shift.Begin.Minute" data-toggle="modal" type="button" class="w-100">
+
+					<div class="card">
+						<div class="cad-body">
+							<div class="inline">
+								<img src="..." class="card-img-left">
+								<p class="">@shift.Employee.FirstName</p>
+								<small class="">Schaal 10</small>
+							</div>
+							<div class="inline">
+								<p>
+									@shift.Begin.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL")) -
+									@shift.End.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL"))
+								</p>
+								<small>30 min pauze</small>
+							</div>
+						</div>
+					</div>
+
+				</button>
+				<div class="modal fade" id="@shift.EmployeeId-vers-@shift.Begin.Hour-@shift.Begin.Minute" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+					<div class="modal-dialog" role="document">
+						<div class="modal-content">
+							<div class="modal-header">
+								<h5 class="">
+									@shift.Employee.FirstName
+									@shift.Employee.Infix
+									@shift.Employee.LastName
+								</h5>
+								<h5>
+									schaal: @shift.Employee.Scale
+								</h5>
+								<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+									<span aria-hidden="true">&times;</span>
+								</button>
+							</div>
+							@using (Html.BeginForm("Edit", "ShiftPlanned", FormMethod.Post))
+							{
+								<div class="modal-body row">
+
+									<br>
+									<div class="col-sm">
+										<input type="hidden" asp-for="@shift.EmployeeId">
+										<input type="hidden" asp-for="@shift.DepartmentName">
+										<input type="hidden" asp-for="@shift.IsPublished">
+										<input type="hidden" asp-for="@shift.Begin">
+										<input type="hidden" asp-for="@shift.End">
+										<input type="hidden" asp-for="Week"/>
+										<input type="hidden" asp-for="Year"/>
+										<input type="hidden" asp-for="CurrentDay"/>
+
+
+										Vers
+										<input asp-for="@shift.Begin" type="time" name="begin">
+										T/M
+										<input asp-for="@shift.End" type="time" name="end">
+
+
+									</div>
+
+									<label for="department">Verander afdeling</label>
+									<select name="department">
+										<option value="@Constants.DEPARTMENT_NAME_FRESH" selected>vers</option>
+										<option value="@Constants.DEPARTMENT_NAME_CASHDESK">kassa</option>
+										<option value="@Constants.DEPARTMENT_NAME_SHELVES">vakkenvullen</option>
+									</select>
+
+								</div>
+								<div class="modal-footer">
+									<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+									<button type="submit" class="btn btn-primary">Opslaan</button>
+
+								</div>
+							}
+							@using (Html.BeginForm("Delete", "ShiftPlanned", FormMethod.Post))
+							{
+								<div class="modal-body row">
+
+									<br>
+									<div class="col-sm">
+										<input type="hidden" asp-for="@shift.EmployeeId">
+										<input type="hidden" asp-for="@shift.DepartmentName">
+										<input type="hidden" asp-for="@shift.IsPublished">
+										<input type="hidden" asp-for="@shift.Begin">
+										<input type="hidden" asp-for="@shift.End">
+										<input type="hidden" asp-for="Week"/>
+										<input type="hidden" asp-for="Year"/>
+										<input type="hidden" asp-for="CurrentDay"/>
+									</div>
+
+								</div>
+								<div class="modal-footer">
+									<button type="submit" class="btn btn-primary">Verwijder</button>
+
+								</div>
+							}
+						</div>
+					</div>
+				</div>
+			}
+		}
+	</div>
+
+</div>
+<div class="col-sm ">
+	<h1>Vakkenvullen</h1>
+
+	<div class="schedule-content">
+		@foreach (ShiftPlanned shift in Model.PlannedShifts)
+		{
+			if (shift.DepartmentName.Equals("vakkenvullen"))
+			{
+				<button data-target="#@shift.EmployeeId-vakkenvullen-@shift.Begin.Hour-@shift.Begin.Minute" data-toggle="modal" type="button" class="w-100">
+
+					<div class="card">
+						<div class="cad-body">
+							<div class="inline">
+								<img src="..." class="card-img-left">
+								<p class="">@shift.Employee.FirstName</p>
+								<small class="">Schaal 10</small>
+							</div>
+							<div class="inline">
+								<p>
+									@shift.Begin.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL")) -
+									@shift.End.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL"))
+								</p>
+								<small>30 min pauze</small>
+							</div>
+						</div>
+					</div>
+
+				</button>
+				<div class="modal fade" id="@shift.Employee.Id-vakkenvullen-@shift.Begin.Hour-@shift.Begin.Minute" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+					<div class="modal-dialog" role="document">
+						<div class="modal-content">
+							<div class="modal-header">
+								<h5 class="">
+									@shift.Employee.FirstName
+									@shift.Employee.Infix
+									@shift.Employee.LastName
+								</h5>
+								<h5>
+									schaal: @shift.Employee.Scale
+								</h5>
+								<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+									<span aria-hidden="true">&times;</span>
+								</button>
+							</div>
+							@using (Html.BeginForm("Edit", "ShiftPlanned", FormMethod.Post))
+							{
+								<div class="modal-body row">
+
+									<br>
+									<div class="col-sm">
+										<input type="hidden" asp-for="@shift.EmployeeId">
+										<input type="hidden" asp-for="@shift.DepartmentName">
+										<input type="hidden" asp-for="@shift.IsPublished">
+										<input type="hidden" asp-for="@shift.Begin">
+										<input type="hidden" asp-for="@shift.End">
+										<input type="hidden" asp-for="Week"/>
+										<input type="hidden" asp-for="Year"/>
+										<input type="hidden" asp-for="CurrentDay"/>
+
+
+										Vers
+										<input asp-for="@shift.Begin" type="time" name="begin">
+										T/M
+										<input asp-for="@shift.End" type="time" name="end">
+
+
+									</div>
+
+									<label for="department">Verander afdeling</label>
+									<select name="department">
+										<option value="@Constants.DEPARTMENT_NAME_FRESH">vers</option>
+										<option value="@Constants.DEPARTMENT_NAME_CASHDESK">kassa</option>
+										<option value="@Constants.DEPARTMENT_NAME_SHELVES" selected>vakkenvullen</option>
+									</select>
+
+								</div>
+								<div class="modal-footer">
+									<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+									<button type="submit" class="btn btn-primary">Opslaan</button>
+
+								</div>
+							}
+							@using (Html.BeginForm("Delete", "ShiftPlanned", FormMethod.Post))
+							{
+								<div class="modal-body row">
+
+									<br>
+									<div class="col-sm">
+										<input type="hidden" asp-for="@shift.EmployeeId">
+										<input type="hidden" asp-for="@shift.DepartmentName">
+										<input type="hidden" asp-for="@shift.IsPublished">
+										<input type="hidden" asp-for="@shift.Begin">
+										<input type="hidden" asp-for="@shift.End">
+										<input type="hidden" asp-for="Week"/>
+										<input type="hidden" asp-for="Year"/>
+										<input type="hidden" asp-for="CurrentDay"/>
+									</div>
+
+								</div>
+								<div class="modal-footer">
+									<button type="submit" class="btn btn-primary">Verwijder</button>
+
+								</div>
+							}
+						</div>
+					</div>
+				</div>
+			}
+		}
+	</div>
+
+</div>
+<div class="col-sm">
+	<h1>Kassa</h1>
+
+	<div class="schedule-content">
+		@foreach (ShiftPlanned shift in Model.PlannedShifts)
+		{
+			if (shift.DepartmentName.Equals("kassa"))
+			{
+				<button data-target="#@shift.EmployeeId-kassa-@shift.Begin.Hour-@shift.Begin.Minute" data-toggle="modal" type="button" class="w-100">
+
+					<div class="card">
+						<div class="cad-body">
+							<div class="inline">
+								<img src="..." class="card-img-left">
+								<p class="">@shift.Employee.FirstName</p>
+								<small class="">Schaal 10</small>
+							</div>
+							<div class="inline">
+								<p>
+									@shift.Begin.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL")) -
+									@shift.End.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL"))
+								</p>
+								<small>30 min pauze</small>
+							</div>
+						</div>
+					</div>
+
+				</button>
+				<div class="modal fade" id="@shift.Employee.Id-kassa-@shift.Begin.Hour-@shift.Begin.Minute" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+					<div class="modal-dialog" role="document">
+						<div class="modal-content">
+							<div class="modal-header">
+								<h5 class="">
+									@shift.Employee.FirstName
+									@shift.Employee.Infix
+									@shift.Employee.LastName
+								</h5>
+								<h5>
+									schaal: @shift.Employee.Scale
+								</h5>
+								<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+									<span aria-hidden="true">&times;</span>
+								</button>
+							</div>
+							@using (Html.BeginForm("Edit", "ShiftPlanned", FormMethod.Post))
+							{
+								<div class="modal-body row">
+
+									<br>
+									<div class="col-sm">
+										<input type="hidden" asp-for="@shift.EmployeeId">
+										<input type="hidden" asp-for="@shift.DepartmentName">
+										<input type="hidden" asp-for="@shift.IsPublished">
+										<input type="hidden" asp-for="@shift.Begin">
+										<input type="hidden" asp-for="@shift.End">
+										<input type="hidden" asp-for="Week"/>
+										<input type="hidden" asp-for="Year"/>
+										<input type="hidden" asp-for="CurrentDay"/>
+
+
+										Vers
+										<input asp-for="@shift.Begin" type="time" name="begin">
+										T/M
+										<input asp-for="@shift.End" type="time" name="end">
+
+
+									</div>
+
+									<label for="department">Verander afdeling</label>
+									<select name="department">
+										<option value="@Constants.DEPARTMENT_NAME_FRESH">vers</option>
+										<option value="@Constants.DEPARTMENT_NAME_CASHDESK" selected>kassa</option>
+										<option value="@Constants.DEPARTMENT_NAME_SHELVES">vakkenvullen</option>
+									</select>
+
+								</div>
+								<div class="modal-footer">
+									<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+									<button type="submit" class="btn btn-primary">Opslaan</button>
+
+								</div>
+							}
+							@using (Html.BeginForm("Delete", "ShiftPlanned", FormMethod.Post))
+							{
+								<div class="modal-body row">
+
+									<br>
+									<div class="col-sm">
+										<input type="hidden" asp-for="@shift.EmployeeId">
+										<input type="hidden" asp-for="@shift.DepartmentName">
+										<input type="hidden" asp-for="@shift.IsPublished">
+										<input type="hidden" asp-for="@shift.Begin">
+										<input type="hidden" asp-for="@shift.End">
+										<input type="hidden" asp-for="Week"/>
+										<input type="hidden" asp-for="Year"/>
+										<input type="hidden" asp-for="CurrentDay"/>
+									</div>
+
+								</div>
+								<div class="modal-footer">
+									<button type="submit" class="btn btn-primary">Verwijder</button>
+
+								</div>
+							}
+						</div>
+					</div>
+				</div>
+			}
+		}
+	</div>
+</div>
+
+<div class="col-sm ">
+	<div>
+		<h4>Beschikbare medewerkers</h4>
+		<small>Hier komt een filter</small>
+	</div>
+
+	<div class="schedule-content">
+		@foreach (Availability availability in Model.Availabilities)
+		{
+			<button data-target="#@availability.Employee.Id" data-toggle="modal" type="button" class="w-100">
+				<div class="card">
+					<div class="cad-body">
+						<div class="inline">
+							<img src="..." class="card-img-left">
+							<p class="">
+								@availability.Employee.FirstName, @availability.Employee.LastName @availability.Employee.Infix
+							</p>
+							<small class="">Schaal: @availability.Employee.Scale</small>
+						</div>
+						<div class="inline">
+							<p>
+								@availability.Start.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL")) -
+								@availability.End.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL"))
+							</p>
+							<small>x min pauze</small>
+						</div>
+					</div>
+				</div>
+			</button>
+
+			<div class="modal fade" id="@availability.Employee.Id" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+				<div class="modal-dialog" role="document">
+					<div class="modal-content">
+						<div class="modal-header">
+							<h5 class="">
+								@availability.Employee.FirstName
+								@availability.Employee.Infix
+								@availability.Employee.LastName
+							</h5>
+							<h5>
+								 - schaal: @availability.Employee.Scale
+							</h5>
+							<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+								<span aria-hidden="true">&times;</span>
+							</button>
+						</div>
+						@using (Html.BeginForm("Create", "ShiftPlanned", FormMethod.Post))
+						{
+							<div class="modal-body row">
+								<input type="hidden" asp-for="Day" value="@Model.Day">
+								<input type="hidden" asp-for="CurrentDay" value="@Model.CurrentDay">
+								<input type="hidden" asp-for="Year" value="@Model.Year">
+								<input type="hidden" asp-for="Week" value="@Model.Week">
+
+								<br>
+								<div class="col-sm">
+									<input type="hidden" asp-for="ShiftForFresh.Employee.Id" value="@availability.Employee.Id">
+
+									Vers
+									@Html.EditorFor(x => x.ShiftForFresh.BeginTime)
+									T/M
+									@Html.EditorFor(x => x.ShiftForFresh.EndTime)
+								</div>
+								<br>
+								<div class="col-sm">
+									<input type="hidden" asp-for="ShiftForShelves.Employee.Id" value="@availability.Employee.Id">
+
+
+									Vakkenvullen
+									@Html.EditorFor(x => x.ShiftForShelves.BeginTime)
+									T/M
+									@Html.EditorFor(x => x.ShiftForShelves.EndTime)
+								</div>
+								<br>
+								<div class="col-sm">
+									<input type="hidden" asp-for="ShiftForCashDesk.Employee.Id" value="@availability.Employee.Id">
+
+
+									Kassa
+									@Html.EditorFor(x => x.ShiftForCashDesk.BeginTime)
+									T/M
+									@Html.EditorFor(x => x.ShiftForCashDesk.EndTime)
+								</div>
+
+								Max werkuren vandaag: xx uur <br>
+								Pauze: x min
+
+							</div>
+							<div class="modal-footer">
+								<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+								<button type="submit" class="btn btn-primary">Opslaan</button>
+							</div>
+						}
+					</div>
+				</div>
+			</div>
+		}
+	</div>
+</div>
+</div>
