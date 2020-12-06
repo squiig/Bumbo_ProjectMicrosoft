@@ -9,6 +9,8 @@ namespace Bumbo.Web.ViewModels
 {
 	public class EmployeeUserViewModel
 	{
+		public string Id { get; set; }
+
 		[Display(Name = "Voornaam")]
 		[StringLength(30), Required]
 		public string FirstName { get; set; }
@@ -44,7 +46,7 @@ namespace Bumbo.Web.ViewModels
 		public DateTime EmploymentDate { get; set; }
 
 		[Display(Name = "Schaal")]
-		[Range(0,99), Required]
+		[Range(0, 99), Required]
 		public short Scale { get; set; }
 
 		[Display(Name = "Functie"), Required]
@@ -76,6 +78,25 @@ namespace Bumbo.Web.ViewModels
 				PostalCode = viewModel.PostalCode,
 				Scale = viewModel.Scale
 			};
+		}
+		public EmployeeUserViewModel()
+		{
+
+		}
+		public EmployeeUserViewModel(Bumbo.BusinessLogic.Models.Employee employee)
+		{
+			FirstName = employee.FirstName;
+			Infix = employee.Infix;
+			LastName = employee.LastName;
+			BirthDate = employee.Birthdate;
+			Password = employee.Password;
+			Email = employee.Email;
+			EmploymentDate = employee.EmploymentDate;
+			Function = employee.Function;
+			HouseNumber = employee.HouseNumber;
+			PhoneNumber = employee.PhoneNumber;
+			PostalCode = employee.PostalCode;
+			Scale = employee.Scale;	
 		}
 	}
 }
