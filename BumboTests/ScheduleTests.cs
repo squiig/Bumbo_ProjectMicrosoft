@@ -47,7 +47,7 @@ namespace BumboTests
 		{
 			_driver.Quit();
 			_driver.Dispose();
-			ShiftPlannedLogic shiftPlannedLogic = new ShiftPlannedLogic(_userManager);
+			ShiftPlannedLogic shiftPlannedLogic = new ShiftPlannedLogic();
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
 				context.ShiftsPlanned.Remove(shiftPlannedLogic.GetLatestShiftPlanned());

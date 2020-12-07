@@ -19,7 +19,7 @@ namespace Bumbo.Web.Controllers
 
 		public ShiftPlannedController(UserManager<IdentityUser> userManager)
 		{
-			_shiftPlannedLogic = new ShiftPlannedLogic(userManager);
+			_shiftPlannedLogic = new ShiftPlannedLogic();
 		}
 
 		public IActionResult Create(ScheduleDetailsViewModel detailsViewModel)

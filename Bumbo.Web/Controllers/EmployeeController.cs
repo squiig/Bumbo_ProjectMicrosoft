@@ -88,12 +88,22 @@ namespace Bumbo.Web.Controllers
 		        Calendar cal = CultureInfo.CurrentCulture.Calendar;
 		        week = cal.GetWeekOfYear(DateTime.Now, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday).ToString();
 	        }
+
+	        Dictionary<string, List<ShiftWorked>> shiftsWorked = _employeeLogic.ShiftsWorkedByEmployee(User);
 	        ShiftsWorkedViewModel viewModel = new ShiftsWorkedViewModel
 	        {
-		        ShiftsWorked = _employeeLogic.ShiftsWorkedByEmployee(User),
 		        ShowShiftsOfWeek = week
 	        };
-	        viewModel.ShiftWeeks = _employeeLogic.GetWeeksWithShiftsWorked(viewModel.ShiftsWorked);
+
+	        if (shiftsWorked.Count == 0)
+	        {
+		        viewModel.ShiftsWorked = null;
+	        }
+	        else
+	        {
+		        viewModel.ShiftsWorked = shiftsWorked;
+		        viewModel.ShiftWeeks = _employeeLogic.GetWeeksWithShiftsWorked(viewModel.ShiftsWorked);
+	        }
 	        return View(viewModel);
         }
 
@@ -108,13 +118,15 @@ namespace Bumbo.Web.Controllers
 	        }
 
 	        GLLContract gllContract = new GLLContract(_userManager);
+	        decimal percentage = gllContract.GetNormalizedShiftPayoutPercentage(shiftWorked);
 
 	        TimeSpan diff = shiftWorked.End.TimeOfDay - shiftWorked.Begin.TimeOfDay;
 
 	        ShiftWorkedDetailsViewModel shiftWorkedDetailsViewModel = new ShiftWorkedDetailsViewModel
 	        {
 		        ShiftWorked = shiftWorked, RedirectToWeek = redirectToWeek,
-		        MinutesOfBreak = _employeeLogic.GetBreakMinutesByWorkedHours(diff.TotalMinutes)
+		        MinutesOfBreak = _employeeLogic.GetBreakMinutesByWorkedHours(diff.TotalMinutes),
+		        SurchargePercentage = (percentage - 1) * 100
 	        };
 
 	        return View(shiftWorkedDetailsViewModel);

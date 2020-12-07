@@ -18,8 +18,7 @@ namespace Bumbo.BusinessLogic
 
 	    public EmployeeLogic(UserManager<IdentityUser> userManager)
 	    {
-		    _shiftPlannedLogic = new ShiftPlannedLogic(userManager);
-		    UserStore<IdentityUser> store = new UserStore<IdentityUser>(new ContextFactory().CreateDbContext(null), null);
+		    _shiftPlannedLogic = new ShiftPlannedLogic();
 		    _userManager = userManager;
 	    }
 

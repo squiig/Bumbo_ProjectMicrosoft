@@ -21,7 +21,7 @@ namespace Bumbo.BusinessLogic
 			_dataAccess = new AvailabilityDataAccess();
 			_employeeLogic = new EmployeeLogic(userManager);
 			_calendarLogic = new CalendarLogic();
-			_shiftPlannedLogic = new ShiftPlannedLogic(userManager);
+			_shiftPlannedLogic = new ShiftPlannedLogic();
 		}
 
 		public List<Availability> GetAvailabilitiesByDay(DateTime day, IdentityUser user)

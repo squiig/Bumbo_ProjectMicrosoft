@@ -2,7 +2,7 @@
 
 namespace Bumbo.DataAccess
 {
-	public class EmployeeDataAcess : DataAccess
+	public class EmployeeDataAccess : DataAccess
 	{
 		public Employee GetEmployeeByUserId(string userId)
 		{
