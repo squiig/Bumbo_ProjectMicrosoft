@@ -1,0 +1,41 @@
+﻿@using Bumbo.DataAccess.Models
+@using System.Globalization
+@model ShiftWorkedDetailsViewModel
+@{
+	ViewBag.Title = "Gewerkte uren in zien.";
+	Layout = "_Layout";
+	TimeSpan diff = Model.ShiftWorked.End.TimeOfDay - Model.ShiftWorked.Begin.TimeOfDay;
+	string timeDiffFormatted = diff.ToString().Split(":")[0] + " uur " + diff.ToString().Split(":")[1] + " min";
+}
+
+@section head {
+<link rel="stylesheet" type="text/css" href="../css/workedhours.css" xmlns="http://www.w3.org/1999/html"/>
+}
+<h3 id="back"><a href="@Url.Action("WorkedHoursIndex", new {week = Model.RedirectToWeek})">@Html.Raw("<")</a></h3>
+<h1 id="title">Gewerkte uren <br /> @Model.ShiftWorked.Begin.ToString("dddd dd MMMM", CultureInfo.CreateSpecificCulture("nl-NL"))</h1>
+<table>
+	<tr>
+		<td><h4>Klok in<br />@Model.ShiftWorked.Begin.ToString("HH:mm")</h4></td>
+		<td><h4>Klok uit<br />@Model.ShiftWorked.End.ToString("HH:mm")</h4></td>
+	</tr>
+	<tr>
+		<td><h4>Werktijd<br/>@timeDiffFormatted</h4></td>
+		<td><h4>Pauze<br />@Model.MinutesOfBreak min</h4></td>
+	</tr>
+	<tr>
+		<td></td>
+		<td>
+			@if (Model.ShiftWorked.IsApproved)
+			{
+				<h4>Goedgekeurd</h4>
+			}
+			else
+			{
+				<h4>Nog niet goedgekeurd</h4>
+			}
+		</td>
+	</tr>
+	<tr>
+		<td colspan="2"></td>
+	</tr>
+</table>

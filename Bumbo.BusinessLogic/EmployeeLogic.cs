@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Security.Claims;
+using Bumbo.BusinessLogic.Helpers;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Models;
 using Microsoft.AspNetCore.Identity;
@@ -115,7 +116,7 @@ namespace Bumbo.BusinessLogic
 
         public List<string> GetWeeksWithShiftsWorked(Dictionary<string, List<ShiftWorked>> shifts) => shifts.Keys.ToList();
 
-	        public Dictionary<string, List<ShiftWorked>> ShiftsWorkedByEmployee(ClaimsPrincipal user)
+	    public Dictionary<string, List<ShiftWorked>> ShiftsWorkedByEmployee(ClaimsPrincipal user)
         {
 	        List<ShiftWorked> shiftsWorked;
 	        Dictionary<string, List<ShiftWorked>> shiftsWorkedPerWeek = new Dictionary<string, List<ShiftWorked>>();
@@ -153,5 +154,31 @@ namespace Bumbo.BusinessLogic
 
 	        return shiftsWorkedPerWeek;
         }
+
+	    public ShiftWorked GetShiftWorkedOnDayByEmployee(string dayYear, string employeeId, string startTime)
+	    {
+		    int day = int.Parse(dayYear.Split("-")[0]);
+		    int year = int.Parse(dayYear.Split("-")[1]);
+		    TimeSpan startTimeSpan = TimeSpan.Parse(startTime);
+
+		    ShiftWorked shiftWorked;
+		    using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+		    {
+			    shiftWorked = context.ShiftsWorked.First(s => s.Begin.Day == day && s.Begin.Year == year && s.EmployeeId == employeeId &&
+			                                                  s.Begin.TimeOfDay == startTimeSpan);
+		    }
+
+		    return shiftWorked;
+	    }
+
+	    public int GetBreakMinutesByWorkedHours(double totalMinutes)
+	    {
+		    int firstBreakAmount = Convert.ToInt32(Math.Floor((decimal) (totalMinutes / BLConstants.MINUTES_UNTIL_FIRST_BREAK)));
+		    int minutesOfBreak = BLConstants.FIRST_BREAK_MINUTES * firstBreakAmount;
+
+		    int secondBreakAmount = Convert.ToInt32(Math.Floor((decimal) (totalMinutes / BLConstants.MINUTES_UNTIL_SECOND_BREAK)));
+		    minutesOfBreak += BLConstants.SECOND_BREAK_MINUTES * secondBreakAmount;
+		    return minutesOfBreak;
+	    }
     }
 }

@@ -94,5 +94,25 @@ namespace Bumbo.Web.Controllers
 	        viewModel.ShiftWeeks = _employeeLogic.GetWeeksWithShiftsWorked(viewModel.ShiftsWorked);
 	        return View(viewModel);
         }
+
+        public IActionResult WorkedHoursDetails(string day, string redirectToWeek, string employee, string startTime)
+        {
+	        ShiftWorked shiftWorked = _employeeLogic.GetShiftWorkedOnDayByEmployee(day, employee, startTime);
+
+	        if (shiftWorked == null)
+	        {
+		        return WorkedHoursIndex(redirectToWeek);
+	        }
+
+	        TimeSpan diff = shiftWorked.End.TimeOfDay - shiftWorked.Begin.TimeOfDay;
+
+	        ShiftWorkedDetailsViewModel shiftWorkedDetailsViewModel = new ShiftWorkedDetailsViewModel
+	        {
+		        ShiftWorked = shiftWorked, RedirectToWeek = redirectToWeek,
+		        MinutesOfBreak = _employeeLogic.GetBreakMinutesByWorkedHours(diff.TotalMinutes)
+	        };
+
+	        return View(shiftWorkedDetailsViewModel);
+        }
 	}
 }

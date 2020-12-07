@@ -5,26 +5,48 @@
 	ViewBag.Title = "Gewerkte uren in zien.";
 	Layout = "_Layout";
 	string width = Model.ShowShiftsOfWeek.Contains("-") ? 270 + "px" : 200 + "px";
+	string previousWeek = null;
+	if (Model.ShiftWeeks.IndexOf(Model.ShowShiftsOfWeek) != 0)
+	{
+		previousWeek = Model.ShiftWeeks[Model.ShiftWeeks.IndexOf(Model.ShowShiftsOfWeek) - 1];
+	}
+	string nextWeek = null;
+	if (Model.ShiftWeeks.IndexOf(Model.ShowShiftsOfWeek) != Model.ShiftWeeks.Count - 1)
+	{
+		nextWeek = Model.ShiftWeeks[Model.ShiftWeeks.IndexOf(Model.ShowShiftsOfWeek) + 1];
+	}
 }
 
 @section head {
-	<link rel="stylesheet" type="text/css" href="../css/workedhours.css" />
+	<link rel="stylesheet" type="text/css" href="../css/workedhours.css"/>
 }
 
 <h1 id="title">Gewerkte uren</h1>
 <div id="container">
 	<div id="weekControls" style="width: @width">
-		<h3 id="weekBack"><</h3>
+		@if (previousWeek != null)
+		{
+			<h3 id="weekBack">
+				<a href="@Url.Action("WorkedHoursIndex", "Employee", new {week = previousWeek})">@Html.Raw("<")</a>
+			</h3>
+		}
 		<div id="weekSelector">
 			<h3 id="weeknumber">Week @Model.ShowShiftsOfWeek</h3>
 			<div id="weekDropdown">
 				@foreach (string week in Model.ShiftWeeks)
 				{
-					<p><a href="@Url.Action("WorkedHoursIndex", "Employee", new {week})">Week @week</a></p>
+					<p>
+						<a href="@Url.Action("WorkedHoursIndex", "Employee", new {week})">Week @week</a>
+					</p>
 				}
 			</div>
 		</div>
-		<h3 id="weekForward">></h3>
+		@if (nextWeek != null)
+		{
+			<h3 id="weekForward">
+				<a href="@Url.Action("WorkedHoursIndex", "Employee", new {week = nextWeek})">></a>
+			</h3>
+		}
 	</div>
 </div>
 <div id="days">
@@ -32,7 +54,7 @@
 	{
 		<div class="day">
 			<p class="center">@shiftWorked.Begin.ToString("dddd dd MMMM", CultureInfo.CreateSpecificCulture("nl-NL"))</p>
-			<div>
+			<div class="daydiv" data-redirect-uri="@Url.Action("WorkedHoursDetails", new {day = shiftWorked.Begin.Day + "-" + shiftWorked.Begin.Year, redirectToWeek = Model.ShowShiftsOfWeek, employee = shiftWorked.EmployeeId, startTime = shiftWorked.Begin.TimeOfDay.ToString()})">
 				<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="43" height="43" viewBox="0 0 43 43">
 					<defs>
 						<clipPath id="clip-path">
@@ -52,6 +74,7 @@
 		</div>
 	}
 </div>
+
 @section Scripts
 {
 	<script>
@@ -65,5 +88,12 @@
              	dropdown.style.visibility = 'hidden';
             }
 		});
+
+		let days = document.getElementsByClassName('daydiv');
+		for (let i = 0; i < days.length; i++) {
+			days[i].addEventListener('click', () => {
+				location.href = days[i].attributes['data-redirect-uri'].value;
+			});
+		}
 	</script>
 }

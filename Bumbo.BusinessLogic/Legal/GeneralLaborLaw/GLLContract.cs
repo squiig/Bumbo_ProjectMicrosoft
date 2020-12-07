@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Bumbo.BusinessLogic.Helpers;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
@@ -18,11 +19,6 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 	 */
 	public class GLLContract : ILaborContract
 	{
-		public const int MINUTES_UNTIL_FIRST_BREAK = 270; // 4.5 hours
-		public const int MINUTES_UNTIL_SECOND_BREAK = 480; // 8 hours
-		public const int FIRST_BREAK_MINUTES = 30;
-		public const int SECOND_BREAK_MINUTES = 30;
-
 		// Normalized percentages
 		public const decimal SICK_PAYOUT_FRACTION = 0.7m;
 		public const decimal _0_TO_6_ALLOWANCE = 0.5m;
@@ -113,14 +109,14 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 			double totalHours = shift.End.Subtract(shift.Begin).TotalHours;
 			double payoutHours = totalHours;
 
-			if (totalHours > MINUTES_UNTIL_FIRST_BREAK / 60d)
+			if (totalHours > BLConstants.MINUTES_UNTIL_FIRST_BREAK / 60d)
 			{
-				payoutHours -= FIRST_BREAK_MINUTES / 60d;
+				payoutHours -= BLConstants.FIRST_BREAK_MINUTES / 60d;
 			}
 
-			if (totalHours > MINUTES_UNTIL_SECOND_BREAK / 60d)
+			if (totalHours > BLConstants.MINUTES_UNTIL_SECOND_BREAK / 60d)
 			{
-				payoutHours -= SECOND_BREAK_MINUTES / 60d;
+				payoutHours -= BLConstants.SECOND_BREAK_MINUTES / 60d;
 			}
 
 			return payoutHours;
