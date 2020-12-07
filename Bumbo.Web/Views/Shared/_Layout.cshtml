@@ -43,6 +43,9 @@
                         @if (User.IsInRole(Constants.EMPLOYEE_ROLE))
                         {
 	                        <li class="nav-item">
+		                        <a class="nav-link text-dark" asp-controller="Employee" asp-action="Schedule">Rooster</a>
+	                        </li>
+	                        <li class="nav-item">
 		                        <a class="nav-link text-dark" asp-controller="Employee" asp-action="WorkedHoursIndex">Gewerkte Uren</a>
 	                        </li>
                         }

@@ -114,5 +114,21 @@ namespace Bumbo.Web.Controllers
 
 	        return View(shiftWorkedDetailsViewModel);
         }
+
+        public IActionResult Schedule([FromQuery] string week)
+        {
+	        if (week == null)
+	        {
+		        Calendar cal = CultureInfo.CurrentCulture.Calendar;
+		        week = cal.GetWeekOfYear(DateTime.Now, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday).ToString();
+	        }
+	        EmployeeSchedule viewModel = new EmployeeSchedule()
+	        {
+		        ShiftsWorked = _employeeLogic.GetShiftsPlanned(User),
+		        ShowShiftsOfWeek = week
+	        };
+	        viewModel.ShiftWeeks = _employeeLogic.GetWeeksWithShiftsPlanned(viewModel.ShiftsWorked);
+	        return View(viewModel);
+        }
 	}
 }

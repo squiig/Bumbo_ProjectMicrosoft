@@ -180,5 +180,52 @@ namespace Bumbo.BusinessLogic
 		    minutesOfBreak += BLConstants.SECOND_BREAK_MINUTES * secondBreakAmount;
 		    return minutesOfBreak;
 	    }
+
+	    public Dictionary<string, List<ShiftPlanned>> GetShiftsPlanned(ClaimsPrincipal user)
+	    {
+		    List<ShiftPlanned> shiftsPlanned;
+		    Dictionary<string, List<ShiftPlanned>> shiftsPlannedPerWeek = new Dictionary<string, List<ShiftPlanned>>();
+		    Employee employee = GetEmployeeByUser(user);
+		    using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+		    {
+			    shiftsPlanned = context.ShiftsPlanned
+				    .Where(s => s.EmployeeId == employee.Id)
+				    .Where(s => s.IsPublished)
+				    .ToList();
+			    context.Dispose();
+		    }
+
+		    foreach (ShiftPlanned shiftPlanned in shiftsPlanned)
+		    {
+			    string key = "";
+			    Calendar cal = CultureInfo.CurrentCulture.Calendar;
+			    int week = cal.GetWeekOfYear(shiftPlanned.Begin, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
+			    if (shiftPlanned.Begin.Year != DateTime.Now.Year)
+			    {
+				    key = $"{week.ToString()} - {shiftPlanned.Begin.Year}";
+			    }
+			    else
+			    {
+				    key = week.ToString();
+			    }
+
+			    if (shiftsPlannedPerWeek.ContainsKey(key))
+			    {
+				    shiftsPlannedPerWeek[key].Add(shiftPlanned);
+			    }
+			    else
+			    {
+				    shiftsPlannedPerWeek.Add(key, new List<ShiftPlanned>());
+				    shiftsPlannedPerWeek[key].Add(shiftPlanned);
+			    }
+		    }
+
+		    return shiftsPlannedPerWeek;
+	    }
+
+	    public List<string> GetWeeksWithShiftsPlanned(Dictionary<string, List<ShiftPlanned>> shiftsPlanned)
+	    {
+		    return shiftsPlanned.Keys.ToList();
+	    }
     }
 }
