@@ -1,6 +1,5 @@
-@using Bumbo.BusinessLogic
 @using System.Globalization
-@model CalendarLogic
+@model CalendarViewModel
 @{
 	ViewBag.Title = "Beschikbaarheden in zien.";
 	Layout = "_Layout";
@@ -14,21 +13,21 @@
 @*<h1 id="title">Gewerkte uren</h1>*@
 <div id="container">
 	<div id="weekControls" style="width: @width">
-		<h3 id="weekBack"><a href="/beschikbaarheid/vorige/@ViewBag.week/@ViewBag.year"><</a></h3>
+		<h3 id="weekBack"><a href="/beschikbaarheid/vorige/@Model.Week/@Model.Year"><</a></h3>
 		<div id="weekSelector">
-			<h3 id="weeknumber">Week @ViewBag.week</h3>
+			<h3 id="weeknumber">Week @Model.Week</h3>
 			<div id="weekDropdown">
-				@foreach (KeyValuePair<int, int> week in Model.GetNextTenWeeks())
+				@foreach (KeyValuePair<int, int> week in Model.NextTenWeeks)
 				{
 					<p><a href="/beschikbaarheid/@week.Key/@week.Value">Week @week.Key</a></p>
 				}
 			</div>
 		</div>
-		<h3 id="weekForward"><a href="/beschikbaarheid/volgende/@ViewBag.week/@ViewBag.year">></a></h3>
+		<h3 id="weekForward"><a href="/beschikbaarheid/volgende/@Model.Week/@Model.Year">></a></h3>
 	</div>
 </div>
 <div id="days">
-	@foreach (DateTime day in Model.GetDaysOfWeek(ViewBag.week, ViewBag.year))
+	@foreach (DateTime day in Model.DaysOfWeek)
 	{
 	<a href="/dagBeschikbaarheid/@day.Ticks">
 		<div class="day">

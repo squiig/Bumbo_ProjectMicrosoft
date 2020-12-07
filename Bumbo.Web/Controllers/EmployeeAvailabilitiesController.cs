@@ -1,5 +1,6 @@
 using Bumbo.BusinessLogic;
 using Bumbo.DataAccess.Helpers;
+using Bumbo.Web.ViewModels;
 using Bumbo.Web.ViewModels.Availabilities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -34,45 +35,54 @@ namespace Bumbo.Web.Controllers
 		[Route("/beschikbaarheid/{week}/{year}")]
 		public ActionResult Index(int week, int year)
 		{
+			CalendarViewModel calendarViewModel = new CalendarViewModel();
 			if (week == 0)
 			{
-				ViewBag.week = _calendarLogic.GetIso8601WeekOfYear(DateTime.Now);
+				calendarViewModel.Week = _calendarLogic.GetIso8601WeekOfYear(DateTime.Now);
 			}
 			else
 			{
-				ViewBag.week = week;
+				calendarViewModel.Week = week;
 			}
 			if (year == 0)
 			{
-				ViewBag.year = DateTime.Now.Year;
+				calendarViewModel.Year = DateTime.Now.Year;
 			}
 			else
 			{
-				ViewBag.year = year;
+				calendarViewModel.Year = year;
 			}
-			return View(_calendarLogic);
+			calendarViewModel.NextTenWeeks = _calendarLogic.GetNextTenWeeks();
+			calendarViewModel.DaysOfWeek = _calendarLogic.GetDaysOfWeek(calendarViewModel.Week, calendarViewModel.Year);
+			return View(calendarViewModel);
 		}
 
 		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
 		[Route("/beschikbaarheid/vorige/{week}/{year}")]
 		public ActionResult IndexPrevious(int week, int year)
 		{
+			CalendarViewModel calendarViewModel = new CalendarViewModel();
 			DateTime temp = _calendarLogic.GetFirstDayOfWeek(week, year).AddDays(-7);
-			ViewBag.week = _calendarLogic.GetIso8601WeekOfYear(temp);
-			ViewBag.year = temp.Year;
+			calendarViewModel.Week = _calendarLogic.GetIso8601WeekOfYear(temp);
+			calendarViewModel.Year = temp.Year;
+			calendarViewModel.NextTenWeeks = _calendarLogic.GetNextTenWeeks();
+			calendarViewModel.DaysOfWeek = _calendarLogic.GetDaysOfWeek(calendarViewModel.Week, calendarViewModel.Year);
 
-			return View("Index", _calendarLogic);
+			return View("Index", calendarViewModel);
 		}
 
 		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
 		[Route("/beschikbaarheid/volgende/{week}/{year}")]
 		public ActionResult IndexNext(int week, int year)
 		{
+			CalendarViewModel calendarViewModel = new CalendarViewModel();
 			DateTime temp = _calendarLogic.GetFirstDayOfWeek(week, year).AddDays(7);
-			ViewBag.week = _calendarLogic.GetIso8601WeekOfYear(temp);
-			ViewBag.year = temp.Year;
+			calendarViewModel.Week = _calendarLogic.GetIso8601WeekOfYear(temp);
+			calendarViewModel.Year = temp.Year;
+			calendarViewModel.NextTenWeeks = _calendarLogic.GetNextTenWeeks();
+			calendarViewModel.DaysOfWeek = _calendarLogic.GetDaysOfWeek(calendarViewModel.Week, calendarViewModel.Year);
 
-			return View("Index", _calendarLogic);
+			return View("Index", calendarViewModel);
 		}
 
 		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
@@ -95,8 +105,8 @@ namespace Bumbo.Web.Controllers
 		public ActionResult CreateAvailability(long date, string employeeId)
 		{
 			AvailabilityViewModel availabilityViewModel = new AvailabilityViewModel();
-			availabilityViewModel.Start = new DateTime(date);
-			availabilityViewModel.End = new DateTime(date);
+			availabilityViewModel.Start = new DateTime(date).Date;
+			availabilityViewModel.End = new DateTime(date).Date;
 			availabilityViewModel.EmployeeId = employeeId;
 			return View(availabilityViewModel);
 		}
@@ -132,8 +142,8 @@ namespace Bumbo.Web.Controllers
 		public ActionResult CreateSchoolSchedule(long date, string employeeId)
 		{
 			SchoolScheduleViewModel schoolScheduleViewModel = new SchoolScheduleViewModel();
-			schoolScheduleViewModel.Start = new DateTime(date);
-			schoolScheduleViewModel.End = new DateTime(date);
+			schoolScheduleViewModel.Start = new DateTime(date).Date;
+			schoolScheduleViewModel.End = new DateTime(date).Date;
 			schoolScheduleViewModel.EmployeeId = employeeId;
 			return View(schoolScheduleViewModel);
 		}
