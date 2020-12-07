@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using Bumbo.BusinessLogic;
 using Bumbo.BusinessLogic.Legal.GeneralLaborLaw;
 using Bumbo.DataAccess;
@@ -89,7 +90,7 @@ namespace Bumbo.Web.Controllers
 		        week = cal.GetWeekOfYear(DateTime.Now, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday).ToString();
 	        }
 
-	        Dictionary<string, List<ShiftWorked>> shiftsWorked = _employeeLogic.ShiftsWorkedByEmployee(User);
+	        Dictionary<string, List<ShiftWorked>> shiftsWorked = _employeeLogic.GetShifts<ShiftWorked>(User);
 	        ShiftsWorkedViewModel viewModel = new ShiftsWorkedViewModel
 	        {
 		        ShowShiftsOfWeek = week
@@ -139,14 +140,23 @@ namespace Bumbo.Web.Controllers
 		        Calendar cal = CultureInfo.CurrentCulture.Calendar;
 		        week = cal.GetWeekOfYear(DateTime.Now, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday).ToString();
 	        }
+
+	        Dictionary<string, List<ShiftPlanned>> shiftsPlanned = _employeeLogic.GetShifts<ShiftPlanned>(User);
+
+	        foreach (string key in shiftsPlanned.Keys)
+	        {
+		        shiftsPlanned[key] = shiftsPlanned[key].Where(s => s.IsPublished).ToList();
+	        }
+
 	        EmployeeSchedule viewModel = new EmployeeSchedule()
 	        {
-		        ShiftsWorked = _employeeLogic.GetShiftsPlanned(User),
+		        ShiftsWorked = shiftsPlanned,
 		        ShowShiftsOfWeek = week
 	        };
 	        viewModel.ShiftWeeks = _employeeLogic.GetWeeksWithShiftsPlanned(viewModel.ShiftsWorked);
 	        return View(viewModel);
         }
+
 		[Authorize(Roles = Constants.MANAGER_ROLE)]
 		public IActionResult Edit(string id)
 		{
