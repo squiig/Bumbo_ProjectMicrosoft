@@ -23,7 +23,7 @@ namespace Bumbo.Web.Controllers
 		public ScheduleController(UserManager<IdentityUser> userManager)
 		{
 			_userManager = userManager;
-			_shiftPlannedLogic = new ShiftPlannedLogic(userManager);
+			_shiftPlannedLogic = new ShiftPlannedLogic();
 			_availabilityLogic = new AvailabilityLogic(userManager);
 			_calendarLogic = new CalendarLogic();
 			_employeeLogic = new EmployeeLogic(userManager);

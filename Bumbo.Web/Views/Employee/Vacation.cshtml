@@ -1,0 +1,36 @@
+﻿@model RegisterVacationViewModel
+
+@{
+	ViewBag.Title = "Vakantie registreren";
+	Layout = "_Layout";
+}
+
+<h2>@Model.EmployeeFullName vakantie registreren</h2>
+<form asp-controller="Employee" asp-action="Vacation" method="post">
+	@Html.AntiForgeryToken()
+	@Html.HiddenFor(m => m.EmployeeId)
+	<table class="table">
+		<thead>
+		<tr>
+			<th> @Html.LabelFor(m => m.Start)</th>
+			<th>Eind vakantie</th>
+			<th></th>
+		</tr>
+		</thead>
+		<tbody>
+		<tr>
+			<td>
+				<span asp-validation-for="Start" class="text-danger"></span>
+				@Html.EditorFor(m => m.Start)
+			</td>
+			<td>
+				<span asp-validation-for="End" class="text-danger"></span>
+				@Html.EditorFor(m => m.End)
+			</td>
+			<td>
+				<button id="submit" type="submit" class="btn btn-outline-success">Bevestigen</button>
+			</td>
+		</tr>
+		</tbody>
+	</table>
+</form>

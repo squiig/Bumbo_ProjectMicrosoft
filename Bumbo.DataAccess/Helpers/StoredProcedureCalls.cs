@@ -12,7 +12,7 @@ namespace Bumbo.DataAccess.Helpers
 
 		public static IEnumerable<Employee> USP_GetHistoricalEmployees(this DbSet<Employee> employees, DateTime systemTime)
 		{
-			return employees.FromSqlRaw("SELECT * FROM [Bumbo].[dbo].[Employees] FOR SYSTEM_TIME AS OF '{0}-{1}-{2}'", systemTime.Year, systemTime.Month, systemTime.Day);
+			return employees.FromSqlRaw($"SELECT * FROM [Bumbo].[dbo].[Employees] FOR SYSTEM_TIME AS OF '{systemTime.Year}-{systemTime.Month}-{systemTime.Day}'");
 		}
 
 		public static IEnumerable<Employee> USP_GetHistoricalEmployees(this DbSet<Employee> employees, DateTime fromSystemTime, DateTime toSystemTime)

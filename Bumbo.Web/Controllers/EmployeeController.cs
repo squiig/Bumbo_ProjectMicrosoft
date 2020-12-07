@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using Bumbo.BusinessLogic;
+using Bumbo.BusinessLogic.Legal.GeneralLaborLaw;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
@@ -79,6 +80,7 @@ namespace Bumbo.Web.Controllers
             return View(employeeUserViewModel);
         }
 
+        [Authorize(Roles = Constants.EMPLOYEE_ROLE)]
         public IActionResult WorkedHoursIndex([FromQuery] string week)
         {
 	        if (week == null)
@@ -86,15 +88,26 @@ namespace Bumbo.Web.Controllers
 		        Calendar cal = CultureInfo.CurrentCulture.Calendar;
 		        week = cal.GetWeekOfYear(DateTime.Now, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday).ToString();
 	        }
+
+	        Dictionary<string, List<ShiftWorked>> shiftsWorked = _employeeLogic.ShiftsWorkedByEmployee(User);
 	        ShiftsWorkedViewModel viewModel = new ShiftsWorkedViewModel
 	        {
-		        ShiftsWorked = _employeeLogic.ShiftsWorkedByEmployee(User),
 		        ShowShiftsOfWeek = week
 	        };
-	        viewModel.ShiftWeeks = _employeeLogic.GetWeeksWithShiftsWorked(viewModel.ShiftsWorked);
+
+	        if (shiftsWorked.Count == 0)
+	        {
+		        viewModel.ShiftsWorked = null;
+	        }
+	        else
+	        {
+		        viewModel.ShiftsWorked = shiftsWorked;
+		        viewModel.ShiftWeeks = _employeeLogic.GetWeeksWithShiftsWorked(viewModel.ShiftsWorked);
+	        }
 	        return View(viewModel);
         }
 
+        [Authorize(Roles = Constants.EMPLOYEE_ROLE)]
         public IActionResult WorkedHoursDetails(string day, string redirectToWeek, string employee, string startTime)
         {
 	        ShiftWorked shiftWorked = _employeeLogic.GetShiftWorkedOnDayByEmployee(day, employee, startTime);
@@ -104,12 +117,16 @@ namespace Bumbo.Web.Controllers
 		        return WorkedHoursIndex(redirectToWeek);
 	        }
 
+	        GLLContract gllContract = new GLLContract(_userManager);
+	        decimal percentage = gllContract.GetNormalizedShiftPayoutPercentage(shiftWorked);
+
 	        TimeSpan diff = shiftWorked.End.TimeOfDay - shiftWorked.Begin.TimeOfDay;
 
 	        ShiftWorkedDetailsViewModel shiftWorkedDetailsViewModel = new ShiftWorkedDetailsViewModel
 	        {
 		        ShiftWorked = shiftWorked, RedirectToWeek = redirectToWeek,
-		        MinutesOfBreak = _employeeLogic.GetBreakMinutesByWorkedHours(diff.TotalMinutes)
+		        MinutesOfBreak = _employeeLogic.GetBreakMinutesByWorkedHours(diff.TotalMinutes),
+		        SurchargePercentage = (percentage - 1) * 100
 	        };
 
 	        return View(shiftWorkedDetailsViewModel);
@@ -130,5 +147,82 @@ namespace Bumbo.Web.Controllers
 	        viewModel.ShiftWeeks = _employeeLogic.GetWeeksWithShiftsPlanned(viewModel.ShiftsWorked);
 	        return View(viewModel);
         }
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		public IActionResult Edit(string id)
+		{
+			Employee employee = _employeeLogic.GetEmployee(id);
+			if (employee == null) {
+				return RedirectToAction("Index");
+			}
+
+			List<Function> functions = _functionLogic.GetAllFunctions();
+			EmployeeViewModel model = new EmployeeViewModel(employee);
+			foreach (Function function in functions)
+			{
+				SelectListItem item = new SelectListItem { Value = function.Name, Text = function.Name };
+				model.Functions.Add(item);
+			}
+			return View(model);
+		}
+
+		[HttpPost, ActionName("Edit")]
+		[ValidateAntiForgeryToken]
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		public IActionResult EditEmployee(EmployeeViewModel employeeViewModel)
+		{
+			if (ModelState.IsValid)
+			{
+				Bumbo.BusinessLogic.Models.Employee employee = employeeViewModel;
+				_employeeLogic.UpdateEmployee(employeeViewModel.Id, employee);
+				return RedirectToAction("Index");
+			}
+
+			List<Function> functions = _functionLogic.GetAllFunctions();
+			foreach (Function function in functions)
+			{
+				SelectListItem item = new SelectListItem { Value = function.Name, Text = function.Name };
+				employeeViewModel.Functions.Add(item);
+			}
+
+			return View(employeeViewModel);
+		}
+
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		public IActionResult UpdateIsSick(string id)
+		{
+			if (ModelState.IsValid)
+			{
+				_employeeLogic.UpdateEmployeeIsSick(id);
+			}
+
+			return RedirectToAction("Index");
+		}
+
+		[ActionName("Vacation")]
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		public IActionResult RegisterVacation(string id)
+		{
+			RegisterVacationViewModel registerVacationViewModel = new RegisterVacationViewModel();
+			var employee = _employeeLogic.GetEmployee(id);
+			registerVacationViewModel.EmployeeId = employee.Id;
+			registerVacationViewModel.EmployeeFullName = $"{employee.Infix} {employee.LastName}, {employee.FirstName}";
+			registerVacationViewModel.Start = DateTime.Today;
+			registerVacationViewModel.End = DateTime.Today;
+			return View(registerVacationViewModel);
+		}
+
+
+		[HttpPost, ActionName("Vacation")]
+		[ValidateAntiForgeryToken]
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		public IActionResult RegisterVacation(RegisterVacationViewModel registerVacationViewModel)
+		{
+			if (ModelState.IsValid)
+			{
+				_employeeLogic.RegisterVacation(registerVacationViewModel.ToVacation());
+			}
+
+			return RedirectToAction("Index");
+		}
 	}
 }
