@@ -165,8 +165,9 @@ namespace Bumbo.BusinessLogic
 				Availability availability = context.Availability.Find(currentEmployee.Id, oldStartTime, oldEndTime);
 				if (context.Availability.Find(currentEmployee.Id, newStartTime, newEndTime) == null)
 				{
-					AddAvailability(newStartTime, newEndTime, employeeId);
 					context.Availability.Remove(availability);
+					context.SaveChanges();
+					AddAvailability(newStartTime, newEndTime, employeeId);
 				}
 				context.SaveChanges();
 			}
@@ -188,8 +189,9 @@ namespace Bumbo.BusinessLogic
 				SchoolSchedule schoolSchedule = context.SchoolSchedules.Find(currentEmployee.Id, oldStartTime, oldEndTime);
 				if (context.SchoolSchedules.Find(currentEmployee.Id, newStartTime, newEndTime) == null)
 				{
-					AddSchoolSchedule(newStartTime, newEndTime, employeeId);
 					context.SchoolSchedules.Remove(schoolSchedule);
+					context.SaveChanges();
+					AddSchoolSchedule(newStartTime, newEndTime, employeeId);
 				}
 				context.SaveChanges();
 			}

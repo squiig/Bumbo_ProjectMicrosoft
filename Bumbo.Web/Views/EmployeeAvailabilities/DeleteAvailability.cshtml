@@ -18,13 +18,13 @@
 			@Html.DisplayNameFor(model => model.Start)
 		</dt>
 		<dd class="col-sm-10">
-			@Html.DisplayFor(model => model.Start.ToString("HH:mm"))
+			@Model.Start.ToString("HH:mm")
 		</dd>
 		<dt class="col-sm-2">
 			@Html.DisplayNameFor(model => model.End)
 		</dt>
 		<dd class="col-sm-10">
-			@Html.DisplayFor(model => model.End.ToString("HH:mm"))
+			@Model.End.ToString("HH:mm")
 		</dd>
 	</dl>
 
