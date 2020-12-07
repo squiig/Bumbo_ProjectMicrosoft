@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using Bumbo.BusinessLogic;
+using Bumbo.BusinessLogic.Legal.GeneralLaborLaw;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
@@ -79,6 +80,7 @@ namespace Bumbo.Web.Controllers
             return View(employeeUserViewModel);
         }
 
+        [Authorize(Roles = Constants.EMPLOYEE_ROLE)]
         public IActionResult WorkedHoursIndex([FromQuery] string week)
         {
 	        if (week == null)
@@ -95,6 +97,7 @@ namespace Bumbo.Web.Controllers
 	        return View(viewModel);
         }
 
+        [Authorize(Roles = Constants.EMPLOYEE_ROLE)]
         public IActionResult WorkedHoursDetails(string day, string redirectToWeek, string employee, string startTime)
         {
 	        ShiftWorked shiftWorked = _employeeLogic.GetShiftWorkedOnDayByEmployee(day, employee, startTime);
@@ -103,6 +106,8 @@ namespace Bumbo.Web.Controllers
 	        {
 		        return WorkedHoursIndex(redirectToWeek);
 	        }
+
+	        GLLContract gllContract = new GLLContract(_userManager);
 
 	        TimeSpan diff = shiftWorked.End.TimeOfDay - shiftWorked.Begin.TimeOfDay;
 

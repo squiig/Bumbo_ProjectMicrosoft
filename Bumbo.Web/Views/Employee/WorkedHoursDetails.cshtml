@@ -23,8 +23,7 @@
 		<td><h4>Pauze<br />@Model.MinutesOfBreak min</h4></td>
 	</tr>
 	<tr>
-		<td></td>
-		<td>
+		<td colspan="2">
 			@if (Model.ShiftWorked.IsApproved)
 			{
 				<h4>Goedgekeurd</h4>
@@ -34,8 +33,5 @@
 				<h4>Nog niet goedgekeurd</h4>
 			}
 		</td>
-	</tr>
-	<tr>
-		<td colspan="2"></td>
 	</tr>
 </table>
