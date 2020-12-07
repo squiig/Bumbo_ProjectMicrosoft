@@ -14,19 +14,17 @@ namespace Bumbo.BusinessLogic
 	public class ShiftPlannedLogic : ShiftLogic
 	{
 		private readonly ShiftPlannedDataAccess _shiftPlannedDataAccess;
+		private readonly EmployeeDataAcess _employeeDataAccess;
 
 		public ShiftPlannedLogic(UserManager<IdentityUser> userManager)
 		{
+			_employeeDataAccess = new EmployeeDataAcess();
 			_shiftPlannedDataAccess = new ShiftPlannedDataAccess();
 		}
 
 		public List<ShiftPlanned> GetShiftsPlannedFromToday(IdentityUser identityUser)
 		{
-			Employee employee;
-			using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
-			{
-				employee = ctx.Employees.GetByUserId(identityUser.Id);
-			}
+			Employee employee = _employeeDataAccess.GetEmployeeByUserId(identityUser.Id);
 
 			DateTime time = DateTime.Today;
 			int minDays = 1 - (int) time.DayOfWeek;
@@ -48,7 +46,8 @@ namespace Bumbo.BusinessLogic
 			ShiftPlanned latestShiftPlanned = GetLatestShiftPlanned();
 
 			if (latestShiftPlanned == null)
-			{
+			
+				string employeeId = _employeeDataAccess.GetEmployeeByUserId(identityUser.Id).Id;
 				ShiftPlanned shift = new ShiftPlanned
 				{
 					Begin = DateTime.Today.FirstDayInWeek(),

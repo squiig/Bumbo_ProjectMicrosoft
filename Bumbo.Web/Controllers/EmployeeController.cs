@@ -119,5 +119,82 @@ namespace Bumbo.Web.Controllers
 
 	        return View(shiftWorkedDetailsViewModel);
         }
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		public IActionResult Edit(string id)
+		{
+			Employee employee = _employeeLogic.GetEmployee(id);
+			if (employee == null) {
+				return RedirectToAction("Index");
+			}
+
+			List<Function> functions = _functionLogic.GetAllFunctions();
+			EmployeeViewModel model = new EmployeeViewModel(employee);
+			foreach (Function function in functions)
+			{
+				SelectListItem item = new SelectListItem { Value = function.Name, Text = function.Name };
+				model.Functions.Add(item);
+			}
+			return View(model);
+		}
+
+		[HttpPost, ActionName("Edit")]
+		[ValidateAntiForgeryToken]
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		public IActionResult EditEmployee(EmployeeViewModel employeeViewModel)
+		{
+			if (ModelState.IsValid)
+			{
+				Bumbo.BusinessLogic.Models.Employee employee = employeeViewModel;
+				_employeeLogic.UpdateEmployee(employeeViewModel.Id, employee);
+				return RedirectToAction("Index");
+			}
+
+			List<Function> functions = _functionLogic.GetAllFunctions();
+			foreach (Function function in functions)
+			{
+				SelectListItem item = new SelectListItem { Value = function.Name, Text = function.Name };
+				employeeViewModel.Functions.Add(item);
+			}
+
+			return View(employeeViewModel);
+		}
+
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		public IActionResult UpdateIsSick(string id)
+		{
+			if (ModelState.IsValid)
+			{
+				_employeeLogic.UpdateEmployeeIsSick(id);
+			}
+
+			return RedirectToAction("Index");
+		}
+
+		[ActionName("Vacation")]
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		public IActionResult RegisterVacation(string id)
+		{
+			RegisterVacationViewModel registerVacationViewModel = new RegisterVacationViewModel();
+			var employee = _employeeLogic.GetEmployee(id);
+			registerVacationViewModel.EmployeeId = employee.Id;
+			registerVacationViewModel.EmployeeFullName = $"{employee.Infix} {employee.LastName}, {employee.FirstName}";
+			registerVacationViewModel.Start = DateTime.Today;
+			registerVacationViewModel.End = DateTime.Today;
+			return View(registerVacationViewModel);
+		}
+
+
+		[HttpPost, ActionName("Vacation")]
+		[ValidateAntiForgeryToken]
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		public IActionResult RegisterVacation(RegisterVacationViewModel registerVacationViewModel)
+		{
+			if (ModelState.IsValid)
+			{
+				_employeeLogic.RegisterVacation(registerVacationViewModel.ToVacation());
+			}
+
+			return RedirectToAction("Index");
+		}
 	}
 }
