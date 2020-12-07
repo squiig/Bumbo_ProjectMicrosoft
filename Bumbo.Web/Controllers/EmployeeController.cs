@@ -143,7 +143,7 @@ namespace Bumbo.Web.Controllers
 
 	        Dictionary<string, List<ShiftPlanned>> shiftsPlanned = _employeeLogic.GetShifts<ShiftPlanned>(User);
 
-	        foreach (string key in shiftsPlanned.Keys)
+	        foreach (string key in shiftsPlanned.Keys.ToList())
 	        {
 		        shiftsPlanned[key] = shiftsPlanned[key].Where(s => s.IsPublished).ToList();
 	        }
