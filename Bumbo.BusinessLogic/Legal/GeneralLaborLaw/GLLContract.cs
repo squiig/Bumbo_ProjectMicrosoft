@@ -5,6 +5,7 @@ using System.Text;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
+using Microsoft.AspNetCore.Identity;
 
 namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 {
@@ -32,18 +33,18 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 
 		public ICollection<IWorkingCondition> Conditions { get; }
 
-		public GLLContract()
+		public GLLContract(UserManager<IdentityUser> userManager)
 		{
 			Conditions = new List<IWorkingCondition>()
 			{
-				new Max12HoursPerShift(),
+				new Max12HoursPerShift(userManager),
 				new Max60HoursPerWeek(),
 				new YoungerMinorMax7PM(),
 				new YoungerMinor12HoursPerSchoolWeek(),
 				new YoungerMinor40HoursPerWeek(),
 				new YoungerMinorMax5DaysPerWeek(),
-				new YoungerMinorMax8HoursPerDay(),
-				new OlderMinorMax9HoursPerDay(),
+				new YoungerMinorMax8HoursPerDay(userManager),
+				new OlderMinorMax9HoursPerDay(userManager),
 				new OlderMinorMax40HoursAverageOver4Weeks()
 			};
 		}

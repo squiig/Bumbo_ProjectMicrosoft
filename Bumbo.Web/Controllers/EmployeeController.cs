@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using Bumbo.BusinessLogic;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Helpers;
@@ -25,7 +26,7 @@ namespace Bumbo.Web.Controllers
         {
 	        _userManager = userManager;
 			_userLogic = new UserLogic(userManager);
-	        _employeeLogic = new EmployeeLogic();
+	        _employeeLogic = new EmployeeLogic(userManager);
             _functionLogic = new FunctionLogic();
             _calendarLogic = new CalendarLogic();
         }
@@ -82,7 +83,8 @@ namespace Bumbo.Web.Controllers
         {
 	        if (week == null)
 	        {
-		        week = _calendarLogic.GetWeekOfYear(DateTime.Now).ToString();
+		        Calendar cal = CultureInfo.CurrentCulture.Calendar;
+		        week = cal.GetWeekOfYear(DateTime.Now, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday).ToString();
 	        }
 	        ShiftsWorkedViewModel viewModel = new ShiftsWorkedViewModel
 	        {

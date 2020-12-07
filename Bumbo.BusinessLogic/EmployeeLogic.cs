@@ -1,8 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using System.Security.Claims;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 namespace Bumbo.BusinessLogic
 {
@@ -10,13 +14,12 @@ namespace Bumbo.BusinessLogic
     {
 	    private readonly ShiftPlannedLogic _shiftPlannedLogic;
 	    private readonly UserManager<IdentityUser> _userManager;
-	    private readonly CalendarLogic _calendarLogic;
-        
+
 	    public EmployeeLogic(UserManager<IdentityUser> userManager)
 	    {
-		    _shiftPlannedLogic = new ShiftPlannedLogic();
+		    _shiftPlannedLogic = new ShiftPlannedLogic(userManager);
+		    UserStore<IdentityUser> store = new UserStore<IdentityUser>(new ContextFactory().CreateDbContext(null), null);
 		    _userManager = userManager;
-		    _calendarLogic = new CalendarLogic();
 	    }
 
 	    public Employee GetEmployee(string id)
@@ -91,9 +94,8 @@ namespace Bumbo.BusinessLogic
 
 			return schoolHoursOnDay;
 		}
-	}
 
-        public Employee GetEmployeeByUser(ClaimsPrincipal claimsPrincipal)
+		public Employee GetEmployeeByUser(ClaimsPrincipal claimsPrincipal)
         {
 	        IdentityUser user = _userManager.FindByNameAsync(claimsPrincipal.Identity.Name).Result;
 	        Employee employee;
@@ -127,7 +129,8 @@ namespace Bumbo.BusinessLogic
 	        foreach (ShiftWorked shiftWorked in shiftsWorked)
 	        {
 		        string key = "";
-		        int week = _calendarLogic.GetWeekOfYear(shiftWorked.Begin);
+		        Calendar cal = CultureInfo.CurrentCulture.Calendar;
+		        int week = cal.GetWeekOfYear(shiftWorked.Begin, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
 		        if (shiftWorked.Begin.Year != DateTime.Now.Year)
 		        {
 			        key = $"{week.ToString()} - {shiftWorked.Begin.Year}";
