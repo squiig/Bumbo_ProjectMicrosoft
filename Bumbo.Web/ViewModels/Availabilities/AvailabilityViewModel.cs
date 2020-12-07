@@ -10,5 +10,6 @@ namespace Bumbo.Web.ViewModels.Availabilities
 		public string EmployeeId { get; set; }
 		public DateTime Start { get; set; }
 		public DateTime End { get; set; }
+		public int Repeat { get; set; }
 	}
 }

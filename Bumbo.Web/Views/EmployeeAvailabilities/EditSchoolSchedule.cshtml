@@ -1,15 +1,17 @@
 @model Bumbo.Web.ViewModels.Availabilities.SchoolScheduleViewModel
+@using System.Globalization
 
 @{
-    ViewData["Title"] = "Schoolrooster aanpassen";
-    Layout = "~/Views/Shared/_Layout.cshtml";
+	ViewData["Title"] = "Schoolrooster aanpassen";
+	Layout = "~/Views/Shared/_Layout.cshtml";
 }
 <h1>Schoolrooster aanpassen</h1>
 
 <h4>Schoolrooster</h4>
+<h5>@Model.Start.ToString("ddd dd MMMM", CultureInfo.CreateSpecificCulture("nl-NL"))</h5>
 <hr />
 <div class="row">
-    <div class="col-md-4">
+	<div class="col-md-4">
 		<form asp-controller="EmployeeAvailabilities" asp-action="EditS" method="post">
 			<div asp-validation-summary="ModelOnly" class="text-danger"></div>
 			<input asp-for="EmployeeId" type="hidden" />
@@ -29,7 +31,7 @@
 				<input type="submit" value="Opslaan" class="btn btn-primary" />
 			</div>
 		</form>
-    </div>
+	</div>
 </div>
 
 <div>
@@ -37,5 +39,5 @@
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+	@{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 }

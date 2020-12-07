@@ -32,11 +32,11 @@ namespace Bumbo.Web.ViewModels.Availabilities
 			AvailabilityLogic.GetSchoolScheduleForDay(Date, EmployeeId, out schoolSchedulesStart, out schoolSchedulesEnd);
 			for(int i = 0; i < availabilitiesStart.Count; i++)
 			{
-				DayAvailabilities.Add(new AvailabilityViewModel() { EmployeeId = this.EmployeeId, Start = availabilitiesStart[i], End = availabilitiesEnd[i] });
+				DayAvailabilities.Add(new AvailabilityViewModel() { EmployeeId = this.EmployeeId, Start = availabilitiesStart[i], End = availabilitiesEnd[i], Repeat = 1 });
 			}
 			for (int i = 0; i < schoolSchedulesStart.Count; i++)
 			{
-				DaySchoolSchedules.Add(new SchoolScheduleViewModel() { EmployeeId = this.EmployeeId, Start = schoolSchedulesStart[i], End = schoolSchedulesEnd[i] });
+				DaySchoolSchedules.Add(new SchoolScheduleViewModel() { EmployeeId = this.EmployeeId, Start = schoolSchedulesStart[i], End = schoolSchedulesEnd[i], Repeat = 1 });
 			}
 		}
 	}

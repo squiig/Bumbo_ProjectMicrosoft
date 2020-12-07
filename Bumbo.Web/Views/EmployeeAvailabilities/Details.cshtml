@@ -16,11 +16,13 @@
 <h1 id="title">Beschikbaarheden</h1>
 <div id="container">
 	<div id="weekControls" style="width: @width">
+		<h3 id="weekBack"><a href="/dagBeschikbaarheid/@Model.Date.AddDays(-7).Ticks"><<</a></h3>
 		<h3 id="weekBack"><a href="/dagBeschikbaarheid/@Model.Date.AddDays(-1).Ticks"><</a></h3>
 		<div id="weekSelector">
-			<h4 id="weeknumber">@Model.Date.ToString("dddd dd MMMM", CultureInfo.CreateSpecificCulture("nl-NL"))</h4>
+			<h4 id="weeknumber">@Model.Date.ToString("ddd dd MMMM", CultureInfo.CreateSpecificCulture("nl-NL"))</h4>
 		</div>
 		<h3 id="weekForward"><a href="/dagBeschikbaarheid/@Model.Date.AddDays(1).Ticks">></a></h3>
+		<h3 id="weekForward"><a href="/dagBeschikbaarheid/@Model.Date.AddDays(7).Ticks">>></a></h3>
 	</div>
 </div>
 <div id="days">
@@ -30,7 +32,7 @@
 		<div class="day">
 			<div>
 				<p class="center">
-					@availability.Start.ToString("HH:mm") - @availability.End.ToString("HH:mm") <a href="/beschikbaarheidAanpassen/@availability.Start.Ticks/@availability.End.Ticks/@availability.EmployeeId">Aanpassen</a> | <a href="/beschikbaarheidVerwijderen/@availability">Verwijderen</a>
+					@availability.Start.ToString("HH:mm") - @availability.End.ToString("HH:mm") <a href="/beschikbaarheidAanpassen/@availability.Start.Ticks/@availability.End.Ticks/@availability.EmployeeId">Aanpassen</a> | <a href="/beschikbaarheidVerwijderen/@availability.Start.Ticks/@availability.End.Ticks/@availability.EmployeeId">Verwijderen</a>
 				</p>
 			</div>
 		</div>
@@ -40,7 +42,7 @@
 	{
 		<div class="day">
 			<div>
-				<p class="center">@schoolSchedule.Start.ToString("HH:mm") - @schoolSchedule.End.ToString("HH:mm") <a href="/schoolroosterAanpassen/@schoolSchedule.Start.Ticks/@schoolSchedule.End.Ticks/@schoolSchedule.EmployeeId">Aanpassen</a> | <a href="/schoolroosterVerwijderen/@schoolSchedule">Verwijderen</a></p>
+				<p class="center">@schoolSchedule.Start.ToString("HH:mm") - @schoolSchedule.End.ToString("HH:mm") <a href="/schoolroosterAanpassen/@schoolSchedule.Start.Ticks/@schoolSchedule.End.Ticks/@schoolSchedule.EmployeeId">Aanpassen</a> | <a href="/schoolroosterVerwijderen/@schoolSchedule.Start.Ticks/@schoolSchedule.End.Ticks/@schoolSchedule.EmployeeId">Verwijderen</a></p>
 			</div>
 		</div>
 	}
@@ -54,6 +56,11 @@
 	<a href="/schoolroosterToevoegen/@Model.Date.Ticks/@Model.EmployeeId">
 		<div id="button">
 			Schoolrooster toevoegen.
+		</div>
+	</a>
+	<a href="/beschikbaarheid/@Model.CalendarLogic.GetIso8601WeekOfYear(Model.Date)/@Model.Date.Year">
+		<div id="button">
+			Terug naar kalender.
 		</div>
 	</a>
 </div>

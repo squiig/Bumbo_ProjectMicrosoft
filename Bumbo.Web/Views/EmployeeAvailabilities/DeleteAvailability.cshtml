@@ -1,32 +1,34 @@
 @model Bumbo.Web.ViewModels.Availabilities.AvailabilityViewModel
+@using System.Globalization
 
 @{
-    ViewData["Title"] = "Beschikbaarheid verwijderen";
-    Layout = "~/Views/Shared/_Layout.cshtml";
+	ViewData["Title"] = "Beschikbaarheid verwijderen";
+	Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
 <h1>Beschikbaarheid verwijderen</h1>
 
 <h3>Weet je zeker dat je de beschikbaarheid wilt verwijderen?</h3>
+<h5>@Model.Start.ToString("ddd dd MMMM", CultureInfo.CreateSpecificCulture("nl-NL"))</h5>
 <div>
-    <h4>Beschikbaarheid</h4>
-    <hr />
+	<h4>Beschikbaarheid</h4>
+	<hr />
 	<dl class="row">
 		<dt class="col-sm-2">
 			@Html.DisplayNameFor(model => model.Start)
 		</dt>
 		<dd class="col-sm-10">
-			@Html.DisplayFor(model => model.Start)
+			@Html.DisplayFor(model => model.Start.ToString("HH:mm"))
 		</dd>
 		<dt class="col-sm-2">
 			@Html.DisplayNameFor(model => model.End)
 		</dt>
 		<dd class="col-sm-10">
-			@Html.DisplayFor(model => model.End)
+			@Html.DisplayFor(model => model.End.ToString("HH:mm"))
 		</dd>
 	</dl>
-    
-	<form asp-action="DeleteAvailability">
+
+	<form asp-controller="EmployeeAvailabilities" asp-action="DeleteA" method="post">
 		<input type="hidden" asp-for="EmployeeId" />
 		<input type="hidden" asp-for="Start" />
 		<input type="hidden" asp-for="End" />

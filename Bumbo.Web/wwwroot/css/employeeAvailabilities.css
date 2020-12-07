@@ -1,4 +1,4 @@
-﻿#title {
+#title {
 	width: 100%;
 	text-align: center;
 	border-bottom: solid 1px black;
@@ -27,9 +27,10 @@
 
 #weekControls {
 	height: 40px;
-	margin: auto;
+/*	margin: auto;*/
 	display: flex;
-	justify-content:center;
+	flex-direction:row;
+	justify-content: space-between;
 }
 
 #weekDropdown {

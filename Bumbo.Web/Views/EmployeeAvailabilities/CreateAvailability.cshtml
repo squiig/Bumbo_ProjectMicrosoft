@@ -1,4 +1,5 @@
 @model Bumbo.Web.ViewModels.Availabilities.AvailabilityViewModel
+@using System.Globalization
 
 @{
 	ViewData["Title"] = "Beschikbaarheid toevoegen";
@@ -7,6 +8,7 @@
 <h1>Beschikbaarheid toevoegen</h1>
 
 <h4>Beschikbaarheid</h4>
+<h5>@Model.Start.ToString("ddd dd MMMM", CultureInfo.CreateSpecificCulture("nl-NL"))</h5>
 <hr />
 <div class="row">
 	<div class="col-md-4">
@@ -20,10 +22,15 @@
 				<span asp-validation-for="Start" class="text-danger"></span>
 			</div>
 			<div class="form-group">
-				<label asp-for="End" class="control-label"></label>
+				<label asp-for="End" class="control-label">Eind</label>
 				<input asp-for="End" type="hidden" />
 				<input asp-for="End" type="time" class="form-control" />
 				<span asp-validation-for="End" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="Repeat" class="control-label">Herhalingen</label>
+				<input asp-for="Repeat" type="number" value="@Model.Repeat" min="1" max="10" class="form-control" />
+				<span asp-validation-for="Repeat" class="text-danger"></span>
 			</div>
 			<div class="form-group">
 				<input type="submit" value="Toevoegen" class="btn btn-primary" />

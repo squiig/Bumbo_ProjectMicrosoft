@@ -1,5 +1,5 @@
 @model Bumbo.Web.ViewModels.Availabilities.AvailabilityViewModel
-
+@using System.Globalization
 @{
     ViewData["Title"] = "Beschikbaarheid aanpassen";
     Layout = "~/Views/Shared/_Layout.cshtml";
@@ -8,6 +8,7 @@
 <h1>Beschikbaarheid aanpassen</h1>
 
 <h4>Beschikbaarheid</h4>
+<h5>@Model.Start.ToString("ddd dd MMMM", CultureInfo.CreateSpecificCulture("nl-NL"))</h5>
 <hr />
 <div class="row">
     <div class="col-md-4">
