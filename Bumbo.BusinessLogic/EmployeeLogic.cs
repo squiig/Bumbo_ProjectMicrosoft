@@ -16,11 +16,13 @@ namespace Bumbo.BusinessLogic
     {
 	    private readonly ShiftPlannedLogic _shiftPlannedLogic;
 	    private readonly UserManager<IdentityUser> _userManager;
+	    private readonly CalendarLogic _calendarLogic;
 
 	    public EmployeeLogic(UserManager<IdentityUser> userManager)
 	    {
-		    _shiftPlannedLogic = new ShiftPlannedLogic();
 		    _userManager = userManager;
+		    _shiftPlannedLogic = new ShiftPlannedLogic();
+			_calendarLogic = new CalendarLogic();
 	    }
 
 		public Employee GetEmployee(string employeeId)
@@ -175,8 +177,7 @@ namespace Bumbo.BusinessLogic
 	        foreach (ShiftWorked shiftWorked in shiftsWorked)
 	        {
 		        string key = "";
-		        Calendar cal = CultureInfo.CurrentCulture.Calendar;
-		        int week = cal.GetWeekOfYear(shiftWorked.Begin, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
+		        int week = _calendarLogic.GetIso8601WeekOfYear(shiftWorked.Begin);
 		        if (shiftWorked.Begin.Year != DateTime.Now.Year)
 		        {
 			        key = $"{week.ToString()} - {shiftWorked.Begin.Year}";
