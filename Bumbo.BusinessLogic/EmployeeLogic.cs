@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Security.Claims;
 using Bumbo.BusinessLogic.Helpers;
+using Bumbo.BusinessLogic.Legal.GeneralLaborLaw;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Models;
 using Microsoft.AspNetCore.Identity;
@@ -217,11 +218,11 @@ namespace Bumbo.BusinessLogic
 
 	    public int GetBreakMinutesByWorkedHours(double totalMinutes)
 	    {
-		    int firstBreakAmount = Convert.ToInt32(Math.Floor((decimal) (totalMinutes / BLConstants.MINUTES_UNTIL_FIRST_BREAK)));
-		    int minutesOfBreak = BLConstants.FIRST_BREAK_MINUTES * firstBreakAmount;
+		    int firstBreakAmount = Convert.ToInt32(Math.Floor((decimal) (totalMinutes / GLLContract.MINUTES_UNTIL_FIRST_BREAK)));
+		    int minutesOfBreak = GLLContract.FIRST_BREAK_MINUTES * firstBreakAmount;
 
-		    int secondBreakAmount = Convert.ToInt32(Math.Floor((decimal) (totalMinutes / BLConstants.MINUTES_UNTIL_SECOND_BREAK)));
-		    minutesOfBreak += BLConstants.SECOND_BREAK_MINUTES * secondBreakAmount;
+		    int secondBreakAmount = Convert.ToInt32(Math.Floor((decimal) (totalMinutes / GLLContract.MINUTES_UNTIL_SECOND_BREAK)));
+		    minutesOfBreak += GLLContract.SECOND_BREAK_MINUTES * secondBreakAmount;
 		    return minutesOfBreak;
 	    }
     }
