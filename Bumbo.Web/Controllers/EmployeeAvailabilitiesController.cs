@@ -90,17 +90,12 @@ namespace Bumbo.Web.Controllers
 		public ActionResult Details(long day)
 		{
 			DailyAvailabilitiesViewModel availabilitiesViewModel = new DailyAvailabilitiesViewModel();
-			CalendarViewModel calendarViewModel = new CalendarViewModel();
 			availabilitiesViewModel.Date = new DateTime(day);
 			availabilitiesViewModel.EmployeeId = _employeeLogic.GetEmployeeByUserId(_userManager.GetUserId(User)).Id;
 			availabilitiesViewModel.Populate();
 			availabilitiesViewModel.CalendarViewModel.Week = _calendarLogic.GetIso8601WeekOfYear(availabilitiesViewModel.Date);
-			List<DateTime> availabilitiesStart;
-			List<DateTime> availabilitiesEnd;
-			List<DateTime> schoolSchedulesStart;
-			List<DateTime> schoolSchedulesEnd;
-			_availabilityLogic.GetEmployeeAvailabilitiesForDay(availabilitiesViewModel.Date, availabilitiesViewModel.EmployeeId, out availabilitiesStart, out availabilitiesEnd);
-			_availabilityLogic.GetEmployeeSchoolScheduleForDay(availabilitiesViewModel.Date, availabilitiesViewModel.EmployeeId, out schoolSchedulesStart, out schoolSchedulesEnd);
+			_availabilityLogic.GetEmployeeAvailabilitiesForDay(availabilitiesViewModel.Date, availabilitiesViewModel.EmployeeId, out List<DateTime> availabilitiesStart, out List<DateTime> availabilitiesEnd);
+			_availabilityLogic.GetEmployeeSchoolScheduleForDay(availabilitiesViewModel.Date, availabilitiesViewModel.EmployeeId, out List<DateTime> schoolSchedulesStart, out List<DateTime> schoolSchedulesEnd);
 			availabilitiesViewModel.FillAvailabilitiesAndSchoolSchedules(availabilitiesStart, availabilitiesEnd, schoolSchedulesStart, schoolSchedulesEnd);
 
 			return View(availabilitiesViewModel);
@@ -113,11 +108,13 @@ namespace Bumbo.Web.Controllers
 		[Route("/beschikbaarheidToevoegen/{date}/{employeeId}")]
 		public ActionResult CreateAvailability(long date, string employeeId)
 		{
-			AvailabilityViewModel availabilityViewModel = new AvailabilityViewModel();
-			availabilityViewModel.Start = new DateTime(date).Date;
-			availabilityViewModel.End = new DateTime(date).Date;
-			availabilityViewModel.EmployeeId = employeeId;
-			availabilityViewModel.Repeat = 1;
+			AvailabilityViewModel availabilityViewModel = new AvailabilityViewModel
+			{
+				Start = new DateTime(date).Date,
+				End = new DateTime(date).Date,
+				EmployeeId = employeeId,
+				Repeat = 1
+			};
 			availabilityViewModel.SetDateString();
 			return View(availabilityViewModel);
 		}
@@ -152,11 +149,13 @@ namespace Bumbo.Web.Controllers
 		[Route("/schoolroosterToevoegen/{date}/{employeeId}")]
 		public ActionResult CreateSchoolSchedule(long date, string employeeId)
 		{
-			SchoolScheduleViewModel schoolScheduleViewModel = new SchoolScheduleViewModel();
-			schoolScheduleViewModel.Start = new DateTime(date).Date;
-			schoolScheduleViewModel.End = new DateTime(date).Date;
-			schoolScheduleViewModel.EmployeeId = employeeId;
-			schoolScheduleViewModel.Repeat = 1;
+			SchoolScheduleViewModel schoolScheduleViewModel = new SchoolScheduleViewModel
+			{
+				Start = new DateTime(date).Date,
+				End = new DateTime(date).Date,
+				EmployeeId = employeeId,
+				Repeat = 1
+			};
 			schoolScheduleViewModel.SetDateString();
 			return View(schoolScheduleViewModel);
 		}
@@ -193,10 +192,12 @@ namespace Bumbo.Web.Controllers
 		[Route("/beschikbaarheidAanpassen/{start}/{end}/{employeeId}")]
 		public ActionResult EditAvailability(int id, long start, long end, string employeeId)
 		{
-			AvailabilityViewModel availabilityViewModel = new AvailabilityViewModel();
-			availabilityViewModel.EmployeeId = employeeId;
-			availabilityViewModel.Start = new DateTime(start);
-			availabilityViewModel.End = new DateTime(end);
+			AvailabilityViewModel availabilityViewModel = new AvailabilityViewModel
+			{
+				EmployeeId = employeeId,
+				Start = new DateTime(start),
+				End = new DateTime(end)
+			};
 			availabilityViewModel.SetDateString();
 			TempData.Clear();
 			TempData.Add("oldStart", new DateTime(start));
@@ -230,10 +231,12 @@ namespace Bumbo.Web.Controllers
 		[Route("/schoolroosterAanpassen/{start}/{end}/{employeeId}")]
 		public ActionResult EditSchoolSchedule(int id, long start, long end, string employeeId)
 		{
-			SchoolScheduleViewModel schoolScheduleViewModel = new SchoolScheduleViewModel();
-			schoolScheduleViewModel.EmployeeId = employeeId;
-			schoolScheduleViewModel.Start = new DateTime(start);
-			schoolScheduleViewModel.End = new DateTime(end);
+			SchoolScheduleViewModel schoolScheduleViewModel = new SchoolScheduleViewModel
+			{
+				EmployeeId = employeeId,
+				Start = new DateTime(start),
+				End = new DateTime(end)
+			};
 			schoolScheduleViewModel.SetDateString();
 			TempData.Clear();
 			TempData.Add("oldStart", new DateTime(start));
@@ -269,10 +272,12 @@ namespace Bumbo.Web.Controllers
 		[Route("/beschikbaarheidVerwijderen/{start}/{end}/{employeeId}")]
 		public ActionResult DeleteAvailability(int id, long start, long end, string employeeId)
 		{
-			AvailabilityViewModel availabilityViewModel = new AvailabilityViewModel();
-			availabilityViewModel.EmployeeId = employeeId;
-			availabilityViewModel.Start = new DateTime(start);
-			availabilityViewModel.End = new DateTime(end);
+			AvailabilityViewModel availabilityViewModel = new AvailabilityViewModel
+			{
+				EmployeeId = employeeId,
+				Start = new DateTime(start),
+				End = new DateTime(end)
+			};
 			availabilityViewModel.SetDateString();
 			return View(availabilityViewModel);
 		}
@@ -301,10 +306,12 @@ namespace Bumbo.Web.Controllers
 		[Route("/schoolroosterVerwijderen/{start}/{end}/{employeeId}")]
 		public ActionResult DeleteSchoolSchedule(int id, long start, long end, string employeeId)
 		{
-			SchoolScheduleViewModel schoolScheduleViewModel = new SchoolScheduleViewModel();
-			schoolScheduleViewModel.EmployeeId = employeeId;
-			schoolScheduleViewModel.Start = new DateTime(start);
-			schoolScheduleViewModel.End = new DateTime(end);
+			SchoolScheduleViewModel schoolScheduleViewModel = new SchoolScheduleViewModel
+			{
+				EmployeeId = employeeId,
+				Start = new DateTime(start),
+				End = new DateTime(end)
+			};
 			schoolScheduleViewModel.SetDateString();
 			return View(schoolScheduleViewModel);
 		}
