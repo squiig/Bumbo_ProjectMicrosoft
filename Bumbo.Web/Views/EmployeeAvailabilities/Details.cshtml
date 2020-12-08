@@ -1,10 +1,9 @@
 @using Bumbo.Web.ViewModels.Availabilities
-@using System.Globalization
 @model DailyAvailabilitiesViewModel
 @{
 	ViewBag.Title = "Beschikbaarheden in zien.";
 	Layout = "_Layout";
-	string width = 320 + "px";
+	string width = 330 + "px";
 }
 
 @section head {
@@ -14,13 +13,13 @@
 <h1 id="title">Beschikbaarheden</h1>
 <div id="container">
 	<div id="weekControls" style="width: @width">
-		<h3 id="weekBack"><a href="/dagBeschikbaarheid/@Model.Date.AddDays(-7).Ticks"><<</a></h3>
-		<h3 id="weekBack"><a href="/dagBeschikbaarheid/@Model.Date.AddDays(-1).Ticks"><</a></h3>
+		<h3 id="weekBack"><a href="/dagBeschikbaarheid/@Model.CalendarViewModel.PreviousWeek"><<</a></h3>
+		<h3 id="weekBack"><a href="/dagBeschikbaarheid/@Model.CalendarViewModel.PreviousDay"><</a></h3>
 		<div id="weekSelector">
-			<h4 id="weeknumber">@Model.Date.ToString("ddd dd MMMM", CultureInfo.CreateSpecificCulture("nl-NL"))</h4>
+			<h4 id="weeknumber">@Model.DateString</h4>
 		</div>
-		<h3 id="weekForward"><a href="/dagBeschikbaarheid/@Model.Date.AddDays(1).Ticks">></a></h3>
-		<h3 id="weekForward"><a href="/dagBeschikbaarheid/@Model.Date.AddDays(7).Ticks">>></a></h3>
+		<h3 id="weekForward"><a href="/dagBeschikbaarheid/@Model.CalendarViewModel.NextDay">></a></h3>
+		<h3 id="weekForward"><a href="/dagBeschikbaarheid/@Model.CalendarViewModel.NextWeek">>></a></h3>
 	</div>
 </div>
 <div id="days">
@@ -56,7 +55,7 @@
 			Schoolrooster toevoegen.
 		</div>
 	</a>
-	<a href="/beschikbaarheid/@Model.CalendarLogic.GetIso8601WeekOfYear(Model.Date)/@Model.Date.Year">
+	<a href="/beschikbaarheid/@Model.CalendarViewModel.Week/@Model.CalendarViewModel.Year">
 		<div id="button">
 			Terug naar kalender.
 		</div>
