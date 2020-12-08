@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Bumbo.DataAccess.Models;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace Bumbo.DataAccess
@@ -116,5 +115,6 @@ namespace Bumbo.DataAccess
 				return SaveDbChanges(context);
 			}
 		}
+
 	}
 }

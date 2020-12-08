@@ -6,6 +6,7 @@ using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
 using Bumbo.Web.Helpers;
 using Bumbo.Web.ViewModels;
+using Bumbo.Web.ViewModels.Schedule;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -59,6 +60,7 @@ namespace Bumbo.Web.Controllers
 			IdentityUser user = _userManager.GetUserAsync(User).Result;
 			int branchId = _employeeLogic.GetEmployeeByUserId(user.Id).BranchId;
 			List<Availability> availabilities = _availabilityLogic.GetAvailabilitiesForSchedule(shiftsForToday, currentDay, branchId);
+			Dictionary<string, double> employeePlannedPerWeek = _availabilityLogic.CalculateEmployeePlannedPerWeek(availabilities, weekNum);
 
 			ScheduleDetailsViewModel scheduleDetailsViewModel = new ScheduleDetailsViewModel
 			{
@@ -70,7 +72,8 @@ namespace Bumbo.Web.Controllers
 				Year = year,
 				NextDay = dayNum + 1,
 				PrevDay = dayNum - 1,
-				Employees = null
+				Employees = null,
+				PlannedTimePerEmployee = employeePlannedPerWeek
 			};
 
 			return View(scheduleDetailsViewModel);

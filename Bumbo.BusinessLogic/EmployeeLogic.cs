@@ -129,5 +129,6 @@ namespace Bumbo.BusinessLogic
 
 			return schoolHoursOnDay;
 		}
+
 	}
 }
