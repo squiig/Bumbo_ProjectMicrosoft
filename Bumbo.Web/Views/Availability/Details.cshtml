@@ -1,0 +1,78 @@
+@using Bumbo.Web.ViewModels.Availabilities
+@model DailyAvailabilitiesViewModel
+@{
+	ViewBag.Title = "Beschikbaarheden in zien.";
+	Layout = "_Layout";
+	string width = 330 + "px";
+}
+
+@section head {
+	<link rel="stylesheet" type="text/css" href="~/css/employeeAvailabilities.css" />
+}
+
+<h1 id="title">Beschikbaarheden</h1>
+<div id="container">
+	<div id="weekControls" style="width: @width">
+		<h3 id="weekBack"><a href="/dagBeschikbaarheid/@Model.CalendarViewModel.PreviousWeek.Year/@Model.CalendarViewModel.PreviousWeek.Month/@Model.CalendarViewModel.PreviousWeek.Day"><<</a></h3>
+		<h3 id="weekBack"><a href="/dagBeschikbaarheid/@Model.CalendarViewModel.PreviousDay.Year/@Model.CalendarViewModel.PreviousDay.Month/@Model.CalendarViewModel.PreviousDay.Day"><</a></h3>
+		<div id="weekSelector">
+			<h4 id="weeknumber">@Model.DateString</h4>
+		</div>
+		<h3 id="weekForward"><a href="/dagBeschikbaarheid/@Model.CalendarViewModel.NextDay.Year/@Model.CalendarViewModel.NextDay.Month/@Model.CalendarViewModel.NextDay.Day">></a></h3>
+		<h3 id="weekForward"><a href="/dagBeschikbaarheid/@Model.CalendarViewModel.NextWeek.Year/@Model.CalendarViewModel.NextWeek.Month/@Model.CalendarViewModel.NextWeek.Day">>></a></h3>
+	</div>
+</div>
+<div id="days">
+	<p>Beschikbaarheden</p>
+	@foreach (AvailabilityViewModel availability in Model.DayAvailabilities)
+	{
+		<div class="day">
+			<div>
+				<p class="center">
+					@availability.Start.ToString("HH:mm") - @availability.End.ToString("HH:mm") <a href="/beschikbaarheidAanpassen/@availability.EmployeeId/@availability.Start.Year/@availability.Start.Month/@availability.Start.Day/@availability.Start.Hour-@availability.Start.Minute-@availability.End.Hour-@availability.End.Minute">Aanpassen</a> | <a href="/beschikbaarheidVerwijderen/@availability.EmployeeId/@availability.Start.Year/@availability.Start.Month/@availability.Start.Day/@availability.Start.Hour-@availability.Start.Minute-@availability.End.Hour-@availability.End.Minute">Verwijderen</a>
+				</p>
+			</div>
+		</div>
+	}
+	<p>School roosters</p>
+	@foreach (SchoolScheduleViewModel schoolSchedule in Model.DaySchoolSchedules)
+	{
+		<div class="day">
+			<div>
+				<p class="center">@schoolSchedule.Start.ToString("HH:mm") - @schoolSchedule.End.ToString("HH:mm") <a href="/schoolroosterAanpassen/@schoolSchedule.EmployeeId/@schoolSchedule.Start.Year/@schoolSchedule.Start.Month/@schoolSchedule.Start.Day/@schoolSchedule.Start.Hour-@schoolSchedule.Start.Minute-@schoolSchedule.End.Hour-@schoolSchedule.End.Minute">Aanpassen</a> | <a href="/schoolroosterVerwijderen/@schoolSchedule.EmployeeId/@schoolSchedule.Start.Year/@schoolSchedule.Start.Month/@schoolSchedule.Start.Day/@schoolSchedule.Start.Hour-@schoolSchedule.Start.Minute-@schoolSchedule.End.Hour-@schoolSchedule.End.Minute">Verwijderen</a></p>
+			</div>
+		</div>
+	}
+</div>
+<div id="buttons">
+	<a href="/beschikbaarheidToevoegen/@Model.EmployeeId/@Model.Date.Year/@Model.Date.Month/@Model.Date.Day">
+		<div id="button">
+			Beschikbaarheid toevoegen
+		</div>
+	</a>
+	<a href="/schoolroosterToevoegen/@Model.EmployeeId/@Model.Date.Year/@Model.Date.Month/@Model.Date.Day">
+		<div id="button">
+			Schoolrooster toevoegen
+		</div>
+	</a>
+	<a href="/beschikbaarheid/@Model.CalendarViewModel.Year/@Model.CalendarViewModel.Week">
+		<div id="button">
+			Terug naar kalender
+		</div>
+	</a>
+</div>
+@section Scripts
+{
+	<script>
+		let dropdown = document.getElementById('weekDropdown');
+		dropdown.scrollTop = dropdown.scrollHeight;
+		dropdown.style.visibility = 'hidden';
+		document.getElementById('weeknumber').addEventListener('click', () => {
+			if (dropdown.style.visibility === 'hidden') {
+				dropdown.style.visibility = 'visible';
+			} else if (dropdown.style.visibility === 'visible') {
+				dropdown.style.visibility = 'hidden';
+			}
+		});
+	</script>
+}

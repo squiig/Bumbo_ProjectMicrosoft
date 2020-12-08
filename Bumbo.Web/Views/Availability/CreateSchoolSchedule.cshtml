@@ -1,0 +1,51 @@
+@model Bumbo.Web.ViewModels.Availabilities.SchoolScheduleViewModel
+@using System.Globalization
+
+@{
+	ViewData["Title"] = "Schoolrooster toevoegen";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h1>Schoolrooster toevoegen</h1>
+
+<h4>Schoolrooster</h4>
+<h5>@Model.DateString</h5>
+<hr />
+<div class="row">
+	<div class="col-md-4">
+		<form asp-controller="Availability" asp-action="CreateS" method="post">
+			<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+			<input asp-for="EmployeeId" type="hidden" />
+			<div class="form-group">
+				<label asp-for="Start" class="control-label"></label>
+				<input asp-for="Start" type="hidden" />
+				<input asp-for="Start" type="time" class="form-control" />
+				<span asp-validation-for="Start" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="End" class="control-label">Eind</label>
+				<input asp-for="End" type="hidden" />
+				<input asp-for="End" type="time" class="form-control" />
+				<span asp-validation-for="End" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<label asp-for="Repeat" class="control-label">Aantal keer</label>
+				<input asp-for="Repeat" type="number" value="@Model.Repeat" min="1" max="10" class="form-control" />
+				<span asp-validation-for="Repeat" class="text-danger"></span>
+			</div>
+			<div class="form-group">
+				<input type="submit" value="Toevoegen" class="btn btn-primary" />
+			</div>
+		</form>
+	</div>
+</div>
+
+<div>
+	<a asp-action="Details" asp-route-year="@Model.Start.Year" asp-route-month="@Model.Start.Month" asp-route-day="@Model.Start.Day">Terug naar beschikbaarheden</a>
+</div>
+@Html.HiddenFor(m => m.EmployeeId)
+@Html.HiddenFor(m => m.Start)
+@Html.HiddenFor(m => m.End)
+
+@section Scripts {
+	@{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
