@@ -1,7 +1,7 @@
 @using System.Globalization
 @model CalendarViewModel
 @{
-	ViewBag.Title = "Beschikbaarheden in zien.";
+	ViewBag.Title = "Beschikbaarheden inzien";
 	Layout = "_Layout";
 	string width = 270 + "px";
 }
@@ -13,17 +13,17 @@
 @*<h1 id="title">Gewerkte uren</h1>*@
 <div id="container">
 	<div id="weekControls" style="width: @width">
-		<h3 id="weekBack"><a href="/beschikbaarheid/vorige/@Model.Week/@Model.Year"><</a></h3>
+		<h3 id="weekBack"><a href="/beschikbaarheid/vorige/@Model.Year/@Model.Week"><</a></h3>
 		<div id="weekSelector">
 			<h3 id="weeknumber">Week @Model.Week</h3>
 			<div id="weekDropdown">
 				@foreach (KeyValuePair<int, int> week in Model.ComingWeeks)
 				{
-					<p><a href="/beschikbaarheid/@week.Key/@week.Value">Week @week.Key</a></p>
+					<p><a href="/beschikbaarheid/@week.Key/@week.Value">Week @week.Value</a></p>
 				}
 			</div>
 		</div>
-		<h3 id="weekForward"><a href="/beschikbaarheid/volgende/@Model.Week/@Model.Year">></a></h3>
+		<h3 id="weekForward"><a href="/beschikbaarheid/volgende/@Model.Year/@Model.Week">></a></h3>
 	</div>
 </div>
 <div id="days">

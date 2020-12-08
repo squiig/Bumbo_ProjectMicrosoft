@@ -40,7 +40,7 @@
 </div>
 
 <div>
-	<a asp-action="Details" asp-route-day="@Model.Start.Ticks">Terug naar beschikbaarheden</a>
+	<a asp-action="Details" asp-route-year="@Model.Start.Year" asp-route-month="@Model.Start.Month" asp-route-day="@Model.Start.Day">Terug naar beschikbaarheden</a>
 </div>
 @Html.HiddenFor(m => m.EmployeeId)
 @Html.HiddenFor(m => m.Start)

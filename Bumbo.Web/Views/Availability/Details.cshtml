@@ -29,7 +29,7 @@
 		<div class="day">
 			<div>
 				<p class="center">
-					@availability.Start.ToString("HH:mm") - @availability.End.ToString("HH:mm") <a href="/beschikbaarheidAanpassen/@availability.Start.Ticks/@availability.End.Ticks/@availability.EmployeeId">Aanpassen</a> | <a href="/beschikbaarheidVerwijderen/@availability.Start.Ticks/@availability.End.Ticks/@availability.EmployeeId">Verwijderen</a>
+					@availability.Start.ToString("HH:mm") - @availability.End.ToString("HH:mm") <a href="/beschikbaarheidAanpassen/@availability.EmployeeId/@availability.Start.Year/@availability.Start.Month/@availability.Start.Day/@availability.Start.Hour-@availability.Start.Minute-@availability.End.Hour-@availability.End.Minute">Aanpassen</a> | <a href="/beschikbaarheidVerwijderen/@availability.EmployeeId/@availability.Start.Year/@availability.Start.Month/@availability.Start.Day/@availability.Start.Hour-@availability.Start.Minute-@availability.End.Hour-@availability.End.Minute">Verwijderen</a>
 				</p>
 			</div>
 		</div>
@@ -39,25 +39,25 @@
 	{
 		<div class="day">
 			<div>
-				<p class="center">@schoolSchedule.Start.ToString("HH:mm") - @schoolSchedule.End.ToString("HH:mm") <a href="/schoolroosterAanpassen/@schoolSchedule.Start.Ticks/@schoolSchedule.End.Ticks/@schoolSchedule.EmployeeId">Aanpassen</a> | <a href="/schoolroosterVerwijderen/@schoolSchedule.Start.Ticks/@schoolSchedule.End.Ticks/@schoolSchedule.EmployeeId">Verwijderen</a></p>
+				<p class="center">@schoolSchedule.Start.ToString("HH:mm") - @schoolSchedule.End.ToString("HH:mm") <a href="/schoolroosterAanpassen/@schoolSchedule.EmployeeId/@schoolSchedule.Start.Year/@schoolSchedule.Start.Month/@schoolSchedule.Start.Day/@schoolSchedule.Start.Hour-@schoolSchedule.Start.Minute-@schoolSchedule.End.Hour-@schoolSchedule.End.Minute">Aanpassen</a> | <a href="/schoolroosterVerwijderen/@schoolSchedule.EmployeeId/@schoolSchedule.Start.Year/@schoolSchedule.Start.Month/@schoolSchedule.Start.Day/@schoolSchedule.Start.Hour-@schoolSchedule.Start.Minute-@schoolSchedule.End.Hour-@schoolSchedule.End.Minute">Verwijderen</a></p>
 			</div>
 		</div>
 	}
 </div>
 <div id="buttons">
-	<a href="/beschikbaarheidToevoegen/@Model.Date.Ticks/@Model.EmployeeId">
+	<a href="/beschikbaarheidToevoegen/@Model.EmployeeId/@Model.Date.Year/@Model.Date.Month/@Model.Date.Day">
 		<div id="button">
-			Beschikbaarheid toevoegen.
+			Beschikbaarheid toevoegen
 		</div>
 	</a>
-	<a href="/schoolroosterToevoegen/@Model.Date.Ticks/@Model.EmployeeId">
+	<a href="/schoolroosterToevoegen/@Model.EmployeeId/@Model.Date.Year/@Model.Date.Month/@Model.Date.Day">
 		<div id="button">
-			Schoolrooster toevoegen.
+			Schoolrooster toevoegen
 		</div>
 	</a>
-	<a href="/beschikbaarheid/@Model.CalendarViewModel.Week/@Model.CalendarViewModel.Year">
+	<a href="/beschikbaarheid/@Model.CalendarViewModel.Year/@Model.CalendarViewModel.Week">
 		<div id="button">
-			Terug naar kalender.
+			Terug naar kalender
 		</div>
 	</a>
 </div>

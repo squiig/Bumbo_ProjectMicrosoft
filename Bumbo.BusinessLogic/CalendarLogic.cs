@@ -149,7 +149,7 @@ namespace Bumbo.BusinessLogic
 			DateTime today = DateTime.Today;
 			for(int i = 0; i < amount; i++)
 			{
-				weeks.Add(GetIso8601WeekOfYear(today), today.Year);
+				weeks.Add(today.Year, GetIso8601WeekOfYear(today));
 				today = today.AddDays(7);
 			}
 
