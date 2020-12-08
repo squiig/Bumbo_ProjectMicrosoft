@@ -283,7 +283,9 @@ namespace Bumbo.BusinessLogic
 					List<ShiftPlanned> shifts;
 					using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 					{
-						shifts = context.ShiftsPlanned.ToList();
+						shifts = context.ShiftsPlanned
+							.Where(s => s.EmployeeId == availability.EmployeeId)
+							.ToList();
 					}
 
 					shifts.Where(s => _calendarLogic.GetIso8601WeekOfYear(s.Begin) == week).ToList();
