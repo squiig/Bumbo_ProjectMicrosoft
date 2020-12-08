@@ -61,7 +61,7 @@ namespace Bumbo.Web.Controllers
 		}
 
 		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
-		[Route("/beschikbaarheid/vorige/{week}/{year}")]
+		[Route("/beschikbaarheid/vorige/{year}/{week}")]
 		public ActionResult IndexPrevious(int week, int year)
 		{
 			DateTime previousWeek = _calendarLogic.GetFirstDayOfWeek(week, year).AddDays(-7);
@@ -77,8 +77,8 @@ namespace Bumbo.Web.Controllers
 		}
 
 		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
-		[Route("/beschikbaarheid/volgende/{week}/{year}")]
-		public ActionResult IndexNext(int week, int year)
+		[Route("/beschikbaarheid/volgende/{year}/{week}")]
+		public ActionResult IndexNext(int year, int week)
 		{
 			DateTime nextWeek = _calendarLogic.GetFirstDayOfWeek(week, year).AddDays(7);
 			CalendarViewModel calendarViewModel = new CalendarViewModel
