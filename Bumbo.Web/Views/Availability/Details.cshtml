@@ -13,13 +13,13 @@
 <h1 id="title">Beschikbaarheden</h1>
 <div id="container">
 	<div id="weekControls" style="width: @width">
-		<h3 id="weekBack"><a href="/dagBeschikbaarheid/@Model.CalendarViewModel.PreviousWeek"><<</a></h3>
-		<h3 id="weekBack"><a href="/dagBeschikbaarheid/@Model.CalendarViewModel.PreviousDay"><</a></h3>
+		<h3 id="weekBack"><a href="/dagBeschikbaarheid/@Model.CalendarViewModel.PreviousWeek.Year/@Model.CalendarViewModel.PreviousWeek.Month/@Model.CalendarViewModel.PreviousWeek.Day"><<</a></h3>
+		<h3 id="weekBack"><a href="/dagBeschikbaarheid/@Model.CalendarViewModel.PreviousDay.Year/@Model.CalendarViewModel.PreviousDay.Month/@Model.CalendarViewModel.PreviousDay.Day"><</a></h3>
 		<div id="weekSelector">
 			<h4 id="weeknumber">@Model.DateString</h4>
 		</div>
-		<h3 id="weekForward"><a href="/dagBeschikbaarheid/@Model.CalendarViewModel.NextDay">></a></h3>
-		<h3 id="weekForward"><a href="/dagBeschikbaarheid/@Model.CalendarViewModel.NextWeek">>></a></h3>
+		<h3 id="weekForward"><a href="/dagBeschikbaarheid/@Model.CalendarViewModel.NextDay.Year/@Model.CalendarViewModel.NextDay.Month/@Model.CalendarViewModel.NextDay.Day">></a></h3>
+		<h3 id="weekForward"><a href="/dagBeschikbaarheid/@Model.CalendarViewModel.NextWeek.Year/@Model.CalendarViewModel.NextWeek.Month/@Model.CalendarViewModel.NextWeek.Day">>></a></h3>
 	</div>
 </div>
 <div id="days">

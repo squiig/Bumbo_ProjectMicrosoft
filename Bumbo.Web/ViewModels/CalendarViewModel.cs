@@ -11,9 +11,9 @@ namespace Bumbo.Web.ViewModels
 		public int Week { get; set; }
 		public int Year { get; set; }
 		public Dictionary<int, int> ComingWeeks { get; set; }
-		public long PreviousWeek { get; set; }
-		public long PreviousDay { get; set; }
-		public long NextWeek { get; set; }
-		public long NextDay { get; set; }
+		public DateTime PreviousWeek { get; set; }
+		public DateTime PreviousDay { get; set; }
+		public DateTime NextWeek { get; set; }
+		public DateTime NextDay { get; set; }
 	}
 }

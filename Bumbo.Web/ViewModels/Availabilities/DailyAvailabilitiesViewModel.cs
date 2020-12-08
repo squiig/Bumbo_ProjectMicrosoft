@@ -27,10 +27,10 @@ namespace Bumbo.Web.ViewModels.Availabilities
 			CalendarViewModel = new CalendarViewModel
 			{
 				Year = Date.Year,
-				PreviousDay = Date.AddDays(-1).Ticks,
-				PreviousWeek = Date.AddDays(-7).Ticks,
-				NextDay = Date.AddDays(1).Ticks,
-				NextWeek = Date.AddDays(7).Ticks
+				PreviousDay = Date.AddDays(-1),
+				PreviousWeek = Date.AddDays(-7),
+				NextDay = Date.AddDays(1),
+				NextWeek = Date.AddDays(7)
 			};
 		}
 

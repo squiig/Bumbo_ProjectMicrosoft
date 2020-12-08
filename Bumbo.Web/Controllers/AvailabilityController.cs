@@ -93,11 +93,11 @@ namespace Bumbo.Web.Controllers
 		}
 
 		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
-		[Route("/dagBeschikbaarheid/{day}")]
-		public ActionResult Details(long day)
+		[Route("/dagBeschikbaarheid/{year}/{month}/{day}")]
+		public ActionResult Details(int year, int month, int day)
 		{
 			DailyAvailabilitiesViewModel availabilitiesViewModel = new DailyAvailabilitiesViewModel();
-			availabilitiesViewModel.Date = new DateTime(day);
+			availabilitiesViewModel.Date = new DateTime(year, month, day);
 			availabilitiesViewModel.EmployeeId = _employeeLogic.GetEmployeeByUserId(_userManager.GetUserId(User)).Id;
 			availabilitiesViewModel.Populate();
 			availabilitiesViewModel.CalendarViewModel.Week = _calendarLogic.GetIso8601WeekOfYear(availabilitiesViewModel.Date);

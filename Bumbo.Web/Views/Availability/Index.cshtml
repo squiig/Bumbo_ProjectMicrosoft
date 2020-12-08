@@ -29,7 +29,7 @@
 <div id="days">
 	@foreach (DateTime day in Model.DaysOfWeek)
 	{
-	<a href="/dagBeschikbaarheid/@day.Ticks">
+	<a href="/dagBeschikbaarheid/@day.Year/@day.Month/@day.Day">
 		<div class="day">
 			<div>
 				<p class="center">@day.ToString("dddd dd MMMM", CultureInfo.CreateSpecificCulture("nl-NL"))</p>
