@@ -89,7 +89,7 @@ namespace Bumbo.Web.Controllers
 		        week = cal.GetWeekOfYear(DateTime.Now, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday).ToString();
 	        }
 
-	        Dictionary<string, List<ShiftWorked>> shiftsWorked = _employeeLogic.GetShiftsWorkedByEmployee(User);
+	        Dictionary<string, List<ShiftWorked>> shiftsWorked = _employeeLogic.GetShiftsWorkedPerWeekByEmployee(User);
 	        ShiftsWorkedViewModel viewModel = new ShiftsWorkedViewModel
 	        {
 		        ShowShiftsOfWeek = week

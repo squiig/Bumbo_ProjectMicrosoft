@@ -151,7 +151,7 @@ namespace Bumbo.BusinessLogic
 
         public List<string> GetWeeksWithShiftsWorked(ClaimsPrincipal user)
         {
-	        Dictionary<string, List<ShiftWorked>> shifts = GetShiftsWorkedByEmployee(user);
+	        Dictionary<string, List<ShiftWorked>> shifts = GetShiftsWorkedPerWeekByEmployee(user);
 	        return shifts.Keys.ToList();
         }
 
@@ -160,7 +160,7 @@ namespace Bumbo.BusinessLogic
 	        return shifts.Keys.ToList();
         }
 
-        public Dictionary<string, List<ShiftWorked>> GetShiftsWorkedByEmployee(ClaimsPrincipal user)
+        public Dictionary<string, List<ShiftWorked>> GetShiftsWorkedPerWeekByEmployee(ClaimsPrincipal user)
         {
 	        List<ShiftWorked> shiftsWorked;
 	        Dictionary<string, List<ShiftWorked>> shiftsWorkedPerWeek = new Dictionary<string, List<ShiftWorked>>();
