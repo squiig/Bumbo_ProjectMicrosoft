@@ -94,7 +94,7 @@ namespace Bumbo.Web.Controllers
 			CalendarViewModel calendarViewModel = new CalendarViewModel();
 			availabilitiesViewModel.Date = new DateTime(day);
 			availabilitiesViewModel.EmployeeId = _employeeLogic.GetEmployeeByUserId(_userManager.GetUserId(User)).Id;
-			availabilitiesViewModel.populate();
+			availabilitiesViewModel.Populate();
 			availabilitiesViewModel.CalendarViewModel.Week = _calendarLogic.GetIso8601WeekOfYear(availabilitiesViewModel.Date);
 			List<DateTime> availabilitiesStart;
 			List<DateTime> availabilitiesEnd;
