@@ -18,7 +18,7 @@ namespace Bumbo.Web.Controllers
 	{
 		private readonly CalendarLogic _calendarLogic;
 		private readonly EmployeeLogic _employeeLogic;
-		private readonly EmployeeAvailabilityLogic _employeeAvailabilityLogic;
+		private readonly AvailabilityLogic _availabilityLogic;
 		private readonly UserManager<IdentityUser> _userManager;
 
 		public AvailabilityController(UserManager<IdentityUser> userManager)
@@ -26,7 +26,7 @@ namespace Bumbo.Web.Controllers
 			_calendarLogic = new CalendarLogic();
 			_employeeLogic = new EmployeeLogic();
 			_userManager = userManager;
-			_employeeAvailabilityLogic = new EmployeeAvailabilityLogic();
+			_availabilityLogic = new AvailabilityLogic();
 		}
 
 		#region Index-Details
@@ -96,22 +96,14 @@ namespace Bumbo.Web.Controllers
 		[Route("/dagBeschikbaarheid/{day}")]
 		public ActionResult Details(long day)
 		{
-			EmployeeAvailabilityLogic availabilityLogic = new EmployeeAvailabilityLogic();
-			DailyAvailabilitiesViewModel availabilitiesViewModel = new DailyAvailabilitiesViewModel
-			{
-				Date = new DateTime(day),
-				EmployeeId = _employeeLogic.GetEmployeeByUserId(_userManager.GetUserId(User)).Id
-			};
+			DailyAvailabilitiesViewModel availabilitiesViewModel = new DailyAvailabilitiesViewModel();
+			availabilitiesViewModel.Date = new DateTime(day);
+			availabilitiesViewModel.EmployeeId = _employeeLogic.GetEmployeeByUserId(_userManager.GetUserId(User)).Id;
 			availabilitiesViewModel.Populate();
 			availabilitiesViewModel.CalendarViewModel.Week = _calendarLogic.GetIso8601WeekOfYear(availabilitiesViewModel.Date);
 
-			List<DateTime> availabilitiesStart;
-			List<DateTime> availabilitiesEnd;
-			List<DateTime> schoolSchedulesStart;
-			List<DateTime> schoolSchedulesEnd;
-
-			availabilityLogic.GetAvailabilitiesForDay(availabilitiesViewModel.Date, availabilitiesViewModel.EmployeeId, out availabilitiesStart, out availabilitiesEnd);
-			availabilityLogic.GetSchoolScheduleForDay(availabilitiesViewModel.Date, availabilitiesViewModel.EmployeeId, out schoolSchedulesStart, out schoolSchedulesEnd);
+			_availabilityLogic.GetEmployeeAvailabilitiesForDay(availabilitiesViewModel.Date, availabilitiesViewModel.EmployeeId, out List<DateTime> availabilitiesStart, out List<DateTime> availabilitiesEnd);
+			_availabilityLogic.GetEmployeeSchoolScheduleForDay(availabilitiesViewModel.Date, availabilitiesViewModel.EmployeeId, out List<DateTime> schoolSchedulesStart, out List<DateTime> schoolSchedulesEnd);
 
 			availabilitiesViewModel.FillAvailabilitiesAndSchoolSchedules(availabilitiesStart, availabilitiesEnd, schoolSchedulesStart, schoolSchedulesEnd);
 
@@ -149,7 +141,7 @@ namespace Bumbo.Web.Controllers
 				availabilityViewModel.Repeat = int.Parse(collection["Repeat"][0]);
 				for (int i = 0; i < availabilityViewModel.Repeat; i++)
 				{
-					_employeeAvailabilityLogic.AddAvailability(availabilityViewModel.Start, availabilityViewModel.End, availabilityViewModel.EmployeeId);
+					_availabilityLogic.AddAvailability(availabilityViewModel.Start, availabilityViewModel.End, availabilityViewModel.EmployeeId);
 					availabilityViewModel.Start = availabilityViewModel.Start.AddDays(7);
 					availabilityViewModel.End = availabilityViewModel.End.AddDays(7);
 				}
@@ -190,7 +182,7 @@ namespace Bumbo.Web.Controllers
 				schoolScheduleViewModel.Repeat = int.Parse(collection["Repeat"][0]);
 				for (int i = 0; i < schoolScheduleViewModel.Repeat; i++)
 				{
-					_employeeAvailabilityLogic.AddSchoolSchedule(schoolScheduleViewModel.Start, schoolScheduleViewModel.End, schoolScheduleViewModel.EmployeeId);
+					_availabilityLogic.AddSchoolSchedule(schoolScheduleViewModel.Start, schoolScheduleViewModel.End, schoolScheduleViewModel.EmployeeId);
 					schoolScheduleViewModel.Start = schoolScheduleViewModel.Start.AddDays(7);
 					schoolScheduleViewModel.End = schoolScheduleViewModel.End.AddDays(7);
 				}
@@ -233,7 +225,7 @@ namespace Bumbo.Web.Controllers
 				availabilityViewModel.Start = new DateTime(long.Parse(collection["Start"][0])).Date + TimeSpan.Parse(collection["Start"][1]);
 				availabilityViewModel.End = new DateTime(long.Parse(collection["End"][0])).Date + TimeSpan.Parse(collection["End"][1]);
 
-				_employeeAvailabilityLogic.UpdateAvailability((DateTime)TempData["oldStart"], (DateTime)TempData["oldEnd"], availabilityViewModel.Start, availabilityViewModel.End, availabilityViewModel.EmployeeId);
+				_availabilityLogic.UpdateAvailability((DateTime)TempData["oldStart"], (DateTime)TempData["oldEnd"], availabilityViewModel.Start, availabilityViewModel.End, availabilityViewModel.EmployeeId);
 				TempData.Clear();
 				return RedirectToAction("Details", new { day = availabilityViewModel.Start.Ticks });
 			}
@@ -272,7 +264,7 @@ namespace Bumbo.Web.Controllers
 				schoolScheduleViewModel.Start = new DateTime(long.Parse(collection["Start"][0])).Date + TimeSpan.Parse(collection["Start"][1]);
 				schoolScheduleViewModel.End = new DateTime(long.Parse(collection["End"][0])).Date + TimeSpan.Parse(collection["End"][1]);
 
-				_employeeAvailabilityLogic.UpdateSchoolSchedule((DateTime)TempData["oldStart"], (DateTime)TempData["oldEnd"], schoolScheduleViewModel.Start, schoolScheduleViewModel.End, schoolScheduleViewModel.EmployeeId);
+				_availabilityLogic.UpdateSchoolSchedule((DateTime)TempData["oldStart"], (DateTime)TempData["oldEnd"], schoolScheduleViewModel.Start, schoolScheduleViewModel.End, schoolScheduleViewModel.EmployeeId);
 				TempData.Clear();
 				return RedirectToAction("Details", new { day = schoolScheduleViewModel.Start.Ticks });
 			}
@@ -309,7 +301,7 @@ namespace Bumbo.Web.Controllers
 			{
 				availabilityViewModel.Start = new DateTime(long.Parse(collection["Start"][0]));
 				availabilityViewModel.End = new DateTime(long.Parse(collection["End"][0]));
-				_employeeAvailabilityLogic.DeleteAvailability(availabilityViewModel.Start, availabilityViewModel.End, availabilityViewModel.EmployeeId);
+				_availabilityLogic.DeleteAvailability(availabilityViewModel.Start, availabilityViewModel.End, availabilityViewModel.EmployeeId);
 				return RedirectToAction("Details", new { day = availabilityViewModel.Start.Ticks });
 			}
 			catch
@@ -343,7 +335,7 @@ namespace Bumbo.Web.Controllers
 			{
 				schoolScheduleViewModel.Start = new DateTime(long.Parse(collection["Start"][0]));
 				schoolScheduleViewModel.End = new DateTime(long.Parse(collection["End"][0]));
-				_employeeAvailabilityLogic.DeleteSchoolSchedule(schoolScheduleViewModel.Start, schoolScheduleViewModel.End, schoolScheduleViewModel.EmployeeId);
+				_availabilityLogic.DeleteSchoolSchedule(schoolScheduleViewModel.Start, schoolScheduleViewModel.End, schoolScheduleViewModel.EmployeeId);
 				return RedirectToAction("Details", new { day = schoolScheduleViewModel.Start.Ticks });
 			}
 			catch
