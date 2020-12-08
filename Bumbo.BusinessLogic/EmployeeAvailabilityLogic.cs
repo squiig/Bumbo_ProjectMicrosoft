@@ -20,62 +20,6 @@ namespace Bumbo.BusinessLogic
 			_calendarLogic = new CalendarLogic();
 		}
 
-		//public void GetAllAvailabilities(int week, int year, ClaimsPrincipal currentUser, out List<DateTime> allStartTimes, out List<DateTime> allEndTimes)
-		//{
-		//	List<DateTime> weekDates = _calendarLogic.GetDaysOfWeek(week, year);
-		//	allStartTimes = new List<DateTime>();
-		//	allEndTimes = new List<DateTime>();
-		//	using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
-		//	{
-		//		Employee currentEmployee = _queries.GetByUserId(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id, context);
-		//		foreach (DateTime checkDate in weekDates)
-		//		{
-		//			List<DateTime> startTimesAvailability;
-		//			List<DateTime> endTimesAvailability;
-		//			List<DateTime> startTimesSchool;
-		//			List<DateTime> endTimesSchool;
-		//			GetAvailabilitiesForDay(checkDate, currentEmployee, out startTimesAvailability, out endTimesAvailability);
-		//			if (startTimesAvailability.Count == 0)
-		//			{
-		//				startTimesAvailability.Add(new DateTime(checkDate.Year, checkDate.Month, checkDate.Day, 0, 0, 0));
-		//				endTimesAvailability.Add(new DateTime(checkDate.Year, checkDate.Month, checkDate.Day, 23, 59, 59));
-		//			}
-		//			GetSchoolScheduleForDay(checkDate, currentEmployee, out startTimesSchool, out endTimesSchool);
-		//			for (int i = 0; i < startTimesAvailability.Count; i++)
-		//			{
-		//				DateTime nextStartTimeSchool = GetNextSchoolStart(startTimesAvailability[i], startTimesSchool);
-		//				DateTime previousEndTimeSchool = GetPreviousSchoolEnd(endTimesAvailability[i], endTimesSchool);
-		//				if (nextStartTimeSchool < previousEndTimeSchool) { }
-		//				//TODO finish this
-		//			}
-		//		}
-		//	}
-		//}
-
-		//public DateTime GetNextSchoolStart(DateTime dateTime, List<DateTime> startTimesSchool)
-		//{
-		//	foreach (DateTime start in startTimesSchool)
-		//	{
-		//		if (start >= dateTime)
-		//		{
-		//			return start;
-		//		}
-		//	}
-		//	return new DateTime();
-		//}
-
-		//public DateTime GetPreviousSchoolEnd(DateTime dateTime, List<DateTime> endTimesSchool)
-		//{
-		//	foreach (DateTime end in endTimesSchool)
-		//	{
-		//		if (end <= dateTime)
-		//		{
-		//			return end;
-		//		}
-		//	}
-		//	return new DateTime();
-		//}
-
 		#region Create
 		public void AddAvailability(DateTime startTime, DateTime endTime, string employeeId)
 		{
@@ -127,7 +71,6 @@ namespace Bumbo.BusinessLogic
 			endTimes = new List<DateTime>();
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
-				//Employee currentEmployee = _queries.GetByUserId(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id, context);
 				startTimes.AddRange(context.Availability.Where(a => a.EmployeeId.Equals(employeeId) && a.Start.Date == day.Date).Select(a => a.Start));
 				endTimes.AddRange(context.Availability.Where(a => a.EmployeeId.Equals(employeeId) && a.Start.Date == day.Date).Select(a => a.End));
 
@@ -140,7 +83,6 @@ namespace Bumbo.BusinessLogic
 			endTimes = new List<DateTime>();
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
-				//Employee currentEmployee = _queries.GetByUserId(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id, context);
 				startTimes.AddRange(context.SchoolSchedules.Where(a => a.EmployeeId.Equals(employeeId) && a.Start.Date == day.Date).Select(a => a.Start));
 				endTimes.AddRange(context.SchoolSchedules.Where(a => a.EmployeeId.Equals(employeeId) && a.Start.Date == day.Date).Select(a => a.End));
 
