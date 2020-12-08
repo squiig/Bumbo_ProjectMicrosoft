@@ -26,7 +26,7 @@ namespace Bumbo.Web.Controllers
 			_calendarLogic = new CalendarLogic();
 			_employeeLogic = new EmployeeLogic();
 			_userManager = userManager;
-			_employeeAvailabilityLogic = new EmployeeAvailabilityLogic(_userManager);
+			_employeeAvailabilityLogic = new EmployeeAvailabilityLogic();
 		}
 
 		#region Index-Details
@@ -89,7 +89,7 @@ namespace Bumbo.Web.Controllers
 		[Route("/dagBeschikbaarheid/{day}")]
 		public ActionResult Details(long day)
 		{
-			EmployeeAvailabilityLogic availabilityLogic = new EmployeeAvailabilityLogic(_userManager);
+			EmployeeAvailabilityLogic availabilityLogic = new EmployeeAvailabilityLogic();
 			DailyAvailabilitiesViewModel availabilitiesViewModel = new DailyAvailabilitiesViewModel();
 			CalendarViewModel calendarViewModel = new CalendarViewModel();
 			availabilitiesViewModel.Date = new DateTime(day);

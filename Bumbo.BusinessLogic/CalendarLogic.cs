@@ -76,8 +76,10 @@ namespace Bumbo.BusinessLogic
 
 		public List<Object> GetWeekMonthYear(DateTime time)
 		{
-			List<Object> weekMonthYearList = new List<object>();
-			weekMonthYearList.Add(GetIso8601WeekOfYear(time));
+			List<Object> weekMonthYearList = new List<object>
+			{
+				GetIso8601WeekOfYear(time)
+			};
 			int month = time.Month;
 			switch (month)
 			{

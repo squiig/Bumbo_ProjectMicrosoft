@@ -11,14 +11,6 @@ namespace Bumbo.BusinessLogic
 {
 	public class EmployeeAvailabilityLogic
 	{
-		private UserManager<IdentityUser> _userManager;
-		private CalendarLogic _calendarLogic;
-
-		public EmployeeAvailabilityLogic(UserManager<IdentityUser> userManager)
-		{
-			_userManager = userManager;
-			_calendarLogic = new CalendarLogic();
-		}
 
 		#region Create
 		public void AddAvailability(DateTime startTime, DateTime endTime, string employeeId)

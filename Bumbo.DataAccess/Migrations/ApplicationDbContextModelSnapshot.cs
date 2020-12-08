@@ -382,7 +382,7 @@ namespace Bumbo.DataAccess.Migrations
                         new
                         {
                             BranchId = 1,
-                            TimeOpen = new DateTime(2020, 12, 2, 11, 0, 47, 658, DateTimeKind.Local).AddTicks(8931)
+                            TimeOpen = new DateTime(2020, 12, 8, 11, 17, 20, 666, DateTimeKind.Local).AddTicks(4262)
                         });
                 });
 
@@ -398,7 +398,7 @@ namespace Bumbo.DataAccess.Migrations
                     b.Property<DateTime>("End")
                         .HasColumnType("datetime2");
 
-                    b.HasKey("EmployeeId", "Start");
+                    b.HasKey("EmployeeId", "Start", "End");
 
                     b.ToTable("SchoolSchedules");
                 });
