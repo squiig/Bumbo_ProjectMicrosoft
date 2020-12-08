@@ -17,7 +17,7 @@
 		<div id="weekSelector">
 			<h3 id="weeknumber">Week @Model.Week</h3>
 			<div id="weekDropdown">
-				@foreach (KeyValuePair<int, int> week in Model.NextTenWeeks)
+				@foreach (KeyValuePair<int, int> week in Model.ComingWeeks)
 				{
 					<p><a href="/beschikbaarheid/@week.Key/@week.Value">Week @week.Key</a></p>
 				}

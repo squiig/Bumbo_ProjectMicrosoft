@@ -52,7 +52,7 @@ namespace Bumbo.Web.Controllers
 			{
 				calendarViewModel.Year = year;
 			}
-			calendarViewModel.NextTenWeeks = _calendarLogic.GetNextTenWeeks();
+			calendarViewModel.ComingWeeks = _calendarLogic.GetComingWeeks();
 			calendarViewModel.DaysOfWeek = _calendarLogic.GetDaysOfWeek(calendarViewModel.Week, calendarViewModel.Year);
 			return View(calendarViewModel);
 		}
@@ -65,7 +65,7 @@ namespace Bumbo.Web.Controllers
 			DateTime temp = _calendarLogic.GetFirstDayOfWeek(week, year).AddDays(-7);
 			calendarViewModel.Week = _calendarLogic.GetIso8601WeekOfYear(temp);
 			calendarViewModel.Year = temp.Year;
-			calendarViewModel.NextTenWeeks = _calendarLogic.GetNextTenWeeks();
+			calendarViewModel.ComingWeeks = _calendarLogic.GetComingWeeks();
 			calendarViewModel.DaysOfWeek = _calendarLogic.GetDaysOfWeek(calendarViewModel.Week, calendarViewModel.Year);
 
 			return View("Index", calendarViewModel);
@@ -79,7 +79,7 @@ namespace Bumbo.Web.Controllers
 			DateTime temp = _calendarLogic.GetFirstDayOfWeek(week, year).AddDays(7);
 			calendarViewModel.Week = _calendarLogic.GetIso8601WeekOfYear(temp);
 			calendarViewModel.Year = temp.Year;
-			calendarViewModel.NextTenWeeks = _calendarLogic.GetNextTenWeeks();
+			calendarViewModel.ComingWeeks = _calendarLogic.GetComingWeeks();
 			calendarViewModel.DaysOfWeek = _calendarLogic.GetDaysOfWeek(calendarViewModel.Week, calendarViewModel.Year);
 
 			return View("Index", calendarViewModel);
@@ -93,7 +93,7 @@ namespace Bumbo.Web.Controllers
 			CalendarViewModel calendarViewModel = new CalendarViewModel();
 			availabilitiesViewModel.Date = new DateTime(day);
 			availabilitiesViewModel.EmployeeId = _employeeLogic.GetEmployeeByUserId(_userManager.GetUserId(User)).Id;
-			availabilitiesViewModel.populate();
+			availabilitiesViewModel.Populate();
 			availabilitiesViewModel.CalendarViewModel.Week = _calendarLogic.GetIso8601WeekOfYear(availabilitiesViewModel.Date);
 			List<DateTime> availabilitiesStart;
 			List<DateTime> availabilitiesEnd;

@@ -11,7 +11,7 @@ namespace Bumbo.Web.ViewModels.Availabilities
 {
 	public class DailyAvailabilitiesViewModel
 	{
-		public CalendarViewModel CalendarViewModel;
+		public CalendarViewModel CalendarViewModel { get; set; }
 
 		public List<AvailabilityViewModel> DayAvailabilities { get; set; }
 		public List<SchoolScheduleViewModel> DaySchoolSchedules { get; set; }
@@ -19,17 +19,19 @@ namespace Bumbo.Web.ViewModels.Availabilities
 		public DateTime Date { get; set; }
 		public string DateString { get; set; }
 
-		public void populate()
+		public void Populate()
 		{
 			DateString = Date.ToString("ddd dd MMMM", CultureInfo.CreateSpecificCulture("nl-NL"));
 			DayAvailabilities = new List<AvailabilityViewModel>();
 			DaySchoolSchedules = new List<SchoolScheduleViewModel>();
-			CalendarViewModel = new CalendarViewModel();
-			CalendarViewModel.Year = Date.Year;
-			CalendarViewModel.PreviousDay = Date.AddDays(-1).Ticks;
-			CalendarViewModel.PreviousWeek = Date.AddDays(-7).Ticks;
-			CalendarViewModel.NextDay = Date.AddDays(1).Ticks;
-			CalendarViewModel.NextWeek = Date.AddDays(7).Ticks;
+			CalendarViewModel = new CalendarViewModel
+			{
+				Year = Date.Year,
+				PreviousDay = Date.AddDays(-1).Ticks,
+				PreviousWeek = Date.AddDays(-7).Ticks,
+				NextDay = Date.AddDays(1).Ticks,
+				NextWeek = Date.AddDays(7).Ticks
+			};
 		}
 
 		public void FillAvailabilitiesAndSchoolSchedules(List<DateTime> availabilitiesStart, List<DateTime> availabilitiesEnd, List<DateTime> schoolSchedulesStart, List<DateTime> schoolSchedulesEnd)
