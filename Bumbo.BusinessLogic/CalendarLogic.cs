@@ -151,14 +151,14 @@ namespace Bumbo.BusinessLogic
 			}
 		}
 
-		public Dictionary<int, int> GetNextTenWeeks()
+		public Dictionary<int, int> GetComingWeeks(int amount = 10)
 		{
 			Dictionary<int, int> weeks = new Dictionary<int, int>();
-			DateTime thisWeek = DateTime.Now;
-			for(int i = 0; i < 10; i++)
+			DateTime today = DateTime.Today;
+			for(int i = 0; i < amount; i++)
 			{
-				weeks.Add(GetIso8601WeekOfYear(thisWeek), thisWeek.Year);
-				thisWeek = thisWeek.AddDays(7);
+				weeks.Add(GetIso8601WeekOfYear(today), today.Year);
+				today = today.AddDays(7);
 			}
 
 			return weeks;
