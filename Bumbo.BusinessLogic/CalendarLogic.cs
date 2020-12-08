@@ -143,13 +143,13 @@ namespace Bumbo.BusinessLogic
 			};
 		}
 
-		public Dictionary<int, int> GetComingWeeks(int amount = 10)
+		public List<(int, int)> GetComingWeeks(int amount = 10)
 		{
-			Dictionary<int, int> weeks = new Dictionary<int, int>();
+			List<(int, int)> weeks = new List<(int, int)>();
 			DateTime today = DateTime.Today;
 			for(int i = 0; i < amount; i++)
 			{
-				weeks.Add(today.Year, GetIso8601WeekOfYear(today));
+				weeks.Add((today.Year, GetIso8601WeekOfYear(today)));
 				today = today.AddDays(7);
 			}
 

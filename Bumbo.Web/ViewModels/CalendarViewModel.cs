@@ -10,7 +10,7 @@ namespace Bumbo.Web.ViewModels
 		public List<DateTime> DaysOfWeek { get; set; }
 		public int Week { get; set; }
 		public int Year { get; set; }
-		public Dictionary<int, int> ComingWeeks { get; set; }
+		public List<(int, int)> ComingWeeks { get; set; }
 		public DateTime PreviousWeek { get; set; }
 		public DateTime PreviousDay { get; set; }
 		public DateTime NextWeek { get; set; }
