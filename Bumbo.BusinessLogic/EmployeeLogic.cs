@@ -22,6 +22,7 @@ namespace Bumbo.BusinessLogic
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
 				employee = context.Employees.Find(employeeId);
+				employee.Vacations = context.Vacations.Where(v => v.EmployeeId == employeeId).ToList();
 			}
 
 			return employee;

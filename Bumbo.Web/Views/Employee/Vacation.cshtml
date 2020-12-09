@@ -12,8 +12,8 @@
 	<table class="table">
 		<thead>
 		<tr>
-			<th> @Html.LabelFor(m => m.Start)</th>
-			<th>Eind vakantie</th>
+			<th>@Html.LabelFor(m => m.Start) vakantie</th>
+			<th>Einde vakantie</th>
 			<th></th>
 		</tr>
 		</thead>
@@ -33,4 +33,33 @@
 		</tr>
 		</tbody>
 	</table>
+	<h2>@Model.EmployeeFullName Aankomende vakanties</h2>
+	<table class="table">
+		<thead>
+		<tr>
+			<th>@Html.LabelFor(m => m.Start) vakantie</th>
+			<th>Einde vakantie</th>
+			<th></th>
+		</tr>
+		</thead>
+		<tbody>
+		@foreach (KeyValuePair<DateTime, DateTime> vacation in Model.Vacations)
+		{
+			<tr>
+				<td>
+					@vacation.Key
+				</td>
+				<td>
+					@vacation.Value
+				</td>
+				<td>
+				</td>
+			</tr>
+		}
+		</tbody>
+	</table>
+
+	<div>
+		<a asp-action="Index">Back to List</a>
+	</div>
 </form>

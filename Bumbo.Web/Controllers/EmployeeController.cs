@@ -17,70 +17,72 @@ namespace Bumbo.Web.Controllers
 	{
 		private readonly UserLogic _userLogic;
 		private readonly EmployeeLogic _employeeLogic;
-        private readonly FunctionLogic _functionLogic;
-        private readonly UserManager<IdentityUser> _userManager;
+		private readonly FunctionLogic _functionLogic;
+		private readonly UserManager<IdentityUser> _userManager;
 
-        public EmployeeController(UserManager<IdentityUser> userManager)
-        {
-	        _userManager = userManager;
+		public EmployeeController(UserManager<IdentityUser> userManager)
+		{
+			_userManager = userManager;
 			_userLogic = new UserLogic(userManager);
-	        _employeeLogic = new EmployeeLogic();
-            _functionLogic = new FunctionLogic();
-        }
+			_employeeLogic = new EmployeeLogic();
+			_functionLogic = new FunctionLogic();
+		}
 
-        [Authorize(Roles = Constants.MANAGER_ROLE)]
-        public IActionResult Index()
-        {
-            List<Employee> employees = _employeeLogic.GetAllEmployees();
-            return View(employees);
-        }
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		public IActionResult Index()
+		{
+			List<Employee> employees = _employeeLogic.GetAllEmployees();
+			return View(employees);
+		}
 
-        [Authorize(Roles = Constants.MANAGER_ROLE)]
-        public IActionResult Create()
-        {
-            List<Function> functions = _functionLogic.GetAllFunctions();
-            EmployeeUserViewModel model = new EmployeeUserViewModel();
-            foreach (Function function in functions)
-            {
-                SelectListItem item = new SelectListItem {Value = function.Name, Text = function.Name};
-                model.Functions.Add(item);
-            }
-            return View(model);
-        }
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		public IActionResult Create()
+		{
+			List<Function> functions = _functionLogic.GetAllFunctions();
+			EmployeeUserViewModel model = new EmployeeUserViewModel();
+			foreach (Function function in functions)
+			{
+				SelectListItem item = new SelectListItem {Value = function.Name, Text = function.Name};
+				model.Functions.Add(item);
+			}
 
-        [HttpPost, ActionName("Create")]
-        [ValidateAntiForgeryToken]
-        [Authorize(Roles = Constants.MANAGER_ROLE)]
-        public IActionResult CreateEmployee(EmployeeUserViewModel employeeUserViewModel)
-        {
-            if (ModelState.IsValid && employeeUserViewModel.Password == employeeUserViewModel.VerifyPassword)
-            {
-                if (_userManager.FindByEmailAsync(employeeUserViewModel.Email).Result != null)
-                {
-                    ViewData["error"] = "Een account bestaat al met dit emailadres";
-                    return View(employeeUserViewModel);
-                }
+			return View(model);
+		}
 
-                _userLogic.CreateEmployeeAndUser(employeeUserViewModel, User);
+		[HttpPost, ActionName("Create")]
+		[ValidateAntiForgeryToken]
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		public IActionResult CreateEmployee(EmployeeUserViewModel employeeUserViewModel)
+		{
+			if (ModelState.IsValid && employeeUserViewModel.Password == employeeUserViewModel.VerifyPassword)
+			{
+				if (_userManager.FindByEmailAsync(employeeUserViewModel.Email).Result != null)
+				{
+					ViewData["error"] = "Een account bestaat al met dit emailadres";
+					return View(employeeUserViewModel);
+				}
 
-                return RedirectToAction("Index");
-            }
+				_userLogic.CreateEmployeeAndUser(employeeUserViewModel, User);
 
-            List<Function> functions = _functionLogic.GetAllFunctions();
-            foreach (Function function in functions)
-            {
-                SelectListItem item = new SelectListItem {Value = function.Name, Text = function.Name};
-                employeeUserViewModel.Functions.Add(item);
-            }
+				return RedirectToAction("Index");
+			}
 
-            return View(employeeUserViewModel);
-        }
+			List<Function> functions = _functionLogic.GetAllFunctions();
+			foreach (Function function in functions)
+			{
+				SelectListItem item = new SelectListItem {Value = function.Name, Text = function.Name};
+				employeeUserViewModel.Functions.Add(item);
+			}
+
+			return View(employeeUserViewModel);
+		}
 
 		[Authorize(Roles = Constants.MANAGER_ROLE)]
 		public IActionResult Edit(string id)
 		{
 			Employee employee = _employeeLogic.GetEmployee(id);
-			if (employee == null) {
+			if (employee == null)
+			{
 				return RedirectToAction("Index");
 			}
 
@@ -88,9 +90,10 @@ namespace Bumbo.Web.Controllers
 			EmployeeViewModel model = new EmployeeViewModel(employee);
 			foreach (Function function in functions)
 			{
-				SelectListItem item = new SelectListItem { Value = function.Name, Text = function.Name };
+				SelectListItem item = new SelectListItem {Value = function.Name, Text = function.Name};
 				model.Functions.Add(item);
 			}
+
 			return View(model);
 		}
 
@@ -109,7 +112,7 @@ namespace Bumbo.Web.Controllers
 			List<Function> functions = _functionLogic.GetAllFunctions();
 			foreach (Function function in functions)
 			{
-				SelectListItem item = new SelectListItem { Value = function.Name, Text = function.Name };
+				SelectListItem item = new SelectListItem {Value = function.Name, Text = function.Name};
 				employeeViewModel.Functions.Add(item);
 			}
 
@@ -132,11 +135,18 @@ namespace Bumbo.Web.Controllers
 		public IActionResult RegisterVacation(string id)
 		{
 			RegisterVacationViewModel registerVacationViewModel = new RegisterVacationViewModel();
-			var employee = _employeeLogic.GetEmployee(id);
+			Employee employee = _employeeLogic.GetEmployee(id);
 			registerVacationViewModel.EmployeeId = employee.Id;
 			registerVacationViewModel.EmployeeFullName = $"{employee.Infix} {employee.LastName}, {employee.FirstName}";
 			registerVacationViewModel.Start = DateTime.Today;
 			registerVacationViewModel.End = DateTime.Today;
+			registerVacationViewModel.Vacations = new Dictionary<DateTime, DateTime>();
+
+			foreach (Vacation vacation in employee.Vacations)
+			{
+				registerVacationViewModel.Vacations.Add(vacation.Start, vacation.End);
+			}
+
 			return View(registerVacationViewModel);
 		}
 

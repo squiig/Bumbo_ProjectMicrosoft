@@ -79,7 +79,9 @@
 
     <button id="submit" type="submit" class="btn btn-primary">Opslaan</button>
 </form>
-
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
 <script>
 document.getElementById("submit").addEventListener("click", e => {
    let password = document.getElementById("password");
