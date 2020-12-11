@@ -87,8 +87,8 @@ namespace Bumbo.Web.Controllers
 		{
 			if (week == null)
 			{
-				Calendar cal = CultureInfo.CurrentCulture.Calendar;
-				week = cal.GetWeekOfYear(DateTime.Now, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday).ToString();
+				CalendarLogic calendarLogic = new CalendarLogic();
+				week = calendarLogic.GetIso8601WeekOfYear(DateTime.Now).ToString();
 			}
 
 			Dictionary<string, List<ShiftWorked>> shiftsWorked = _employeeLogic.GetShifts<ShiftWorked>(User);
