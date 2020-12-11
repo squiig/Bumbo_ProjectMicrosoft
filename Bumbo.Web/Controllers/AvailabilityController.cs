@@ -24,9 +24,9 @@ namespace Bumbo.Web.Controllers
 		public AvailabilityController(UserManager<IdentityUser> userManager)
 		{
 			_calendarLogic = new CalendarLogic();
-			_employeeLogic = new EmployeeLogic();
+			_employeeLogic = new EmployeeLogic(userManager);
 			_userManager = userManager;
-			_availabilityLogic = new AvailabilityLogic();
+			_availabilityLogic = new AvailabilityLogic(userManager);
 		}
 
 		#region Index-Details

@@ -7,6 +7,7 @@ using Bumbo.DataAccess.Models;
 using Bumbo.Web.Helpers;
 using Bumbo.Web.ViewModels;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Bumbo.Web.Controllers
@@ -16,7 +17,7 @@ namespace Bumbo.Web.Controllers
 	{
 		private ShiftPlannedLogic _shiftPlannedLogic;
 
-		public ShiftPlannedController()
+		public ShiftPlannedController(UserManager<IdentityUser> userManager)
 		{
 			_shiftPlannedLogic = new ShiftPlannedLogic();
 		}

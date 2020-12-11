@@ -16,10 +16,10 @@ namespace Bumbo.BusinessLogic
 		private readonly EmployeeLogic _employeeLogic;
 		private readonly ShiftPlannedLogic _shiftPlannedLogic;
 
-		public AvailabilityLogic()
+		public AvailabilityLogic(UserManager<IdentityUser> userManager)
 		{
 			_dataAccess = new AvailabilityDataAccess();
-			_employeeLogic = new EmployeeLogic();
+			_employeeLogic = new EmployeeLogic(userManager);
 			_calendarLogic = new CalendarLogic();
 			_shiftPlannedLogic = new ShiftPlannedLogic();
 		}

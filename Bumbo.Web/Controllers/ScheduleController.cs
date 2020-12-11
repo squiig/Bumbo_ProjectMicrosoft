@@ -24,9 +24,9 @@ namespace Bumbo.Web.Controllers
 		{
 			_userManager = userManager;
 			_shiftPlannedLogic = new ShiftPlannedLogic();
-			_availabilityLogic = new AvailabilityLogic();
+			_availabilityLogic = new AvailabilityLogic(userManager);
 			_calendarLogic = new CalendarLogic();
-			_employeeLogic = new EmployeeLogic();
+			_employeeLogic = new EmployeeLogic(userManager);
 		}
 
 		[Authorize(Roles = Constants.MANAGER_ROLE)]
@@ -82,7 +82,8 @@ namespace Bumbo.Web.Controllers
 		public IActionResult Create()
 		{
 			IdentityUser user = _userManager.GetUserAsync(User).Result;
-			if (!_shiftPlannedLogic.CreateShiftForNewWeek(user))
+			string employeeId = _employeeLogic.GetEmployeeByUserId(user.Id).Id;
+			if (!_shiftPlannedLogic.CreateShiftForNewWeek(employeeId))
 			{
 				TempData["DbError"] = ViewErrors.DATABASE_SAVE_ERROR;
 			}

@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using Bumbo.BusinessLogic;
+using Bumbo.BusinessLogic.Legal.GeneralLaborLaw;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
@@ -19,13 +21,15 @@ namespace Bumbo.Web.Controllers
 		private readonly EmployeeLogic _employeeLogic;
         private readonly FunctionLogic _functionLogic;
         private readonly UserManager<IdentityUser> _userManager;
+        private CalendarLogic _calendarLogic;
 
         public EmployeeController(UserManager<IdentityUser> userManager)
         {
 	        _userManager = userManager;
 			_userLogic = new UserLogic(userManager);
-	        _employeeLogic = new EmployeeLogic();
+	        _employeeLogic = new EmployeeLogic(userManager);
             _functionLogic = new FunctionLogic();
+            _calendarLogic = new CalendarLogic();
         }
 
         [Authorize(Roles = Constants.MANAGER_ROLE)]
@@ -76,6 +80,57 @@ namespace Bumbo.Web.Controllers
             return View(employeeUserViewModel);
         }
 
+        [Authorize(Roles = Constants.EMPLOYEE_ROLE)]
+        public IActionResult WorkedHoursIndex([FromQuery] string week)
+        {
+	        if (week == null)
+	        {
+		        CalendarLogic calendarLogic = new CalendarLogic();
+		        week = calendarLogic.GetIso8601WeekOfYear(DateTime.Now).ToString();
+	        }
+
+	        Dictionary<string, List<ShiftWorked>> shiftsWorked = _employeeLogic.GetShiftsWorkedPerWeekByEmployee(User);
+	        ShiftsWorkedViewModel viewModel = new ShiftsWorkedViewModel
+	        {
+		        ShowShiftsOfWeek = week
+	        };
+
+	        if (shiftsWorked.Count == 0)
+	        {
+		        viewModel.ShiftsWorked = null;
+	        }
+	        else
+	        {
+		        viewModel.ShiftsWorked = shiftsWorked;
+		        viewModel.ShiftWeeks = _employeeLogic.GetWeeksWithShiftsWorked(viewModel.ShiftsWorked);
+	        }
+	        return View(viewModel);
+        }
+
+        [Authorize(Roles = Constants.EMPLOYEE_ROLE)]
+        public IActionResult WorkedHoursDetails(string day, string redirectToWeek, string employee, string startTime)
+        {
+	        ShiftWorked shiftWorked = _employeeLogic.GetShiftWorkedOnDayByEmployee(day, employee, startTime);
+
+	        if (shiftWorked == null)
+	        {
+		        return WorkedHoursIndex(redirectToWeek);
+	        }
+
+	        GLLContract gllContract = new GLLContract(_userManager);
+	        decimal percentage = gllContract.GetNormalizedShiftPayoutPercentage(shiftWorked);
+
+	        TimeSpan diff = shiftWorked.End.TimeOfDay - shiftWorked.Begin.TimeOfDay;
+
+	        ShiftWorkedDetailsViewModel shiftWorkedDetailsViewModel = new ShiftWorkedDetailsViewModel
+	        {
+		        ShiftWorked = shiftWorked, RedirectToWeek = redirectToWeek,
+		        MinutesOfBreak = _employeeLogic.GetBreakMinutesByWorkedHours(diff.TotalMinutes),
+		        SurchargePercentage = (percentage - 1) * 100
+	        };
+
+	        return View(shiftWorkedDetailsViewModel);
+        }
 		[Authorize(Roles = Constants.MANAGER_ROLE)]
 		public IActionResult Edit(string id)
 		{

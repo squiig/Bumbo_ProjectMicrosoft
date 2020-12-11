@@ -1,19 +1,29 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using System.Security.Claims;
+using Bumbo.BusinessLogic.Helpers;
+using Bumbo.BusinessLogic.Legal.GeneralLaborLaw;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 namespace Bumbo.BusinessLogic
 {
-	public class EmployeeLogic
-	{
-		private readonly ShiftPlannedLogic _shiftPlannedLogic;
+    public class EmployeeLogic
+    {
+	    private readonly ShiftPlannedLogic _shiftPlannedLogic;
+	    private readonly UserManager<IdentityUser> _userManager;
+	    private readonly CalendarLogic _calendarLogic;
 
-		public EmployeeLogic()
-		{
-			_shiftPlannedLogic = new ShiftPlannedLogic();
-		}
+	    public EmployeeLogic(UserManager<IdentityUser> userManager)
+	    {
+		    _userManager = userManager;
+		    _shiftPlannedLogic = new ShiftPlannedLogic();
+			_calendarLogic = new CalendarLogic();
+	    }
 
 		public Employee GetEmployee(string employeeId)
 		{
@@ -129,5 +139,92 @@ namespace Bumbo.BusinessLogic
 
 			return schoolHoursOnDay;
 		}
-	}
+
+		public Employee GetEmployeeByUser(ClaimsPrincipal claimsPrincipal)
+        {
+	        IdentityUser user = _userManager.FindByNameAsync(claimsPrincipal.Identity.Name).Result;
+	        Employee employee;
+	        using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+	        {
+		        employee = context.Employees.FirstOrDefault(e => e.UserId == user.Id);
+	        }
+
+	        return employee;
+        }
+
+        public List<string> GetWeeksWithShiftsWorked(ClaimsPrincipal user)
+        {
+	        Dictionary<string, List<ShiftWorked>> shifts = GetShiftsWorkedPerWeekByEmployee(user);
+	        return shifts.Keys.ToList();
+        }
+
+        public List<string> GetWeeksWithShiftsWorked(Dictionary<string, List<ShiftWorked>> shifts)
+        {
+	        return shifts.Keys.ToList();
+        }
+
+        public Dictionary<string, List<ShiftWorked>> GetShiftsWorkedPerWeekByEmployee(ClaimsPrincipal user)
+        {
+	        List<ShiftWorked> shiftsWorked;
+	        Dictionary<string, List<ShiftWorked>> shiftsWorkedPerWeek = new Dictionary<string, List<ShiftWorked>>();
+	        Employee employee = GetEmployeeByUser(user);
+	        using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+	        {
+		        shiftsWorked = context.ShiftsWorked.Where(s => s.EmployeeId == employee.Id).ToList();
+		        context.Dispose();
+	        }
+
+	        foreach (ShiftWorked shiftWorked in shiftsWorked)
+	        {
+		        string key = "";
+		        int week = _calendarLogic.GetIso8601WeekOfYear(shiftWorked.Begin);
+		        if (shiftWorked.Begin.Year != DateTime.Now.Year)
+		        {
+			        key = $"{week.ToString()} - {shiftWorked.Begin.Year}";
+		        }
+		        else
+		        {
+			        key = week.ToString();
+		        }
+
+		        if (shiftsWorkedPerWeek.ContainsKey(key))
+		        {
+			        shiftsWorkedPerWeek[key].Add(shiftWorked);
+		        }
+		        else
+		        {
+			        shiftsWorkedPerWeek.Add(key, new List<ShiftWorked>());
+			        shiftsWorkedPerWeek[key].Add(shiftWorked);
+		        }
+	        }
+
+	        return shiftsWorkedPerWeek;
+        }
+
+	    public ShiftWorked GetShiftWorkedOnDayByEmployee(string dayYear, string employeeId, string startTime)
+	    {
+		    int day = int.Parse(dayYear.Split("-")[0]);
+		    int year = int.Parse(dayYear.Split("-")[1]);
+		    TimeSpan startTimeSpan = TimeSpan.Parse(startTime);
+
+		    ShiftWorked shiftWorked;
+		    using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+		    {
+			    shiftWorked = context.ShiftsWorked.First(s => s.Begin.Day == day && s.Begin.Year == year && s.EmployeeId == employeeId &&
+			                                                  s.Begin.TimeOfDay == startTimeSpan);
+		    }
+
+		    return shiftWorked;
+	    }
+
+	    public int GetBreakMinutesByWorkedHours(double totalMinutes)
+	    {
+		    int firstBreakAmount = Convert.ToInt32(Math.Floor((decimal) (totalMinutes / GLLContract.MINUTES_UNTIL_FIRST_BREAK)));
+		    int minutesOfBreak = GLLContract.FIRST_BREAK_MINUTES * firstBreakAmount;
+
+		    int secondBreakAmount = Convert.ToInt32(Math.Floor((decimal) (totalMinutes / GLLContract.MINUTES_UNTIL_SECOND_BREAK)));
+		    minutesOfBreak += GLLContract.SECOND_BREAK_MINUTES * secondBreakAmount;
+		    return minutesOfBreak;
+	    }
+    }
 }
