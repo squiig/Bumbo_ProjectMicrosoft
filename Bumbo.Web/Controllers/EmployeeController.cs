@@ -170,6 +170,106 @@ namespace Bumbo.Web.Controllers
 			return View(viewModel);
 		}
 
+        [Authorize(Roles = Constants.MANAGER_ROLE)]
+        public IActionResult Index()
+        {
+            List<Employee> employees = _employeeLogic.GetAllEmployees();
+            return View(employees);
+        }
+
+        [Authorize(Roles = Constants.MANAGER_ROLE)]
+        public IActionResult Create()
+        {
+            List<Function> functions = _functionLogic.GetAllFunctions();
+            EmployeeUserViewModel model = new EmployeeUserViewModel();
+            foreach (Function function in functions)
+            {
+                SelectListItem item = new SelectListItem {Value = function.Name, Text = function.Name};
+                model.Functions.Add(item);
+            }
+            return View(model);
+        }
+
+        [HttpPost, ActionName("Create")]
+        [ValidateAntiForgeryToken]
+        [Authorize(Roles = Constants.MANAGER_ROLE)]
+        public IActionResult CreateEmployee(EmployeeUserViewModel employeeUserViewModel)
+        {
+            if (ModelState.IsValid && employeeUserViewModel.Password == employeeUserViewModel.VerifyPassword)
+            {
+                if (_userManager.FindByEmailAsync(employeeUserViewModel.Email).Result != null)
+                {
+                    ViewData["error"] = "Een account bestaat al met dit emailadres";
+                    return View(employeeUserViewModel);
+                }
+
+                _userLogic.CreateEmployeeAndUser(employeeUserViewModel, User);
+
+                return RedirectToAction("Index");
+            }
+
+            List<Function> functions = _functionLogic.GetAllFunctions();
+            foreach (Function function in functions)
+            {
+                SelectListItem item = new SelectListItem {Value = function.Name, Text = function.Name};
+                employeeUserViewModel.Functions.Add(item);
+            }
+
+            return View(employeeUserViewModel);
+        }
+
+        [Authorize(Roles = Constants.EMPLOYEE_ROLE)]
+        public IActionResult WorkedHoursIndex([FromQuery] string week)
+        {
+	        if (week == null)
+	        {
+		        CalendarLogic calendarLogic = new CalendarLogic();
+		        week = calendarLogic.GetIso8601WeekOfYear(DateTime.Now).ToString();
+	        }
+
+	        Dictionary<string, List<ShiftWorked>> shiftsWorked = _employeeLogic.GetShiftsWorkedPerWeekByEmployee(User);
+	        ShiftsWorkedViewModel viewModel = new ShiftsWorkedViewModel
+	        {
+		        ShowShiftsOfWeek = week
+	        };
+
+	        if (shiftsWorked.Count == 0)
+	        {
+		        viewModel.ShiftsWorked = null;
+	        }
+	        else
+	        {
+		        viewModel.ShiftsWorked = shiftsWorked;
+		        viewModel.ShiftWeeks = _employeeLogic.GetWeeksWithShiftsWorked(viewModel.ShiftsWorked);
+	        }
+	        return View(viewModel);
+        }
+
+        [Authorize(Roles = Constants.EMPLOYEE_ROLE)]
+        public IActionResult WorkedHoursDetails(string day, string redirectToWeek, string employee, string startTime)
+        {
+	        ShiftWorked shiftWorked = _employeeLogic.GetShiftWorkedOnDayByEmployee(day, employee, startTime);
+
+	        if (shiftWorked == null)
+	        {
+		        return WorkedHoursIndex(redirectToWeek);
+	        }
+
+	        GLLContract gllContract = new GLLContract(_userManager);
+	        decimal percentage = gllContract.GetNormalizedShiftPayoutPercentage(shiftWorked);
+
+	        TimeSpan diff = shiftWorked.End.TimeOfDay - shiftWorked.Begin.TimeOfDay;
+
+	        ShiftWorkedDetailsViewModel shiftWorkedDetailsViewModel = new ShiftWorkedDetailsViewModel
+	        {
+		        ShiftWorked = shiftWorked, RedirectToWeek = redirectToWeek,
+		        MinutesOfBreak = _employeeLogic.GetBreakMinutesByWorkedHours(diff.TotalMinutes),
+		        SurchargePercentage = (percentage - 1) * 100
+	        };
+
+	        return View(shiftWorkedDetailsViewModel);
+        }
+        
 		[Authorize(Roles = Constants.MANAGER_ROLE)]
 		public IActionResult Edit(string id)
 		{

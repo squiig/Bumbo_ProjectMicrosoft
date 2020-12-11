@@ -76,8 +76,10 @@ namespace Bumbo.BusinessLogic
 
 		public List<Object> GetWeekMonthYear(DateTime time)
 		{
-			List<Object> weekMonthYearList = new List<object>();
-			weekMonthYearList.Add(GetIso8601WeekOfYear(time));
+			List<Object> weekMonthYearList = new List<object>
+			{
+				GetIso8601WeekOfYear(time)
+			};
 			int month = time.Month;
 			switch (month)
 			{
@@ -128,25 +130,30 @@ namespace Bumbo.BusinessLogic
 
 		public string GetDayName(int i)
 		{
-			switch (i)
+			return i switch
 			{
-				case 0:
-					return "Ma, ";
-				case 1:
-					return "Di, ";
-				case 2:
-					return "Wo, ";
-				case 3:
-					return "Do, ";
-				case 4:
-					return "Vr, ";
-				case 5:
-					return "Za, ";
-				case 6:
-					return "Zo, ";
-				default:
-					return "onbekend";
+				0 => "Ma, ",
+				1 => "Di, ",
+				2 => "Wo, ",
+				3 => "Do, ",
+				4 => "Vr, ",
+				5 => "Za, ",
+				6 => "Zo, ",
+				_ => "onbekend",
+			};
+		}
+
+		public List<(int, int)> GetComingWeeks(int amount = 10)
+		{
+			List<(int, int)> weeks = new List<(int, int)>();
+			DateTime today = DateTime.Today;
+			for(int i = 0; i < amount; i++)
+			{
+				weeks.Add((today.Year, GetIso8601WeekOfYear(today)));
+				today = today.AddDays(7);
 			}
+
+			return weeks;
 		}
 	}
 }

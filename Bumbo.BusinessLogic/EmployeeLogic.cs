@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Security.Claims;
 using Bumbo.BusinessLogic.Helpers;
+using Bumbo.BusinessLogic.Legal.GeneralLaborLaw;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Models;
 using Microsoft.AspNetCore.Identity;
@@ -15,11 +16,13 @@ namespace Bumbo.BusinessLogic
     {
 	    private readonly ShiftPlannedLogic _shiftPlannedLogic;
 	    private readonly UserManager<IdentityUser> _userManager;
+	    private readonly CalendarLogic _calendarLogic;
 
 	    public EmployeeLogic(UserManager<IdentityUser> userManager)
 	    {
-		    _shiftPlannedLogic = new ShiftPlannedLogic();
 		    _userManager = userManager;
+		    _shiftPlannedLogic = new ShiftPlannedLogic();
+			_calendarLogic = new CalendarLogic();
 	    }
 
 		public Employee GetEmployee(string employeeId)
@@ -155,7 +158,10 @@ namespace Bumbo.BusinessLogic
 	        return shifts.Keys.ToList();
         }
 
-        public List<string> GetWeeksWithShiftsWorked(Dictionary<string, List<ShiftWorked>> shifts) => shifts.Keys.ToList();
+        public List<string> GetWeeksWithShiftsWorked(Dictionary<string, List<ShiftWorked>> shifts)
+        {
+	        return shifts.Keys.ToList();
+        }
 
 	    public ShiftWorked GetShiftWorkedOnDayByEmployee(string dayYear, string employeeId, string startTime)
 	    {
@@ -175,11 +181,11 @@ namespace Bumbo.BusinessLogic
 
 	    public int GetBreakMinutesByWorkedHours(double totalMinutes)
 	    {
-		    int firstBreakAmount = Convert.ToInt32(Math.Floor((decimal) (totalMinutes / BLConstants.MINUTES_UNTIL_FIRST_BREAK)));
-		    int minutesOfBreak = BLConstants.FIRST_BREAK_MINUTES * firstBreakAmount;
+		    int firstBreakAmount = Convert.ToInt32(Math.Floor((decimal) (totalMinutes / GLLContract.MINUTES_UNTIL_FIRST_BREAK)));
+		    int minutesOfBreak = GLLContract.FIRST_BREAK_MINUTES * firstBreakAmount;
 
-		    int secondBreakAmount = Convert.ToInt32(Math.Floor((decimal) (totalMinutes / BLConstants.MINUTES_UNTIL_SECOND_BREAK)));
-		    minutesOfBreak += BLConstants.SECOND_BREAK_MINUTES * secondBreakAmount;
+		    int secondBreakAmount = Convert.ToInt32(Math.Floor((decimal) (totalMinutes / GLLContract.MINUTES_UNTIL_SECOND_BREAK)));
+		    minutesOfBreak += GLLContract.SECOND_BREAK_MINUTES * secondBreakAmount;
 		    return minutesOfBreak;
 	    }
 
