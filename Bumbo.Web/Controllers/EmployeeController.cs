@@ -87,8 +87,7 @@ namespace Bumbo.Web.Controllers
 		{
 			if (week == null)
 			{
-				CalendarLogic calendarLogic = new CalendarLogic();
-				week = calendarLogic.GetIso8601WeekOfYear(DateTime.Now).ToString();
+				week = _calendarLogic.GetIso8601WeekOfYear(DateTime.Now).ToString();
 			}
 
 			Dictionary<string, List<ShiftWorked>> shiftsWorked = _employeeLogic.GetShifts<ShiftWorked>(User);
@@ -139,8 +138,7 @@ namespace Bumbo.Web.Controllers
 		{
 			if (week == null)
 			{
-				CalendarLogic calendarLogic = new CalendarLogic();
-				week = calendarLogic.GetIso8601WeekOfYear(DateTime.Now).ToString();
+				week = _calendarLogic.GetIso8601WeekOfYear(DateTime.Now).ToString();
 			}
 
 			Dictionary<string, List<ShiftPlanned>> shiftsPlanned = _employeeLogic.GetShifts<ShiftPlanned>(User);
