@@ -45,20 +45,13 @@
 							<li class="nav-item">
 								<a class="nav-link text-dark" asp-area="" asp-controller="Availability" asp-action="Index" asp-route-week="0" asp-route-year="0">Beschikbaarheid</a>
 							</li>
-						}
-
-						@if (User.IsInRole(Constants.EMPLOYEE_ROLE))
-						{
+							<li class="nav-item">
+								<a class="nav-link text-dark" asp-controller="Employee" asp-action="Schedule">Rooster</a>
+							</li>
 							<li class="nav-item">
 								<a class="nav-link text-dark" asp-controller="Employee" asp-action="WorkedHoursIndex">Gewerkte Uren</a>
 							</li>
 						}
-                        @if (User.IsInRole(Constants.EMPLOYEE_ROLE))
-                        {
-	                        <li class="nav-item">
-		                        <a class="nav-link text-dark" asp-controller="Employee" asp-action="WorkedHoursIndex">Gewerkte Uren</a>
-	                        </li>
-                        }
                     </ul>
                 </div>
             </div>
