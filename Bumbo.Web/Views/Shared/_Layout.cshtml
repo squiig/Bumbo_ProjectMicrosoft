@@ -53,16 +53,22 @@
 								<a class="nav-link text-dark" asp-controller="Employee" asp-action="WorkedHoursIndex">Gewerkte Uren</a>
 							</li>
 						}
-					</ul>
-			</div>
-		</div>
-	</nav>
-</header>
-<div class="container">
-	<main role="main" class="pb-3">
-		@RenderBody()
-	</main>
-</div>
+                        @if (User.IsInRole(Constants.EMPLOYEE_ROLE))
+                        {
+	                        <li class="nav-item">
+		                        <a class="nav-link text-dark" asp-controller="Employee" asp-action="WorkedHoursIndex">Gewerkte Uren</a>
+	                        </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
 
 <footer class="border-top footer text-muted">
 	<div class="container">
