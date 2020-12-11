@@ -139,7 +139,7 @@ namespace Bumbo.BusinessLogic
 
 			return schoolHoursOnDay;
 		}
-	}
+
 		public Employee GetEmployeeByUser(ClaimsPrincipal claimsPrincipal)
         {
 	        IdentityUser user = _userManager.FindByNameAsync(claimsPrincipal.Identity.Name).Result;
