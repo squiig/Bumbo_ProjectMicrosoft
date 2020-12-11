@@ -6,6 +6,7 @@ using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
 using Bumbo.Web.Helpers;
 using Bumbo.Web.ViewModels;
+using Bumbo.Web.ViewModels.Schedule;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
