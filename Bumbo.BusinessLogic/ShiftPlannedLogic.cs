@@ -14,11 +14,11 @@ namespace Bumbo.BusinessLogic
 	public class ShiftPlannedLogic : ShiftLogic
 	{
 		private readonly ShiftPlannedDataAccess _shiftPlannedDataAccess;
-		private readonly EmployeeDataAcess _employeeDataAccess;
+		private readonly EmployeeDataAccess _employeeDataAccess;
 
 		public ShiftPlannedLogic()
 		{
-			_employeeDataAccess = new EmployeeDataAcess();
+			_employeeDataAccess = new EmployeeDataAccess();
 			_shiftPlannedDataAccess = new ShiftPlannedDataAccess();
 		}
 
@@ -41,14 +41,12 @@ namespace Bumbo.BusinessLogic
 			return _shiftPlannedDataAccess.GetLatestShiftPlanned();
 		}
 
-		public bool CreateShiftForNewWeek(IdentityUser identityUser)
+		public bool CreateShiftForNewWeek(string employeeId)
 		{
 			ShiftPlanned latestShiftPlanned = GetLatestShiftPlanned();
 
 			if (latestShiftPlanned == null)
 			{
-				string employeeId = _employeeDataAccess.GetEmployeeByUserId(identityUser.Id).Id;
-
 				ShiftPlanned shift = new ShiftPlanned
 				{
 					Begin = DateTime.Today.FirstDayInWeek(),

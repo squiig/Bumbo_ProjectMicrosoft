@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
 using Bumbo.BusinessLogic;
+using Bumbo.BusinessLogic.Legal.GeneralLaborLaw;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
@@ -17,70 +20,160 @@ namespace Bumbo.Web.Controllers
 	{
 		private readonly UserLogic _userLogic;
 		private readonly EmployeeLogic _employeeLogic;
-        private readonly FunctionLogic _functionLogic;
-        private readonly UserManager<IdentityUser> _userManager;
+		private readonly FunctionLogic _functionLogic;
+		private readonly UserManager<IdentityUser> _userManager;
+		private CalendarLogic _calendarLogic;
 
-        public EmployeeController(UserManager<IdentityUser> userManager)
-        {
-	        _userManager = userManager;
+		public EmployeeController(UserManager<IdentityUser> userManager)
+		{
+			_userManager = userManager;
 			_userLogic = new UserLogic(userManager);
-	        _employeeLogic = new EmployeeLogic();
-            _functionLogic = new FunctionLogic();
-        }
+			_employeeLogic = new EmployeeLogic(userManager);
+			_functionLogic = new FunctionLogic();
+			_calendarLogic = new CalendarLogic();
+		}
 
-        [Authorize(Roles = Constants.MANAGER_ROLE)]
-        public IActionResult Index()
-        {
-            List<Employee> employees = _employeeLogic.GetAllEmployees();
-            return View(employees);
-        }
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		public IActionResult Index()
+		{
+			List<Employee> employees = _employeeLogic.GetAllEmployees();
+			return View(employees);
+		}
 
-        [Authorize(Roles = Constants.MANAGER_ROLE)]
-        public IActionResult Create()
-        {
-            List<Function> functions = _functionLogic.GetAllFunctions();
-            EmployeeUserViewModel model = new EmployeeUserViewModel();
-            foreach (Function function in functions)
-            {
-                SelectListItem item = new SelectListItem {Value = function.Name, Text = function.Name};
-                model.Functions.Add(item);
-            }
-            return View(model);
-        }
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		public IActionResult Create()
+		{
+			List<Function> functions = _functionLogic.GetAllFunctions();
+			EmployeeUserViewModel model = new EmployeeUserViewModel();
+			foreach (Function function in functions)
+			{
+				SelectListItem item = new SelectListItem {Value = function.Name, Text = function.Name};
+				model.Functions.Add(item);
+			}
 
-        [HttpPost, ActionName("Create")]
-        [ValidateAntiForgeryToken]
-        [Authorize(Roles = Constants.MANAGER_ROLE)]
-        public IActionResult CreateEmployee(EmployeeUserViewModel employeeUserViewModel)
-        {
-            if (ModelState.IsValid && employeeUserViewModel.Password == employeeUserViewModel.VerifyPassword)
-            {
-                if (_userManager.FindByEmailAsync(employeeUserViewModel.Email).Result != null)
-                {
-                    ViewData["error"] = "Een account bestaat al met dit emailadres";
-                    return View(employeeUserViewModel);
-                }
+			return View(model);
+		}
 
-                _userLogic.CreateEmployeeAndUser(employeeUserViewModel, User);
+		[HttpPost, ActionName("Create")]
+		[ValidateAntiForgeryToken]
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		public IActionResult CreateEmployee(EmployeeUserViewModel employeeUserViewModel)
+		{
+			if (ModelState.IsValid && employeeUserViewModel.Password == employeeUserViewModel.VerifyPassword)
+			{
+				if (_userManager.FindByEmailAsync(employeeUserViewModel.Email).Result != null)
+				{
+					ViewData["error"] = "Een account bestaat al met dit emailadres";
+					return View(employeeUserViewModel);
+				}
 
-                return RedirectToAction("Index");
-            }
+				_userLogic.CreateEmployeeAndUser(employeeUserViewModel, User);
 
-            List<Function> functions = _functionLogic.GetAllFunctions();
-            foreach (Function function in functions)
-            {
-                SelectListItem item = new SelectListItem {Value = function.Name, Text = function.Name};
-                employeeUserViewModel.Functions.Add(item);
-            }
+				return RedirectToAction("Index");
+			}
 
-            return View(employeeUserViewModel);
-        }
+			List<Function> functions = _functionLogic.GetAllFunctions();
+			foreach (Function function in functions)
+			{
+				SelectListItem item = new SelectListItem {Value = function.Name, Text = function.Name};
+				employeeUserViewModel.Functions.Add(item);
+			}
+
+			return View(employeeUserViewModel);
+		}
+
+		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
+		public IActionResult WorkedHoursIndex([FromQuery] string week)
+		{
+			if (week == null)
+			{
+				week = _calendarLogic.GetIso8601WeekOfYear(DateTime.Now).ToString();
+			}
+
+			Dictionary<string, List<ShiftWorked>> shiftsWorked = _employeeLogic.GetShifts<ShiftWorked>(User);
+			ShiftsWorkedViewModel viewModel = new ShiftsWorkedViewModel
+			{
+				ShowShiftsOfWeek = week
+			};
+
+			if (shiftsWorked.Count == 0)
+			{
+				viewModel.ShiftsWorked = null;
+			}
+			else
+			{
+				viewModel.ShiftsWorked = shiftsWorked;
+				viewModel.ShiftWeeks = _employeeLogic.GetWeeksWithShiftsWorked(viewModel.ShiftsWorked);
+			}
+
+			return View(viewModel);
+		}
+
+		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
+		public IActionResult WorkedHoursDetails(string day, string redirectToWeek, string employee, string startTime)
+		{
+			ShiftWorked shiftWorked = _employeeLogic.GetShiftWorkedOnDayByEmployee(day, employee, startTime);
+
+			if (shiftWorked == null)
+			{
+				return WorkedHoursIndex(redirectToWeek);
+			}
+
+			GLLContract gllContract = new GLLContract(_userManager);
+			decimal percentage = gllContract.GetNormalizedShiftPayoutPercentage(shiftWorked);
+
+			TimeSpan diff = shiftWorked.End.TimeOfDay - shiftWorked.Begin.TimeOfDay;
+
+			ShiftWorkedDetailsViewModel shiftWorkedDetailsViewModel = new ShiftWorkedDetailsViewModel
+			{
+				ShiftWorked = shiftWorked, RedirectToWeek = redirectToWeek,
+				MinutesOfBreak = _employeeLogic.GetBreakMinutesByWorkedHours(diff.TotalMinutes),
+				SurchargePercentage = (percentage - 1) * 100
+			};
+
+			return View(shiftWorkedDetailsViewModel);
+		}
+
+		public IActionResult Schedule([FromQuery] string week)
+		{
+			if (week == null)
+			{
+				week = _calendarLogic.GetIso8601WeekOfYear(DateTime.Now).ToString();
+			}
+
+			Dictionary<string, List<ShiftPlanned>> shiftsPlanned = _employeeLogic.GetShifts<ShiftPlanned>(User);
+
+			foreach (string key in shiftsPlanned.Keys.ToList())
+			{
+				shiftsPlanned[key] = shiftsPlanned[key].Where(s => s.IsPublished).ToList();
+			}
+
+			EmployeeSchedule viewModel = new EmployeeSchedule()
+			{
+				ShowShiftsOfWeek = week
+			};
+
+
+			if (shiftsPlanned.Count == 0)
+			{
+				viewModel.ShiftsPlanned = null;
+			}
+			else
+			{
+				viewModel.ShiftsPlanned = shiftsPlanned;
+				viewModel.ShiftWeeks = _employeeLogic.GetWeeksWithShiftsPlanned(viewModel.ShiftsPlanned);
+
+			}
+
+			return View(viewModel);
+		}
 
 		[Authorize(Roles = Constants.MANAGER_ROLE)]
 		public IActionResult Edit(string id)
 		{
 			Employee employee = _employeeLogic.GetEmployee(id);
-			if (employee == null) {
+			if (employee == null)
+			{
 				return RedirectToAction("Index");
 			}
 
@@ -88,9 +181,10 @@ namespace Bumbo.Web.Controllers
 			EmployeeViewModel model = new EmployeeViewModel(employee);
 			foreach (Function function in functions)
 			{
-				SelectListItem item = new SelectListItem { Value = function.Name, Text = function.Name };
+				SelectListItem item = new SelectListItem {Value = function.Name, Text = function.Name};
 				model.Functions.Add(item);
 			}
+
 			return View(model);
 		}
 
@@ -109,7 +203,7 @@ namespace Bumbo.Web.Controllers
 			List<Function> functions = _functionLogic.GetAllFunctions();
 			foreach (Function function in functions)
 			{
-				SelectListItem item = new SelectListItem { Value = function.Name, Text = function.Name };
+				SelectListItem item = new SelectListItem {Value = function.Name, Text = function.Name};
 				employeeViewModel.Functions.Add(item);
 			}
 

@@ -2,9 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Bumbo.BusinessLogic.Helpers;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
+using Microsoft.AspNetCore.Identity;
 
 namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 {
@@ -17,11 +19,6 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 	 */
 	public class GLLContract : ILaborContract
 	{
-		public const int MINUTES_UNTIL_FIRST_BREAK = 270; // 4.5 hours
-		public const int MINUTES_UNTIL_SECOND_BREAK = 480; // 8 hours
-		public const int FIRST_BREAK_MINUTES = 30;
-		public const int SECOND_BREAK_MINUTES = 30;
-
 		// Normalized percentages
 		public const decimal SICK_PAYOUT_FRACTION = 0.7m;
 		public const decimal _0_TO_6_ALLOWANCE = 0.5m;
@@ -29,21 +26,25 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 		public const decimal _21_TO_24_ALLOWANCE = 0.5m;
 		public const decimal SATURDAY_18_TO_24_ALLOWANCE = 0.5m;
 		public const decimal SUNDAY_AND_HOLIDAY_ALLOWANCE = 1m;
+		public const int MINUTES_UNTIL_FIRST_BREAK = 270; // 4.5 hours
+		public const int MINUTES_UNTIL_SECOND_BREAK = 480; // 8 hours
+		public const int FIRST_BREAK_MINUTES = 30;
+		public const int SECOND_BREAK_MINUTES = 30;
 
 		public ICollection<IWorkingCondition> Conditions { get; }
 
-		public GLLContract()
+		public GLLContract(UserManager<IdentityUser> userManager)
 		{
 			Conditions = new List<IWorkingCondition>()
 			{
-				new Max12HoursPerShift(),
+				new Max12HoursPerShift(userManager),
 				new Max60HoursPerWeek(),
 				new YoungerMinorMax7PM(),
 				new YoungerMinor12HoursPerSchoolWeek(),
 				new YoungerMinor40HoursPerWeek(),
 				new YoungerMinorMax5DaysPerWeek(),
-				new YoungerMinorMax8HoursPerDay(),
-				new OlderMinorMax9HoursPerDay(),
+				new YoungerMinorMax8HoursPerDay(userManager),
+				new OlderMinorMax9HoursPerDay(userManager),
 				new OlderMinorMax40HoursAverageOver4Weeks()
 			};
 		}
