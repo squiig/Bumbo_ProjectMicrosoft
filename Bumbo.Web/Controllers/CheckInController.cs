@@ -6,9 +6,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Bumbo.Web.ViewModels;
+using Microsoft.AspNetCore.Authorization;
+using Bumbo.DataAccess.Helpers;
 
 namespace Bumbo.Web.Controllers
 {
+	[Authorize]
 	public class CheckInController : Controller
 	{
 		private CheckInLogic _checkInLogic;
@@ -20,6 +23,7 @@ namespace Bumbo.Web.Controllers
 			_checkInLogic = new CheckInLogic(_userManager);
 		}
 
+		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
 		public IActionResult Index()
 		{
 			CheckInViewModel checkInViewModel = new CheckInViewModel();
@@ -33,6 +37,7 @@ namespace Bumbo.Web.Controllers
 		}
 
 		[HttpPost]
+		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
 		public IActionResult Index(CheckInViewModel checkInViewModel)
 		{
 			DateTime checkInValue = DateTime.Now;
