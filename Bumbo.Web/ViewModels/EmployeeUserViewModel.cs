@@ -53,9 +53,11 @@ namespace Bumbo.Web.ViewModels
 		public string Function { get; set; }
 
 		[Display(Name = "Wachtwoord"), Required]
+		[DataType(DataType.Password)]
 		public string Password { get; set; }
 
 		[Display(Name = "Verifieer wachtwoord"), Required, Remote("VerifyPassword", "Employee", AdditionalFields = nameof(Password))]
+		[DataType(DataType.Password)]
 		public string VerifyPassword { get; set; }
 
 		[Required]
