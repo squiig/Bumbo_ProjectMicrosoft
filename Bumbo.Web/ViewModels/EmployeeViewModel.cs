@@ -38,7 +38,7 @@ namespace Bumbo.Web.ViewModels
 		[StringLength(12), Required]
 		public string PhoneNumber { get; set; }
 
-		[StringLength(45), Required]
+		[StringLength(45), Required, EmailAddress]
 		public string Email { get; set; }
 
 		[Display(Name = "Datum indiensttreding")]
