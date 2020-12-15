@@ -66,6 +66,8 @@
 
 	@Html.AntiForgeryToken()
 	@Html.HiddenFor(m => m.Id)
+
+	@Html.HiddenFor(m => m.UserId)
 	<button id="submit" type="submit" class="btn btn-primary">Opslaan</button>
 	<button id="submit" asp-route-id="@Model.UserId" asp-action="Delete" class="btn btn-danger">@Model.FirstName Verwijderen</button>
 </form>

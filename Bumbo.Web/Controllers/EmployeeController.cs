@@ -225,16 +225,16 @@ namespace Bumbo.Web.Controllers
 
 		[ActionName("Delete")]
 		[Authorize(Roles = Constants.MANAGER_ROLE)]
-		public async Task<IActionResult> Delete(string UserId)
+		public async Task<IActionResult> Delete(EmployeeViewModel employeeViewModel)
 		{
 			if (ModelState.IsValid)
 			{
-				IdentityUser user = await _userManager.FindByIdAsync(UserId);
+				IdentityUser user = await _userManager.FindByIdAsync(employeeViewModel.UserId);
 				await _userManager.DeleteAsync(user);
-				_employeeLogic.DeleteEmployeeByUserId(UserId);
+				_employeeLogic.DeleteEmployeeByUserId(employeeViewModel.UserId);
 			}
 
-			return Redirect("Index");
+			return Redirect("/Employee");
 		}
 
 		[ActionName("Vacation")]
