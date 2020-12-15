@@ -6,10 +6,7 @@ using System.Net;
 using System.Threading.Tasks;
 using System.Security.Claims;
 using Bumbo.BusinessLogic;
-using Bumbo.BusinessLogic.Helpers;
 using Bumbo.BusinessLogic.Legal.GeneralLaborLaw;
-using Bumbo.DataAccess;
-using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
 using Bumbo.Web.ViewModels;
 using Microsoft.AspNetCore.Authorization;
@@ -78,6 +75,10 @@ namespace Bumbo.Web.Controllers
 				int branchId = _employeeLogic.GetEmployeeByUser(User).BranchId;
 				_employeeLogic.CreateEmployeeWithUserAccount(employeeUserViewModel, branchId);
 
+				IdentityUser user = _userManager.FindByNameAsync(employeeUserViewModel.Email).Result;
+				string token = _userManager.GenerateEmailConfirmationTokenAsync(user).Result;
+				string confirmationLink = Url.Action("ConfirmEmail", "Employee", new {userId = user.Id, token = token}, Request.Scheme);
+
 				return RedirectToAction("Index");
 			}
 
@@ -89,6 +90,38 @@ namespace Bumbo.Web.Controllers
 			}
 
 			return View(employeeUserViewModel);
+		}
+
+		[HttpGet]
+		[AllowAnonymous]
+		public IActionResult ConfirmEmail(string userId, string token)
+		{
+			if (string.IsNullOrEmpty(userId) || string.IsNullOrEmpty(token))
+			{
+				return View("Error");
+			}
+
+			IdentityUser user = _userManager.FindByIdAsync(userId).Result;
+			if (user == null)
+			{
+				return View("NotFound", new NotFoundViewModel()
+				{
+					Subject = "User",
+					Message = $"Invalid user id: \"{userId}\""
+				});
+			}
+
+			var result = _userManager.ConfirmEmailAsync(user, token).Result;
+
+			if (result.Succeeded)
+			{
+				return View(new EmailConfirmedViewModel()
+				{
+					Email = user.Email
+				});
+			}
+
+			return View("Error");
 		}
 
 		[Authorize(Roles = Roles.EMPLOYEE)]
