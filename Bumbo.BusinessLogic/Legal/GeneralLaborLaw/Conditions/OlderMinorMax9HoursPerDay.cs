@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using Bumbo.DataAccess.Models;
+using Microsoft.AspNetCore.Identity;
 
 namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw.Conditions
 {
@@ -10,7 +11,12 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw.Conditions
 		public const int OLDER_MINOR_MAX_HOURS = 9;
 
 		private readonly GLLHelper _gllHelper = new GLLHelper();
-		private readonly EmployeeLogic _employeeLogic = new EmployeeLogic();
+		private readonly EmployeeLogic _employeeLogic;
+
+		public OlderMinorMax9HoursPerDay(UserManager<IdentityUser> userManager)
+		{
+			_employeeLogic = new EmployeeLogic(userManager);
+		}
 
 		public WorkingConditionBreach Validate(IShift shift)
 		{

@@ -1,9 +1,8 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Bumbo.DataAccess.Models;
 
-namespace Bumbo.Web.ViewModels
+namespace Bumbo.Web.ViewModels.Schedule
 {
 	public class ScheduleDetailsViewModel
 	{
@@ -22,32 +21,7 @@ namespace Bumbo.Web.ViewModels
 
 		public ShiftPlanned ShiftForShelves { get; set; }
 
-		//Remove the default empty plannedShift
-		public void RemoveEmptyDate()
-		{
-			foreach (ShiftPlanned plannedShift in PlannedShifts)
-			{
-				if (plannedShift.Begin.Equals(plannedShift.End))
-				{
-					PlannedShifts.Remove(plannedShift);
-					return;
-				}
-			}
-		}
+		public Dictionary<string, double> PlannedTimePerEmployee { get; set; }
 
-		//Remove from availabilities if that employee is already planned in a shift
-		public void RemoveEmployeeAvailable()
-		{
-			foreach (ShiftPlanned shift in PlannedShifts)
-			{
-				foreach (Availability availability in Availabilities.ToList())
-				{
-					if (availability.EmployeeId.Equals(shift.EmployeeId))
-					{
-						Availabilities.Remove(availability);
-					}
-				}
-			}
-		}
 	}
 }

@@ -1,19 +1,29 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using System.Security.Claims;
+using Bumbo.BusinessLogic.Helpers;
+using Bumbo.BusinessLogic.Legal.GeneralLaborLaw;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 namespace Bumbo.BusinessLogic
 {
-	public class EmployeeLogic
-	{
-		private readonly ShiftPlannedLogic _shiftPlannedLogic;
+    public class EmployeeLogic
+    {
+	    private readonly ShiftPlannedLogic _shiftPlannedLogic;
+	    private readonly UserManager<IdentityUser> _userManager;
+	    private readonly CalendarLogic _calendarLogic;
 
-		public EmployeeLogic()
-		{
-			_shiftPlannedLogic = new ShiftPlannedLogic();
-		}
+	    public EmployeeLogic(UserManager<IdentityUser> userManager)
+	    {
+		    _userManager = userManager;
+		    _shiftPlannedLogic = new ShiftPlannedLogic();
+			_calendarLogic = new CalendarLogic();
+	    }
 
 		public Employee GetEmployee(string employeeId)
 		{
@@ -130,5 +140,98 @@ namespace Bumbo.BusinessLogic
 
 			return schoolHoursOnDay;
 		}
-	}
+
+		public Employee GetEmployeeByUser(ClaimsPrincipal claimsPrincipal)
+        {
+	        IdentityUser user = _userManager.FindByNameAsync(claimsPrincipal.Identity.Name).Result;
+	        Employee employee;
+	        using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+	        {
+		        employee = context.Employees.FirstOrDefault(e => e.UserId == user.Id);
+	        }
+
+	        return employee;
+        }
+
+        public List<string> GetWeeksWithShiftsWorked(ClaimsPrincipal user)
+        {
+	        Dictionary<string, List<ShiftWorked>> shifts = GetShifts<ShiftWorked>(user);
+	        return shifts.Keys.ToList();
+        }
+
+        public List<string> GetWeeksWithShiftsWorked(Dictionary<string, List<ShiftWorked>> shifts)
+        {
+	        return shifts.Keys.ToList();
+        }
+
+	    public ShiftWorked GetShiftWorkedOnDayByEmployee(string dayYear, string employeeId, string startTime)
+	    {
+		    int day = int.Parse(dayYear.Split("-")[0]);
+		    int year = int.Parse(dayYear.Split("-")[1]);
+		    TimeSpan startTimeSpan = TimeSpan.Parse(startTime);
+
+		    ShiftWorked shiftWorked;
+		    using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+		    {
+			    shiftWorked = context.ShiftsWorked.First(s => s.Begin.Day == day && s.Begin.Year == year && s.EmployeeId == employeeId &&
+			                                                  s.Begin.TimeOfDay == startTimeSpan);
+		    }
+
+		    return shiftWorked;
+	    }
+
+	    public int GetBreakMinutesByWorkedHours(double totalMinutes)
+	    {
+		    int firstBreakAmount = Convert.ToInt32(Math.Floor((decimal) (totalMinutes / GLLContract.MINUTES_UNTIL_FIRST_BREAK)));
+		    int minutesOfBreak = GLLContract.FIRST_BREAK_MINUTES * firstBreakAmount;
+
+		    int secondBreakAmount = Convert.ToInt32(Math.Floor((decimal) (totalMinutes / GLLContract.MINUTES_UNTIL_SECOND_BREAK)));
+		    minutesOfBreak += GLLContract.SECOND_BREAK_MINUTES * secondBreakAmount;
+		    return minutesOfBreak;
+	    }
+
+	    public Dictionary<string, List<T>> GetShifts<T>(ClaimsPrincipal user) where T : class, IShift
+	    {
+		    List<T> shifts;
+		    Dictionary<string, List<T>> shiftsPerWeek = new Dictionary<string, List<T>>();
+		    Employee employee = GetEmployeeByUser(user);
+		    using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+		    {
+			    shifts = context.Set<T>().Where(t => t.EmployeeId == employee.Id).ToList();
+			    context.Dispose();
+		    }
+
+		    foreach (T shift in shifts)
+		    {
+			    string key = "";
+			    Calendar cal = CultureInfo.CurrentCulture.Calendar;
+			    int week = cal.GetWeekOfYear(shift.Begin, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
+			    if (shift.Begin.Year != DateTime.Now.Year)
+			    {
+				    key = $"{week.ToString()} - {shift.Begin.Year}";
+			    }
+			    else
+			    {
+				    key = week.ToString();
+			    }
+
+			    if (shiftsPerWeek.ContainsKey(key))
+			    {
+				    shiftsPerWeek[key].Add(shift);
+			    }
+			    else
+			    {
+				    shiftsPerWeek.Add(key, new List<T>());
+				    shiftsPerWeek[key].Add(shift);
+			    }
+		    }
+
+		    return shiftsPerWeek;
+	    }
+
+	    public List<string> GetWeeksWithShiftsPlanned(Dictionary<string, List<ShiftPlanned>> shiftsPlanned)
+	    {
+		    return shiftsPlanned.Keys.ToList();
+	    }
+    }
 }

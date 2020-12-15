@@ -1,4 +1,5 @@
 using Bumbo.DataAccess.Models;
+using Microsoft.AspNetCore.Identity;
 
 namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw.Conditions
 {
@@ -7,7 +8,12 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw.Conditions
 		public const int ADULT_MAX_HOURS = 12;
 
 		private readonly GLLHelper _gllHelper = new GLLHelper();
-		private readonly EmployeeLogic _employeeLogic = new EmployeeLogic();
+		private readonly EmployeeLogic _employeeLogic;
+
+		public Max12HoursPerShift(UserManager<IdentityUser> userManager)
+		{
+			_employeeLogic = new EmployeeLogic(userManager);
+		}
 
 		public WorkingConditionBreach Validate(IShift shift)
 		{

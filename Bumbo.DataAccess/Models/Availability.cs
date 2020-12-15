@@ -9,7 +9,7 @@ namespace Bumbo.DataAccess.Models
         [Key]
 		[StringLength(50)]
         public string EmployeeId { get; set; }
-        
+
         [Key]
         public DateTime Start { get; set; }
 
@@ -18,5 +18,6 @@ namespace Bumbo.DataAccess.Models
 
 		[NotMapped]
         public Employee Employee { get; set; }
+
     }
 }

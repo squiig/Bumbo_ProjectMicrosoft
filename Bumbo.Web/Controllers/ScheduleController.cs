@@ -6,6 +6,7 @@ using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
 using Bumbo.Web.Helpers;
 using Bumbo.Web.ViewModels;
+using Bumbo.Web.ViewModels.Schedule;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -24,9 +25,9 @@ namespace Bumbo.Web.Controllers
 		{
 			_userManager = userManager;
 			_shiftPlannedLogic = new ShiftPlannedLogic();
-			_availabilityLogic = new AvailabilityLogic();
+			_availabilityLogic = new AvailabilityLogic(userManager);
 			_calendarLogic = new CalendarLogic();
-			_employeeLogic = new EmployeeLogic();
+			_employeeLogic = new EmployeeLogic(userManager);
 		}
 
 		[Authorize(Roles = Constants.MANAGER_ROLE)]
@@ -59,6 +60,7 @@ namespace Bumbo.Web.Controllers
 			IdentityUser user = _userManager.GetUserAsync(User).Result;
 			int branchId = _employeeLogic.GetEmployeeByUserId(user.Id).BranchId;
 			List<Availability> availabilities = _availabilityLogic.GetAvailabilitiesForSchedule(shiftsForToday, currentDay, branchId);
+			Dictionary<string, double> employeePlannedPerWeek = _availabilityLogic.CalculateEmployeePlannedPerWeek(availabilities, weekNum);
 
 			ScheduleDetailsViewModel scheduleDetailsViewModel = new ScheduleDetailsViewModel
 			{
@@ -70,7 +72,8 @@ namespace Bumbo.Web.Controllers
 				Year = year,
 				NextDay = dayNum + 1,
 				PrevDay = dayNum - 1,
-				Employees = null
+				Employees = null,
+				PlannedTimePerEmployee = employeePlannedPerWeek
 			};
 
 			return View(scheduleDetailsViewModel);
@@ -82,7 +85,8 @@ namespace Bumbo.Web.Controllers
 		public IActionResult Create()
 		{
 			IdentityUser user = _userManager.GetUserAsync(User).Result;
-			if (!_shiftPlannedLogic.CreateShiftForNewWeek(user))
+			string employeeId = _employeeLogic.GetEmployeeByUserId(user.Id).Id;
+			if (!_shiftPlannedLogic.CreateShiftForNewWeek(employeeId))
 			{
 				TempData["DbError"] = ViewErrors.DATABASE_SAVE_ERROR;
 			}

@@ -1,9 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using Bumbo.DataAccess.Models;
+﻿using System.Collections.Generic;
 
-namespace Bumbo.Web.ViewModels
+namespace Bumbo.Web.ViewModels.Schedule
 {
     public class ScheduleViewModel
     {
@@ -20,7 +17,7 @@ namespace Bumbo.Web.ViewModels
 
                 Weeks[week] = int.Parse(year);
             }
-            
+
 
         }
     }

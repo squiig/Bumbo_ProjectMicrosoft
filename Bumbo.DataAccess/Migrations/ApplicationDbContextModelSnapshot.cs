@@ -382,7 +382,7 @@ namespace Bumbo.DataAccess.Migrations
                         new
                         {
                             BranchId = 1,
-                            TimeOpen = new DateTime(2020, 12, 8, 11, 17, 20, 666, DateTimeKind.Local).AddTicks(4262)
+                            TimeOpen = new DateTime(2020, 12, 8, 19, 27, 26, 585, DateTimeKind.Local).AddTicks(2657)
                         });
                 });
 
