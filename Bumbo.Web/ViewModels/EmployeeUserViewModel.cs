@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using Bumbo.BusinessLogic.Models;
+using Bumbo.Web.Helpers;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
@@ -56,8 +57,9 @@ namespace Bumbo.Web.ViewModels
 		[DataType(DataType.Password)]
 		public string Password { get; set; }
 
-		[Display(Name = "Verifieer wachtwoord"), Required, Remote("VerifyPassword", "Employee", AdditionalFields = nameof(Password))]
+		[Display(Name = "Verifieer wachtwoord"), Required]
 		[DataType(DataType.Password)]
+		[Compare(nameof(Password), ErrorMessage = ViewErrors.NON_MATCHING_PASSWORDS)]
 		public string VerifyPassword { get; set; }
 
 		[Required]
