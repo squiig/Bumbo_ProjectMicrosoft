@@ -10,6 +10,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Bumbo.BusinessLogic.Helpers;
+using Departments = Bumbo.BusinessLogic.Helpers.Departments;
+using Roles = Bumbo.BusinessLogic.Helpers.Roles;
 
 namespace Bumbo.Web.Controllers
 {
@@ -21,17 +24,17 @@ namespace Bumbo.Web.Controllers
 		private readonly AvailabilityLogic _availabilityLogic;
 		private readonly UserManager<IdentityUser> _userManager;
 
-		public AvailabilityController(UserManager<IdentityUser> userManager)
+		public AvailabilityController(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
 		{
 			_calendarLogic = new CalendarLogic();
-			_employeeLogic = new EmployeeLogic(userManager);
+			_employeeLogic = new EmployeeLogic(userManager, roleManager);
 			_userManager = userManager;
-			_availabilityLogic = new AvailabilityLogic(userManager);
+			_availabilityLogic = new AvailabilityLogic(userManager, roleManager);
 		}
 
 		#region Index-Details
 		// GET: AvailabilitiesController
-		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
+		[Authorize(Roles = Roles.EMPLOYEE)]
 		[Route("/beschikbaarheid/{year}/{week}")]
 		public ActionResult Index(int year, int week)
 		{
@@ -60,7 +63,7 @@ namespace Bumbo.Web.Controllers
 			return View(calendarViewModel);
 		}
 
-		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
+		[Authorize(Roles = Roles.EMPLOYEE)]
 		[Route("/beschikbaarheid/vorige/{year}/{week}")]
 		public ActionResult IndexPrevious(int week, int year)
 		{
@@ -76,7 +79,7 @@ namespace Bumbo.Web.Controllers
 			return View("Index", calendarViewModel);
 		}
 
-		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
+		[Authorize(Roles = Roles.EMPLOYEE)]
 		[Route("/beschikbaarheid/volgende/{year}/{week}")]
 		public ActionResult IndexNext(int year, int week)
 		{
@@ -92,7 +95,7 @@ namespace Bumbo.Web.Controllers
 			return View("Index", calendarViewModel);
 		}
 
-		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
+		[Authorize(Roles = Roles.EMPLOYEE)]
 		[Route("/dagBeschikbaarheid/{year}/{month}/{day}")]
 		public ActionResult Details(int year, int month, int day)
 		{
@@ -113,7 +116,7 @@ namespace Bumbo.Web.Controllers
 
 		#region Create
 		// GET: AvailabilitiesController/Create
-		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
+		[Authorize(Roles = Roles.EMPLOYEE)]
 		[Route("/beschikbaarheidToevoegen/{employeeId}/{year}/{month}/{day}")]
 		public ActionResult CreateAvailability(string employeeId, int year, int month, int day)
 		{
@@ -130,7 +133,7 @@ namespace Bumbo.Web.Controllers
 		}
 
 		// POST: AvailabilitiesController/Create
-		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
+		[Authorize(Roles = Roles.EMPLOYEE)]
 		[ValidateAntiForgeryToken]
 		[HttpPost, ActionName("CreateA")]
 		public ActionResult CreateAvailability(IFormCollection collection, AvailabilityViewModel availabilityViewModel)
@@ -156,7 +159,7 @@ namespace Bumbo.Web.Controllers
 		}
 
 		// GET: AvailabilitiesController/Create
-		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
+		[Authorize(Roles = Roles.EMPLOYEE)]
 		[Route("/schoolroosterToevoegen/{employeeId}/{year}/{month}/{day}")]
 		public ActionResult CreateSchoolSchedule(string employeeId, int year, int month, int day)
 		{
@@ -173,7 +176,7 @@ namespace Bumbo.Web.Controllers
 		}
 
 		// POST: AvailabilitiesController/Create
-		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
+		[Authorize(Roles = Roles.EMPLOYEE)]
 		[HttpPost, ActionName("CreateS")]
 		[ValidateAntiForgeryToken]
 		public ActionResult CreateSchoolSchedule(IFormCollection collection, SchoolScheduleViewModel schoolScheduleViewModel)
@@ -201,7 +204,7 @@ namespace Bumbo.Web.Controllers
 
 		#region Edit
 		// GET: AvailabilitiesController/Edit/5
-		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
+		[Authorize(Roles = Roles.EMPLOYEE)]
 		[Route("/beschikbaarheidAanpassen/{employeeId}/{year}/{month}/{day}/{startHour}-{startMinute}-{endHour}-{endMinute}")]
 		public ActionResult EditAvailability(int id, string employeeId, int year, int month, int day, int startHour, int startMinute, int endHour, int endMinute)
 		{
@@ -219,7 +222,7 @@ namespace Bumbo.Web.Controllers
 		}
 
 		// POST: AvailabilitiesController/Edit/5
-		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
+		[Authorize(Roles = Roles.EMPLOYEE)]
 		[HttpPost, ActionName("EditA")]
 		[ValidateAntiForgeryToken]
 		public ActionResult EditAvailability(int id, IFormCollection collection, AvailabilityViewModel availabilityViewModel)
@@ -240,7 +243,7 @@ namespace Bumbo.Web.Controllers
 		}
 
 		// GET: AvailabilitiesController/Edit/5
-		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
+		[Authorize(Roles = Roles.EMPLOYEE)]
 		[Route("/schoolroosterAanpassen/{employeeId}/{year}/{month}/{day}/{startHour}-{startMinute}-{endHour}-{endMinute}")]
 		public ActionResult EditSchoolSchedule(int id, string employeeId, int year, int month, int day, int startHour, int startMinute, int endHour, int endMinute)
 		{
@@ -258,7 +261,7 @@ namespace Bumbo.Web.Controllers
 		}
 
 		// POST: AvailabilitiesController/Edit/5
-		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
+		[Authorize(Roles = Roles.EMPLOYEE)]
 		[HttpPost, ActionName("EditS")]
 		[ValidateAntiForgeryToken]
 		public ActionResult EditSchoolSchedule(int id, IFormCollection collection, SchoolScheduleViewModel schoolScheduleViewModel)
@@ -281,7 +284,7 @@ namespace Bumbo.Web.Controllers
 
 		#region Delete
 		// GET: AvailabilitiesController/Delete/5
-		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
+		[Authorize(Roles = Roles.EMPLOYEE)]
 		[Route("/beschikbaarheidVerwijderen/{employeeId}/{year}/{month}/{day}/{startHour}-{startMinute}-{endHour}-{endMinute}")]
 		public ActionResult DeleteAvailability(int id, string employeeId, int year, int month, int day, int startHour, int startMinute, int endHour, int endMinute)
 		{
@@ -296,7 +299,7 @@ namespace Bumbo.Web.Controllers
 		}
 
 		// POST: AvailabilitiesController/Delete/5
-		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
+		[Authorize(Roles = Roles.EMPLOYEE)]
 		[HttpPost, ActionName("DeleteA")]
 		[ValidateAntiForgeryToken]
 		public ActionResult DeleteAvailability(int id, IFormCollection collection, AvailabilityViewModel availabilityViewModel)
@@ -315,7 +318,7 @@ namespace Bumbo.Web.Controllers
 		}
 
 		// GET: AvailabilitiesController/Delete/5
-		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
+		[Authorize(Roles = Roles.EMPLOYEE)]
 		[Route("/schoolroosterVerwijderen/{employeeId}/{year}/{month}/{day}/{startHour}-{startMinute}-{endHour}-{endMinute}")]
 		public ActionResult DeleteSchoolSchedule(int id, string employeeId, int year, int month, int day, int startHour, int startMinute, int endHour, int endMinute)
 		{
@@ -330,7 +333,7 @@ namespace Bumbo.Web.Controllers
 		}
 
 		// POST: AvailabilitiesController/Delete/5
-		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
+		[Authorize(Roles = Roles.EMPLOYEE)]
 		[HttpPost, ActionName("DeleteS")]
 		[ValidateAntiForgeryToken]
 		public ActionResult DeleteSchoolSchedule(int id, IFormCollection collection, SchoolScheduleViewModel schoolScheduleViewModel)

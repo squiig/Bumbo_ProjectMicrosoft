@@ -1,75 +1,47 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Security.Claims;
 using System.Text;
-using Bumbo.DataAccess;
-using Bumbo.DataAccess.Helpers;
-using Bumbo.DataAccess.Models;
 using Microsoft.AspNetCore.Identity;
 
 namespace Bumbo.BusinessLogic
 {
 	public class UserLogic
 	{
-		private UserManager<IdentityUser> _userManager;
+		private readonly UserManager<IdentityUser> _userManager;
+		private readonly RoleManager<IdentityRole> _roleManager;
 
-		public UserLogic(UserManager<IdentityUser> userManager)
+		public UserLogic(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
 		{
 			_userManager = userManager;
+			_roleManager = roleManager;
 		}
 
-		public bool CreateEmployeeAndUser(Models.Employee newEmployeeData, ClaimsPrincipal currentUser)
+		public IdentityUser CreateUser(string email, string password)
 		{
 			IdentityUser user = new IdentityUser
 			{
-				UserName = newEmployeeData.Email,
-				Email = newEmployeeData.Email,
-				EmailConfirmed = true
+				UserName = email,
+				Email = email
 			};
 
-			IdentityResult result = _userManager.CreateAsync(user, newEmployeeData.Password).Result;
+			IdentityResult result = _userManager.CreateAsync(user, password).Result;
 
 			if (!result.Succeeded)
 			{
-				return false;
+				return null;
 			}
 
-			if (newEmployeeData.Function.Equals(Constants.MANAGER_ROLE))
-			{
-				_userManager.AddToRoleAsync(user, Constants.MANAGER_ROLE).Wait();
-			}
-			else
-			{
-				_userManager.AddToRoleAsync(user, Constants.EMPLOYEE_ROLE).Wait();
-			}
+			return user;
+		}
 
-			using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
-			{
-				Employee employee = new Employee()
-				{
-					Id = Guid.NewGuid().ToString(),
-					UserId = user.Id,
-					FirstName = newEmployeeData.FirstName,
-					Infix = newEmployeeData.Infix,
-					LastName = newEmployeeData.LastName,
-					Birthdate = newEmployeeData.Birthdate,
-					PostalCode = newEmployeeData.PostalCode,
-					HouseNumber = newEmployeeData.HouseNumber,
-					PhoneNumber = newEmployeeData.PhoneNumber,
-					Email = newEmployeeData.Email,
-					EmploymentDate = newEmployeeData.EmploymentDate,
-					Scale = newEmployeeData.Scale,
-					Function = ctx.Functions.Find(newEmployeeData.Function),
-					BranchId = ctx.Employees.GetByUserId(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id).BranchId,
-					//Branch = ctx.Employees.GetByUserId(_userManager.FindByNameAsync(currentUser.Identity.Name).Result.Id).Branch,
-					IsSick = false
-				};
+		public void AddUserToRole(IdentityUser user, string role)
+		{
+			if (_roleManager.RoleExistsAsync(role).Result == false)
+				return;
 
-				ctx.Employees.Add(employee);
-				ctx.SaveChanges();
-			}
-
-			return true;
+			_userManager.AddToRoleAsync(user, role).Wait();
 		}
 	}
 }
