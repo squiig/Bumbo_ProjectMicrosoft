@@ -9,6 +9,7 @@ namespace Bumbo.Web.ViewModels
 {
 	public class EmployeeViewModel
 	{
+		public string UserId { get; set; }
 		public string Id { get; set; }
 
 		[Display(Name = "Voornaam")]

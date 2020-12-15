@@ -112,7 +112,6 @@ namespace Bumbo.DataAccess
 				.HasOne(e => e.Function)
 				.WithMany(f => f.Employees)
 				.HasForeignKey(e => e.FunctionName);
-
 			#endregion
 
 			modelBuilder.Entity<Token>()

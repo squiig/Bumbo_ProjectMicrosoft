@@ -67,9 +67,10 @@
 	@Html.AntiForgeryToken()
 	@Html.HiddenFor(m => m.Id)
 	<button id="submit" type="submit" class="btn btn-primary">Opslaan</button>
+	<button id="submit" asp-action="Delete" class="btn btn-danger">@Model.FirstName Verwijderen</button>
 </form>
 <div>
-    <a asp-action="Index">Back to List</a>
+    <a asp-action="Index">Ga terug</a>
 </div>
 <script>
 document.getElementById("submit").addEventListener("click", e => {

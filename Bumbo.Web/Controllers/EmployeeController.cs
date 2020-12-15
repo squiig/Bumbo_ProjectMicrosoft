@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Net;
+using System.Threading.Tasks;
 using Bumbo.BusinessLogic;
 using Bumbo.BusinessLogic.Legal.GeneralLaborLaw;
 using Bumbo.DataAccess;
@@ -219,6 +221,18 @@ namespace Bumbo.Web.Controllers
 			}
 
 			return RedirectToAction("Index");
+		}
+
+		[ActionName("Delete")]
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		public IActionResult Delete(string employeeId)
+		{
+			if (ModelState.IsValid)
+			{
+				_employeeLogic.DeleteEmployeeByEmployeeId(employeeId);
+			}
+
+			return Redirect("Index");
 		}
 
 		[ActionName("Vacation")]
