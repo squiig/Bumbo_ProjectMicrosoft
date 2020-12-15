@@ -1,5 +1,6 @@
 using Bumbo.DataAccess.Models;
-using Microsoft.AspNetCore.Identity;
+using System;
+using System.Linq;
 
 namespace Bumbo.DataAccess
 {
@@ -11,15 +12,21 @@ namespace Bumbo.DataAccess
 			return ctx.Employees.GetByUserId(userId);
 		}
 
-		public bool DeleteEmployeeByEmployeeId(string employeeId)
+		public bool DeleteEmployeeByUserId(string userId)
 		{
 			using ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null);
-			Employee toremove = ctx.Employees.Find(employeeId);
+			Employee toremove = ctx.Employees.Where(e => e.UserId == userId).FirstOrDefault();
+
+			if (toremove == null)
+			{
+				throw new ArgumentException();
+			}
+
 			ctx.Attach(toremove);
 			ctx.Employees.Remove(toremove);
 			ctx.SaveChanges();
 
-			return ctx.Employees.Find(employeeId) != null ? true : false;
+			return ctx.Employees.Where(e => e.UserId == userId).FirstOrDefault() != null ? true : false;
 		}
 	}
 }

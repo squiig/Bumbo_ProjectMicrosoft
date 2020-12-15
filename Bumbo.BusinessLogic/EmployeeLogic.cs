@@ -231,11 +231,11 @@ namespace Bumbo.BusinessLogic
 		    return shiftsPerWeek;
 	    }
 
-		public bool DeleteEmployeeByEmployeeId(string employeeId)
+		public void DeleteEmployeeByUserId(string userId)
 		{
-			
-			return _employeeDataAccess.DeleteEmployeeByEmployeeId(employeeId);
+			_employeeDataAccess.DeleteEmployeeByUserId(userId);
 		}
+
 
 		public List<string> GetWeeksWithShiftsPlanned(Dictionary<string, List<ShiftPlanned>> shiftsPlanned)
 	    {

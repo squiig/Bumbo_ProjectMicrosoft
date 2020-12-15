@@ -16,7 +16,7 @@
 	</style>
 }
 
-<h2>@Model.FirstName @Model.Infix @Model.LastName aanpassen</h2>
+<h2>@Model.FirstName @Model.Infix @Model.LastName aanpassen @Model.UserId</h2>
 
 
 <form asp-controller="Employee" asp-action="Edit" method="post">
@@ -67,7 +67,7 @@
 	@Html.AntiForgeryToken()
 	@Html.HiddenFor(m => m.Id)
 	<button id="submit" type="submit" class="btn btn-primary">Opslaan</button>
-	<button id="submit" asp-action="Delete" class="btn btn-danger">@Model.FirstName Verwijderen</button>
+	<button id="submit" asp-route-id="@Model.UserId" asp-action="Delete" class="btn btn-danger">@Model.FirstName Verwijderen</button>
 </form>
 <div>
     <a asp-action="Index">Ga terug</a>
