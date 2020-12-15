@@ -1,0 +1,50 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Bumbo.BusinessLogic;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Bumbo.Web.ViewModels;
+
+namespace Bumbo.Web.Controllers
+{
+	public class CheckInController : Controller
+	{
+		private CheckInLogic _checkInLogic;
+		private readonly UserManager<IdentityUser> _userManager;
+
+		public CheckInController(UserManager<IdentityUser> userManager)
+		{
+			_userManager = userManager;
+			_checkInLogic = new CheckInLogic(_userManager);
+		}
+
+		public IActionResult Index()
+		{
+			CheckInViewModel checkInViewModel = new CheckInViewModel();
+			KeyValuePair<DateTime, bool> lastCheckIn = _checkInLogic.GetLastCheckIn(User);
+			if (lastCheckIn.Value)
+			{
+				checkInViewModel.CheckIn = lastCheckIn.Key;
+				checkInViewModel.SetCheckInString();
+			}
+			return View(checkInViewModel);
+		}
+
+		[HttpPost]
+		public IActionResult Index(CheckInViewModel checkInViewModel)
+		{
+			DateTime checkInValue = DateTime.Now;
+			if(checkInViewModel.CheckOut == new DateTime() && checkInViewModel.CheckIn != new DateTime())
+			{
+				_checkInLogic.CheckOut(User, checkInValue);
+			}
+			else
+			{
+				_checkInLogic.CheckIn(User, checkInValue);
+			}
+			return RedirectToAction(nameof(Index));
+		}
+	}
+}

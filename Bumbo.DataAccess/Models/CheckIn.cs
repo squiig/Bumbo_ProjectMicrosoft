@@ -11,7 +11,7 @@ namespace Bumbo.DataAccess.Models
 	{
 		[Key]
 		[StringLength(50)]
-		public string TokenUUID { get; set; }
+		public string EmployeeId { get; set; }
 
 		[Key]
 		public DateTime In { get; set; }
@@ -19,6 +19,6 @@ namespace Bumbo.DataAccess.Models
 		public DateTime? Out { get; set; }
 
 		[NotMapped]
-		public Token Token { get; set; }
+		public Employee Employee { get; set; }
 	}
 }
