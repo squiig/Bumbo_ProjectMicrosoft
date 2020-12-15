@@ -1,0 +1,33 @@
+﻿
+@model Bumbo.Web.ViewModels.WorkedHours.IndexViewModel
+
+@section Head {
+	<link rel="stylesheet" href="~/css/schedule/style.css"/>
+}
+
+@if (TempData["DbError"] != null)
+{
+	<div class="alert alert-danger" role="alert">
+		@TempData["DbError"]
+	</div>
+}
+
+<h1 class="title">Gewerkte uren</h1>
+
+<div class="schedule-box">
+
+	@foreach (KeyValuePair<string, int> weeknum in Model.Weeks)
+	{
+		<div class="schedule-content">
+			<p class="week-number d-inline-block">week @weeknum.Key</p>
+			<a href="/gewerkte-uren/@weeknum.Key/@weeknum.Value/0" class="d-inline-block btn btn-outline-warning">Uren controlleren</a>
+		</div>
+	}
+
+
+	<form asp-controller="Schedule" asp-action="Create" method="post">
+		<button type="submit" class="d-inline-block btn btn-outline-primary" id="addschedule">Rooster week toevoegen </button>
+	</form>
+
+
+</div>

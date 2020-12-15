@@ -69,6 +69,7 @@ namespace Bumbo.BusinessLogic
 			return _shiftPlannedDataAccess.CreateNewShiftForNewWeek(latestShiftPlanned, plusDays);
 		}
 
+		//TODO: make this generic
 		public List<string> GetWeeksAndYear(List<ShiftPlanned> shiftPlanned)
 		{
 			List<string> weeks = new List<string>();

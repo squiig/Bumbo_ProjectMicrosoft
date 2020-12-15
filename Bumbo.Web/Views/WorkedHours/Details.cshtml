@@ -1,0 +1,151 @@
+﻿@using System.Globalization
+@using Bumbo.DataAccess.Models
+@model Bumbo.Web.ViewModels.WorkedHours.DetailsViewModel
+
+
+@section Head {
+	<link rel="stylesheet" href="~/css/schedule/detail.css"/>
+}
+
+@if (TempData["error"] != null)
+{
+	<div class="alert alert-danger" role="alert">
+		@TempData["error"]
+	</div>
+}
+@if (TempData["DbError"] != null)
+{
+	<div class="alert alert-danger" role="alert">
+		@TempData["error"]
+	</div>
+}
+
+
+<a href="/gewerkte-uren" class="btn btn-primary float-left">Terug</a>
+
+
+<div align="center">
+	<h3 class="d-inline-block border border-dark">
+		<a href="/gewerkte-uren/@Model.Week/@Model.Year/@Model.PrevDay" class="btn btn-lg"><</a>
+	</h3>
+
+	<h3 class="d-inline-block">
+		@Model.Day.ToString("dddd dd MMMM", CultureInfo.CreateSpecificCulture("nl-NL"))
+	</h3>
+
+	<h3 class="d-inline-block border border-dark">
+		<a href="/gewerkte-uren/@Model.Week/@Model.Year/@Model.NextDay" class="btn btn-lg">></a>
+	</h3>
+
+</div>
+
+<div class="row">
+<div class="col-sm">
+	<h1>Vers</h1>
+	<div class="schedule-content">
+
+		@foreach (ShiftWorked shift in Model.ShiftsWorked)
+		{
+			if (shift.DepartmentName.Equals("vers"))
+			{
+				<button disabled data-target="#@shift.EmployeeId-vers-@shift.Begin.Hour-@shift.Begin.Minute" data-toggle="modal" type="button" class="w-100">
+
+					<div class="card">
+						<div class="cad-body">
+							<div class="inline">
+								<img src="..." class="card-img-left">
+								<p class="">@shift.Employee.FirstName</p>
+								<small class="">Schaal 10</small>
+							</div>
+							<div class="inline">
+								<p>
+									@shift.Begin.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL")) -
+									@shift.End.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL"))
+								</p>
+								<small>30 min pauze</small>
+							</div>
+						</div>
+					</div>
+
+				</button>
+				<div class="modal fade" id="@shift.EmployeeId-vers-@shift.Begin.Hour-@shift.Begin.Minute" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+
+				</div>
+			}
+		}
+	</div>
+
+</div>
+<div class="col-sm ">
+	<h1>Vakkenvullen</h1>
+
+	<div class="schedule-content">
+		@foreach (ShiftWorked shift in Model.ShiftsWorked)
+		{
+			if (shift.DepartmentName.Equals("vakkenvullen"))
+			{
+				<button disabled data-target="#@shift.EmployeeId-vakkenvullen-@shift.Begin.Hour-@shift.Begin.Minute" data-toggle="modal" type="button" class="w-100">
+
+					<div class="card">
+						<div class="cad-body">
+							<div class="inline">
+								<img src="..." class="card-img-left">
+								<p class="">@shift.Employee.FirstName</p>
+								<small class="">Schaal 10</small>
+							</div>
+							<div class="inline">
+								<p>
+									@shift.Begin.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL")) -
+									@shift.End.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL"))
+								</p>
+								<small>30 min pauze</small>
+							</div>
+						</div>
+					</div>
+
+				</button>
+				<div class="modal fade" id="@shift.Employee.Id-vakkenvullen-@shift.Begin.Hour-@shift.Begin.Minute" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+
+				</div>
+			}
+		}
+	</div>
+
+</div>
+<div class="col-sm">
+	<h1>Kassa</h1>
+
+	<div class="schedule-content">
+		@foreach (ShiftWorked shift in Model.ShiftsWorked)
+		{
+			if (shift.DepartmentName.Equals("kassa"))
+			{
+				<button disabled data-target="#@shift.EmployeeId-kassa-@shift.Begin.Hour-@shift.Begin.Minute" data-toggle="modal" type="button" class="w-100">
+
+					<div class="card">
+						<div class="cad-body">
+							<div class="inline">
+								<img src="..." class="card-img-left">
+								<p class="">@shift.Employee.FirstName</p>
+								<small class="">Schaal 10</small>
+							</div>
+							<div class="inline">
+								<p>
+									@shift.Begin.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL")) -
+									@shift.End.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL"))
+								</p>
+								<small>30 min pauze</small>
+							</div>
+						</div>
+					</div>
+
+				</button>
+
+				<div class="modal fade" id="@shift.Employee.Id-kassa-@shift.Begin.Hour-@shift.Begin.Minute" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+
+				</div>
+			}
+		}
+	</div>
+</div>
+</div>
