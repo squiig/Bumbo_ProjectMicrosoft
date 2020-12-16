@@ -98,8 +98,15 @@ namespace Bumbo.BusinessLogic
 		public Employee CreateEmployeeWithUserAccount(Models.Employee employeeData, int branchId)
 		{
 			IdentityUser user = _userLogic.CreateUser(employeeData.Email, employeeData.Password);
+			if (user == null)
+				return null;
+
 			Employee employee = CreateEmployee(employeeData, branchId, user.Id);
+			if (employee == null)
+				return null;
+
 			_userLogic.AddUserToRole(user, employeeData.Function);
+
 			return employee;
 		}
 

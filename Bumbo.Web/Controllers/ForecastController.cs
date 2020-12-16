@@ -107,7 +107,7 @@ namespace Bumbo.Web.Controllers
 			}
 			catch
 			{
-				//return View(new ErrorViewModel());
+				//return View(new RequestErrorViewModel());
 				return View();
 			}
 		}
@@ -155,7 +155,7 @@ namespace Bumbo.Web.Controllers
 			}
 			catch
 			{
-				return View(new ErrorViewModel());
+				return View(new RequestErrorViewModel());
 			}
 		}
 
