@@ -15,18 +15,17 @@ namespace Bumbo.DataAccess
 		public bool DeleteEmployeeByUserId(string userId)
 		{
 			using ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null);
-			Employee toremove = ctx.Employees.Where(e => e.UserId == userId).FirstOrDefault();
+			Employee toRemove = ctx.Employees.Where(e => e.UserId == userId).FirstOrDefault();
 
-			if (toremove == null)
+			if (toRemove == null)
 			{
 				throw new ArgumentException();
 			}
 
-			ctx.Attach(toremove);
-			ctx.Employees.Remove(toremove);
+			ctx.Employees.Remove(toRemove);
 			ctx.SaveChanges();
 
-			return ctx.Employees.Where(e => e.UserId == userId).FirstOrDefault() != null ? true : false;
+			return ctx.Employees.Where(e => e.UserId == userId).FirstOrDefault() != null;
 		}
 	}
 }
