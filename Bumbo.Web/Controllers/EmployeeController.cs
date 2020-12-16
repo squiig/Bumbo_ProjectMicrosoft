@@ -6,6 +6,7 @@ using System.Net;
 using System.Threading.Tasks;
 using System.Security.Claims;
 using Bumbo.BusinessLogic;
+using Bumbo.BusinessLogic.Helpers;
 using Bumbo.BusinessLogic.Legal.GeneralLaborLaw;
 using Bumbo.DataAccess.Models;
 using Bumbo.Web.ViewModels;
@@ -73,13 +74,22 @@ namespace Bumbo.Web.Controllers
 				}
 
 				int branchId = _employeeLogic.GetEmployeeByUser(User).BranchId;
-				_employeeLogic.CreateEmployeeWithUserAccount(employeeUserViewModel, branchId);
+				Employee employee = _employeeLogic.CreateEmployeeWithUserAccount(employeeUserViewModel, branchId);
 
+				if (employee == null)
+					return View("Error");
+
+				// email confirmation
 				IdentityUser user = _userManager.FindByNameAsync(employeeUserViewModel.Email).Result;
 				string token = _userManager.GenerateEmailConfirmationTokenAsync(user).Result;
-				string confirmationLink = Url.Action("ConfirmEmail", "Employee", new {userId = user.Id, token = token}, Request.Scheme);
+				string confirmationLink = Url.Action(nameof(ConfirmEmail), "Employee",
+					new {userId = user.Id, token = token}, Request.Scheme);
 
-				return RedirectToAction("Index");
+				// send email
+				var emailHelper = new EmailHelper();
+				emailHelper.SendEmail(employeeUserViewModel.Email, "Bevestig uw Bumbo account", confirmationLink);
+
+				return RedirectToAction(nameof(Index));
 			}
 
 			List<Function> functions = _functionLogic.GetAllFunctions();
@@ -98,15 +108,15 @@ namespace Bumbo.Web.Controllers
 		{
 			if (string.IsNullOrEmpty(userId) || string.IsNullOrEmpty(token))
 			{
-				return View("Error");
+				return NotFound();
 			}
 
 			IdentityUser user = _userManager.FindByIdAsync(userId).Result;
 			if (user == null)
 			{
-				return View("NotFound", new NotFoundViewModel()
+				return View("Error", new ErrorViewModel()
 				{
-					Subject = "User",
+					Subject = "User not found",
 					Message = $"Invalid user id: \"{userId}\""
 				});
 			}

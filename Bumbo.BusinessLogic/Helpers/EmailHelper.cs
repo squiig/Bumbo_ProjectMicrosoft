@@ -10,50 +10,20 @@ namespace Bumbo.BusinessLogic.Helpers
 {
 	public class EmailHelper
 	{
-		public void SendEmail()
+		public const string DEFAULT_FROM_ADDRESS = "noreply.bumbo@gmail.com";
+
+		public void SendEmail(string to, string subject, string body)
 		{
-			SmtpClient smtpClient = new SmtpClient("mail.MyWebsiteDomainName.com", 25);
-
-			smtpClient.Credentials = new System.Net.NetworkCredential("info@MyWebsiteDomainName.com", "myIDPassword");
-			// smtpClient.UseDefaultCredentials = true; // uncomment if you don't want to use the network credentials
-			smtpClient.DeliveryMethod = SmtpDeliveryMethod.Network;
-			smtpClient.EnableSsl = true;
-			MailMessage mail = new MailMessage();
-
-			//Setting From , To and CC
-			mail.From = new MailAddress("info@MyWebsiteDomainName", "MyWeb Site");
-			mail.To.Add(new MailAddress("info@MyWebsiteDomainName"));
-			mail.CC.Add(new MailAddress("MyEmailID@gmail.com"));
-
-			smtpClient.Send(mail);
-		}
-
-		public static void CreateTestMessage2(string server)
-		{
-			string to = "jane@contoso.com";
-			string from = "ben@contoso.com";
-
-			MailMessage message = new MailMessage(from, to)
+			using SmtpClient smtpClient = new SmtpClient("smtp.gmail.com", 587)
 			{
-				Subject = "Using the new SMTP client.",
-				Body = @"Using this new feature, you can send an email message from an application very easily."
+				Credentials = new System.Net.NetworkCredential(DEFAULT_FROM_ADDRESS,
+					"3p&aA\"4nd\\K~Ye{q]*X,qyR'h=fs9,*p8N[}JGh["),
+				EnableSsl = true
 			};
 
-			SmtpClient client = new SmtpClient(server);
+			MailMessage mail = new MailMessage(DEFAULT_FROM_ADDRESS, to, subject, body);
 
-			// Credentials are necessary if the server requires the client
-			// to authenticate before it will send email on the client's behalf.
-			client.UseDefaultCredentials = true;
-
-			try
-			{
-				client.Send(message);
-			}
-			catch (Exception ex)
-			{
-				Console.WriteLine("Exception caught in CreateTestMessage2(): {0}",
-					ex.ToString());
-			}
+			smtpClient.Send(mail);
 		}
 	}
 }
