@@ -268,7 +268,15 @@ namespace Bumbo.Web.Controllers
 				_employeeLogic.RegisterVacation(registerVacationViewModel.ToVacation());
 			}
 
-			return RedirectToAction("Index");
+			registerVacationViewModel.Vacations = new Dictionary<DateTime, DateTime>();
+
+			Employee employee = _employeeLogic.GetEmployee(registerVacationViewModel.EmployeeId);
+			foreach (Vacation vacation in employee.Vacations)
+			{
+				registerVacationViewModel.Vacations.Add(vacation.Start, vacation.End);
+			}
+
+			return View(registerVacationViewModel);
 		}
 	}
 }
