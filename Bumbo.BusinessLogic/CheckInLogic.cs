@@ -54,7 +54,7 @@ namespace Bumbo.BusinessLogic
 			Employee currentEmployee = _employeeLogic.GetEmployeeByUser(user);
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
-				CheckIn lastCheckIn = context.CheckIns.Where(c => c.Employee == currentEmployee).OrderByDescending(c => c.In).FirstOrDefault();
+				CheckIn lastCheckIn = context.CheckIns.Where(c => c.EmployeeId == currentEmployee.Id).OrderByDescending(c => c.In).FirstOrDefault();
 				context.Entry(lastCheckIn);
 				if (!lastCheckIn.Out.HasValue)
 				{
