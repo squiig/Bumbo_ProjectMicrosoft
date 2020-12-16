@@ -55,7 +55,6 @@ namespace Bumbo.BusinessLogic
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
 				CheckIn lastCheckIn = context.CheckIns.Where(c => c.EmployeeId == currentEmployee.Id).OrderByDescending(c => c.In).FirstOrDefault();
-				context.Entry(lastCheckIn);
 				if (!lastCheckIn.Out.HasValue)
 				{
 					lastCheckIn.Out = checkOut;
