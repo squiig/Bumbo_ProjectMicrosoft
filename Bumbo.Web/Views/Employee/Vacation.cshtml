@@ -5,7 +5,8 @@
 	Layout = "_Layout";
 }
 
-<h2>@Model.EmployeeFullName vakantie registreren</h2>
+<h1>@Model.EmployeeFullName</h1>
+<h2>Vakantie Registreren</h2>
 <form asp-controller="Employee" asp-action="Vacation" method="post">
 	@Html.AntiForgeryToken()
 	@Html.HiddenFor(m => m.EmployeeId)
