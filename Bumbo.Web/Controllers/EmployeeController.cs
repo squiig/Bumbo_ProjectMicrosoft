@@ -234,7 +234,7 @@ namespace Bumbo.Web.Controllers
 				_employeeLogic.DeleteEmployeeByUserId(employeeViewModel.UserId);
 			}
 
-			return Redirect("/Employee");
+			return RedirectToAction("Index");
 		}
 
 		[ActionName("Vacation")]
