@@ -69,7 +69,7 @@
 
 	@Html.HiddenFor(m => m.UserId)
 	<button id="submit" type="submit" class="btn btn-primary">Opslaan</button>
-	<button id="submit" asp-route-id="@Model.UserId" asp-action="Delete" class="btn btn-danger">@Model.FirstName Verwijderen</button>
+	<button asp-action="Delete" class="btn btn-danger">Verwijderen</button>
 </form>
 <div>
     <a asp-action="Index">Ga terug</a>
