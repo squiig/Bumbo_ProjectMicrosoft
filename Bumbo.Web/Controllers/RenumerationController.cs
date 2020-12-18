@@ -3,13 +3,16 @@ using System.Collections.Generic;
 using Bumbo.BusinessLogic;
 using Bumbo.BusinessLogic.Legal.GeneralLaborLaw;
 using Bumbo.BusinessLogic.Models;
+using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
 using Bumbo.Web.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Bumbo.Web.Controllers
 {
+	[Authorize(Roles = Constants.MANAGER_ROLE)]
 	public class RenumerationController : Controller
 	{
 		private CalendarLogic _calendarLogic;
