@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Threading.Tasks;
+using Bumbo.BusinessLogic;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -13,18 +14,20 @@ namespace Bumbo.Web.Areas.Identity.Pages.Account.Manage
     {
         private readonly UserManager<IdentityUser> _userManager;
         private readonly SignInManager<IdentityUser> _signInManager;
-
+		private readonly EmployeeLogic _employeeLogic;
         public IndexModel(
             UserManager<IdentityUser> userManager,
             SignInManager<IdentityUser> signInManager)
         {
             _userManager = userManager;
             _signInManager = signInManager;
+			_employeeLogic = new EmployeeLogic(_userManager);
         }
 
         public string Username { get; set; }
+		public string Avatar { get; set; }
 
-        [TempData]
+		[TempData]
         public string StatusMessage { get; set; }
 
         [BindProperty]
@@ -48,6 +51,8 @@ namespace Bumbo.Web.Areas.Identity.Pages.Account.Manage
             {
                 PhoneNumber = phoneNumber
             };
+
+			//Avatar = _employeeLogic.GetEmployeeByUserId(user.Id).Avatar;
         }
 
         public async Task<IActionResult> OnGetAsync()

@@ -67,9 +67,7 @@ namespace Bumbo.DataAccess.Models
         public Branch Branch { get; set; }
 
         public bool IsSick { get; set; }
-        
-        
-        public ICollection<Availability> Availability { get; set; }
+		public ICollection<Availability> Availability { get; set; }
         
         public ICollection<Vacation> Vacations { get; set; }
         
