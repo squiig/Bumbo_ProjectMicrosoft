@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using Bumbo.BusinessLogic.Models;
 using Bumbo.DataAccess.Models;
 using ClosedXML.Excel;
 using DocumentFormat.OpenXml.Spreadsheet;
@@ -10,7 +11,8 @@ namespace Bumbo.BusinessLogic
 {
 	public class RenumerationLogic
 	{
-		public byte[] ShiftsToExcel(List<ShiftWorked> shiftsWorked, string week)
+		public byte[] ShiftsToExcel(List<ShiftWorked> shiftsWorked, string week,
+			List<ShiftWorkedHourlySurcharge> shiftWorkedHourlySurcharges)
 		{
 			using (XLWorkbook workbook = new XLWorkbook())
 			{
@@ -22,22 +24,47 @@ namespace Bumbo.BusinessLogic
 				currentRow++;
 				AddHeaderToExcel(worksheet, currentRow);
 				currentRow++;
-				foreach (ShiftWorked shiftWorked in shiftsWorked)
+				foreach (ShiftWorkedHourlySurcharge shift in shiftWorkedHourlySurcharges)
 				{
-					worksheet.Cell(currentRow, 1).Value = shiftWorked.EmployeeId;
-					string name = "";
-					if (shiftWorked.Employee.Infix == null)
+					int hours = (int)(shift.ShiftWorked.End - shift.ShiftWorked.Begin).TotalHours;
+					foreach (string key in shift.SurchargeAmountOfHours.Keys)
 					{
-						name = $"{shiftWorked.Employee.FirstName} {shiftWorked.Employee.LastName}";
-					}
-					else
-					{
-						name = $"{shiftWorked.Employee.FirstName} {shiftWorked.Employee.Infix} {shiftWorked.Employee.LastName}";
+						worksheet.Cell(currentRow, 1).Value = shift.ShiftWorked.EmployeeId;
+						string name = "";
+						if (shift.ShiftWorked.Employee.Infix == null)
+						{
+							name = $"{shift.ShiftWorked.Employee.FirstName} {shift.ShiftWorked.Employee.LastName}";
+						}
+						else
+						{
+							name = $"{shift.ShiftWorked.Employee.FirstName} {shift.ShiftWorked.Employee.Infix} {shift.ShiftWorked.Employee.LastName}";
+						}
+
+						worksheet.Cell(currentRow, 2).Value = name;
+						worksheet.Cell(currentRow, 3).Value = shift.SurchargeAmountOfHours[key].ToString(CultureInfo.CurrentCulture);
+						worksheet.Cell(currentRow, 4).Value = $"{key}%";
+						currentRow++;
+						hours -= (int) shift.SurchargeAmountOfHours[key];
 					}
 
-					worksheet.Cell(currentRow, 2).Value = name;
-					worksheet.Cell(currentRow, 3).Value = (shiftWorked.End - shiftWorked.Begin).TotalHours.ToString(CultureInfo.CurrentCulture);
-					worksheet.Cell(currentRow, 4).Value = "0%";
+					if (hours != 0)
+					{
+						worksheet.Cell(currentRow, 1).Value = shift.ShiftWorked.EmployeeId;
+						string name = "";
+						if (shift.ShiftWorked.Employee.Infix == null)
+						{
+							name = $"{shift.ShiftWorked.Employee.FirstName} {shift.ShiftWorked.Employee.LastName}";
+						}
+						else
+						{
+							name = $"{shift.ShiftWorked.Employee.FirstName} {shift.ShiftWorked.Employee.Infix} {shift.ShiftWorked.Employee.LastName}";
+						}
+
+						worksheet.Cell(currentRow, 2).Value = name;
+						worksheet.Cell(currentRow, 3).Value = hours.ToString(CultureInfo.CurrentCulture);
+						worksheet.Cell(currentRow, 4).Value = "0%";
+						currentRow++;
+					}
 				}
 
 				using (MemoryStream stream = new MemoryStream())

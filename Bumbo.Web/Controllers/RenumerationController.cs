@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using Bumbo.BusinessLogic;
+using Bumbo.BusinessLogic.Legal.GeneralLaborLaw;
+using Bumbo.BusinessLogic.Models;
 using Bumbo.DataAccess.Models;
 using Bumbo.Web.ViewModels;
 using Microsoft.AspNetCore.Identity;
@@ -13,12 +15,14 @@ namespace Bumbo.Web.Controllers
 		private CalendarLogic _calendarLogic;
 		private EmployeeLogic _employeeLogic;
 		private RenumerationLogic _renumerationLogic;
+		private UserManager<IdentityUser> _userManager;
 
 		public RenumerationController(UserManager<IdentityUser> userManager)
 		{
 			_employeeLogic = new EmployeeLogic(userManager);
 			_calendarLogic = new CalendarLogic();
 			_renumerationLogic = new RenumerationLogic();
+			_userManager = userManager;
 		}
 
 		public ActionResult Index([FromQuery] string week)
@@ -28,15 +32,22 @@ namespace Bumbo.Web.Controllers
 				week = _calendarLogic.GetIso8601WeekOfYear(DateTime.Now).ToString();
 			}
 
+			GLLContract gllContract = new GLLContract(_userManager);
+
 			Dictionary<string, List<ShiftWorked>> shiftsWorked = _employeeLogic.GetShiftsAccepted();
 			Dictionary<string, List<ShiftPlanned>> shiftsPlanned = _employeeLogic.GetShiftsPublished();
 			List<string> weeks = _employeeLogic.GetWeeksWithShiftsWorked(shiftsWorked);
+
+			List<ShiftWorkedHourlySurcharge>
+				shiftWorkedHourlySurcharges = gllContract.GetHourlySurcharges(shiftsWorked[week]);
+
 			RenumerationViewModel viewModel = new RenumerationViewModel()
 			{
 				ShowShiftsOfWeek = week,
 				ShiftsWorked = shiftsWorked,
 				ShiftWeeks = weeks,
-				ShiftsPlanned = shiftsPlanned
+				ShiftsPlanned = shiftsPlanned,
+				ShiftWorkedHourlySurcharges = shiftWorkedHourlySurcharges
 			};
 
 			viewModel.CalculateValues();
@@ -45,8 +56,14 @@ namespace Bumbo.Web.Controllers
 
 		public IActionResult GetExcel([FromQuery] string week)
 		{
+			GLLContract gllContract = new GLLContract(_userManager);
+
 			Dictionary<string, List<ShiftWorked>> shiftsWorked = _employeeLogic.GetShiftsAccepted();
-			byte[] content = _renumerationLogic.ShiftsToExcel(shiftsWorked[week], week);
+
+			List<ShiftWorkedHourlySurcharge>
+				shiftWorkedHourlySurcharges = gllContract.GetHourlySurcharges(shiftsWorked[week]);
+
+			byte[] content = _renumerationLogic.ShiftsToExcel(shiftsWorked[week], week, shiftWorkedHourlySurcharges);
 			return File(content, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
 				$"verloningweek{week}.xlsx");
 		}

@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Bumbo.BusinessLogic.Models;
 using Bumbo.DataAccess.Models;
 
 namespace Bumbo.Web.ViewModels
@@ -7,6 +8,7 @@ namespace Bumbo.Web.ViewModels
 	public class RenumerationViewModel : ShiftsWorkedViewModel
 	{
 		public Dictionary<string, List<ShiftPlanned>> ShiftsPlanned { get; set; }
+		public List<ShiftWorkedHourlySurcharge> ShiftWorkedHourlySurcharges { get; set; }
 		public int EmployeePlannedFresh { get; set; }
 		public double PlannedHoursFresh { get; set; }
 
