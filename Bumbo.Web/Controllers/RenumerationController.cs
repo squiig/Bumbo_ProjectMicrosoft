@@ -12,11 +12,13 @@ namespace Bumbo.Web.Controllers
 	{
 		private CalendarLogic _calendarLogic;
 		private EmployeeLogic _employeeLogic;
+		private RenumerationLogic _renumerationLogic;
 
 		public RenumerationController(UserManager<IdentityUser> userManager)
 		{
 			_employeeLogic = new EmployeeLogic(userManager);
 			_calendarLogic = new CalendarLogic();
+			_renumerationLogic = new RenumerationLogic();
 		}
 
 		public ActionResult Index([FromQuery] string week)
@@ -37,9 +39,16 @@ namespace Bumbo.Web.Controllers
 				ShiftsPlanned = shiftsPlanned
 			};
 
-
 			viewModel.CalculateValues();
 			return View(viewModel);
+		}
+
+		public IActionResult GetExcel([FromQuery] string week)
+		{
+			Dictionary<string, List<ShiftWorked>> shiftsWorked = _employeeLogic.GetShiftsAccepted();
+			byte[] content = _renumerationLogic.ShiftsToExcel(shiftsWorked[week], week);
+			return File(content, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+				$"verloningweek{week}.xlsx");
 		}
 	}
 }

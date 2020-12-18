@@ -9,6 +9,7 @@ using Bumbo.DataAccess;
 using Bumbo.DataAccess.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 
 namespace Bumbo.BusinessLogic
 {
@@ -227,7 +228,7 @@ namespace Bumbo.BusinessLogic
 		    Dictionary<string, List<T>> shiftsPerWeek = new Dictionary<string, List<T>>();
 		    using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 		    {
-			    shifts = context.Set<T>().ToList();
+			    shifts = context.Set<T>().Include(s => s.Employee).ToList();
 			    context.Dispose();
 		    }
 
