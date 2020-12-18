@@ -1,0 +1,45 @@
+@using System.Globalization
+@model CheckInViewModel
+@{
+	ViewBag.Title = "in/uit klokken";
+	Layout = "_Layout";
+	string width = 270 + "px";
+}
+
+@section head {
+	<link rel="stylesheet" type="text/css" href="~/css/checkIn.css" />
+}
+
+<h1 id="title">In/Uit klokken</h1>
+<div id="container">
+	<div>
+		@{
+			if (Model.CheckIn == new DateTime())
+			{
+				<p>Je bent momenteel niet ingeklokt.</p>
+			}
+			else
+			{
+				<p>Je bent ingeklokt sinds: @Model.CheckInString</p>
+			}
+		}
+	</div>
+	@using (Html.BeginForm("Index", "CheckIn", FormMethod.Post))
+	{
+		@Html.HiddenFor(m => m.CheckIn)
+		@Html.HiddenFor(m => m.CheckInString)
+		@Html.HiddenFor(m => m.CheckOut)
+		<button id="submit" type="submit" class="btn btn-primary">
+			@{
+				if (Model.CheckIn == new DateTime())
+				{
+					<p>Klok in</p>
+				}
+				else
+				{
+					<p>Klok uit</p>
+				}
+			}
+		</button>
+	}
+</div>
