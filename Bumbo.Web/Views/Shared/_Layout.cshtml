@@ -43,6 +43,7 @@
 								<a class="nav-link text-dark" asp-area="" asp-controller="Renumeration" asp-action="Index">Verloning</a>
 							</li>
 						}
+                  
 						@if (User.IsInRole(Constants.EMPLOYEE_ROLE))
 						{
 							<li class="nav-item">
@@ -54,8 +55,11 @@
 							<li class="nav-item">
 								<a class="nav-link text-dark" asp-controller="Employee" asp-action="WorkedHoursIndex">Gewerkte Uren</a>
 							</li>
+							<li class="nav-item">
+								<a class="nav-link text-dark" asp-controller="CheckIn" asp-action="Index">In/Uit klokken</a>
+							</li>
 						}
-                    </ul>
+					</ul>
                 </div>
             </div>
         </nav>
