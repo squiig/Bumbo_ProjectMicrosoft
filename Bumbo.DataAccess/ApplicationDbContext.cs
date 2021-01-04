@@ -14,7 +14,6 @@ namespace Bumbo.DataAccess
 		public DbSet<Forecast> Forecasts { get; set; }
 		public DbSet<Norm> Norms { get; set; }
 		public DbSet<BranchNorms> BranchNorms { get; set; }
-		public DbSet<Token> Tokens { get; set; }
 		public DbSet<SchoolSchedule> SchoolSchedules { get; set; }
 		public DbSet<CheckIn> CheckIns { get; set; }
 		public DbSet<Function> Functions { get; set; }
@@ -113,12 +112,12 @@ namespace Bumbo.DataAccess
 				.WithMany(f => f.Employees)
 				.HasForeignKey(e => e.FunctionName);
 
-			#endregion
+			modelBuilder.Entity<Employee>()
+				.HasMany(emplyee => emplyee.CheckIns)
+				.WithOne(checkIn => checkIn.Employee)
+				.HasForeignKey(checkIn => checkIn.EmployeeId);
 
-			modelBuilder.Entity<Token>()
-				.HasMany(token => token.CheckIns)
-				.WithOne(checkIn => checkIn.Token)
-				.HasForeignKey(checkIn => checkIn.TokenUUID);
+			#endregion
 
 			modelBuilder.Entity<BranchNorms>()
 				.HasOne(branchNorm => branchNorm.Branch)
@@ -142,7 +141,7 @@ namespace Bumbo.DataAccess
 			modelBuilder.Entity<DepartmentEmployees>().HasKey(de => new {de.EmployeeId, de.DepartmentName});
 			modelBuilder.Entity<OpeningHours>()
 				.HasKey(openingHours => new {openingHours.BranchId, openingHours.TimeOpen});
-			modelBuilder.Entity<CheckIn>().HasKey(c => new {c.TokenUUID, c.In});
+			modelBuilder.Entity<CheckIn>().HasKey(c => new {c.EmployeeId, c.In});
 			modelBuilder.Entity<SchoolSchedule>().HasKey(s => new {s.EmployeeId, s.Start, s.End});
 			modelBuilder.Entity<BranchNorms>().HasKey(branch => new {branch.BranchId, branch.NormId});
 

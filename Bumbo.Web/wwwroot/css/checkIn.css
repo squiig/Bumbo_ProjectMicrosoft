@@ -1,0 +1,27 @@
+#title {
+	width: 100%;
+	text-align: center;
+	border-bottom: solid 1px black;
+}
+
+#container {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+	#container div {
+		display: flex;
+		justify-content: center;
+	}
+
+	#container form {
+		display: flex;
+		justify-content: center;
+	}
+
+#submit {
+	width: 80%;
+	height: 40px;
+}
