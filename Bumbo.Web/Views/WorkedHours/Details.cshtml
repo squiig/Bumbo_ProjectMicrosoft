@@ -48,31 +48,47 @@
 		{
 			if (shift.DepartmentName.Equals("vers"))
 			{
-				<button disabled data-target="#@shift.EmployeeId-vers-@shift.Begin.Hour-@shift.Begin.Minute" data-toggle="modal" type="button" class="w-100">
+				<div class="w-100">
 
 					<div class="card">
 						<div class="cad-body">
 							<div class="inline">
 								<img src="..." class="card-img-left">
-								<p class="">@shift.Employee.FirstName</p>
+								<p class="">@shift.Employee.FirstName</p> <p class="">@shift.Employee.Infix</p> <p class="">@shift.Employee.LastName</p>
 								<small class="">Schaal 10</small>
 							</div>
 							<div class="inline">
 								<p>
 									@shift.Begin.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL")) -
 									@shift.End.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL"))
+
+
+									<form action="/gewerkte-uren/edit" method="post">
+										<input type="hidden" asp-for="Year">
+										<input type="hidden" asp-for="Week">
+										<input type="hidden" asp-for="CurrentDay">
+										<input type="hidden" asp-for="EditShift.EmployeeId" value="@shift.EmployeeId">
+										<input type="hidden" asp-for="EditShift.DepartmentName" value="@shift.DepartmentName">
+										<input type="hidden" asp-for="EditShift.IsApproved" value="@shift.IsApproved">
+										<input type="hidden" asp-for="EditShift.Begin" value="@shift.Begin">
+										<input type="hidden" asp-for="EditShift.End" value="@shift.End">
+										<input type="time" asp-for="EditShift.BeginTime" value="@shift.Begin.TimeOfDay">
+										<input type="time" asp-for="EditShift.EndTime" value="@shift.End.TimeOfDay">
+
+										<button type="submit">Aanpassen</button>
+									</form>
+
 								</p>
-								<small>30 min pauze</small>
+								<small>x min pauze</small>
 							</div>
 						</div>
 					</div>
 
-				</button>
-				<div class="modal fade" id="@shift.EmployeeId-vers-@shift.Begin.Hour-@shift.Begin.Minute" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-
 				</div>
+
 			}
 		}
+		<a href="/gewerkte-uren/lock/@Model.Week/@Model.Year/@Model.CurrentDay/vers" class="btn btn-primary">Keur vers uren goed</a>
 	</div>
 
 </div>

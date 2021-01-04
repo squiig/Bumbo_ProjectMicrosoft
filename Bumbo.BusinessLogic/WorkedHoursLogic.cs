@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Text;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Models;
@@ -66,5 +67,6 @@ namespace Bumbo.BusinessLogic
 		{
 			return _workedHoursDataAccess.GetShiftsWorkedForDay(currentDay);
 		}
+
 	}
 }

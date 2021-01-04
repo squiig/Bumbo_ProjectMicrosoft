@@ -7,5 +7,7 @@ namespace Bumbo.Web.ViewModels.WorkedHours
 	{
 		public List<ShiftWorked> ShiftsWorked { get; set; }
 
+		public ShiftWorked EditShift { get; set; }
+
 	}
 }
