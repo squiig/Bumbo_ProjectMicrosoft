@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using Bumbo.BusinessLogic.Models;
@@ -9,7 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Bumbo.BusinessLogic
 {
-	public class RenumerationLogic
+	public class RemunerationLogic
 	{
 		public byte[] ShiftsToExcel(List<ShiftWorked> shiftsWorked, string week,
 			List<ShiftWorkedHourlySurcharge> shiftWorkedHourlySurcharges)

@@ -17,14 +17,14 @@ namespace Bumbo.Web.Controllers
 	{
 		private CalendarLogic _calendarLogic;
 		private EmployeeLogic _employeeLogic;
-		private RenumerationLogic _renumerationLogic;
+		private RemunerationLogic _renumerationLogic;
 		private UserManager<IdentityUser> _userManager;
 
 		public RemunerationController(UserManager<IdentityUser> userManager)
 		{
 			_employeeLogic = new EmployeeLogic(userManager);
 			_calendarLogic = new CalendarLogic();
-			_renumerationLogic = new RenumerationLogic();
+			_renumerationLogic = new RemunerationLogic();
 			_userManager = userManager;
 		}
 
