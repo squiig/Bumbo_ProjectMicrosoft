@@ -273,7 +273,7 @@ namespace Bumbo.Web.Controllers
 		}
 
 		[ActionName("Delete")]
-		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		[Authorize(Roles = Roles.MANAGER)]
 		public async Task<IActionResult> Delete(EmployeeViewModel employeeViewModel)
 		{
 			if (ModelState.IsValid)

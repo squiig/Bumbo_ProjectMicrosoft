@@ -1,7 +1,3 @@
-using Bumbo.BusinessLogic;
-using Bumbo.DataAccess.Helpers;
-using Bumbo.Web.ViewModels;
-using Bumbo.Web.ViewModels.Availabilities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
@@ -10,8 +6,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Bumbo.BusinessLogic.Helpers;
-using Departments = Bumbo.BusinessLogic.Helpers.Departments;
+using Bumbo.BusinessLogic;
+using Bumbo.Web.ViewModels;
+using Bumbo.Web.ViewModels.Availabilities;
 using Roles = Bumbo.BusinessLogic.Helpers.Roles;
 
 namespace Bumbo.Web.Controllers
