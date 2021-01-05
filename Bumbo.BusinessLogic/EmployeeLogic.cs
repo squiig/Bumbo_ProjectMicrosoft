@@ -17,13 +17,15 @@ namespace Bumbo.BusinessLogic
 	    private readonly ShiftPlannedLogic _shiftPlannedLogic;
 	    private readonly UserManager<IdentityUser> _userManager;
 	    private readonly CalendarLogic _calendarLogic;
+	    private readonly EmployeeDataAccess _employeeDataAccess;
 
-	    public EmployeeLogic(UserManager<IdentityUser> userManager)
+		public EmployeeLogic(UserManager<IdentityUser> userManager)
 	    {
 		    _userManager = userManager;
 		    _shiftPlannedLogic = new ShiftPlannedLogic();
 			_calendarLogic = new CalendarLogic();
-	    }
+			_employeeDataAccess = new EmployeeDataAccess();
+		}
 
 		public Employee GetEmployee(string employeeId)
 		{
@@ -32,6 +34,7 @@ namespace Bumbo.BusinessLogic
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
 				employee = context.Employees.Find(employeeId);
+				employee.Vacations = context.Vacations.Where(v => v.EmployeeId == employeeId).ToList();
 			}
 
 			return employee;
@@ -228,7 +231,13 @@ namespace Bumbo.BusinessLogic
 		    return shiftsPerWeek;
 	    }
 
-	    public List<string> GetWeeksWithShiftsPlanned(Dictionary<string, List<ShiftPlanned>> shiftsPlanned)
+		public void DeleteEmployeeByUserId(string userId)
+		{
+			_employeeDataAccess.DeleteEmployeeByUserId(userId);
+		}
+
+
+		public List<string> GetWeeksWithShiftsPlanned(Dictionary<string, List<ShiftPlanned>> shiftsPlanned)
 	    {
 		    return shiftsPlanned.Keys.ToList();
 	    }
