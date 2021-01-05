@@ -386,7 +386,7 @@
 	<div class="schedule-content">
 		@foreach (Availability availability in Model.Availabilities)
 		{
-			<button data-target="#@availability.Employee.Id" data-toggle="modal" type="button" class="w-100">
+			<button onclick="openModal('@availability.Employee.Id')" data-toggle="modal" type="button" class="w-100">
 				<div class="card">
 					<div class="cad-body">
 						<div class="inline">
@@ -486,3 +486,11 @@
 	</div>
 </div>
 </div>
+@section Scripts
+{
+	<script>
+		function openModal(id) {
+			$(`#${id}`).modal('show');
+		}
+	</script>
+}
