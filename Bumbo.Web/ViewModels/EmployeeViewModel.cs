@@ -1,14 +1,14 @@
+using Bumbo.BusinessLogic.Models;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using Bumbo.BusinessLogic.Models;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace Bumbo.Web.ViewModels
 {
 	public class EmployeeViewModel
 	{
+		public string UserId { get; set; }
 		public string Id { get; set; }
 
 		[Display(Name = "Voornaam")]
@@ -62,6 +62,8 @@ namespace Bumbo.Web.ViewModels
 
 		public EmployeeViewModel(Bumbo.DataAccess.Models.Employee employee)
 		{
+			UserId = employee.UserId;
+			Id = employee.Id;
 			FirstName = employee.FirstName;
 			Infix = employee.Infix;
 			LastName = employee.LastName;
