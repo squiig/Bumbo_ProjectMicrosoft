@@ -78,7 +78,7 @@ namespace Bumbo.DataAccess.Models
         public ICollection<DepartmentEmployees> Departments { get; set; }
     
         public ICollection<SchoolSchedule> SchoolSchedules { get; set; }
-        public ICollection<Token> Tokens { get; set; }
+        public ICollection<CheckIn> CheckIns { get; set; }
 
 		[NotMapped]
         public IdentityUser User { get; set; }

@@ -27,18 +27,19 @@
 						@* Manager nav items *@
 						@if (User.IsInRole(Roles.MANAGER))
 						{
-					<li class="nav-item">
-						<a class="nav-link text-dark" asp-area="" asp-controller="Forecast" asp-action="Edit">Prognoses</a>
-					</li>
-									<li class="nav-item">
-										<a class="nav-link text-dark" asp-area="" asp-controller="Norms" asp-action="Index">Normeringen</a>
-									</li>
-													<li class="nav-item">
-														<a class="nav-link text-dark" asp-area="" asp-controller="Employee" asp-action="Index">Werknemers</a>
-													</li>
-																	<li class="nav-item">
-																		<a class="nav-link text-dark" asp-area="" asp-controller="Schedule" asp-action="Index">Roosters</a>
-																	</li>}
+							<li class="nav-item">
+								<a class="nav-link text-dark" asp-area="" asp-controller="Forecast" asp-action="Edit">Prognoses</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link text-dark" asp-area="" asp-controller="Norms" asp-action="Index">Normeringen</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link text-dark" asp-area="" asp-controller="Employee" asp-action="Index">Werknemers</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link text-dark" asp-area="" asp-controller="Schedule" asp-action="Index">Roosters</a>
+							</li>
+}
 
 						@if (User.IsInRole(Roles.EMPLOYEE))
 						{
@@ -51,8 +52,11 @@
 							<li class="nav-item">
 								<a class="nav-link text-dark" asp-controller="Employee" asp-action="WorkedHoursIndex">Gewerkte Uren</a>
 							</li>
+							<li class="nav-item">
+								<a class="nav-link text-dark" asp-controller="CheckIn" asp-action="Index">In/Uit klokken</a>
+							</li>
 						}
-                    </ul>
+					</ul>
                 </div>
             </div>
         </nav>

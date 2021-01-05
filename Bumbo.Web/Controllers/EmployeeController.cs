@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Net;
+using System.Threading.Tasks;
 using Bumbo.BusinessLogic;
 using Bumbo.BusinessLogic.Helpers;
 using Bumbo.BusinessLogic.Legal.GeneralLaborLaw;
@@ -270,16 +272,37 @@ namespace Bumbo.Web.Controllers
 			return RedirectToAction("Index");
 		}
 
+		[ActionName("Delete")]
+		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		public async Task<IActionResult> Delete(EmployeeViewModel employeeViewModel)
+		{
+			if (ModelState.IsValid)
+			{
+				IdentityUser user = await _userManager.FindByIdAsync(employeeViewModel.UserId);
+				await _userManager.DeleteAsync(user);
+				_employeeLogic.DeleteEmployeeByUserId(employeeViewModel.UserId);
+			}
+
+			return RedirectToAction("Index");
+		}
+
 		[ActionName("Vacation")]
 		[Authorize(Roles = Roles.MANAGER)]
 		public IActionResult RegisterVacation(string id)
 		{
 			RegisterVacationViewModel registerVacationViewModel = new RegisterVacationViewModel();
-			var employee = _employeeLogic.GetEmployee(id);
+			Employee employee = _employeeLogic.GetEmployee(id);
 			registerVacationViewModel.EmployeeId = employee.Id;
 			registerVacationViewModel.EmployeeFullName = $"{employee.Infix} {employee.LastName}, {employee.FirstName}";
 			registerVacationViewModel.Start = DateTime.Today;
 			registerVacationViewModel.End = DateTime.Today;
+			registerVacationViewModel.Vacations = new Dictionary<DateTime, DateTime>();
+
+			foreach (Vacation vacation in employee.Vacations)
+			{
+				registerVacationViewModel.Vacations.Add(vacation.Start, vacation.End);
+			}
+
 			return View(registerVacationViewModel);
 		}
 
@@ -294,7 +317,15 @@ namespace Bumbo.Web.Controllers
 				_employeeLogic.RegisterVacation(registerVacationViewModel.ToVacation());
 			}
 
-			return RedirectToAction("Index");
+			registerVacationViewModel.Vacations = new Dictionary<DateTime, DateTime>();
+
+			Employee employee = _employeeLogic.GetEmployee(registerVacationViewModel.EmployeeId);
+			foreach (Vacation vacation in employee.Vacations)
+			{
+				registerVacationViewModel.Vacations.Add(vacation.Start, vacation.End);
+			}
+
+			return View(registerVacationViewModel);
 		}
 	}
 }

@@ -79,3 +79,18 @@
 
     <button id="submit" type="submit" class="btn btn-primary">Opslaan</button>
 </form>
+<div>
+    <a asp-action="Index">Ga terug</a>
+</div>
+<script>
+document.getElementById("submit").addEventListener("click", e => {
+   let password = document.getElementById("password");
+   let verifyPassword = document.getElementById("verifyPassword");
+   if (password.value !== verifyPassword.value)
+   {
+       e.preventDefault();
+       let error = document.getElementById("error");
+       error.innerHTML += "<p>De wachtwoorden komen niet overheen</p>";
+   }
+});
+</script>
