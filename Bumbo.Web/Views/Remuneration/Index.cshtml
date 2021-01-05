@@ -125,41 +125,41 @@ else
 			<h3>Vers</h3>
 			<a class="font-weight-bold">Gepland</a> <a class="values">@Model.PlannedHoursFresh uur @Model.EmployeePlannedFresh werknemer(s)</a> <br />
 			<a class="font-weight-bold">Gemaakt</a> <a class="values">@Model.WorkedHoursFresh uur @Model.EmployeeWorkedFresh werknemer(s)</a> <br />
-			<br/>
+			<br />
 			<a class="font-weight-bold">Overuren</a> <a class="values">@Model.TotalOvertimeHoursFresh uur</a> <br />
-			<a class="font-weight-bold">Toeslagen:</a>
+			<a class="font-weight-bold">Toeslagen:</a> <br />
 			<a class="font-weight-bold">33%</a> <a class="values">@hours33Fresh uur</a> <br />
 			<a class="font-weight-bold">50%</a> <a class="values">@hours50Fresh uur</a> <br />
 		</div>
 		<div class="left">
 			<h3>Vakkenvullen</h3>
-			<a class="font-weight-bold">Gepland</a> <a class="values">@Model.PlannedHoursStocking uur @Model.EmployeePlannedStocking werknemer(s)</a> <br/>
-			<a class="font-weight-bold">Gemaakt</a> <a class="values">@Model.WorkedHoursStocking uur @Model.EmployeeWorkedStocking werknemer(s)</a> <br/>
-			<br/>
-			<a class="font-weight-bold">Overuren</a> <a class="values">@Model.TotalOvertimeHoursStocking uur</a> <br/>
-			<a class="font-weight-bold">Toeslagen:</a>
-			<a class="font-weight-bold">33%</a> <a class="values">@hours33Stocking uur</a> <br/>
-			<a class="font-weight-bold">50%</a> <a class="values">@hours50Stocking uur</a> <br/>
+			<a class="font-weight-bold">Gepland</a> <a class="values">@Model.PlannedHoursStocking uur @Model.EmployeePlannedStocking werknemer(s)</a> <br />
+			<a class="font-weight-bold">Gemaakt</a> <a class="values">@Model.WorkedHoursStocking uur @Model.EmployeeWorkedStocking werknemer(s)</a> <br />
+			<br />
+			<a class="font-weight-bold">Overuren</a> <a class="values">@Model.TotalOvertimeHoursStocking uur</a> <br />
+			<a class="font-weight-bold">Toeslagen:</a> <br />
+			<a class="font-weight-bold">33%</a> <a class="values">@hours33Stocking uur</a> <br />
+			<a class="font-weight-bold">50%</a> <a class="values">@hours50Stocking uur</a> <br />
 		</div>
 		<div class="left">
 			<h3>Kassa</h3>
 			<a class="font-weight-bold">Gepland</a> <a class="values">@Model.PlannedHoursCashier uur @Model.EmployeePlannedCashier werknemer(s)</a> <br />
-			<a class="font-weight-bold">Gemaakt</a> <a class="values">@Model.WorkedHoursCashier uur @Model.EmployeeWorkedCashier werknemer(s)</a> <br/>
-			<br/>
-			<a class="font-weight-bold">Overuren</a> <a class="values">@Model.TotalOvertimeHoursCashier uur</a> <br/>
-			<a class="font-weight-bold">Toeslagen:</a>
-			<a class="font-weight-bold">33%</a> <a class="values">@hours33Cashier uur</a> <br/>
-			<a class="font-weight-bold">50%</a> <a class="values">@hours50Cashier uur</a> <br/>
+			<a class="font-weight-bold">Gemaakt</a> <a class="values">@Model.WorkedHoursCashier uur @Model.EmployeeWorkedCashier werknemer(s)</a> <br />
+			<br />
+			<a class="font-weight-bold">Overuren</a> <a class="values">@Model.TotalOvertimeHoursCashier uur</a> <br />
+			<a class="font-weight-bold">Toeslagen:</a> <br />
+			<a class="font-weight-bold">33%</a> <a class="values">@hours33Cashier uur</a> <br />
+			<a class="font-weight-bold">50%</a> <a class="values">@hours50Cashier uur</a> <br />
 		</div>
 		<div class="left">
 			<h3>Totaal</h3>
-			<a class="font-weight-bold">Gepland</a> <a class="values">@Model.PlannedHoursTotal uur @Model.EmployeePlannedTotal werknemer(s)</a> <br/>
-			<a class="font-weight-bold">Gemaakt</a> <a class="values">@Model.WorkedHoursTotal uur @Model.EmployeeWorkedTotal werknemer(s)</a> <br/>
-			<br/>
-			<a class="font-weight-bold">Overuren</a> <a class="values">@Model.TotalOvertimeHours uur</a> <br/>
-			<a class="font-weight-bold">Toeslagen:</a>
-			<a class="font-weight-bold">33%</a> <a class="values">@hours33Total uur</a> <br/>
-			<a class="font-weight-bold">50%</a> <a class="values">@hours50Total uur</a> <br/>
+			<a class="font-weight-bold">Gepland</a> <a class="values">@Model.PlannedHoursTotal uur @Model.EmployeePlannedTotal werknemer(s)</a> <br />
+			<a class="font-weight-bold">Gemaakt</a> <a class="values">@Model.WorkedHoursTotal uur @Model.EmployeeWorkedTotal werknemer(s)</a> <br />
+			<br />
+			<a class="font-weight-bold">Overuren</a> <a class="values">@Model.TotalOvertimeHours uur</a> <br />
+			<a class="font-weight-bold">Toeslagen:</a> <br />
+			<a class="font-weight-bold">33%</a> <a class="values">@hours33Total uur</a> <br />
+			<a class="font-weight-bold">50%</a> <a class="values">@hours50Total uur</a> <br />
 		</div>
 	</div>
 	<a class="btn btn-primary" target="_blank" style="float: right" href="@Url.Action("GetExcel", new {week = Model.ShowShiftsOfWeek})">Export</a>
