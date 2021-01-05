@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Bumbo.BusinessLogic;
 using Bumbo.BusinessLogic.Legal.GeneralLaborLaw;
@@ -13,14 +13,14 @@ using Microsoft.AspNetCore.Mvc;
 namespace Bumbo.Web.Controllers
 {
 	[Authorize(Roles = Constants.MANAGER_ROLE)]
-	public class RenumerationController : Controller
+	public class RemunerationController : Controller
 	{
 		private CalendarLogic _calendarLogic;
 		private EmployeeLogic _employeeLogic;
 		private RenumerationLogic _renumerationLogic;
 		private UserManager<IdentityUser> _userManager;
 
-		public RenumerationController(UserManager<IdentityUser> userManager)
+		public RemunerationController(UserManager<IdentityUser> userManager)
 		{
 			_employeeLogic = new EmployeeLogic(userManager);
 			_calendarLogic = new CalendarLogic();
