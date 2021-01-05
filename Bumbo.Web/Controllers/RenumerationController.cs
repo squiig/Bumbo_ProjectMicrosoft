@@ -41,6 +41,8 @@ namespace Bumbo.Web.Controllers
 			Dictionary<string, List<ShiftPlanned>> shiftsPlanned = _employeeLogic.GetShiftsPublished();
 			List<string> weeks = _employeeLogic.GetWeeksWithShiftsWorked(shiftsWorked);
 
+			if (shiftsWorked.Count == 0) return RedirectToAction("Index", "Home");
+
 			List<ShiftWorkedHourlySurcharge>
 				shiftWorkedHourlySurcharges = gllContract.GetHourlySurcharges(shiftsWorked[week]);
 
@@ -63,12 +65,18 @@ namespace Bumbo.Web.Controllers
 
 			Dictionary<string, List<ShiftWorked>> shiftsWorked = _employeeLogic.GetShiftsAccepted();
 
-			List<ShiftWorkedHourlySurcharge>
-				shiftWorkedHourlySurcharges = gllContract.GetHourlySurcharges(shiftsWorked[week]);
+			if (shiftsWorked.Count > 0)
+			{
+				List<ShiftWorkedHourlySurcharge>
+					shiftWorkedHourlySurcharges = gllContract.GetHourlySurcharges(shiftsWorked[week]);
 
-			byte[] content = _renumerationLogic.ShiftsToExcel(shiftsWorked[week], week, shiftWorkedHourlySurcharges);
-			return File(content, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-				$"verloningweek{week}.xlsx");
+				byte[] content =
+					_renumerationLogic.ShiftsToExcel(shiftsWorked[week], week, shiftWorkedHourlySurcharges);
+				return File(content, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+					$"verloningweek{week}.xlsx");
+			}
+
+			return Index(week);
 		}
 	}
 }
