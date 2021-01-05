@@ -23,6 +23,7 @@ namespace Bumbo.DataAccess
 		public DbSet<ShiftPlanned> ShiftsPlanned { get; set; }
 		public DbSet<ShiftWorked> ShiftsWorked { get; set; }
 		public DbSet<Employee> Employees { get; set; }
+		public DbSet<DepartmentEmployees> DepartmentEmployees { get; set; }
 
 		public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
 			: base(options)

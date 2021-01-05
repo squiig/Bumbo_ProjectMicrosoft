@@ -19,6 +19,8 @@
     <Compile Remove="Migrations\20201202100048_schoolScheduleMigration.Designer.cs" />
     <Compile Remove="Migrations\20201208101721_updateMigration.cs" />
     <Compile Remove="Migrations\20201208101721_updateMigration.Designer.cs" />
+    <Compile Remove="Migrations\20210105130811_employeeMigration.cs" />
+    <Compile Remove="Migrations\20210105130811_employeeMigration.Designer.cs" />
   </ItemGroup>
 
   <ItemGroup>
