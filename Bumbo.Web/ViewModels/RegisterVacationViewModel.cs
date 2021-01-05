@@ -1,4 +1,5 @@
-﻿using System;
+using System;
+using System.Collections.Generic;
 using Bumbo.DataAccess.Models;
 
 namespace Bumbo.Web.ViewModels
@@ -10,6 +11,8 @@ namespace Bumbo.Web.ViewModels
 		public DateTime Start { get; set; }
 		public DateTime End { get; set; }
 
+		public IDictionary<DateTime, DateTime> Vacations { get; set; }
+
 		public Vacation ToVacation ()
 		{
 			return new Vacation()
@@ -18,7 +21,6 @@ namespace Bumbo.Web.ViewModels
 				Start = Start,
 				End= End,
 			};
-
 		}
 	}
 }

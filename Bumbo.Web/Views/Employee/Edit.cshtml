@@ -16,7 +16,7 @@
 	</style>
 }
 
-<h2>@Model.FirstName @Model.Infix @Model.LastName aanpassen</h2>
+<h2>@Model.FirstName @Model.Infix @Model.LastName</h2>
 
 
 <form asp-controller="Employee" asp-action="Edit" method="post">
@@ -66,9 +66,14 @@
 
 	@Html.AntiForgeryToken()
 	@Html.HiddenFor(m => m.Id)
-	<button id="submit" type="submit" class="btn btn-primary">Opslaan</button>
-</form>
 
+	@Html.HiddenFor(m => m.UserId)
+	<button id="submit" type="submit" class="btn btn-primary">Opslaan</button>
+	<button asp-action="Delete" class="btn btn-danger">Verwijderen</button>
+</form>
+<div>
+    <a asp-action="Index">Ga terug</a>
+</div>
 <script>
 document.getElementById("submit").addEventListener("click", e => {
    let password = document.getElementById("password");
