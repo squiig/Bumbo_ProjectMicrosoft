@@ -1,11 +1,11 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using Bumbo.BusinessLogic.Models;
 using Bumbo.DataAccess.Models;
 
 namespace Bumbo.Web.ViewModels
 {
-	public class RenumerationViewModel : ShiftsWorkedViewModel
+	public class RemunerationViewModel : ShiftsWorkedViewModel
 	{
 		public Dictionary<string, List<ShiftPlanned>> ShiftsPlanned { get; set; }
 		public List<ShiftWorkedHourlySurcharge> ShiftWorkedHourlySurcharges { get; set; }

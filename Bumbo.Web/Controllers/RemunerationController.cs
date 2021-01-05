@@ -46,7 +46,7 @@ namespace Bumbo.Web.Controllers
 			List<ShiftWorkedHourlySurcharge>
 				shiftWorkedHourlySurcharges = gllContract.GetHourlySurcharges(shiftsWorked[week]);
 
-			RenumerationViewModel viewModel = new RenumerationViewModel()
+			RemunerationViewModel viewModel = new RemunerationViewModel()
 			{
 				ShowShiftsOfWeek = week,
 				ShiftsWorked = shiftsWorked,
