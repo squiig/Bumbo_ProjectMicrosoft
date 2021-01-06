@@ -8,7 +8,7 @@ namespace Bumbo.DataAccess
 {
 	public class WorkedHoursDataAccess
 	{
-		public List<ShiftWorked> GetShiftsWorkedToCheck(int employeeBranchId)
+		public List<ShiftWorked> GetShiftsWorkedToCheck()
 		{
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
