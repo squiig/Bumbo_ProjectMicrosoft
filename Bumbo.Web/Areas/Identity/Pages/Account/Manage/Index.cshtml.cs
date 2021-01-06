@@ -14,7 +14,6 @@ namespace Bumbo.Web.Areas.Identity.Pages.Account.Manage
     {
         private readonly UserManager<IdentityUser> _userManager;
         private readonly SignInManager<IdentityUser> _signInManager;
-		private readonly EmployeeLogic _employeeLogic;
 
         public IndexModel(
             UserManager<IdentityUser> userManager,
@@ -22,7 +21,6 @@ namespace Bumbo.Web.Areas.Identity.Pages.Account.Manage
         {
             _userManager = userManager;
             _signInManager = signInManager;
-			_employeeLogic = new EmployeeLogic(_userManager);
         }
 
         public string Username { get; set; }
@@ -53,7 +51,7 @@ namespace Bumbo.Web.Areas.Identity.Pages.Account.Manage
                 PhoneNumber = phoneNumber
             };
 
-			Avatar = null;//_employeeLogic.GetEmployeeByUserId(user.Id);
+			Avatar = user.Id;
         }
 
         public async Task<IActionResult> OnGetAsync()
