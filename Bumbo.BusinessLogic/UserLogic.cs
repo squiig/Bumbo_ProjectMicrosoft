@@ -1,20 +1,23 @@
-using System;
-using System.Collections.Generic;
-using System.Security.Claims;
-using System.Text;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
+using System;
+using System.IO;
+using System.Security.Claims;
 
 namespace Bumbo.BusinessLogic
 {
 	public class UserLogic
 	{
-		private UserManager<IdentityUser> _userManager;
+		private readonly UserManager<IdentityUser> _userManager;
+		private readonly IWebHostEnvironment _webHostEnvironment;
 
-		public UserLogic(UserManager<IdentityUser> userManager)
+		public UserLogic(UserManager<IdentityUser> userManager, IWebHostEnvironment iWebHostEnvironment)
 		{
+			_webHostEnvironment = iWebHostEnvironment;
 			_userManager = userManager;
 		}
 
@@ -67,6 +70,32 @@ namespace Bumbo.BusinessLogic
 
 				ctx.Employees.Add(employee);
 				ctx.SaveChanges();
+			}
+
+			return true;
+		}
+
+		public bool UploadProfileImage(IFormFile file, IdentityUser user)
+		{
+			if (file.Length > 4 * 1024 * 1024)
+			{
+				return false;
+			}
+
+			string uploaddir = Path.Combine(_webHostEnvironment.WebRootPath, "images"),
+			filename = user.Id + ".jpg";
+			string filepath = Path.Combine(uploaddir, filename);
+
+			using (FileStream fileStream = new FileStream(filepath, FileMode.Create))
+			{
+				try
+				{
+					file.CopyTo(fileStream);
+				}
+				catch (Exception)
+				{
+					return false;
+				}
 			}
 
 			return true;

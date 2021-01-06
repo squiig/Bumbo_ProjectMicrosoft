@@ -11,6 +11,7 @@ using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
 using Bumbo.Web.ViewModels;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -26,10 +27,10 @@ namespace Bumbo.Web.Controllers
 		private readonly UserManager<IdentityUser> _userManager;
 		private CalendarLogic _calendarLogic;
 
-		public EmployeeController(UserManager<IdentityUser> userManager)
+		public EmployeeController(UserManager<IdentityUser> userManager, IWebHostEnvironment webHostEnvironment)
 		{
 			_userManager = userManager;
-			_userLogic = new UserLogic(userManager);
+			_userLogic = new UserLogic(userManager, webHostEnvironment);
 			_employeeLogic = new EmployeeLogic(userManager);
 			_functionLogic = new FunctionLogic();
 			_calendarLogic = new CalendarLogic();
