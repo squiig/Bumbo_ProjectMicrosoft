@@ -25,7 +25,7 @@ namespace Bumbo.BusinessLogic
 		{
 			Employee employee = _employeeDataAccess.GetEmployeeByUserId(user.Id);
 
-			return _workedHoursDataAccess.GetShiftsWorkedToCheck(employee.BranchId);
+			return _workedHoursDataAccess.GetShiftsWorkedToCheck();
 		}
 
 		public List<string> GetWeeksAndYear(List<ShiftWorked> shiftPlanned)
