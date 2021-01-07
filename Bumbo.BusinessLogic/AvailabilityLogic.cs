@@ -306,21 +306,52 @@ namespace Bumbo.BusinessLogic
 
 		public List<Availability> FilterAvailabilities(List<Availability> availabilities, string filter)
 		{
+			List<Availability> filteredAvailabilities = new List<Availability>();
 			if (filter != null)
 			{
-				if (filter.Contains("scale"))
+				if (filter.Contains("fresh"))
 				{
-					return availabilities.OrderByDescending(x => x.Employee.Scale).ToList();
+					foreach (Availability availability in availabilities)
+					{
+						foreach (DepartmentEmployees departmentEmployees in availability.Employee.Departments)
+						{
+							if (departmentEmployees.DepartmentName.Equals(Helpers.Departments.FRESH))
+							{
+								filteredAvailabilities.Add(availability);
+							}
+						}
+					}
+					return filteredAvailabilities;
 				}
 
-				if (filter.Contains("begin"))
+				if (filter.Contains("shelves"))
 				{
-					return availabilities.OrderBy(x => x.Start).ToList();
+					foreach (Availability availability in availabilities)
+					{
+						foreach (DepartmentEmployees departmentEmployees in availability.Employee.Departments)
+						{
+							if (departmentEmployees.DepartmentName.Equals(Helpers.Departments.STOCKING))
+							{
+								filteredAvailabilities.Add(availability);
+							}
+						}
+					}
+					return filteredAvailabilities;
 				}
 
-				if (filter.Contains("end"))
+				if (filter.Contains("cash"))
 				{
-					return availabilities.OrderBy(x => x.End).ToList();
+					foreach (Availability availability in availabilities)
+					{
+						foreach (DepartmentEmployees departmentEmployees in availability.Employee.Departments)
+						{
+							if (departmentEmployees.DepartmentName.Equals(Helpers.Departments.CASH_DESK))
+							{
+								filteredAvailabilities.Add(availability);
+							}
+						}
+					}
+					return filteredAvailabilities;
 				}
 			}
 
