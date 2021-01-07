@@ -5,9 +5,10 @@ using System.Linq;
 using System.Text;
 using Bumbo.BusinessLogic.Helpers;
 using Bumbo.DataAccess;
+using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
 using Microsoft.AspNetCore.Identity;
-using Constants = Bumbo.DataAccess.Helpers.Constants;
+using Departments = Bumbo.BusinessLogic.Helpers.Departments;
 
 namespace Bumbo.BusinessLogic
 {
@@ -52,7 +53,7 @@ namespace Bumbo.BusinessLogic
 					Begin = DateTime.Today.FirstDayInWeek(),
 					End = DateTime.Today.FirstDayInWeek(),
 					EmployeeId = employeeId,
-					DepartmentName = Constants.DEPARTMENT_NAME_FRESH,
+					DepartmentName = Departments.FRESH,
 					IsPublished = false
 				};
 

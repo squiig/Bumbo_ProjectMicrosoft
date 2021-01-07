@@ -7,10 +7,12 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
 using System.Linq;
+using Departments = Bumbo.BusinessLogic.Helpers.Departments;
+using Roles = Bumbo.BusinessLogic.Helpers.Roles;
 
 namespace Bumbo.Web.Controllers
 {
-	[Authorize(Roles = Constants.MANAGER_ROLE)]
+	[Authorize(Roles = Roles.MANAGER)]
 	public class NormsController : Controller
 	{
 		private readonly NormLogic _normLogic;

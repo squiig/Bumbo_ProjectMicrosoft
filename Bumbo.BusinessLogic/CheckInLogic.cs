@@ -13,9 +13,9 @@ namespace Bumbo.BusinessLogic
 	{
 		private EmployeeLogic _employeeLogic;
 
-		public CheckInLogic(UserManager<IdentityUser> userManager)
+		public CheckInLogic(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
 		{
-			_employeeLogic = new EmployeeLogic(userManager);
+			_employeeLogic = new EmployeeLogic(userManager, roleManager);
 		}
 		#region Read
 		public KeyValuePair<DateTime, bool> GetLastCheckIn(ClaimsPrincipal user)

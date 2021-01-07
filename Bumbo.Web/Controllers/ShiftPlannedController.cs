@@ -10,10 +10,12 @@ using Bumbo.Web.ViewModels.Schedule;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Departments = Bumbo.BusinessLogic.Helpers.Departments;
+using Roles = Bumbo.BusinessLogic.Helpers.Roles;
 
 namespace Bumbo.Web.Controllers
 {
-	[Authorize(Roles = Constants.MANAGER_ROLE)]
+	[Authorize(Roles = Roles.MANAGER)]
 	public class ShiftPlannedController : Controller
 	{
 		private ShiftPlannedLogic _shiftPlannedLogic;

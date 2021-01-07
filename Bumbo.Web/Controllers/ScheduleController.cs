@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Bumbo.BusinessLogic;
+using Bumbo.BusinessLogic.Helpers;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
@@ -10,6 +11,8 @@ using Bumbo.Web.ViewModels.Schedule;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Departments = Bumbo.BusinessLogic.Helpers.Departments;
+using Roles = Bumbo.BusinessLogic.Helpers.Roles;
 
 namespace Bumbo.Web.Controllers
 {
@@ -21,16 +24,16 @@ namespace Bumbo.Web.Controllers
 		private readonly CalendarLogic _calendarLogic;
 		private readonly EmployeeLogic _employeeLogic;
 
-		public ScheduleController(UserManager<IdentityUser> userManager)
+		public ScheduleController(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
 		{
 			_userManager = userManager;
 			_shiftPlannedLogic = new ShiftPlannedLogic();
-			_availabilityLogic = new AvailabilityLogic(userManager);
+			_availabilityLogic = new AvailabilityLogic(userManager, roleManager);
 			_calendarLogic = new CalendarLogic();
-			_employeeLogic = new EmployeeLogic(userManager);
+			_employeeLogic = new EmployeeLogic(userManager, roleManager);
 		}
 
-		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		[Authorize(Roles = Roles.MANAGER)]
 		[Route("/rooster")]
 		public IActionResult Index()
 		{
@@ -41,7 +44,7 @@ namespace Bumbo.Web.Controllers
 			return View(scheduleViewModel);
 		}
 
-		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		[Authorize(Roles = Roles.MANAGER)]
 		[Route("/rooster/{weekNum}/{year}/{dayNum}")]
 		[Route("/rooster/{weekNum}/{year}/{dayNum}/{filter}")]
 		public IActionResult Details(int weekNum, int year, int dayNum, string filter)
@@ -81,7 +84,7 @@ namespace Bumbo.Web.Controllers
 		}
 
 		[HttpPost]
-		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		[Authorize(Roles = Roles.MANAGER)]
 		[Route("/rooster/create")]
 		public IActionResult Create()
 		{
