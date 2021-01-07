@@ -12,17 +12,18 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Bumbo.Web.Controllers
 {
-	[Authorize(Roles = Constants.MANAGER_ROLE)]
+	[Authorize(Roles = Roles.MANAGER)]
 	public class RemunerationController : Controller
 	{
 		private CalendarLogic _calendarLogic;
 		private EmployeeLogic _employeeLogic;
 		private RemunerationLogic _renumerationLogic;
 		private UserManager<IdentityUser> _userManager;
+		private RoleManager<IdentityRole> _roleManager;
 
-		public RemunerationController(UserManager<IdentityUser> userManager)
+		public RemunerationController(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
 		{
-			_employeeLogic = new EmployeeLogic(userManager);
+			_employeeLogic = new EmployeeLogic(userManager, roleManager);
 			_calendarLogic = new CalendarLogic();
 			_renumerationLogic = new RemunerationLogic();
 			_userManager = userManager;
@@ -35,7 +36,7 @@ namespace Bumbo.Web.Controllers
 				week = _calendarLogic.GetIso8601WeekOfYear(DateTime.Now).ToString();
 			}
 
-			GLLContract gllContract = new GLLContract(_userManager);
+			GLLContract gllContract = new GLLContract(_userManager, _roleManager);
 
 			Dictionary<string, List<ShiftWorked>> shiftsWorked = _employeeLogic.GetShiftsAccepted();
 			Dictionary<string, List<ShiftPlanned>> shiftsPlanned = _employeeLogic.GetShiftsPublished();
@@ -61,7 +62,7 @@ namespace Bumbo.Web.Controllers
 
 		public IActionResult GetExcel([FromQuery] string week)
 		{
-			GLLContract gllContract = new GLLContract(_userManager);
+			GLLContract gllContract = new GLLContract(_userManager, _roleManager);
 
 			Dictionary<string, List<ShiftWorked>> shiftsWorked = _employeeLogic.GetShiftsAccepted();
 
