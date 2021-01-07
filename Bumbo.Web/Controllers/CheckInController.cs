@@ -17,13 +17,13 @@ namespace Bumbo.Web.Controllers
 		private CheckInLogic _checkInLogic;
 		private readonly UserManager<IdentityUser> _userManager;
 
-		public CheckInController(UserManager<IdentityUser> userManager)
+		public CheckInController(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
 		{
 			_userManager = userManager;
-			_checkInLogic = new CheckInLogic(_userManager);
+			_checkInLogic = new CheckInLogic(_userManager, roleManager);
 		}
 
-		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
+		[Authorize(Roles = Roles.EMPLOYEE)]
 		public IActionResult Index()
 		{
 			CheckInViewModel checkInViewModel = new CheckInViewModel();
@@ -37,7 +37,7 @@ namespace Bumbo.Web.Controllers
 		}
 
 		[HttpPost]
-		[Authorize(Roles = Constants.EMPLOYEE_ROLE)]
+		[Authorize(Roles = Roles.EMPLOYEE)]
 		public IActionResult Index(CheckInViewModel checkInViewModel)
 		{
 			DateTime checkInValue = DateTime.Now;
