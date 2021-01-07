@@ -33,6 +33,34 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 		public const int FIRST_BREAK_MINUTES = 30;
 		public const int SECOND_BREAK_MINUTES = 30;
 
+		/*
+		Feestdagen 2021
+			Nieuwjaarsdag: vrijdag 1 januari 2021
+			Goede vrijdag: vrijdag 2 april 2021
+			Pasen(eerste en tweede paasdag) : zondag 4 en maandag 5 april 2021
+			Koningsdag: dinsdag 27 april 2021
+			Bevrijdingsdag: woensdag 5 mei 2021
+			Hemelvaartsdag: donderdag 13 mei 2021
+			Pinksteren(eerste en tweede pinksterdag) : zondag 23 mei en maandag 24 mei 2021
+			Kerstmis(eerste en tweede kerstdag) : zaterdag 25 en zondag 26 december 2021
+		*/
+
+		// Holidays
+		public static DateTime[] holidays = new DateTime[]
+		{
+			new DateTime(2021, 1, 1),
+			new DateTime(2021, 4, 2),
+			new DateTime(2021, 4, 4),
+			new DateTime(2021, 4, 5),
+			new DateTime(2021, 4, 27),
+			new DateTime(2021, 5, 5),
+			new DateTime(2021, 5, 13),
+			new DateTime(2021, 5, 23),
+			new DateTime(2021, 5, 24),
+			new DateTime(2021, 12, 25),
+			new DateTime(2021, 12, 26)
+		};
+
 		public ICollection<IWorkingCondition> Conditions { get; }
 
 		public GLLContract(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
@@ -135,7 +163,8 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 					}
 				}
 
-				if (shift.Begin.DayOfWeek == DayOfWeek.Sunday) //TODO: or holiday
+				if (shift.Begin.DayOfWeek == DayOfWeek.Sunday ||
+					holidays.Contains(shift.Begin.Date))
 				{
 					double sundayHours = (double)((decimal)shift.End.Subtract(shift.Begin).TotalHours * SUNDAY_AND_HOLIDAY_ALLOWANCE);
 
