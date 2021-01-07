@@ -1,0 +1,166 @@
+@using Bumbo.DataAccess.Models
+@using Bumbo.BusinessLogic.Models
+@model RemunerationViewModel
+
+@{
+	ViewBag.Title = "Verloning";
+	Layout = "_Layout";
+	string width = Model.ShowShiftsOfWeek.Contains("-") ? 270 + "px" : 200 + "px";
+	string previousWeek = null;
+	string nextWeek = null;
+
+	int hours33Fresh = 0;
+	int hours50Fresh = 0;
+	int hours33Cashier = 0;
+	int hours50Cashier = 0;
+	int hours33Stocking = 0;
+	int hours50Stocking = 0;
+	int hours33Total = 0;
+	int hours50Total = 0;
+
+	if (Model.ShiftsWorked != null)
+	{
+		if (Model.ShiftWeeks.IndexOf(Model.ShowShiftsOfWeek) != 0)
+		{
+			previousWeek = Model.ShiftWeeks[Model.ShiftWeeks.IndexOf(Model.ShowShiftsOfWeek) - 1];
+		}
+		if (Model.ShiftWeeks.IndexOf(Model.ShowShiftsOfWeek) != Model.ShiftWeeks.Count - 1)
+		{
+			nextWeek = Model.ShiftWeeks[Model.ShiftWeeks.IndexOf(Model.ShowShiftsOfWeek) + 1];
+		}
+
+		List<ShiftWorkedHourlySurcharge> freshList = Model.ShiftWorkedHourlySurcharges.Where(s => s.ShiftWorked.DepartmentName == "vers").ToList();
+		List<ShiftWorkedHourlySurcharge> cashierList = Model.ShiftWorkedHourlySurcharges.Where(s => s.ShiftWorked.DepartmentName == "kassa").ToList();
+		List<ShiftWorkedHourlySurcharge> stockingList = Model.ShiftWorkedHourlySurcharges.Where(s => s.ShiftWorked.DepartmentName == "vakkenvullen").ToList();
+
+		foreach (ShiftWorkedHourlySurcharge shift in freshList)
+		{
+			foreach (string key in shift.SurchargeAmountOfHours.Keys)
+			{
+				if (key == "33")
+				{
+					hours33Fresh += (int) shift.SurchargeAmountOfHours[key];
+				}
+				else if (key == "50")
+				{
+					hours50Fresh += (int) shift.SurchargeAmountOfHours[key];
+				}
+			}
+		}
+
+		foreach (ShiftWorkedHourlySurcharge shift in cashierList)
+		{
+			foreach (string key in shift.SurchargeAmountOfHours.Keys)
+			{
+				if (key == "33")
+				{
+					hours33Cashier += (int) shift.SurchargeAmountOfHours[key];
+				}
+				else if (key == "50")
+				{
+					hours50Cashier += (int) shift.SurchargeAmountOfHours[key];
+				}
+			}
+		}
+
+		foreach (ShiftWorkedHourlySurcharge shift in stockingList)
+		{
+			foreach (string key in shift.SurchargeAmountOfHours.Keys)
+			{
+				if (key == "33")
+				{
+					hours33Stocking += (int) shift.SurchargeAmountOfHours[key];
+				}
+				else if (key == "50")
+				{
+					hours50Stocking += (int) shift.SurchargeAmountOfHours[key];
+				}
+			}
+		}
+
+		hours33Total = hours33Cashier + hours33Fresh + hours33Stocking;
+		hours50Total = hours50Cashier + hours50Fresh + hours50Stocking;
+	}
+}
+
+@section head {
+	<link rel="stylesheet" type="text/css" href="../css/workedhours.css"/>
+	<link rel="stylesheet" type="text/css" href="../css/renumeration.css"/>
+}
+@if (Model.ShiftWeeks == null || Model.ShiftWeeks.Count == 0)
+{
+	<h3 class="alert-danger">Er zijn nog geen goedgekeurde shifts</h3>
+}
+else
+{
+	<div id="container">
+		<div id="weekControls" style="width: @width">
+			@if (previousWeek != null)
+			{
+				<h3 id="weekBack">
+					<a href="@Url.Action("Index", "Renumeration", new {week = previousWeek})">@Html.Raw("<")</a>
+				</h3>
+			}
+			<div id="weekSelector">
+				<h3 id="weeknumber">Week @Model.ShowShiftsOfWeek</h3>
+				<div id="weekDropdown">
+					@foreach (string week in Model.ShiftWeeks)
+					{
+						<p>
+							<a href="@Url.Action("Index", "Renumeration", new {week})">Week @week</a>
+						</p>
+					}
+				</div>
+			</div>
+			@if (nextWeek != null)
+			{
+				<h3 id="weekForward">
+					<a href="@Url.Action("Index", "Renumeration", new {week = nextWeek})">></a>
+				</h3>
+			}
+		</div>
+	</div>
+	<div id="flex">
+		<div>
+			<h3>Vers</h3>
+			<a class="font-weight-bold">Gepland</a> <a class="values">@Model.PlannedHoursFresh uur @Model.EmployeePlannedFresh werknemer(s)</a> <br />
+			<a class="font-weight-bold">Gemaakt</a> <a class="values">@Model.WorkedHoursFresh uur @Model.EmployeeWorkedFresh werknemer(s)</a> <br />
+			<br />
+			<a class="font-weight-bold">Overuren</a> <a class="values">@Model.TotalOvertimeHoursFresh uur</a> <br />
+			<a class="font-weight-bold">Toeslagen:</a> <br />
+			<a class="font-weight-bold">33%</a> <a class="values">@hours33Fresh uur</a> <br />
+			<a class="font-weight-bold">50%</a> <a class="values">@hours50Fresh uur</a> <br />
+		</div>
+		<div class="left">
+			<h3>Vakkenvullen</h3>
+			<a class="font-weight-bold">Gepland</a> <a class="values">@Model.PlannedHoursStocking uur @Model.EmployeePlannedStocking werknemer(s)</a> <br />
+			<a class="font-weight-bold">Gemaakt</a> <a class="values">@Model.WorkedHoursStocking uur @Model.EmployeeWorkedStocking werknemer(s)</a> <br />
+			<br />
+			<a class="font-weight-bold">Overuren</a> <a class="values">@Model.TotalOvertimeHoursStocking uur</a> <br />
+			<a class="font-weight-bold">Toeslagen:</a> <br />
+			<a class="font-weight-bold">33%</a> <a class="values">@hours33Stocking uur</a> <br />
+			<a class="font-weight-bold">50%</a> <a class="values">@hours50Stocking uur</a> <br />
+		</div>
+		<div class="left">
+			<h3>Kassa</h3>
+			<a class="font-weight-bold">Gepland</a> <a class="values">@Model.PlannedHoursCashier uur @Model.EmployeePlannedCashier werknemer(s)</a> <br />
+			<a class="font-weight-bold">Gemaakt</a> <a class="values">@Model.WorkedHoursCashier uur @Model.EmployeeWorkedCashier werknemer(s)</a> <br />
+			<br />
+			<a class="font-weight-bold">Overuren</a> <a class="values">@Model.TotalOvertimeHoursCashier uur</a> <br />
+			<a class="font-weight-bold">Toeslagen:</a> <br />
+			<a class="font-weight-bold">33%</a> <a class="values">@hours33Cashier uur</a> <br />
+			<a class="font-weight-bold">50%</a> <a class="values">@hours50Cashier uur</a> <br />
+		</div>
+		<div class="left">
+			<h3>Totaal</h3>
+			<a class="font-weight-bold">Gepland</a> <a class="values">@Model.PlannedHoursTotal uur @Model.EmployeePlannedTotal werknemer(s)</a> <br />
+			<a class="font-weight-bold">Gemaakt</a> <a class="values">@Model.WorkedHoursTotal uur @Model.EmployeeWorkedTotal werknemer(s)</a> <br />
+			<br />
+			<a class="font-weight-bold">Overuren</a> <a class="values">@Model.TotalOvertimeHours uur</a> <br />
+			<a class="font-weight-bold">Toeslagen:</a> <br />
+			<a class="font-weight-bold">33%</a> <a class="values">@hours33Total uur</a> <br />
+			<a class="font-weight-bold">50%</a> <a class="values">@hours50Total uur</a> <br />
+		</div>
+	</div>
+	<a class="btn btn-primary" target="_blank" style="float: right" href="@Url.Action("GetExcel", new {week = Model.ShowShiftsOfWeek})">Export</a>
+}

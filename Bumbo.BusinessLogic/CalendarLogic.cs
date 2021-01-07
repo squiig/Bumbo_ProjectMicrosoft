@@ -39,7 +39,7 @@ namespace Bumbo.BusinessLogic
 		// Week 1 is the 1st week of the year with a Thursday in it.
 		public int GetIso8601WeekOfYear(DateTime time)
 		{
-			// Seriously cheat.  If its Monday, Tuesday or Wednesday, then it'll 
+			// Seriously cheat.  If its Monday, Tuesday or Wednesday, then it'll
 			// be the same week# as whatever Thursday, Friday or Saturday are,
 			// and we always get those right
 			DayOfWeek day = CultureInfo.InvariantCulture.Calendar.GetDayOfWeek(time);
@@ -124,7 +124,7 @@ namespace Bumbo.BusinessLogic
 					break;
 			}
 			weekMonthYearList.Add(time.Year);
-			
+
 			return weekMonthYearList;
 		}
 

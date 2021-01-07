@@ -115,6 +115,5 @@ namespace Bumbo.DataAccess
 				return SaveDbChanges(context);
 			}
 		}
-
 	}
 }

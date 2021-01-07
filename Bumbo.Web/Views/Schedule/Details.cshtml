@@ -374,9 +374,20 @@
 </div>
 
 <div class="col-sm ">
-	<div>
+	<div class="d-inline">
 		<h4>Beschikbare medewerkers</h4>
-		<small>Hier komt een filter</small>
+		<form action="/rooster/@Model.Week/@Model.Year/@Model.CurrentDay/scale" method="get">
+			<input type="radio" value="scale" name="scale" id="scale" onclick="this.form.submit()">
+			<label for="scale">loon schaal</label>
+		</form>
+		<form action="/rooster/@Model.Week/@Model.Year/@Model.CurrentDay/begin" method="get">
+			<input type="radio" value="begin" name="begin" id="begin" onclick="this.form.submit()">
+			<label for="begin">begin tijd</label>
+		</form>
+		<form action="/rooster/@Model.Week/@Model.Year/@Model.CurrentDay/end" method="get">
+			<input type="radio" value="end" name="end" id="end" onclick="this.form.submit()">
+			<label for="end">eind tijd</label>
+		</form>
 	</div>
 
 	<div class="schedule-content">

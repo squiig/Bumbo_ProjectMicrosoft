@@ -303,5 +303,29 @@ namespace Bumbo.BusinessLogic
 
 			return dictionary;
 		}
+
+		public List<Availability> FilterAvailabilities(List<Availability> availabilities, string filter)
+		{
+			if (filter != null)
+			{
+				if (filter.Contains("scale"))
+				{
+					return availabilities.OrderByDescending(x => x.Employee.Scale).ToList();
+				}
+
+				if (filter.Contains("begin"))
+				{
+					return availabilities.OrderBy(x => x.Start).ToList();
+				}
+
+				if (filter.Contains("end"))
+				{
+					return availabilities.OrderBy(x => x.End).ToList();
+				}
+			}
+
+
+			return availabilities;
+		}
 	}
 }
