@@ -6,6 +6,7 @@ using System.Security.Claims;
 using Bumbo.BusinessLogic.Helpers;
 using Bumbo.BusinessLogic.Legal.GeneralLaborLaw;
 using Bumbo.DataAccess;
+using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
@@ -14,16 +15,16 @@ namespace Bumbo.BusinessLogic
 {
     public class EmployeeLogic
     {
-	    private readonly ShiftPlannedLogic _shiftPlannedLogic;
 	    private readonly UserManager<IdentityUser> _userManager;
-	    private readonly CalendarLogic _calendarLogic;
+	    private readonly ShiftPlannedLogic _shiftPlannedLogic;
+	    private readonly UserLogic _userLogic;
 	    private readonly EmployeeDataAccess _employeeDataAccess;
 
-		public EmployeeLogic(UserManager<IdentityUser> userManager)
+	    public EmployeeLogic(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
 	    {
 		    _userManager = userManager;
 		    _shiftPlannedLogic = new ShiftPlannedLogic();
-			_calendarLogic = new CalendarLogic();
+			_userLogic = new UserLogic(userManager, roleManager);
 			_employeeDataAccess = new EmployeeDataAccess();
 		}
 
@@ -64,7 +65,53 @@ namespace Bumbo.BusinessLogic
 			return employees;
 		}
 
-		public void UpdateEmployee(string employeeId, Bumbo.BusinessLogic.Models.Employee employee)
+		public Employee CreateEmployee(Models.Employee employeeData, int branchId, string userId = null)
+		{
+			Employee employee;
+			using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
+			{
+				employee = new Employee()
+				{
+					Id = Guid.NewGuid().ToString(),
+					UserId = userId,
+					FirstName = employeeData.FirstName,
+					Infix = employeeData.Infix,
+					LastName = employeeData.LastName,
+					Birthdate = employeeData.Birthdate,
+					PostalCode = employeeData.PostalCode,
+					HouseNumber = employeeData.HouseNumber,
+					PhoneNumber = employeeData.PhoneNumber,
+					Email = employeeData.Email,
+					EmploymentDate = employeeData.EmploymentDate,
+					Scale = employeeData.Scale,
+					Function = ctx.Functions.Find(employeeData.Function),
+					BranchId = branchId,
+					IsSick = false
+				};
+
+				ctx.Employees.Add(employee);
+				ctx.SaveChanges();
+			}
+
+			return employee;
+		}
+
+		public Employee CreateEmployeeWithUserAccount(Models.Employee employeeData, int branchId)
+		{
+			IdentityUser user = _userLogic.CreateUser(employeeData.Email, employeeData.Password);
+			if (user == null)
+				return null;
+
+			Employee employee = CreateEmployee(employeeData, branchId, user.Id);
+			if (employee == null)
+				return null;
+
+			_userLogic.AddUserToRole(user, employeeData.Function);
+
+			return employee;
+		}
+
+		public void UpdateEmployee(string employeeId, Models.Employee employee)
 		{
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{

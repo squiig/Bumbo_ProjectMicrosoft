@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using Bumbo.BusinessLogic.Models;
+using Bumbo.Web.Helpers;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
@@ -38,7 +39,7 @@ namespace Bumbo.Web.ViewModels
 		[StringLength(12), Required]
 		public string PhoneNumber { get; set; }
 
-		[StringLength(45), Required]
+		[StringLength(45), Required, EmailAddress]
 		public string Email { get; set; }
 
 		[Display(Name = "Datum indiensttreding")]
@@ -53,9 +54,12 @@ namespace Bumbo.Web.ViewModels
 		public string Function { get; set; }
 
 		[Display(Name = "Wachtwoord"), Required]
+		[DataType(DataType.Password)]
 		public string Password { get; set; }
 
-		[Display(Name = "Verifieer wachtwoord"), Required, Remote("VerifyPassword", "Employee", AdditionalFields = nameof(Password))]
+		[Display(Name = "Verifieer wachtwoord"), Required]
+		[DataType(DataType.Password)]
+		[Compare(nameof(Password), ErrorMessage = ViewErrors.NON_MATCHING_PASSWORDS)]
 		public string VerifyPassword { get; set; }
 
 		[Required]
