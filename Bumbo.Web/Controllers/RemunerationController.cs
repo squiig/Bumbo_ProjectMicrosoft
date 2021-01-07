@@ -23,7 +23,8 @@ namespace Bumbo.Web.Controllers
 
 		public RemunerationController(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
 		{
-			_employeeLogic = new EmployeeLogic(userManager, roleManager);
+			_roleManager = roleManager;
+			_employeeLogic = new EmployeeLogic(userManager, _roleManager);
 			_calendarLogic = new CalendarLogic();
 			_renumerationLogic = new RemunerationLogic();
 			_userManager = userManager;
