@@ -35,18 +35,18 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 
 		public ICollection<IWorkingCondition> Conditions { get; }
 
-		public GLLContract(UserManager<IdentityUser> userManager)
+		public GLLContract(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
 		{
 			Conditions = new List<IWorkingCondition>()
 			{
-				new Max12HoursPerShift(userManager),
+				new Max12HoursPerShift(userManager, roleManager),
 				new Max60HoursPerWeek(),
 				new YoungerMinorMax7PM(),
 				new YoungerMinor12HoursPerSchoolWeek(),
 				new YoungerMinor40HoursPerWeek(),
 				new YoungerMinorMax5DaysPerWeek(),
-				new YoungerMinorMax8HoursPerDay(userManager),
-				new OlderMinorMax9HoursPerDay(userManager),
+				new YoungerMinorMax8HoursPerDay(userManager, roleManager),
+				new OlderMinorMax9HoursPerDay(userManager, roleManager),
 				new OlderMinorMax40HoursAverageOver4Weeks()
 			};
 		}

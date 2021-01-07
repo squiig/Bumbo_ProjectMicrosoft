@@ -9,23 +9,23 @@ namespace Bumbo.DataAccess
     {
         public static void SeedRoles(RoleManager<IdentityRole> roleManager)
         {
-            if (roleManager.RoleExistsAsync(Constants.MANAGER_ROLE).Result == false)
+            if (roleManager.RoleExistsAsync(Roles.MANAGER).Result == false)
             {
                 var role = new IdentityRole
                 {
-                    Name = Constants.MANAGER_ROLE,
-                    NormalizedName = Constants.MANAGER_ROLE.ToUpper()
+                    Name = Roles.MANAGER,
+                    NormalizedName = Roles.MANAGER.ToUpper()
                 };
 
                 roleManager.CreateAsync(role).Wait();
             }
 
-            if (roleManager.RoleExistsAsync(Constants.EMPLOYEE_ROLE).Result == false)
+            if (roleManager.RoleExistsAsync(Roles.EMPLOYEE).Result == false)
             {
                 IdentityRole role = new IdentityRole
                 {
-                    Name = Constants.EMPLOYEE_ROLE,
-                    NormalizedName = Constants.EMPLOYEE_ROLE.ToUpper()
+                    Name = Roles.EMPLOYEE,
+                    NormalizedName = Roles.EMPLOYEE.ToUpper()
                 };
 
                 roleManager.CreateAsync(role).Wait();
@@ -47,7 +47,7 @@ namespace Bumbo.DataAccess
 
                 if (result.Succeeded)
                 {
-                    userManager.AddToRoleAsync(user, Constants.MANAGER_ROLE).Wait();
+                    userManager.AddToRoleAsync(user, Roles.MANAGER).Wait();
                 }
 
                 using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
