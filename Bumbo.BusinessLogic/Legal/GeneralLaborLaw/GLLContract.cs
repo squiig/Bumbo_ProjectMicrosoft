@@ -135,10 +135,13 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 					}
 				}
 
-				// if (shift.Begin.DayOfWeek == DayOfWeek.Sunday) //TODO: or holiday
-				// {
-				// 	finalPayoutHours += basePayoutHours * SUNDAY_AND_HOLIDAY_ALLOWANCE;
-				// }
+				if (shift.Begin.DayOfWeek == DayOfWeek.Sunday) //TODO: or holiday
+				{
+					double sundayHours = (double)((decimal)shift.End.Subtract(shift.Begin).TotalHours * SUNDAY_AND_HOLIDAY_ALLOWANCE);
+
+					shiftWorkedHourlySurcharge.SurchargeAmountOfHours.Add((SUNDAY_AND_HOLIDAY_ALLOWANCE * 100).ToString("F0"),
+						sundayHours);
+				}
 
 				shiftsWorkedHourlySurcharges.Add(shiftWorkedHourlySurcharge);
 			}
