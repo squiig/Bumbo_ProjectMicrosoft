@@ -67,6 +67,19 @@
     @Html.LabelFor(m => m.Function)
     <select asp-for="Function" asp-items="Model.Functions"></select> <br />
 
+        <span asp-validation-for="Function" class="text-danger"></span> <br />
+        @Html.LabelFor(m => m.Cash)
+    @Html.EditorFor(m => m.Cash) <br />
+
+        <span asp-validation-for="Function" class="text-danger"></span> <br />
+        @Html.LabelFor(m => m.Shelves)
+        @Html.EditorFor(m => m.Shelves) <br />
+
+    <span asp-validation-for="Function" class="text-danger"></span> <br />
+        @Html.LabelFor(m => m.Fresh)
+            @Html.EditorFor(m => m.Fresh) <br />
+
+
     <span asp-validation-for="Password" class="text-danger"></span> <br />
     @Html.LabelFor(m => m.Password)
     <input id="password" type="password" asp-for="Password" /> <br />

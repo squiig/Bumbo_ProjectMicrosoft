@@ -63,7 +63,7 @@ namespace Bumbo.BusinessLogic
 			return employees;
 		}
 
-		public Employee CreateEmployee(Models.Employee employeeData, int branchId, string userId = null)
+		public Employee CreateEmployee(Models.Employee employeeData, int branchId, bool cash, bool fresh, bool shelves, string userId = null)
 		{
 			Employee employee;
 			using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
@@ -87,6 +87,30 @@ namespace Bumbo.BusinessLogic
 					IsSick = false
 				};
 
+				employee.Departments = new List<DepartmentEmployees>();
+
+				if (cash)
+				{
+					employee.Departments.Add(new DepartmentEmployees
+					{
+						DepartmentName = Helpers.Departments.CASH_DESK
+					});
+				}
+				if (shelves)
+				{
+					employee.Departments.Add(new DepartmentEmployees
+					{
+						DepartmentName = Helpers.Departments.STOCKING
+					});
+				}
+				if (fresh)
+				{
+					employee.Departments.Add(new DepartmentEmployees
+					{
+						DepartmentName = Helpers.Departments.FRESH
+					});
+				}
+
 				ctx.Employees.Add(employee);
 				ctx.SaveChanges();
 			}
@@ -94,7 +118,7 @@ namespace Bumbo.BusinessLogic
 			return employee;
 		}
 
-		public Employee CreateEmployeeWithUserAccount(Models.Employee employeeData, int branchId)
+		public Employee CreateEmployeeWithUserAccount(Models.Employee employeeData, int branchId, bool cash, bool fresh, bool shelves)
 		{
 			IdentityUser user = _userLogic.CreateUser(employeeData.Email, employeeData.Password);
 			if (user == null)
@@ -102,7 +126,7 @@ namespace Bumbo.BusinessLogic
 				return null;
 			}
 
-			Employee employee = CreateEmployee(employeeData, branchId, user.Id);
+			Employee employee = CreateEmployee(employeeData, branchId, cash, fresh, shelves, user.Id);
 			if (employee == null)
 			{
 				return null;

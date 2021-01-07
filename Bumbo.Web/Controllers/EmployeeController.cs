@@ -74,7 +74,7 @@ namespace Bumbo.Web.Controllers
 				}
 
 				int branchId = _employeeLogic.GetEmployeeByUser(User).BranchId;
-				Employee employee = _employeeLogic.CreateEmployeeWithUserAccount(employeeUserViewModel, branchId);
+				Employee employee = _employeeLogic.CreateEmployeeWithUserAccount(employeeUserViewModel, branchId, employeeUserViewModel.Cash, employeeUserViewModel.Fresh, employeeUserViewModel.Shelves);
 
 				if (employee == null)
 					return View("Error");
