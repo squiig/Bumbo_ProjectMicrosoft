@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Bumbo.BusinessLogic.Helpers;
+using Bumbo.BusinessLogic.Models;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
 using Microsoft.AspNetCore.Identity;
+using Employee = Bumbo.DataAccess.Models.Employee;
 
 namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 {
@@ -47,6 +49,101 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 				new OlderMinorMax9HoursPerDay(userManager, roleManager),
 				new OlderMinorMax40HoursAverageOver4Weeks()
 			};
+		}
+
+		public List<ShiftWorkedHourlySurcharge> GetHourlySurcharges(List<ShiftWorked> shiftsWorked)
+		{
+			List<ShiftWorkedHourlySurcharge> shiftsWorkedHourlySurcharges = new List<ShiftWorkedHourlySurcharge>();
+			foreach (ShiftWorked shift in shiftsWorked)
+			{
+				ShiftWorkedHourlySurcharge shiftWorkedHourlySurcharge = new ShiftWorkedHourlySurcharge
+				{
+					ShiftWorked = shift
+				};
+
+				if (shift.Begin.TimeOfDay.TotalHours < 6)
+				{
+					double earlyHours = 6 - shift.Begin.TimeOfDay.TotalHours;
+					if(shiftWorkedHourlySurcharge.SurchargeAmountOfHours.ContainsKey((_0_TO_6_ALLOWANCE * 100).ToString("F0")))
+					{
+						shiftWorkedHourlySurcharge.SurchargeAmountOfHours[(_0_TO_6_ALLOWANCE * 100).ToString("F0")] += earlyHours;
+					}
+					else
+					{
+						shiftWorkedHourlySurcharge.SurchargeAmountOfHours.Add((_0_TO_6_ALLOWANCE * 100).ToString("F0"),
+							earlyHours);
+					}
+				}
+				else if (shift.End.TimeOfDay.TotalHours < 6) // unlikely, but whatever
+				{
+					double earlyHours = shift.End.TimeOfDay.TotalHours;
+					if(shiftWorkedHourlySurcharge.SurchargeAmountOfHours.ContainsKey((_0_TO_6_ALLOWANCE * 100).ToString("F0")))
+					{
+						shiftWorkedHourlySurcharge.SurchargeAmountOfHours[(_0_TO_6_ALLOWANCE * 100).ToString("F0")] += earlyHours;
+					}
+					else
+					{
+						shiftWorkedHourlySurcharge.SurchargeAmountOfHours.Add((_0_TO_6_ALLOWANCE * 100).ToString("F0"), earlyHours);
+					}
+				}
+
+				if (shift.Begin.DayOfWeek == DayOfWeek.Saturday)
+				{
+					if (shift.End.TimeOfDay.TotalHours > 18)
+					{
+						double lateHours = shift.End.TimeOfDay.TotalHours - 18;
+						if(shiftWorkedHourlySurcharge.SurchargeAmountOfHours.ContainsKey((SATURDAY_18_TO_24_ALLOWANCE * 100).ToString("F0")))
+						{
+							shiftWorkedHourlySurcharge.SurchargeAmountOfHours[
+								(SATURDAY_18_TO_24_ALLOWANCE * 100).ToString("F0")] += lateHours;
+						}
+						else
+						{
+							shiftWorkedHourlySurcharge.SurchargeAmountOfHours.Add(
+								(SATURDAY_18_TO_24_ALLOWANCE * 100).ToString("F0"), lateHours);
+						}
+					}
+				}
+				else
+				{
+					// this part COULD be more precise... could
+					if (shift.Begin.TimeOfDay.TotalHours <= 20 && shift.End.TimeOfDay.TotalHours >= 21)
+					{
+						if(shiftWorkedHourlySurcharge.SurchargeAmountOfHours.ContainsKey((_20_TO_21_ALLOWANCE * 100).ToString("F0")))
+						{
+							shiftWorkedHourlySurcharge.SurchargeAmountOfHours[(_20_TO_21_ALLOWANCE * 100).ToString("F0")] += 1;
+						}
+						else
+						{
+							shiftWorkedHourlySurcharge.SurchargeAmountOfHours.Add(
+								(_20_TO_21_ALLOWANCE * 100).ToString("F0"), 1);
+						}
+					}
+
+					if (shift.End.TimeOfDay.TotalHours > 21)
+					{
+						double lateHours = shift.End.TimeOfDay.TotalHours - 21;
+						if(shiftWorkedHourlySurcharge.SurchargeAmountOfHours.ContainsKey((_21_TO_24_ALLOWANCE * 100).ToString("F0")))
+						{
+							shiftWorkedHourlySurcharge.SurchargeAmountOfHours[(_21_TO_24_ALLOWANCE * 100).ToString("F0")] += lateHours;
+						}
+						else
+						{
+							shiftWorkedHourlySurcharge.SurchargeAmountOfHours.Add((_21_TO_24_ALLOWANCE * 100).ToString("F0"),
+								lateHours);
+						}
+					}
+				}
+
+				// if (shift.Begin.DayOfWeek == DayOfWeek.Sunday) //TODO: or holiday
+				// {
+				// 	finalPayoutHours += basePayoutHours * SUNDAY_AND_HOLIDAY_ALLOWANCE;
+				// }
+
+				shiftsWorkedHourlySurcharges.Add(shiftWorkedHourlySurcharge);
+			}
+
+			return shiftsWorkedHourlySurcharges;
 		}
 
 		public decimal GetNormalizedShiftPayoutPercentage(IShift shift)
