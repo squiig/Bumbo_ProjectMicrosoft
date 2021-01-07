@@ -1,12 +1,8 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Security.Claims;
-using System.Text;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using System;
 using System.IO;
-using System.Security.Claims;
 
 namespace Bumbo.BusinessLogic
 {
@@ -15,6 +11,12 @@ namespace Bumbo.BusinessLogic
 		private readonly UserManager<IdentityUser> _userManager;
 		private readonly IWebHostEnvironment _webHostEnvironment;
 		private readonly RoleManager<IdentityRole> _roleManager;
+
+		public UserLogic(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
+		{
+			_userManager = userManager;
+			_roleManager = roleManager;
+		}
 
 		public UserLogic(UserManager<IdentityUser> userManager, IWebHostEnvironment iWebHostEnvironment, RoleManager<IdentityRole> roleManager)
 		{
@@ -44,7 +46,9 @@ namespace Bumbo.BusinessLogic
 		public void AddUserToRole(IdentityUser user, string role)
 		{
 			if (_roleManager.RoleExistsAsync(role).Result == false)
+			{
 				return;
+			}
 
 			_userManager.AddToRoleAsync(user, role).Wait();
 		}

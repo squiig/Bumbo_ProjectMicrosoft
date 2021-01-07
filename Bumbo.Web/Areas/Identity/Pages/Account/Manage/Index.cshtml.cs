@@ -17,12 +17,13 @@ namespace Bumbo.Web.Areas.Identity.Pages.Account.Manage
 
 		public IndexModel(
 			UserManager<IdentityUser> userManager,
+			RoleManager<IdentityRole> roleManager,
 			SignInManager<IdentityUser> signInManager,
 			IWebHostEnvironment webHostEnvironment)
 		{
 			_userManager = userManager;
 			_signInManager = signInManager;
-			_userLogic = new UserLogic(_userManager, webHostEnvironment);
+			_userLogic = new UserLogic(_userManager, webHostEnvironment, roleManager);
 		}
 
 		public string Username { get; set; }
