@@ -55,6 +55,9 @@ namespace Bumbo.BusinessLogic
 
 		public bool UploadProfileImage(IFormFile file, IdentityUser user)
 		{
+			if (file == null)
+				return false;
+
 			if (file.Length > 4 * 1024 * 1024)
 			{
 				return false;
