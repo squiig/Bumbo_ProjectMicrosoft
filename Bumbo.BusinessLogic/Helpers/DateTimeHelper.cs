@@ -25,5 +25,18 @@ namespace Bumbo.BusinessLogic.Helpers
 				dt = dt.AddDays(-1);
 			return dt;
 		}
+
+		public static DateTime ChangeTime(DateTime dateTime, int hours, int minutes, int seconds)
+		{
+			return new DateTime(
+				dateTime.Year,
+				dateTime.Month,
+				dateTime.Day,
+				hours,
+				minutes,
+				seconds,
+				0,
+				dateTime.Kind);
+		}
 	}
 }
