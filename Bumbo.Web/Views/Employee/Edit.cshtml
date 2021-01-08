@@ -24,45 +24,57 @@
 	<div id="error" class="text-danger">
 		@ViewData["error"]
 	</div>
-	<span asp-validation-for="FirstName" class="text-danger"></span> <br />
+	<span asp-validation-for="FirstName" class="text-danger"></span> <br/>
 	@Html.LabelFor(m => m.FirstName)
-	@Html.EditorFor(m => m.FirstName) <br />
+	@Html.EditorFor(m => m.FirstName) <br/>
 
-	<span asp-validation-for="Infix" class="text-danger"></span> <br />
+	<span asp-validation-for="Infix" class="text-danger"></span> <br/>
 	@Html.LabelFor(m => m.Infix)
-	@Html.EditorFor(m => m.Infix) <br />
+	@Html.EditorFor(m => m.Infix) <br/>
 
-	<span asp-validation-for="LastName" class="text-danger"></span> <br />
+	<span asp-validation-for="LastName" class="text-danger"></span> <br/>
 	@Html.LabelFor(m => m.LastName)
-	@Html.EditorFor(m => m.LastName) <br />
+	@Html.EditorFor(m => m.LastName) <br/>
 
-	<span asp-validation-for="BirthDate" class="text-danger"></span> <br />
+	<span asp-validation-for="BirthDate" class="text-danger"></span> <br/>
 	@Html.LabelFor(m => m.BirthDate)
-	<input type="date" asp-for="BirthDate" /> <br />
+	<input type="date" asp-for="BirthDate"/> <br/>
 
-	<span asp-validation-for="PostalCode" class="text-danger"></span> <br />
+	<span asp-validation-for="PostalCode" class="text-danger"></span> <br/>
 	@Html.LabelFor(m => m.PostalCode)
-	@Html.EditorFor(m => m.PostalCode) <br />
+	@Html.EditorFor(m => m.PostalCode) <br/>
 
-	<span asp-validation-for="HouseNumber" class="text-danger"></span> <br />
+	<span asp-validation-for="HouseNumber" class="text-danger"></span> <br/>
 	@Html.LabelFor(m => m.HouseNumber)
-	@Html.EditorFor(m => m.HouseNumber) <br />
+	@Html.EditorFor(m => m.HouseNumber) <br/>
 
-	<span asp-validation-for="PhoneNumber" class="text-danger"></span> <br />
+	<span asp-validation-for="PhoneNumber" class="text-danger"></span> <br/>
 	@Html.LabelFor(m => m.PhoneNumber)
-	<input type="tel" asp-for="PhoneNumber" /> <br />
+	<input type="tel" asp-for="PhoneNumber"/> <br/>
 
-	<span asp-validation-for="Email" class="text-danger"></span> <br />
+	<span asp-validation-for="Email" class="text-danger"></span> <br/>
 	@Html.LabelFor(m => m.Email)
-	@Html.EditorFor(m => m.Email) <br />
+	@Html.EditorFor(m => m.Email) <br/>
 
-	<span asp-validation-for="Scale" class="text-danger"></span> <br />
+	<span asp-validation-for="Scale" class="text-danger"></span> <br/>
 	@Html.LabelFor(m => m.Scale)
-	@Html.EditorFor(m => m.Scale) <br />
+	@Html.EditorFor(m => m.Scale) <br/>
 
-	<span asp-validation-for="Function" class="text-danger"></span> <br />
+	<span asp-validation-for="Function" class="text-danger"></span> <br/>
 	@Html.LabelFor(m => m.Function)
-	<select asp-for="Function" asp-items="Model.Functions"></select> <br />
+	<select asp-for="Function" asp-items="Model.Functions"></select> <br/>
+
+	<span asp-validation-for="Function" class="text-danger"></span> <br/>
+	@Html.LabelFor(m => m.Cash)
+	@Html.EditorFor(m => m.Cash) <br/>
+
+	<span asp-validation-for="Function" class="text-danger"></span> <br/>
+	@Html.LabelFor(m => m.Shelves)
+	@Html.EditorFor(m => m.Shelves) <br/>
+
+	<span asp-validation-for="Function" class="text-danger"></span> <br/>
+	@Html.LabelFor(m => m.Fresh)
+	@Html.EditorFor(m => m.Fresh) <br/>
 
 	@Html.AntiForgeryToken()
 	@Html.HiddenFor(m => m.Id)
@@ -72,7 +84,7 @@
 	<button asp-action="Delete" class="btn btn-danger">Verwijderen</button>
 </form>
 <div>
-    <a asp-action="Index">Ga terug</a>
+	<a asp-action="Index">Ga terug</a>
 </div>
 <script>
 document.getElementById("submit").addEventListener("click", e => {

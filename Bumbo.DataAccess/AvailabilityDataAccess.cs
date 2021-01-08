@@ -20,6 +20,7 @@ namespace Bumbo.DataAccess
 	                    a.Start.Date == dateTime.Date &&
 	                    a.Employee.BranchId == branchId)
                     .Include(a => a.Employee)
+                    .ThenInclude(a => a.Departments)
                     .ToList();
             }
 

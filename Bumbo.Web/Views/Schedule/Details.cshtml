@@ -376,18 +376,24 @@
 <div class="col-sm ">
 	<div class="d-inline">
 		<h4>Beschikbare medewerkers</h4>
-		<form action="/rooster/@Model.Week/@Model.Year/@Model.CurrentDay/scale" method="get">
-			<input type="radio" value="scale" name="scale" id="scale" onclick="this.form.submit()">
-			<label for="scale">loon schaal</label>
+		<form action="/rooster/@Model.Week/@Model.Year/@Model.CurrentDay/fresh" method="get">
+			<input type="radio" value="fresh" name="scale" id="scale" onclick="this.form.submit()">
+			<label for="scale">vers</label>
 		</form>
-		<form action="/rooster/@Model.Week/@Model.Year/@Model.CurrentDay/begin" method="get">
+		<form action="/rooster/@Model.Week/@Model.Year/@Model.CurrentDay/shelves" method="get">
 			<input type="radio" value="begin" name="begin" id="begin" onclick="this.form.submit()">
-			<label for="begin">begin tijd</label>
+			<label for="begin">Vakkenvullen</label>
 		</form>
-		<form action="/rooster/@Model.Week/@Model.Year/@Model.CurrentDay/end" method="get">
+		<form action="/rooster/@Model.Week/@Model.Year/@Model.CurrentDay/cash" method="get">
 			<input type="radio" value="end" name="end" id="end" onclick="this.form.submit()">
-			<label for="end">eind tijd</label>
+			<label for="end">kassa</label>
 		</form>
+
+		<form action="/rooster/@Model.Week/@Model.Year/@Model.CurrentDay" method="get">
+			<input type="radio" onclick="this.form.submit()">
+			<label for="end">reset</label>
+		</form>
+
 	</div>
 
 	<div class="schedule-content">

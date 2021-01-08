@@ -21,31 +21,31 @@ namespace Bumbo.DataAccess.Models
 
         [StringLength(30)]
         [Required]
-        public string LastName { get; set; } 
-        
-        [StringLength(8)] 
+        public string LastName { get; set; }
+
+        [StringLength(8)]
         public string Infix { get; set; }
-        
+
         [Required]
 		[DataType(DataType.Date)]
         public DateTime Birthdate { get; set; }
-        
+
         [StringLength(7)]
         [Required]
         public string PostalCode { get; set; }
-        
+
         [StringLength(4)]
         [Required]
         public string HouseNumber { get; set; }
-        
+
         [StringLength(12)]
         [Required]
         public string PhoneNumber { get; set; }
-        
+
         [StringLength(45)]
         [Required]
         public string Email { get; set; }
-        
+
         [Required]
 		[DataType(DataType.Date)]
         public DateTime EmploymentDate { get; set; }
@@ -68,13 +68,12 @@ namespace Bumbo.DataAccess.Models
 
         public bool IsSick { get; set; }
 		public ICollection<Availability> Availability { get; set; }
-        
+
         public ICollection<Vacation> Vacations { get; set; }
-        
+
         public ICollection<ShiftPlanned> ShiftPlanned { get; set; }
         public ICollection<ShiftWorked> ShiftWorked { get; set; }
         public ICollection<DepartmentEmployees> Departments { get; set; }
-    
         public ICollection<SchoolSchedule> SchoolSchedules { get; set; }
         public ICollection<CheckIn> CheckIns { get; set; }
 

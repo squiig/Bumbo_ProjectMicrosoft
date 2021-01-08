@@ -24,6 +24,9 @@ namespace Bumbo.DataAccess
 		public DbSet<ShiftWorked> ShiftsWorked { get; set; }
 		public DbSet<Employee> Employees { get; set; }
 
+		public DbSet<DepartmentEmployees> DepartmentEmployees { get; set; }
+
+
 		public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
 			: base(options)
 		{
@@ -73,6 +76,11 @@ namespace Bumbo.DataAccess
 				.WithOne(shiftWorked => shiftWorked.Department)
 				.HasForeignKey(shiftWorked => shiftWorked.DepartmentName);
 
+			modelBuilder.Entity<DepartmentEmployees>()
+				.HasOne(s => s.Department)
+				.WithMany(s => s.Employees)
+				.HasForeignKey(s => s.DepartmentName);
+
 			#endregion
 
 			#region Employee
@@ -116,6 +124,11 @@ namespace Bumbo.DataAccess
 				.HasMany(emplyee => emplyee.CheckIns)
 				.WithOne(checkIn => checkIn.Employee)
 				.HasForeignKey(checkIn => checkIn.EmployeeId);
+
+			modelBuilder.Entity<DepartmentEmployees>()
+				.HasOne(s => s.Employee)
+				.WithMany(s => s.Departments)
+				.HasForeignKey(s => s.EmployeeId);
 
 			#endregion
 

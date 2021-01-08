@@ -53,6 +53,15 @@ namespace Bumbo.Web.ViewModels
 		[Display(Name = "Functie"), Required]
 		public string Function { get; set; }
 
+		[Display(Name = "Vers")]
+		public bool Fresh { get; set; }
+
+		[Display(Name = "Kassa")]
+		public bool Cash { get; set; }
+
+		[Display(Name = "Vakkenvullen")]
+		public bool Shelves { get; set; }
+
 		[Display(Name = "Wachtwoord"), Required]
 		[DataType(DataType.Password)]
 		public string Password { get; set; }
@@ -100,7 +109,7 @@ namespace Bumbo.Web.ViewModels
 			HouseNumber = employee.HouseNumber;
 			PhoneNumber = employee.PhoneNumber;
 			PostalCode = employee.PostalCode;
-			Scale = employee.Scale;	
+			Scale = employee.Scale;
 		}
 	}
 }

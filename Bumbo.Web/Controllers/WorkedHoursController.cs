@@ -28,7 +28,7 @@ namespace Bumbo.Web.Controllers
 		[Route("/gewerkte-uren")]
 		public IActionResult index()
 		{
-			IdentityUser user = _userManager.GetUserAsync(User).Result;
+			IdentityUser user = _userManager.FindByNameAsync(User.Identity.Name).Result;
 			List<ShiftWorked> shiftsWorked = _workedHoursLogic.GetShiftsWorked(user);
 			IndexViewModel scheduleViewModel = new IndexViewModel();
 			scheduleViewModel.AddWeeks(_workedHoursLogic.GetWeeksAndYear(shiftsWorked));

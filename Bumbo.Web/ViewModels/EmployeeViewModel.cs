@@ -1,8 +1,10 @@
-using Bumbo.BusinessLogic.Models;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using Bumbo.DataAccess.Helpers;
+using Bumbo.DataAccess.Models;
+using Employee = Bumbo.BusinessLogic.Models.Employee;
 
 namespace Bumbo.Web.ViewModels
 {
@@ -52,6 +54,15 @@ namespace Bumbo.Web.ViewModels
 		[Display(Name = "Functie"), Required]
 		public string Function { get; set; }
 
+		[Display(Name = "Vers")]
+		public bool Fresh { get; set; }
+
+		[Display(Name = "Kassa")]
+		public bool Cash { get; set; }
+
+		[Display(Name = "Vakkenvullen")]
+		public bool Shelves { get; set; }
+
 		[Required]
 		public List<SelectListItem> Functions { get; set; } = new List<SelectListItem>();
 
@@ -95,5 +106,23 @@ namespace Bumbo.Web.ViewModels
 			};
 		}
 
+		public void SetDepartments(ICollection<DepartmentEmployees> departmentEmployeesCollection)
+		{
+			foreach (DepartmentEmployees departmentEmployees in departmentEmployeesCollection)
+			{
+				if (departmentEmployees.DepartmentName.Equals(Departments.FRESH))
+				{
+					Fresh = true;
+				}
+				if (departmentEmployees.DepartmentName.Equals(Departments.STOCKING))
+				{
+					Shelves = true;
+				}
+				if (departmentEmployees.DepartmentName.Equals(Departments.CASH_DESK))
+				{
+					Cash = true;
+				}
+			}
+		}
 	}
 }

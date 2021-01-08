@@ -37,7 +37,7 @@ namespace Bumbo.Web.Controllers
 		[Route("/rooster")]
 		public IActionResult Index()
 		{
-			IdentityUser user = _userManager.GetUserAsync(User).Result;
+			IdentityUser user = _userManager.FindByNameAsync(User.Identity.Name).Result;
 			List<ShiftPlanned> shiftPlanned = _shiftPlannedLogic.GetShiftsPlannedFromToday(user);
 			ScheduleViewModel scheduleViewModel = new ScheduleViewModel();
 			scheduleViewModel.AddWeeks(_shiftPlannedLogic.GetWeeksAndYear(shiftPlanned));

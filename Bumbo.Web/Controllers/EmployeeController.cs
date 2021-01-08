@@ -75,7 +75,7 @@ namespace Bumbo.Web.Controllers
 				}
 
 				int branchId = _employeeLogic.GetEmployeeByUser(User).BranchId;
-				Employee employee = _employeeLogic.CreateEmployeeWithUserAccount(employeeUserViewModel, branchId);
+				Employee employee = _employeeLogic.CreateEmployeeWithUserAccount(employeeUserViewModel, branchId, employeeUserViewModel.Cash, employeeUserViewModel.Fresh, employeeUserViewModel.Shelves);
 
 				if (employee == null)
 					return View("Error");
@@ -232,6 +232,7 @@ namespace Bumbo.Web.Controllers
 
 			List<Function> functions = _functionLogic.GetAllFunctions();
 			EmployeeViewModel model = new EmployeeViewModel(employee);
+			model.SetDepartments(employee.Departments);
 			foreach (Function function in functions)
 			{
 				SelectListItem item = new SelectListItem {Value = function.Name, Text = function.Name};
@@ -249,7 +250,7 @@ namespace Bumbo.Web.Controllers
 			if (ModelState.IsValid)
 			{
 				Bumbo.BusinessLogic.Models.Employee employee = employeeViewModel;
-				_employeeLogic.UpdateEmployee(employeeViewModel.Id, employee);
+				_employeeLogic.UpdateEmployee(employeeViewModel.Id, employee, employeeViewModel.Cash, employeeViewModel.Shelves, employeeViewModel.Fresh);
 				return RedirectToAction("Index");
 			}
 

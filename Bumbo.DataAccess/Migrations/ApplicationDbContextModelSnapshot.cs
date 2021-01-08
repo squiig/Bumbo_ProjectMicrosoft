@@ -180,9 +180,6 @@ namespace Bumbo.DataAccess.Migrations
                         .HasColumnType("nvarchar(50)")
                         .HasMaxLength(50);
 
-                    b.Property<string>("Avatar")
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<DateTime>("Birthdate")
                         .HasColumnType("datetime2");
 
@@ -385,7 +382,7 @@ namespace Bumbo.DataAccess.Migrations
                         new
                         {
                             BranchId = 1,
-                            TimeOpen = new DateTime(2021, 1, 6, 16, 31, 59, 603, DateTimeKind.Local).AddTicks(6493)
+                            TimeOpen = new DateTime(2021, 1, 8, 12, 36, 28, 720, DateTimeKind.Local).AddTicks(7353)
                         });
                 });
 
