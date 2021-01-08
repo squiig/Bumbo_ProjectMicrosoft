@@ -24,7 +24,7 @@ namespace Bumbo.BusinessLogic
 			_shiftPlannedLogic = new ShiftPlannedLogic();
 			_userLogic = new UserLogic(userManager, roleManager);
 			_employeeDataAccess = new EmployeeDataAccess();
-		}
+	    }
 
 		public Employee GetEmployee(string employeeId)
 		{

@@ -45,8 +45,7 @@ namespace Bumbo.Web.Controllers
 
 			if (shiftsWorked.Count == 0) return RedirectToAction("Index", "Home");
 
-			List<ShiftWorkedHourlySurcharge>
-				shiftWorkedHourlySurcharges = gllContract.GetHourlySurcharges(shiftsWorked[week]);
+			List<ShiftWorkedHourlySurcharge> shiftWorkedHourlySurcharges = gllContract.GetHourlySurcharges(shiftsWorked[week]);
 
 			RemunerationViewModel viewModel = new RemunerationViewModel()
 			{
