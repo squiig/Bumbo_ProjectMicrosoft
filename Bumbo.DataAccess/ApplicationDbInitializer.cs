@@ -54,7 +54,23 @@ namespace Bumbo.DataAccess
                 {
                     Branch branch = context.Branches.Find(1);
                     Function function = context.Functions.Find("Manager");
-                    Employee employee = new Employee() { Id = Guid.NewGuid().ToString(), UserId = user.Id, FirstName = "Man", LastName = "Eger", Birthdate = DateTime.Today, PostalCode = "1234 AB", HouseNumber = "1", PhoneNumber = "0612345678", Email = "manager@example.com", EmploymentDate = DateTime.Today, Scale = 1, FunctionName = function.Name, BranchId = branch.Id, IsSick = false};
+					Employee employee = new Employee()
+					{
+						Id = Guid.NewGuid().ToString(),
+						UserId = user.Id,
+						FirstName = "Man",
+						LastName = "Eger",
+						Birthdate = DateTime.Today,
+						PostalCode = "1234 AB",
+						HouseNumber = "1",
+						PhoneNumber = "0612345678",
+						Email = "manager@example.com",
+						EmploymentDate = DateTime.Today,
+						Scale = 1,
+						FunctionName = function.Name,
+						BranchId = branch.Id,
+						IsSick = false
+					};
                     context.Employees.Add(employee);
                     context.SaveChanges();
                 }

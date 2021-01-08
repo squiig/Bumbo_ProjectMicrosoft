@@ -11,6 +11,7 @@ using Bumbo.BusinessLogic.Legal.GeneralLaborLaw;
 using Bumbo.DataAccess.Models;
 using Bumbo.Web.ViewModels;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -29,11 +30,11 @@ namespace Bumbo.Web.Controllers
 		private readonly RoleManager<IdentityRole> _roleManager;
 		private readonly CalendarLogic _calendarLogic;
 
-		public EmployeeController(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
+		public EmployeeController(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager, IWebHostEnvironment webHostEnvironment)
 		{
 			_userManager = userManager;
 			_roleManager = roleManager;
-			_userLogic = new UserLogic(userManager, roleManager);
+			_userLogic = new UserLogic(userManager, webHostEnvironment, roleManager);
 			_employeeLogic = new EmployeeLogic(userManager, roleManager);
 			_functionLogic = new FunctionLogic();
 			_calendarLogic = new CalendarLogic();
