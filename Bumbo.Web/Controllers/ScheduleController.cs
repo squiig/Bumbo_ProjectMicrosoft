@@ -77,7 +77,8 @@ namespace Bumbo.Web.Controllers
 				NextDay = dayNum + 1,
 				PrevDay = dayNum - 1,
 				Employees = null,
-				PlannedTimePerEmployee = employeePlannedPerWeek
+				PlannedTimePerEmployee = employeePlannedPerWeek,
+				filter = filter
 			};
 
 			return View(scheduleDetailsViewModel);

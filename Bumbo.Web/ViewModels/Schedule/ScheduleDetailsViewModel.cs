@@ -17,5 +17,7 @@ namespace Bumbo.Web.ViewModels.Schedule
 
 		public Dictionary<string, double> PlannedTimePerEmployee { get; set; }
 
+		public string filter { get; set; }
+
 	}
 }
