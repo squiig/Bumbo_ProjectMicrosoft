@@ -5,25 +5,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Migrations\20201130091758_EmployeeFunction.cs" />
-    <Compile Remove="Migrations\20201130091758_EmployeeFunction.Designer.cs" />
-    <Compile Remove="Migrations\20201130214309_newMigration.cs" />
-    <Compile Remove="Migrations\20201130214309_newMigration.Designer.cs" />
-    <Compile Remove="Migrations\20201130221305_newMigration.cs" />
-    <Compile Remove="Migrations\20201130221305_newMigration.Designer.cs" />
-    <Compile Remove="Migrations\20201130222121_secondMigration.cs" />
-    <Compile Remove="Migrations\20201130222121_secondMigration.Designer.cs" />
-    <Compile Remove="Migrations\20201130223606_thirdMigration.cs" />
-    <Compile Remove="Migrations\20201130223606_thirdMigration.Designer.cs" />
-    <Compile Remove="Migrations\20201202100048_schoolScheduleMigration.cs" />
-    <Compile Remove="Migrations\20201202100048_schoolScheduleMigration.Designer.cs" />
-    <Compile Remove="Migrations\20201208101721_updateMigration.cs" />
-    <Compile Remove="Migrations\20201208101721_updateMigration.Designer.cs" />
-    <Compile Remove="Migrations\20210105130811_employeeMigration.cs" />
-    <Compile Remove="Migrations\20210105130811_employeeMigration.Designer.cs" />
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="3.1.9" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="3.1.9" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="3.1.9" />

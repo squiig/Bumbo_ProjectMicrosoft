@@ -10,8 +10,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Bumbo.DataAccess.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20201215111851_tokenMigration")]
-    partial class tokenMigration
+    [Migration("20210108112128_initial")]
+    partial class initial
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -84,6 +84,16 @@ namespace Bumbo.DataAccess.Migrations
                             Name = "Jumbo City",
                             PostalCode = "1234 AB",
                             ShelfMeters = 200f
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Address = "Esamstraat",
+                            City = "Eindhoven",
+                            HouseNumber = "1234",
+                            Name = "Jan van Doornmalen",
+                            PostalCode = "5652 AC",
+                            ShelfMeters = 250f
                         });
                 });
 
@@ -114,6 +124,13 @@ namespace Bumbo.DataAccess.Migrations
                             NormId = 2,
                             Amount = 2,
                             Minutes = 60f
+                        },
+                        new
+                        {
+                            BranchId = 2,
+                            NormId = 2,
+                            Amount = 0,
+                            Minutes = 15f
                         });
                 });
 
@@ -384,7 +401,7 @@ namespace Bumbo.DataAccess.Migrations
                         new
                         {
                             BranchId = 1,
-                            TimeOpen = new DateTime(2020, 12, 15, 12, 18, 50, 947, DateTimeKind.Local).AddTicks(5710)
+                            TimeOpen = new DateTime(2021, 1, 8, 12, 21, 27, 896, DateTimeKind.Local).AddTicks(2621)
                         });
                 });
 

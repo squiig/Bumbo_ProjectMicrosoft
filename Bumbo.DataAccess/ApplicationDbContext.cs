@@ -1,9 +1,7 @@
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Bumbo.DataAccess.Models;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using System;
 
 namespace Bumbo.DataAccess
 {
@@ -25,10 +23,7 @@ namespace Bumbo.DataAccess
 		public DbSet<Employee> Employees { get; set; }
 		public DbSet<DepartmentEmployees> DepartmentEmployees { get; set; }
 
-		public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
-			: base(options)
-		{
-		}
+		public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
 
 		protected override void OnModelCreating(ModelBuilder modelBuilder)
 		{
@@ -134,63 +129,91 @@ namespace Bumbo.DataAccess
 			 * Composite Keys
 			 */
 			modelBuilder.Entity<Forecast>()
-				.HasKey(forecast => new {forecast.BranchId, forecast.Date, forecast.DepartmentName});
-			modelBuilder.Entity<Vacation>().HasKey(v => new {v.EmployeeId, v.Start, v.End});
-			modelBuilder.Entity<Availability>().HasKey(a => new {a.EmployeeId, a.Start, a.End});
-			modelBuilder.Entity<ShiftPlanned>().HasKey(s => new {s.Begin, s.End, s.EmployeeId, s.DepartmentName});
-			modelBuilder.Entity<ShiftWorked>().HasKey(s => new {s.Begin, s.End, s.EmployeeId, s.DepartmentName});
-			modelBuilder.Entity<DepartmentEmployees>().HasKey(de => new {de.EmployeeId, de.DepartmentName});
+				.HasKey(forecast => new { forecast.BranchId, forecast.Date, forecast.DepartmentName });
+			modelBuilder.Entity<Vacation>().HasKey(v => new { v.EmployeeId, v.Start, v.End });
+			modelBuilder.Entity<Availability>().HasKey(a => new { a.EmployeeId, a.Start, a.End });
+			modelBuilder.Entity<ShiftPlanned>().HasKey(s => new { s.Begin, s.End, s.EmployeeId, s.DepartmentName });
+			modelBuilder.Entity<ShiftWorked>().HasKey(s => new { s.Begin, s.End, s.EmployeeId, s.DepartmentName });
+			modelBuilder.Entity<DepartmentEmployees>().HasKey(de => new { de.EmployeeId, de.DepartmentName });
 			modelBuilder.Entity<OpeningHours>()
-				.HasKey(openingHours => new {openingHours.BranchId, openingHours.TimeOpen});
-			modelBuilder.Entity<CheckIn>().HasKey(c => new {c.EmployeeId, c.In});
-			modelBuilder.Entity<SchoolSchedule>().HasKey(s => new {s.EmployeeId, s.Start, s.End});
-			modelBuilder.Entity<BranchNorms>().HasKey(branch => new {branch.BranchId, branch.NormId});
+				.HasKey(openingHours => new { openingHours.BranchId, openingHours.TimeOpen });
+			modelBuilder.Entity<CheckIn>().HasKey(c => new { c.EmployeeId, c.In });
+			modelBuilder.Entity<SchoolSchedule>().HasKey(s => new { s.EmployeeId, s.Start, s.End });
+			modelBuilder.Entity<BranchNorms>().HasKey(branch => new { branch.BranchId, branch.NormId });
 
 			/*
 			 * Seed Data
 			 */
-			Department kassaDepartment = new Department() {Name = "kassa"};
-			Department versDepartment = new Department() {Name = "vers"};
-			Department vakkenvullenDepartment = new Department() {Name = "vakkenvullen"};
 
-			Branch testBranch = new Branch()
-			{
-				Id = 1, Name = "Jumbo City", City = "Den Bosch", PostalCode = "1234 AB", Address = "Sesamstraat",
-				HouseNumber = "123", ShelfMeters = 200
-			};
-			//Branch testBranch2 = new Branch() { Id = 2, Name = "Jan van Doornmalen", City = "Eindhoven", PostalCode = "5652 AC", Address = "Esamstraat", HouseNumber = "1234", ShelfMeters = 250 };
-
-			Function managerFunction = new Function() {Name = "Manager"};
+			Function managerFunction = new Function() { Name = "Manager" };
 			Function employeeFunction = new Function() { Name = "Employee" };
 
-			OpeningHours alwaysOpenHours = new OpeningHours()
-				{BranchId = 1, TimeOpen = DateTime.Now, TimeClosed = null};
+			Department kassaDepartment = new Department() { Name = "kassa" };
+			Department versDepartment = new Department() { Name = "vers" };
+			Department vakkenvullenDepartment = new Department() { Name = "vakkenvullen" };
+
+			Branch[] testBranches = new Branch[]
+			{
+				new Branch() {
+					Id = 1,
+					Name = "Jumbo City",
+					City = "Den Bosch",
+					PostalCode = "1234 AB",
+					Address = "Sesamstraat",
+					HouseNumber = "123",
+					ShelfMeters = 200
+				}, new Branch() {
+					Id = 2,
+					Name = "Jan van Doornmalen",
+					City = "Eindhoven",
+					PostalCode = "5652 AC",
+					Address = "Esamstraat",
+					HouseNumber = "1234",
+					ShelfMeters = 250
+				}
+			};
+
+			DateTime closingTime = new DateTime(2021, 1, 1, 23, 0, 0);
+
+			OpeningHours[] alwaysOpenHours = new OpeningHours[]
+			{
+				new OpeningHours() { BranchId = 1, TimeOpen = DateTime.Now, TimeClosed = null },
+				new OpeningHours() { BranchId = 2, TimeOpen = DateTime.Now, TimeClosed = closingTime}
+			};
 
 			Norm uitlaadNorm = new Norm()
-				{Id = 1, Task = "Coli uitladen", Description = "5 minuten", Minutes = 5, Amount = 1};
+			{ Id = 1, Task = "Coli uitladen", Description = "5 minuten", Minutes = 5, Amount = 1 };
 			Norm vulNorm = new Norm()
-				{Id = 2, Task = "Vakken vullen", Description = "30 minuten per coli", Minutes = 30, Amount = 1};
+			{ Id = 2, Task = "Vakken vullen", Description = "30 minuten per coli", Minutes = 30, Amount = 1 };
 			Norm kassaNorm = new Norm()
-				{Id = 3, Task = "Kassa", Description = "1 Kassiere 30 klanten per uur", Amount = 30};
+			{ Id = 3, Task = "Kassa", Description = "1 Kassiere 30 klanten per uur", Amount = 30 };
 			Norm versNorm = new Norm()
-				{Id = 4, Task = "Vers", Description = "1 medewerker per 100 klanten per uur", Amount = 100};
+			{ Id = 4, Task = "Vers", Description = "1 medewerker per 100 klanten per uur", Amount = 100 };
 			Norm spiegelNorm = new Norm()
-				{Id = 5, Task = "Spiegelen", Description = "30 seconde per meter", Minutes = 1, Amount = 2};
+			{ Id = 5, Task = "Spiegelen", Description = "30 seconde per meter", Minutes = 1, Amount = 2 };
 
-			BranchNorms branchNorm = new BranchNorms
+			BranchNorms[] branchNorm = new BranchNorms[]
 			{
-				BranchId = testBranch.Id,
-				NormId = vulNorm.Id,
-				Minutes = vulNorm.Minutes * 2,
-				Amount = vulNorm.Amount * 2
+				new BranchNorms() {
+					BranchId = testBranches[0].Id,
+					NormId = vulNorm.Id,
+					Minutes = vulNorm.Minutes * 2,
+					Amount = vulNorm.Amount * 2
+				}, new BranchNorms() {
+					BranchId = testBranches[1].Id,
+					NormId = vulNorm.Id,
+					Minutes = vulNorm.Minutes / 2,
+					Amount = vulNorm.Amount / 2
+				}
 			};
 
 			modelBuilder.Entity<Department>().HasData(kassaDepartment, versDepartment, vakkenvullenDepartment);
-			modelBuilder.Entity<Branch>().HasData(testBranch);
+			modelBuilder.Entity<Branch>().HasData(testBranches);
 			modelBuilder.Entity<OpeningHours>().HasData(alwaysOpenHours);
 			modelBuilder.Entity<Norm>().HasData(uitlaadNorm, vulNorm, kassaNorm, versNorm, spiegelNorm);
 			modelBuilder.Entity<BranchNorms>().HasData(branchNorm);
 			modelBuilder.Entity<Function>().HasData(managerFunction, employeeFunction);
+
 			base.OnModelCreating(modelBuilder);
 		}
 	}

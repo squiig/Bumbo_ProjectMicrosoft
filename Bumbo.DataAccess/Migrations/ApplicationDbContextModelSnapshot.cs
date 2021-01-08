@@ -82,6 +82,16 @@ namespace Bumbo.DataAccess.Migrations
                             Name = "Jumbo City",
                             PostalCode = "1234 AB",
                             ShelfMeters = 200f
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Address = "Esamstraat",
+                            City = "Eindhoven",
+                            HouseNumber = "1234",
+                            Name = "Jan van Doornmalen",
+                            PostalCode = "5652 AC",
+                            ShelfMeters = 250f
                         });
                 });
 
@@ -112,6 +122,13 @@ namespace Bumbo.DataAccess.Migrations
                             NormId = 2,
                             Amount = 2,
                             Minutes = 60f
+                        },
+                        new
+                        {
+                            BranchId = 2,
+                            NormId = 2,
+                            Amount = 0,
+                            Minutes = 15f
                         });
                 });
 
@@ -382,7 +399,7 @@ namespace Bumbo.DataAccess.Migrations
                         new
                         {
                             BranchId = 1,
-                            TimeOpen = new DateTime(2021, 1, 5, 14, 16, 54, 56, DateTimeKind.Local).AddTicks(1334)
+                            TimeOpen = new DateTime(2021, 1, 8, 12, 21, 27, 896, DateTimeKind.Local).AddTicks(2621)
                         });
                 });
 
