@@ -24,7 +24,7 @@ namespace Bumbo.BusinessLogic
 			_shiftPlannedLogic = new ShiftPlannedLogic();
 			_userLogic = new UserLogic(userManager, roleManager);
 			_employeeDataAccess = new EmployeeDataAccess();
-	    }
+		}
 
 		public Employee GetEmployee(string employeeId)
 		{
@@ -105,48 +105,19 @@ namespace Bumbo.BusinessLogic
 				};
 				if (cash)
 				{
-					if (!employee.Departments.Contains(newCashDesk))
-					{
-						employee.Departments.Add(newCashDesk);
-					}
-				}
-				else
-				{
-					if (employee.Departments.Contains(newCashDesk))
-					{
-						employee.Departments.Remove(newCashDesk);
-					}
+					employee.Departments.Add(newCashDesk);
 				}
 
 				if (shelves)
 				{
-					if (!employee.Departments.Contains(newShelves))
-					{
-						employee.Departments.Add(newShelves);
-					}
-				}
-				else
-				{
-					if (employee.Departments.Contains(newShelves))
-					{
-						employee.Departments.Remove(newShelves);
-					}
+					employee.Departments.Add(newShelves);
 				}
 
 				if (fresh)
 				{
-					if (!employee.Departments.Contains(newFresh))
-					{
-						employee.Departments.Add(newFresh);
-					}
+					employee.Departments.Add(newFresh);
 				}
-				else
-				{
-					if (employee.Departments.Contains(newFresh))
-					{
-						employee.Departments.Remove(newFresh);
-					}
-				}
+
 
 				ctx.Employees.Add(employee);
 				ctx.SaveChanges();
