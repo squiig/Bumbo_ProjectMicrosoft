@@ -52,6 +52,15 @@ namespace Bumbo.Web.ViewModels
 		[Display(Name = "Functie"), Required]
 		public string Function { get; set; }
 
+		[Display(Name = "Vers")]
+		public bool Fresh { get; set; }
+
+		[Display(Name = "Kassa")]
+		public bool Cash { get; set; }
+
+		[Display(Name = "Vakkenvullen")]
+		public bool Shelves { get; set; }
+
 		[Required]
 		public List<SelectListItem> Functions { get; set; } = new List<SelectListItem>();
 

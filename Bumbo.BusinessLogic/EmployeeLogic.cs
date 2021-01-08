@@ -33,7 +33,11 @@ namespace Bumbo.BusinessLogic
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
 				employee = context.Employees.Find(employeeId);
-				employee.Vacations = context.Vacations.Where(v => v.EmployeeId == employeeId).ToList();
+				employee.Vacations = context
+					.Vacations
+					.Where(v => v.EmployeeId == employeeId)
+					.Include(e => e.Employee.Departments)
+					.ToList();
 			}
 
 			return employee;
@@ -63,7 +67,8 @@ namespace Bumbo.BusinessLogic
 			return employees;
 		}
 
-		public Employee CreateEmployee(Models.Employee employeeData, int branchId, bool cash, bool fresh, bool shelves, string userId = null)
+		public Employee CreateEmployee(Models.Employee employeeData, int branchId, bool cash, bool fresh, bool shelves,
+			string userId = null)
 		{
 			Employee employee;
 			using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
@@ -96,6 +101,7 @@ namespace Bumbo.BusinessLogic
 						DepartmentName = Helpers.Departments.CASH_DESK
 					});
 				}
+
 				if (shelves)
 				{
 					employee.Departments.Add(new DepartmentEmployees
@@ -103,6 +109,7 @@ namespace Bumbo.BusinessLogic
 						DepartmentName = Helpers.Departments.STOCKING
 					});
 				}
+
 				if (fresh)
 				{
 					employee.Departments.Add(new DepartmentEmployees
@@ -118,7 +125,8 @@ namespace Bumbo.BusinessLogic
 			return employee;
 		}
 
-		public Employee CreateEmployeeWithUserAccount(Models.Employee employeeData, int branchId, bool cash, bool fresh, bool shelves)
+		public Employee CreateEmployeeWithUserAccount(Models.Employee employeeData, int branchId, bool cash, bool fresh,
+			bool shelves)
 		{
 			IdentityUser user = _userLogic.CreateUser(employeeData.Email, employeeData.Password);
 			if (user == null)
@@ -137,7 +145,7 @@ namespace Bumbo.BusinessLogic
 			return employee;
 		}
 
-		public void UpdateEmployee(string employeeId, Models.Employee employee)
+		public void UpdateEmployee(string employeeId, Models.Employee employee, bool cash, bool shelves, bool fresh)
 		{
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
@@ -154,6 +162,40 @@ namespace Bumbo.BusinessLogic
 				oldEmployee.EmploymentDate = employee.EmploymentDate;
 				oldEmployee.Scale = employee.Scale;
 				oldEmployee.Function = context.Functions.Find(employee.Function);
+
+				if (oldEmployee.Departments == null)
+				{
+					oldEmployee.Departments = new List<DepartmentEmployees>();
+				}
+				if (cash)
+				{
+					DepartmentEmployees department = new DepartmentEmployees
+						{DepartmentName = Helpers.Departments.CASH_DESK};
+					if (!oldEmployee.Departments.Contains(department))
+					{
+						oldEmployee.Departments.Add(department);
+					}
+				}
+				if (shelves)
+				{
+					DepartmentEmployees department = new DepartmentEmployees
+						{DepartmentName = Helpers.Departments.STOCKING};
+					if (!oldEmployee.Departments.Contains(department))
+					{
+						oldEmployee.Departments.Add(department);
+					}
+				}
+				if (fresh)
+				{
+					DepartmentEmployees department = new DepartmentEmployees
+						{DepartmentName = Helpers.Departments.FRESH};
+					if (!oldEmployee.Departments.Contains(department))
+					{
+						oldEmployee.Departments.Add(department);
+					}
+				}
+
+
 				context.Employees.Update(oldEmployee);
 				context.SaveChanges();
 			}
@@ -248,8 +290,9 @@ namespace Bumbo.BusinessLogic
 			ShiftWorked shiftWorked;
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
-				shiftWorked = context.ShiftsWorked.First(s => s.Begin.Day == day && s.Begin.Year == year && s.EmployeeId == employeeId &&
-															  s.Begin.TimeOfDay == startTimeSpan);
+				shiftWorked = context.ShiftsWorked.First(s =>
+					s.Begin.Day == day && s.Begin.Year == year && s.EmployeeId == employeeId &&
+					s.Begin.TimeOfDay == startTimeSpan);
 			}
 
 			return shiftWorked;
@@ -257,10 +300,12 @@ namespace Bumbo.BusinessLogic
 
 		public int GetBreakMinutesByWorkedHours(double totalMinutes)
 		{
-			int firstBreakAmount = Convert.ToInt32(Math.Floor((decimal)(totalMinutes / GLLContract.MINUTES_UNTIL_FIRST_BREAK)));
+			int firstBreakAmount =
+				Convert.ToInt32(Math.Floor((decimal) (totalMinutes / GLLContract.MINUTES_UNTIL_FIRST_BREAK)));
 			int minutesOfBreak = GLLContract.FIRST_BREAK_MINUTES * firstBreakAmount;
 
-			int secondBreakAmount = Convert.ToInt32(Math.Floor((decimal)(totalMinutes / GLLContract.MINUTES_UNTIL_SECOND_BREAK)));
+			int secondBreakAmount =
+				Convert.ToInt32(Math.Floor((decimal) (totalMinutes / GLLContract.MINUTES_UNTIL_SECOND_BREAK)));
 			minutesOfBreak += GLLContract.SECOND_BREAK_MINUTES * secondBreakAmount;
 			return minutesOfBreak;
 		}

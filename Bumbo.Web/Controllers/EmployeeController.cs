@@ -248,7 +248,7 @@ namespace Bumbo.Web.Controllers
 			if (ModelState.IsValid)
 			{
 				Bumbo.BusinessLogic.Models.Employee employee = employeeViewModel;
-				_employeeLogic.UpdateEmployee(employeeViewModel.Id, employee);
+				_employeeLogic.UpdateEmployee(employeeViewModel.Id, employee, employeeViewModel.Cash, employeeViewModel.Shelves, employeeViewModel.Fresh);
 				return RedirectToAction("Index");
 			}
 
