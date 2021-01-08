@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Threading.Tasks;
+using System.Security.Claims;
 using Bumbo.BusinessLogic;
 using Bumbo.BusinessLogic.Helpers;
 using Bumbo.BusinessLogic.Legal.GeneralLaborLaw;
