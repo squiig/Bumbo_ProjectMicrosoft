@@ -231,6 +231,7 @@ namespace Bumbo.Web.Controllers
 
 			List<Function> functions = _functionLogic.GetAllFunctions();
 			EmployeeViewModel model = new EmployeeViewModel(employee);
+			model.SetDepartments(employee.Departments);
 			foreach (Function function in functions)
 			{
 				SelectListItem item = new SelectListItem {Value = function.Name, Text = function.Name};

@@ -1,8 +1,10 @@
-using Bumbo.BusinessLogic.Models;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using Bumbo.DataAccess.Helpers;
+using Bumbo.DataAccess.Models;
+using Employee = Bumbo.BusinessLogic.Models.Employee;
 
 namespace Bumbo.Web.ViewModels
 {
@@ -104,5 +106,23 @@ namespace Bumbo.Web.ViewModels
 			};
 		}
 
+		public void SetDepartments(ICollection<DepartmentEmployees> departmentEmployeesCollection)
+		{
+			foreach (DepartmentEmployees departmentEmployees in departmentEmployeesCollection)
+			{
+				if (departmentEmployees.DepartmentName.Equals(Departments.FRESH))
+				{
+					Fresh = true;
+				}
+				if (departmentEmployees.DepartmentName.Equals(Departments.STOCKING))
+				{
+					Shelves = true;
+				}
+				if (departmentEmployees.DepartmentName.Equals(Departments.CASH_DESK))
+				{
+					Cash = true;
+				}
+			}
+		}
 	}
 }

@@ -32,12 +32,10 @@ namespace Bumbo.BusinessLogic
 
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
-				employee = context.Employees.Find(employeeId);
-				employee.Vacations = context
-					.Vacations
-					.Where(v => v.EmployeeId == employeeId)
-					.Include(e => e.Employee.Departments)
-					.ToList();
+				employee = context.Employees
+					.Include(e => e.Departments)
+					.ThenInclude(e => e.Employee.Vacations)
+					.First(e => e.Id == employeeId);
 			}
 
 			return employee;
@@ -49,7 +47,7 @@ namespace Bumbo.BusinessLogic
 
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
-				employee = context.Employees.FirstOrDefault(e => e.UserId.Equals(userId));
+				employee = context.Employees.Include(e => e.Departments).FirstOrDefault(e => e.UserId.Equals(userId));
 			}
 
 			return employee;
@@ -167,6 +165,7 @@ namespace Bumbo.BusinessLogic
 				{
 					oldEmployee.Departments = new List<DepartmentEmployees>();
 				}
+
 				if (cash)
 				{
 					DepartmentEmployees department = new DepartmentEmployees
@@ -176,6 +175,7 @@ namespace Bumbo.BusinessLogic
 						oldEmployee.Departments.Add(department);
 					}
 				}
+
 				if (shelves)
 				{
 					DepartmentEmployees department = new DepartmentEmployees
@@ -185,6 +185,7 @@ namespace Bumbo.BusinessLogic
 						oldEmployee.Departments.Add(department);
 					}
 				}
+
 				if (fresh)
 				{
 					DepartmentEmployees department = new DepartmentEmployees
