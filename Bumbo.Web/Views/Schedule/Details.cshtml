@@ -381,7 +381,7 @@
 	<div class="d-inline">
 		<h4>Beschikbare medewerkers</h4>
 		<form action="/rooster/@Model.Week/@Model.Year/@Model.CurrentDay/fresh" method="get">
-			@if (@Model.filter != null && @Model.filter.Equals("fresh"))
+			@if (@Model.Filter != null && @Model.Filter.Equals("fresh"))
 			{
 				<input type="radio" value="fresh" name="scale" id="scale" onclick="this.form.submit()" checked>
 			}
@@ -393,7 +393,7 @@
 		</form>
 
 		<form action="/rooster/@Model.Week/@Model.Year/@Model.CurrentDay/shelves" method="get">
-			@if (@Model.filter != null && @Model.filter.Equals("shelves"))
+			@if (@Model.Filter != null && @Model.Filter.Equals("shelves"))
 			{
 				<input type="radio" value="begin" name="begin" id="begin" onclick="this.form.submit()" checked>
 			}
@@ -406,7 +406,7 @@
 		</form>
 
 		<form action="/rooster/@Model.Week/@Model.Year/@Model.CurrentDay/cash" method="get">
-			@if (@Model.filter != null && @Model.filter.Equals("cash"))
+			@if (@Model.Filter != null && @Model.Filter.Equals("cash"))
 			{
 				<input type="radio" value="end" name="end" id="end" onclick="this.form.submit()" checked>
 			}
