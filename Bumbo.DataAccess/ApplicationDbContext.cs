@@ -175,56 +175,91 @@ namespace Bumbo.DataAccess
 			Department versDepartment = new Department() { Name = DepartmentsHelper.FRESH};
 			Department vakkenvullenDepartment = new Department() { Name = DepartmentsHelper.STOCKING };
 
-			Branch[] testBranches = new Branch[]
+			Branch[] branches = new Branch[]
 			{
 				new Branch()
 				{
 					Id = 1,
-					Name = "Jumbo City",
+					Name = "Bumbo Job",
 					City = "Den Bosch",
 					PostalCode = "1234 AB",
 					Address = "Sesamstraat",
-					HouseNumber = "123",
+					HouseNumber = "42",
 					ShelfMeters = 200
 				},
 				new Branch()
 				{
 					Id = 2,
-					Name = "Jan van Doornmalen",
+					Name = "Bumbo Marten",
 					City = "Eindhoven",
 					PostalCode = "5652 AC",
 					Address = "Esamstraat",
-					HouseNumber = "1234",
+					HouseNumber = "43",
 					ShelfMeters = 250
+				},
+				new Branch()
+				{
+					Id = 3,
+					Name = "Bumbo Stan",
+					City = "Eindhoven",
+					PostalCode = "5652 AC",
+					Address = "Esamstraat",
+					HouseNumber = "44",
+					ShelfMeters = 300
+				},
+				new Branch()
+				{
+					Id = 4,
+					Name = "Bumbo Melvin",
+					City = "Eindhoven",
+					PostalCode = "5652 AC",
+					Address = "Esamstraat",
+					HouseNumber = "45",
+					ShelfMeters = 350
+				},
+				new Branch()
+				{
+					Id = 5,
+					Name = "Bumbo Thomas",
+					City = "Eindhoven",
+					PostalCode = "5652 AC",
+					Address = "Esamstraat",
+					HouseNumber = "46",
+					ShelfMeters = 400
 				}
 			};
 
-			OpeningHours alwaysOpenHours = new OpeningHours()
-			{ BranchId = 1, TimeOpen = DateTime.Now, TimeClosed = null };
+			OpeningHours[] openingHours = new OpeningHours[]
+			{
+				new OpeningHours() { BranchId = 1, TimeOpen = DateTime.Now, TimeClosed = null },
+				new OpeningHours() { BranchId = 2, TimeOpen = DateTime.Now, TimeClosed = null },
+				new OpeningHours() { BranchId = 3, TimeOpen = DateTime.Now, TimeClosed = null },
+				new OpeningHours() { BranchId = 4, TimeOpen = DateTime.Now, TimeClosed = null },
+				new OpeningHours() { BranchId = 5, TimeOpen = DateTime.Now, TimeClosed = null }
+			};
 
-			Norm uitlaadNorm = new Norm()
-			{ Id = 1, Task = "Coli uitladen", Description = "5 minuten", Minutes = 5, Amount = 1 };
-			Norm vulNorm = new Norm()
-			{ Id = 2, Task = "Vakken vullen", Description = "30 minuten per coli", Minutes = 30, Amount = 1 };
-			Norm kassaNorm = new Norm()
-			{ Id = 3, Task = "Kassa", Description = "1 Kassiere 30 klanten per uur", Amount = 30 };
-			Norm versNorm = new Norm()
-			{ Id = 4, Task = "Vers", Description = "1 medewerker per 100 klanten per uur", Amount = 100 };
-			Norm spiegelNorm = new Norm()
-			{ Id = 5, Task = "Spiegelen", Description = "30 seconde per meter", Minutes = 1, Amount = 2 };
+			Norm[] norms = new Norm[]
+			{
+				new Norm() { Id = 1, Task = "Coli uitladen", Description = "5 minuten", Minutes = 5, Amount = 1 },
+				new Norm() { Id = 2, Task = "Vakken vullen", Description = "30 minuten per coli", Minutes = 30, Amount = 1 },
+				new Norm() { Id = 3, Task = "Kassa", Description = "1 Kassiere 30 klanten per uur", Amount = 30 },
+				new Norm() { Id = 4, Task = "Vers", Description = "1 medewerker per 100 klanten per uur", Amount = 100 },
+				new Norm() { Id = 5, Task = "Spiegelen", Description = "30 seconde per meter", Minutes = 1, Amount = 2 }
+			};
 
+			// Branch-specific norm deviations
 			BranchNorms branchNorm = new BranchNorms
 			{
-				BranchId = testBranches[0].Id,
-				NormId = vulNorm.Id,
-				Minutes = vulNorm.Minutes * 2,
-				Amount = vulNorm.Amount * 2
+				BranchId = branches[0].Id,
+				NormId = norms[1].Id,
+				Minutes = norms[1].Minutes * 2,
+				Amount = norms[1].Amount * 2
 			};
 
 			modelBuilder.Entity<Department>().HasData(kassaDepartment, versDepartment, vakkenvullenDepartment);
-			modelBuilder.Entity<Branch>().HasData(testBranches[0]);
-			modelBuilder.Entity<OpeningHours>().HasData(alwaysOpenHours);
-			modelBuilder.Entity<Norm>().HasData(uitlaadNorm, vulNorm, kassaNorm, versNorm, spiegelNorm);
+			modelBuilder.Entity<Branch>().HasData(branches);
+			modelBuilder.Entity<OpeningHours>().HasData(openingHours);
+			modelBuilder.Entity<Norm>().HasData(norms);
 			modelBuilder.Entity<BranchNorms>().HasData(branchNorm);
 			modelBuilder.Entity<Function>().HasData(managerFunction, employeeFunction);
 		}
