@@ -10,9 +10,9 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw.Conditions
 		private readonly GLLHelper _gllHelper = new GLLHelper();
 		private readonly EmployeeLogic _employeeLogic;
 
-		public Max12HoursPerShift(UserManager<IdentityUser> userManager)
+		public Max12HoursPerShift(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
 		{
-			_employeeLogic = new EmployeeLogic(userManager);
+			_employeeLogic = new EmployeeLogic(userManager, roleManager);
 		}
 
 		public WorkingConditionBreach Validate(IShift shift)

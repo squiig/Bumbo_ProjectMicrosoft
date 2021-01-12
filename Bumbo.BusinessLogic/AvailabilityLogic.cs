@@ -20,10 +20,10 @@ namespace Bumbo.BusinessLogic
 		private readonly ShiftPlannedLogic _shiftPlannedLogic;
 		private readonly ShiftPlannedDataAccess _shiftPlannedDataAccess;
 
-		public AvailabilityLogic(UserManager<IdentityUser> userManager)
+		public AvailabilityLogic(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
 		{
 			_dataAccess = new AvailabilityDataAccess();
-			_employeeLogic = new EmployeeLogic(userManager);
+			_employeeLogic = new EmployeeLogic(userManager, roleManager);
 			_calendarLogic = new CalendarLogic();
 			_shiftPlannedLogic = new ShiftPlannedLogic();
 			_shiftPlannedDataAccess = new ShiftPlannedDataAccess();
@@ -302,6 +302,61 @@ namespace Bumbo.BusinessLogic
 			}
 
 			return dictionary;
+		}
+
+		public List<Availability> FilterAvailabilities(List<Availability> availabilities, string filter)
+		{
+			List<Availability> filteredAvailabilities = new List<Availability>();
+			if (filter != null)
+			{
+				if (filter.Contains("fresh"))
+				{
+					foreach (Availability availability in availabilities)
+					{
+						foreach (DepartmentEmployees departmentEmployees in availability.Employee.Departments)
+						{
+							if (departmentEmployees.DepartmentName.Equals(Helpers.Departments.FRESH))
+							{
+								filteredAvailabilities.Add(availability);
+							}
+						}
+					}
+					return filteredAvailabilities;
+				}
+
+				if (filter.Contains("shelves"))
+				{
+					foreach (Availability availability in availabilities)
+					{
+						foreach (DepartmentEmployees departmentEmployees in availability.Employee.Departments)
+						{
+							if (departmentEmployees.DepartmentName.Equals(Helpers.Departments.STOCKING))
+							{
+								filteredAvailabilities.Add(availability);
+							}
+						}
+					}
+					return filteredAvailabilities;
+				}
+
+				if (filter.Contains("cash"))
+				{
+					foreach (Availability availability in availabilities)
+					{
+						foreach (DepartmentEmployees departmentEmployees in availability.Employee.Departments)
+						{
+							if (departmentEmployees.DepartmentName.Equals(Helpers.Departments.CASH_DESK))
+							{
+								filteredAvailabilities.Add(availability);
+							}
+						}
+					}
+					return filteredAvailabilities;
+				}
+			}
+
+
+			return availabilities;
 		}
 	}
 }

@@ -108,14 +108,12 @@
 
 
 								</div>
-
 								<label for="department">Verander afdeling</label>
 								<select name="department">
-									<option value="@Constants.DEPARTMENT_NAME_FRESH" selected>vers</option>
-									<option value="@Constants.DEPARTMENT_NAME_CASHDESK">kassa</option>
-									<option value="@Constants.DEPARTMENT_NAME_SHELVES">vakkenvullen</option>
+									<option value="@Departments.FRESH" selected>vers</option>
+									<option value="@Departments.CASH_DESK">kassa</option>
+									<option value="@Departments.STOCKING">vakkenvullen</option>
 								</select>
-
 							</div>
 							<div class="modal-footer">
 								<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
@@ -223,11 +221,10 @@
 
 								<label for="department">Verander afdeling</label>
 								<select name="department">
-									<option value="@Constants.DEPARTMENT_NAME_FRESH">vers</option>
-									<option value="@Constants.DEPARTMENT_NAME_CASHDESK">kassa</option>
-									<option value="@Constants.DEPARTMENT_NAME_SHELVES" selected>vakkenvullen</option>
+									<option value="@Departments.FRESH">vers</option>
+									<option value="@Departments.CASH_DESK">kassa</option>
+									<option value="@Departments.STOCKING" selected>vakkenvullen</option>
 								</select>
-
 							</div>
 							<div class="modal-footer">
 								<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
@@ -335,11 +332,10 @@
 
 								<label for="department">Verander afdeling</label>
 								<select name="department">
-									<option value="@Constants.DEPARTMENT_NAME_FRESH">vers</option>
-									<option value="@Constants.DEPARTMENT_NAME_CASHDESK" selected>kassa</option>
-									<option value="@Constants.DEPARTMENT_NAME_SHELVES">vakkenvullen</option>
+									<option value="@Departments.FRESH">vers</option>
+									<option value="@Departments.CASH_DESK" selected>kassa</option>
+									<option value="@Departments.STOCKING">vakkenvullen</option>
 								</select>
-
 							</div>
 							<div class="modal-footer">
 								<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
@@ -378,9 +374,26 @@
 </div>
 
 <div class="col-sm ">
-	<div>
+	<div class="d-inline">
 		<h4>Beschikbare medewerkers</h4>
-		<small>Hier komt een filter</small>
+		<form action="/rooster/@Model.Week/@Model.Year/@Model.CurrentDay/fresh" method="get">
+			<input type="radio" value="fresh" name="scale" id="scale" onclick="this.form.submit()">
+			<label for="scale">vers</label>
+		</form>
+		<form action="/rooster/@Model.Week/@Model.Year/@Model.CurrentDay/shelves" method="get">
+			<input type="radio" value="begin" name="begin" id="begin" onclick="this.form.submit()">
+			<label for="begin">Vakkenvullen</label>
+		</form>
+		<form action="/rooster/@Model.Week/@Model.Year/@Model.CurrentDay/cash" method="get">
+			<input type="radio" value="end" name="end" id="end" onclick="this.form.submit()">
+			<label for="end">kassa</label>
+		</form>
+
+		<form action="/rooster/@Model.Week/@Model.Year/@Model.CurrentDay" method="get">
+			<input type="radio" onclick="this.form.submit()">
+			<label for="end">reset</label>
+		</form>
+
 	</div>
 
 	<div class="schedule-content">

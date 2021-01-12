@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Bumbo.BusinessLogic;
+using Bumbo.BusinessLogic.Helpers;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
@@ -10,6 +11,8 @@ using Bumbo.Web.ViewModels.Schedule;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Departments = Bumbo.BusinessLogic.Helpers.Departments;
+using Roles = Bumbo.BusinessLogic.Helpers.Roles;
 
 namespace Bumbo.Web.Controllers
 {
@@ -21,29 +24,30 @@ namespace Bumbo.Web.Controllers
 		private readonly CalendarLogic _calendarLogic;
 		private readonly EmployeeLogic _employeeLogic;
 
-		public ScheduleController(UserManager<IdentityUser> userManager)
+		public ScheduleController(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
 		{
 			_userManager = userManager;
 			_shiftPlannedLogic = new ShiftPlannedLogic();
-			_availabilityLogic = new AvailabilityLogic(userManager);
+			_availabilityLogic = new AvailabilityLogic(userManager, roleManager);
 			_calendarLogic = new CalendarLogic();
-			_employeeLogic = new EmployeeLogic(userManager);
+			_employeeLogic = new EmployeeLogic(userManager, roleManager);
 		}
 
-		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		[Authorize(Roles = Roles.MANAGER)]
 		[Route("/rooster")]
 		public IActionResult Index()
 		{
-			IdentityUser user = _userManager.GetUserAsync(User).Result;
+			IdentityUser user = _userManager.FindByNameAsync(User.Identity.Name).Result;
 			List<ShiftPlanned> shiftPlanned = _shiftPlannedLogic.GetShiftsPlannedFromToday(user);
 			ScheduleViewModel scheduleViewModel = new ScheduleViewModel();
 			scheduleViewModel.AddWeeks(_shiftPlannedLogic.GetWeeksAndYear(shiftPlanned));
 			return View(scheduleViewModel);
 		}
 
-		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		[Authorize(Roles = Roles.MANAGER)]
 		[Route("/rooster/{weekNum}/{year}/{dayNum}")]
-		public IActionResult Details(int weekNum, int year, int dayNum)
+		[Route("/rooster/{weekNum}/{year}/{dayNum}/{filter}")]
+		public IActionResult Details(int weekNum, int year, int dayNum, string filter)
 		{
 			if (dayNum == 7 || dayNum > 7)
 			{
@@ -59,7 +63,7 @@ namespace Bumbo.Web.Controllers
 			List<ShiftPlanned> shiftsForToday = _shiftPlannedLogic.GetShiftsForDay(currentDay);
 			IdentityUser user = _userManager.GetUserAsync(User).Result;
 			int branchId = _employeeLogic.GetEmployeeByUserId(user.Id).BranchId;
-			List<Availability> availabilities = _availabilityLogic.GetAvailabilitiesForSchedule(shiftsForToday, currentDay, branchId);
+			List<Availability> availabilities = _availabilityLogic.FilterAvailabilities(_availabilityLogic.GetAvailabilitiesForSchedule(shiftsForToday, currentDay, branchId), filter);
 			Dictionary<string, double> employeePlannedPerWeek = _availabilityLogic.CalculateEmployeePlannedPerWeek(availabilities, weekNum);
 
 			ScheduleDetailsViewModel scheduleDetailsViewModel = new ScheduleDetailsViewModel
@@ -80,7 +84,7 @@ namespace Bumbo.Web.Controllers
 		}
 
 		[HttpPost]
-		[Authorize(Roles = Constants.MANAGER_ROLE)]
+		[Authorize(Roles = Roles.MANAGER)]
 		[Route("/rooster/create")]
 		public IActionResult Create()
 		{

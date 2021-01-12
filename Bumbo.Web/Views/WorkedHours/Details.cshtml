@@ -1,0 +1,202 @@
+﻿@using System.Globalization
+@using Bumbo.DataAccess.Models
+@model Bumbo.Web.ViewModels.WorkedHours.DetailsViewModel
+
+
+@section Head {
+	<link rel="stylesheet" href="~/css/schedule/detail.css"/>
+}
+
+@if (TempData["error"] != null)
+{
+	<div class="alert alert-danger" role="alert">
+		@TempData["error"]
+	</div>
+}
+@if (TempData["DbError"] != null)
+{
+	<div class="alert alert-danger" role="alert">
+		@TempData["error"]
+	</div>
+}
+
+
+<a href="/gewerkte-uren" class="btn btn-primary float-left">Terug</a>
+
+
+<div align="center">
+	<h3 class="d-inline-block border border-dark">
+		<a href="/gewerkte-uren/@Model.Week/@Model.Year/@Model.PrevDay" class="btn btn-lg"><</a>
+	</h3>
+
+	<h3 class="d-inline-block">
+		@Model.Day.ToString("dddd dd MMMM", CultureInfo.CreateSpecificCulture("nl-NL"))
+	</h3>
+
+	<h3 class="d-inline-block border border-dark">
+		<a href="/gewerkte-uren/@Model.Week/@Model.Year/@Model.NextDay" class="btn btn-lg">></a>
+	</h3>
+
+</div>
+
+<div class="row">
+	<div class="col-sm">
+		<h1>Vers</h1>
+		<div class="schedule-content">
+
+			@foreach (ShiftWorked shift in Model.ShiftsWorked)
+			{
+				if (shift.DepartmentName.Equals("vers"))
+				{
+					<div class="w-100">
+
+						<div class="card">
+							<div class="cad-body">
+								<div class="inline">
+									<img src="..." class="card-img-left">
+									<p class="">@shift.Employee.FirstName</p>
+									<p class="">@shift.Employee.Infix</p>
+									<p class="">@shift.Employee.LastName</p>
+									<small class="">Schaal 10</small>
+								</div>
+								<div class="inline">
+									<p>
+										@shift.Begin.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL")) -
+										@shift.End.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL"))
+
+
+										<form action="/gewerkte-uren/edit" method="post">
+											<input type="hidden" asp-for="Year">
+											<input type="hidden" asp-for="Week">
+											<input type="hidden" asp-for="CurrentDay">
+											<input type="hidden" asp-for="EditShift.EmployeeId" value="@shift.EmployeeId">
+											<input type="hidden" asp-for="EditShift.DepartmentName" value="@shift.DepartmentName">
+											<input type="hidden" asp-for="EditShift.IsApproved" value="@shift.IsApproved">
+											<input type="hidden" asp-for="EditShift.Begin" value="@shift.Begin">
+											<input type="hidden" asp-for="EditShift.End" value="@shift.End">
+											<input type="time" asp-for="EditShift.BeginTime" value="@shift.Begin.TimeOfDay">
+											<input type="time" asp-for="EditShift.EndTime" value="@shift.End.TimeOfDay">
+
+											<button type="submit">Aanpassen</button>
+										</form>
+
+									</p>
+									<small>x min pauze</small>
+								</div>
+							</div>
+						</div>
+
+					</div>
+				}
+			}
+			<a href="/gewerkte-uren/lock/@Model.Week/@Model.Year/@Model.CurrentDay/vers" class="btn btn-primary">Keur vers uren goed</a>
+		</div>
+
+	</div>
+	<div class="col-sm ">
+		<h1>Vakkenvullen</h1>
+
+		<div class="schedule-content">
+			@foreach (ShiftWorked shift in Model.ShiftsWorked)
+			{
+				if (shift.DepartmentName.Equals("vakkenvullen"))
+				{
+					<div class="w-100">
+
+						<div class="card">
+							<div class="cad-body">
+								<div class="inline">
+									<img src="..." class="card-img-left">
+									<p class="">@shift.Employee.FirstName</p>
+									<p class="">@shift.Employee.Infix</p>
+									<p class="">@shift.Employee.LastName</p>
+									<small class="">Schaal 10</small>
+								</div>
+								<div class="inline">
+									<p>
+										@shift.Begin.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL")) -
+										@shift.End.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL"))
+
+
+										<form action="/gewerkte-uren/edit" method="post">
+											<input type="hidden" asp-for="Year">
+											<input type="hidden" asp-for="Week">
+											<input type="hidden" asp-for="CurrentDay">
+											<input type="hidden" asp-for="EditShift.EmployeeId" value="@shift.EmployeeId">
+											<input type="hidden" asp-for="EditShift.DepartmentName" value="@shift.DepartmentName">
+											<input type="hidden" asp-for="EditShift.IsApproved" value="@shift.IsApproved">
+											<input type="hidden" asp-for="EditShift.Begin" value="@shift.Begin">
+											<input type="hidden" asp-for="EditShift.End" value="@shift.End">
+											<input type="time" asp-for="EditShift.BeginTime" value="@shift.Begin.TimeOfDay">
+											<input type="time" asp-for="EditShift.EndTime" value="@shift.End.TimeOfDay">
+
+											<button type="submit">Aanpassen</button>
+										</form>
+
+									</p>
+									<small>x min pauze</small>
+								</div>
+							</div>
+						</div>
+
+					</div>
+				}
+			}
+			<a href="/gewerkte-uren/lock/@Model.Week/@Model.Year/@Model.CurrentDay/vakkenvullen" class="btn btn-primary">Keur vakkenvullen uren goed</a>
+		</div>
+
+	</div>
+	<div class="col-sm">
+		<h1>Kassa</h1>
+
+		<div class="schedule-content">
+			@foreach (ShiftWorked shift in Model.ShiftsWorked)
+			{
+				if (shift.DepartmentName.Equals("kassa"))
+				{
+					<div class="w-100">
+
+						<div class="card">
+							<div class="cad-body">
+								<div class="inline">
+									<img src="..." class="card-img-left">
+									<p class="">@shift.Employee.FirstName</p>
+									<p class="">@shift.Employee.Infix</p>
+									<p class="">@shift.Employee.LastName</p>
+									<small class="">Schaal 10</small>
+								</div>
+								<div class="inline">
+									<p>
+										@shift.Begin.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL")) -
+										@shift.End.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL"))
+
+
+										<form action="/gewerkte-uren/edit" method="post">
+											<input type="hidden" asp-for="Year">
+											<input type="hidden" asp-for="Week">
+											<input type="hidden" asp-for="CurrentDay">
+											<input type="hidden" asp-for="EditShift.EmployeeId" value="@shift.EmployeeId">
+											<input type="hidden" asp-for="EditShift.DepartmentName" value="@shift.DepartmentName">
+											<input type="hidden" asp-for="EditShift.IsApproved" value="@shift.IsApproved">
+											<input type="hidden" asp-for="EditShift.Begin" value="@shift.Begin">
+											<input type="hidden" asp-for="EditShift.End" value="@shift.End">
+											<input type="time" asp-for="EditShift.BeginTime" value="@shift.Begin.TimeOfDay">
+											<input type="time" asp-for="EditShift.EndTime" value="@shift.End.TimeOfDay">
+
+											<button type="submit">Aanpassen</button>
+										</form>
+
+									</p>
+									<small>x min pauze</small>
+								</div>
+							</div>
+						</div>
+
+					</div>
+				}
+			}
+			<a href="/gewerkte-uren/lock/@Model.Week/@Model.Year/@Model.CurrentDay/kassa" class="btn btn-primary">Keur kassa uren goed</a>
+
+		</div>
+	</div>
+</div>

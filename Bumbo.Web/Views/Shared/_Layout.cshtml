@@ -21,11 +21,8 @@
                 <div class="navbar-collapse collapse d-sm-inline-flex flex-sm-row-reverse">
                     <partial name="_LoginPartial" />
 					<ul class="navbar-nav flex-grow-1">
-						<li class="nav-item">
-							<a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-						</li>
 						@* Manager nav items *@
-						@if (User.IsInRole(Constants.MANAGER_ROLE))
+						@if (User.IsInRole(Roles.MANAGER))
 						{
 							<li class="nav-item">
 								<a class="nav-link text-dark" asp-area="" asp-controller="Forecast" asp-action="Edit">Prognoses</a>
@@ -39,9 +36,14 @@
 							<li class="nav-item">
 								<a class="nav-link text-dark" asp-area="" asp-controller="Schedule" asp-action="Index">Roosters</a>
 							</li>
-}
-
-						@if (User.IsInRole(Constants.EMPLOYEE_ROLE))
+							<li class="nav-item">
+								<a class="nav-link text-dark" asp-area="" asp-controller="WorkedHours" asp-action="Index">Gewerkte uren goedkeuren</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link text-dark" asp-area="" asp-controller="Remuneration" asp-action="Index">Verloning</a>
+							</li>
+						}
+						@if (User.IsInRole(Roles.EMPLOYEE))
 						{
 							<li class="nav-item">
 								<a class="nav-link text-dark" asp-area="" asp-controller="Availability" asp-action="Index" asp-route-week="0" asp-route-year="0">Beschikbaarheid</a>

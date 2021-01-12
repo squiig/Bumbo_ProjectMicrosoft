@@ -1,31 +1,30 @@
+using Bumbo.BusinessLogic.Legal.GeneralLaborLaw;
+using Bumbo.DataAccess;
+using Bumbo.DataAccess.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Security.Claims;
-using Bumbo.BusinessLogic.Helpers;
-using Bumbo.BusinessLogic.Legal.GeneralLaborLaw;
-using Bumbo.DataAccess;
-using Bumbo.DataAccess.Models;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 namespace Bumbo.BusinessLogic
 {
-    public class EmployeeLogic
-    {
-	    private readonly ShiftPlannedLogic _shiftPlannedLogic;
-	    private readonly UserManager<IdentityUser> _userManager;
-	    private readonly CalendarLogic _calendarLogic;
-	    private readonly EmployeeDataAccess _employeeDataAccess;
+	public class EmployeeLogic
+	{
+		private readonly UserManager<IdentityUser> _userManager;
+		private readonly ShiftPlannedLogic _shiftPlannedLogic;
+		private readonly UserLogic _userLogic;
+		private readonly EmployeeDataAccess _employeeDataAccess;
 
-		public EmployeeLogic(UserManager<IdentityUser> userManager)
-	    {
-		    _userManager = userManager;
-		    _shiftPlannedLogic = new ShiftPlannedLogic();
-			_calendarLogic = new CalendarLogic();
+		public EmployeeLogic(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
+		{
+			_userManager = userManager;
+			_shiftPlannedLogic = new ShiftPlannedLogic();
+			_userLogic = new UserLogic(userManager, roleManager);
 			_employeeDataAccess = new EmployeeDataAccess();
-		}
+	    }
 
 		public Employee GetEmployee(string employeeId)
 		{
@@ -33,8 +32,10 @@ namespace Bumbo.BusinessLogic
 
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
-				employee = context.Employees.Find(employeeId);
-				employee.Vacations = context.Vacations.Where(v => v.EmployeeId == employeeId).ToList();
+				employee = context.Employees
+					.Include(e => e.Departments)
+					.ThenInclude(e => e.Employee.Vacations)
+					.First(e => e.Id == employeeId);
 			}
 
 			return employee;
@@ -46,7 +47,7 @@ namespace Bumbo.BusinessLogic
 
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
-				employee = context.Employees.FirstOrDefault(e => e.UserId.Equals(userId));
+				employee = context.Employees.Include(e => e.Departments).FirstOrDefault(e => e.UserId.Equals(userId));
 			}
 
 			return employee;
@@ -64,7 +65,85 @@ namespace Bumbo.BusinessLogic
 			return employees;
 		}
 
-		public void UpdateEmployee(string employeeId, Bumbo.BusinessLogic.Models.Employee employee)
+		public Employee CreateEmployee(Models.Employee employeeData, int branchId, bool cash, bool fresh, bool shelves,
+			string userId = null)
+		{
+			Employee employee;
+			using (ApplicationDbContext ctx = new ContextFactory().CreateDbContext(null))
+			{
+				employee = new Employee()
+				{
+					Id = Guid.NewGuid().ToString(),
+					UserId = userId,
+					FirstName = employeeData.FirstName,
+					Infix = employeeData.Infix,
+					LastName = employeeData.LastName,
+					Birthdate = employeeData.Birthdate,
+					PostalCode = employeeData.PostalCode,
+					HouseNumber = employeeData.HouseNumber,
+					PhoneNumber = employeeData.PhoneNumber,
+					Email = employeeData.Email,
+					EmploymentDate = employeeData.EmploymentDate,
+					Scale = employeeData.Scale,
+					Function = ctx.Functions.Find(employeeData.Function),
+					BranchId = branchId,
+					IsSick = false
+				};
+
+				employee.Departments = new List<DepartmentEmployees>();
+
+				if (cash)
+				{
+					employee.Departments.Add(new DepartmentEmployees
+					{
+						DepartmentName = Helpers.Departments.CASH_DESK
+					});
+				}
+
+				if (shelves)
+				{
+					employee.Departments.Add(new DepartmentEmployees
+					{
+						DepartmentName = Helpers.Departments.STOCKING
+					});
+				}
+
+				if (fresh)
+				{
+					employee.Departments.Add(new DepartmentEmployees
+					{
+						DepartmentName = Helpers.Departments.FRESH
+					});
+				}
+
+				ctx.Employees.Add(employee);
+				ctx.SaveChanges();
+			}
+
+			return employee;
+		}
+
+		public Employee CreateEmployeeWithUserAccount(Models.Employee employeeData, int branchId, bool cash, bool fresh,
+			bool shelves)
+		{
+			IdentityUser user = _userLogic.CreateUser(employeeData.Email, employeeData.Password);
+			if (user == null)
+			{
+				return null;
+			}
+
+			Employee employee = CreateEmployee(employeeData, branchId, cash, fresh, shelves, user.Id);
+			if (employee == null)
+			{
+				return null;
+			}
+
+			_userLogic.AddUserToRole(user, employeeData.Function);
+
+			return employee;
+		}
+
+		public void UpdateEmployee(string employeeId, Models.Employee employee, bool cash, bool shelves, bool fresh)
 		{
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
@@ -81,6 +160,43 @@ namespace Bumbo.BusinessLogic
 				oldEmployee.EmploymentDate = employee.EmploymentDate;
 				oldEmployee.Scale = employee.Scale;
 				oldEmployee.Function = context.Functions.Find(employee.Function);
+
+				if (oldEmployee.Departments == null)
+				{
+					oldEmployee.Departments = new List<DepartmentEmployees>();
+				}
+
+				if (cash)
+				{
+					DepartmentEmployees department = new DepartmentEmployees
+						{DepartmentName = Helpers.Departments.CASH_DESK};
+					if (!oldEmployee.Departments.Contains(department))
+					{
+						oldEmployee.Departments.Add(department);
+					}
+				}
+
+				if (shelves)
+				{
+					DepartmentEmployees department = new DepartmentEmployees
+						{DepartmentName = Helpers.Departments.STOCKING};
+					if (!oldEmployee.Departments.Contains(department))
+					{
+						oldEmployee.Departments.Add(department);
+					}
+				}
+
+				if (fresh)
+				{
+					DepartmentEmployees department = new DepartmentEmployees
+						{DepartmentName = Helpers.Departments.FRESH};
+					if (!oldEmployee.Departments.Contains(department))
+					{
+						oldEmployee.Departments.Add(department);
+					}
+				}
+
+
 				context.Employees.Update(oldEmployee);
 				context.SaveChanges();
 			}
@@ -144,92 +260,165 @@ namespace Bumbo.BusinessLogic
 		}
 
 		public Employee GetEmployeeByUser(ClaimsPrincipal claimsPrincipal)
-        {
-	        IdentityUser user = _userManager.FindByNameAsync(claimsPrincipal.Identity.Name).Result;
-	        Employee employee;
-	        using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
-	        {
-		        employee = context.Employees.FirstOrDefault(e => e.UserId == user.Id);
-	        }
+		{
+			IdentityUser user = _userManager.FindByNameAsync(claimsPrincipal.Identity.Name).Result;
+			Employee employee;
+			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+			{
+				employee = context.Employees.FirstOrDefault(e => e.UserId == user.Id);
+			}
 
-	        return employee;
-        }
+			return employee;
+		}
 
-        public List<string> GetWeeksWithShiftsWorked(ClaimsPrincipal user)
-        {
-	        Dictionary<string, List<ShiftWorked>> shifts = GetShifts<ShiftWorked>(user);
-	        return shifts.Keys.ToList();
-        }
+		public List<string> GetWeeksWithShiftsWorked(ClaimsPrincipal user)
+		{
+			Dictionary<string, List<ShiftWorked>> shifts = GetShifts<ShiftWorked>(user);
+			return shifts.Keys.ToList();
+		}
 
-        public List<string> GetWeeksWithShiftsWorked(Dictionary<string, List<ShiftWorked>> shifts)
-        {
-	        return shifts.Keys.ToList();
-        }
+		public List<string> GetWeeksWithShiftsWorked(Dictionary<string, List<ShiftWorked>> shifts)
+		{
+			return shifts.Keys.ToList();
+		}
 
-	    public ShiftWorked GetShiftWorkedOnDayByEmployee(string dayYear, string employeeId, string startTime)
-	    {
-		    int day = int.Parse(dayYear.Split("-")[0]);
-		    int year = int.Parse(dayYear.Split("-")[1]);
-		    TimeSpan startTimeSpan = TimeSpan.Parse(startTime);
+		public ShiftWorked GetShiftWorkedOnDayByEmployee(string dayYear, string employeeId, string startTime)
+		{
+			int day = int.Parse(dayYear.Split("-")[0]);
+			int year = int.Parse(dayYear.Split("-")[1]);
+			TimeSpan startTimeSpan = TimeSpan.Parse(startTime);
 
-		    ShiftWorked shiftWorked;
-		    using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
-		    {
-			    shiftWorked = context.ShiftsWorked.First(s => s.Begin.Day == day && s.Begin.Year == year && s.EmployeeId == employeeId &&
-			                                                  s.Begin.TimeOfDay == startTimeSpan);
-		    }
+			ShiftWorked shiftWorked;
+			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+			{
+				shiftWorked = context.ShiftsWorked.First(s =>
+					s.Begin.Day == day && s.Begin.Year == year && s.EmployeeId == employeeId &&
+					s.Begin.TimeOfDay == startTimeSpan);
+			}
 
-		    return shiftWorked;
-	    }
+			return shiftWorked;
+		}
 
-	    public int GetBreakMinutesByWorkedHours(double totalMinutes)
-	    {
-		    int firstBreakAmount = Convert.ToInt32(Math.Floor((decimal) (totalMinutes / GLLContract.MINUTES_UNTIL_FIRST_BREAK)));
-		    int minutesOfBreak = GLLContract.FIRST_BREAK_MINUTES * firstBreakAmount;
+		public int GetBreakMinutesByWorkedHours(double totalMinutes)
+		{
+			int firstBreakAmount =
+				Convert.ToInt32(Math.Floor((decimal) (totalMinutes / GLLContract.MINUTES_UNTIL_FIRST_BREAK)));
+			int minutesOfBreak = GLLContract.FIRST_BREAK_MINUTES * firstBreakAmount;
 
-		    int secondBreakAmount = Convert.ToInt32(Math.Floor((decimal) (totalMinutes / GLLContract.MINUTES_UNTIL_SECOND_BREAK)));
-		    minutesOfBreak += GLLContract.SECOND_BREAK_MINUTES * secondBreakAmount;
-		    return minutesOfBreak;
-	    }
+			int secondBreakAmount =
+				Convert.ToInt32(Math.Floor((decimal) (totalMinutes / GLLContract.MINUTES_UNTIL_SECOND_BREAK)));
+			minutesOfBreak += GLLContract.SECOND_BREAK_MINUTES * secondBreakAmount;
+			return minutesOfBreak;
+		}
 
-	    public Dictionary<string, List<T>> GetShifts<T>(ClaimsPrincipal user) where T : class, IShift
-	    {
-		    List<T> shifts;
-		    Dictionary<string, List<T>> shiftsPerWeek = new Dictionary<string, List<T>>();
-		    Employee employee = GetEmployeeByUser(user);
-		    using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
-		    {
-			    shifts = context.Set<T>().Where(t => t.EmployeeId == employee.Id).ToList();
-			    context.Dispose();
-		    }
+		public Dictionary<string, List<ShiftWorked>> GetShiftsAccepted()
+		{
+			Dictionary<string, List<ShiftWorked>> shifts = GetShifts<ShiftWorked>();
+			Dictionary<string, List<ShiftWorked>> acceptedShifts = shifts;
+			foreach (string key in shifts.Keys.ToList())
+			{
+				acceptedShifts[key] = shifts[key].Where(s => s.IsApproved).ToList();
+				if (acceptedShifts[key].Count == 0 || acceptedShifts[key] == null)
+				{
+					acceptedShifts.Remove(key);
+				}
+			}
 
-		    foreach (T shift in shifts)
-		    {
-			    string key = "";
-			    Calendar cal = CultureInfo.CurrentCulture.Calendar;
-			    int week = cal.GetWeekOfYear(shift.Begin, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
-			    if (shift.Begin.Year != DateTime.Now.Year)
-			    {
-				    key = $"{week.ToString()} - {shift.Begin.Year}";
-			    }
-			    else
-			    {
-				    key = week.ToString();
-			    }
+			return acceptedShifts;
+		}
 
-			    if (shiftsPerWeek.ContainsKey(key))
-			    {
-				    shiftsPerWeek[key].Add(shift);
-			    }
-			    else
-			    {
-				    shiftsPerWeek.Add(key, new List<T>());
-				    shiftsPerWeek[key].Add(shift);
-			    }
-		    }
+		public Dictionary<string, List<ShiftPlanned>> GetShiftsPublished()
+		{
+			Dictionary<string, List<ShiftPlanned>> shifts = GetShifts<ShiftPlanned>();
+			Dictionary<string, List<ShiftPlanned>> acceptedShifts = shifts;
+			foreach (string key in shifts.Keys.ToList())
+			{
+				acceptedShifts[key] = shifts[key].Where(s => s.IsPublished).ToList();
+				if (acceptedShifts[key].Count == 0 || acceptedShifts[key] == null)
+				{
+					acceptedShifts.Remove(key);
+				}
+			}
 
-		    return shiftsPerWeek;
-	    }
+			return acceptedShifts;
+		}
+
+		private Dictionary<string, List<T>> GetShifts<T>() where T : class, IShift
+		{
+			List<T> shifts;
+			Dictionary<string, List<T>> shiftsPerWeek = new Dictionary<string, List<T>>();
+			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+			{
+				shifts = context.Set<T>().Include(s => s.Employee).ToList();
+				context.Dispose();
+			}
+
+			foreach (T shift in shifts)
+			{
+				string key = "";
+				Calendar cal = CultureInfo.CurrentCulture.Calendar;
+				int week = cal.GetWeekOfYear(shift.Begin, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
+				if (shift.Begin.Year != DateTime.Now.Year)
+				{
+					key = $"{week.ToString()} - {shift.Begin.Year}";
+				}
+				else
+				{
+					key = week.ToString();
+				}
+
+				if (shiftsPerWeek.ContainsKey(key))
+				{
+					shiftsPerWeek[key].Add(shift);
+				}
+				else
+				{
+					shiftsPerWeek.Add(key, new List<T>());
+					shiftsPerWeek[key].Add(shift);
+				}
+			}
+
+			return shiftsPerWeek;
+		}
+
+		public Dictionary<string, List<T>> GetShifts<T>(ClaimsPrincipal user) where T : class, IShift
+		{
+			List<T> shifts;
+			Dictionary<string, List<T>> shiftsPerWeek = new Dictionary<string, List<T>>();
+			Employee employee = GetEmployeeByUser(user);
+			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+			{
+				shifts = context.Set<T>().Where(t => t.EmployeeId == employee.Id).ToList();
+				context.Dispose();
+			}
+
+			foreach (T shift in shifts)
+			{
+				string key = "";
+				Calendar cal = CultureInfo.CurrentCulture.Calendar;
+				int week = cal.GetWeekOfYear(shift.Begin, CalendarWeekRule.FirstFourDayWeek, DayOfWeek.Monday);
+				if (shift.Begin.Year != DateTime.Now.Year)
+				{
+					key = $"{week.ToString()} - {shift.Begin.Year}";
+				}
+				else
+				{
+					key = week.ToString();
+				}
+
+				if (shiftsPerWeek.ContainsKey(key))
+				{
+					shiftsPerWeek[key].Add(shift);
+				}
+				else
+				{
+					shiftsPerWeek.Add(key, new List<T>());
+					shiftsPerWeek[key].Add(shift);
+				}
+			}
+
+			return shiftsPerWeek;
+		}
 
 		public void DeleteEmployeeByUserId(string userId)
 		{
@@ -238,8 +427,8 @@ namespace Bumbo.BusinessLogic
 
 
 		public List<string> GetWeeksWithShiftsPlanned(Dictionary<string, List<ShiftPlanned>> shiftsPlanned)
-	    {
-		    return shiftsPlanned.Keys.ToList();
-	    }
-    }
+		{
+			return shiftsPlanned.Keys.ToList();
+		}
+	}
 }
