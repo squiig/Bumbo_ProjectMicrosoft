@@ -68,7 +68,7 @@ namespace Bumbo.Web
                 endpoints.MapRazorPages();
             });
 
-			context.Database.Migrate();
+			//context.Database.Migrate();
             
             AppDbRuntimeInitializer.Init(roleManager, userManager);
         }
