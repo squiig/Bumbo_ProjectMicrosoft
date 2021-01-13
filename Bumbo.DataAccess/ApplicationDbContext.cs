@@ -12,6 +12,11 @@ namespace Bumbo.DataAccess
 {
 	public class ApplicationDbContext : IdentityDbContext
 	{
+		public const string DEVELOPMENT = "development";
+		public const string PRODUCTION = "production";
+
+		public static string CurrentConnectionString { get; set; }
+
 		public DbSet<Branch> Branches { get; set; }
 		public DbSet<Department> Departments { get; set; }
 		public DbSet<Forecast> Forecasts { get; set; }

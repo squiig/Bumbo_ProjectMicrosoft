@@ -19,7 +19,7 @@ namespace Bumbo.DataAccess
         public ApplicationDbContext CreateDbContext(String[] args)
         {
 	        DbContextOptionsBuilder<ApplicationDbContext> builder = new DbContextOptionsBuilder<ApplicationDbContext>();
-            builder.UseSqlServer(Configuration.GetConnectionString("BumboDB"));
+            builder.UseSqlServer(Configuration.GetConnectionString(ApplicationDbContext.CurrentConnectionString));
             return new ApplicationDbContext(builder.Options);
         }
     }
