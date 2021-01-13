@@ -19,11 +19,20 @@ namespace Bumbo.Web
         public IConfiguration Configuration { get; }
 
         // This method gets called by the runtime. Use this method to add services to the container.
-        public void ConfigureServices(IServiceCollection services)
+        public void ConfigureServices(IServiceCollection services, IWebHostEnvironment env)
         {
-            services.AddDbContext<ApplicationDbContext>(options =>
-                options.UseSqlServer(
-                    Configuration.GetConnectionString("BumboDB")));
+			if (env.IsDevelopment())
+			{
+				services.AddDbContext<ApplicationDbContext>(options =>
+					options.UseSqlServer(
+						Configuration.GetConnectionString("development")));
+			}
+			else
+			{
+				services.AddDbContext<ApplicationDbContext>(options =>
+					options.UseSqlServer(
+						Configuration.GetConnectionString("production")));
+			}
 
             services.AddIdentity<IdentityUser, IdentityRole>(options =>
 	            {
