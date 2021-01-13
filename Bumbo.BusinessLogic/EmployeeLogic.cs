@@ -24,7 +24,7 @@ namespace Bumbo.BusinessLogic
 			_shiftPlannedLogic = new ShiftPlannedLogic();
 			_userLogic = new UserLogic(userManager, roleManager);
 			_employeeDataAccess = new EmployeeDataAccess();
-	    }
+		}
 
 		public Employee GetEmployee(string employeeId)
 		{
@@ -91,30 +91,33 @@ namespace Bumbo.BusinessLogic
 				};
 
 				employee.Departments = new List<DepartmentEmployees>();
-
+				DepartmentEmployees newCashDesk = new DepartmentEmployees
+				{
+					DepartmentName = Helpers.Departments.CASH_DESK
+				};
+				DepartmentEmployees newShelves = new DepartmentEmployees
+				{
+					DepartmentName = Helpers.Departments.STOCKING
+				};
+				DepartmentEmployees newFresh = new DepartmentEmployees
+				{
+					DepartmentName = Helpers.Departments.FRESH
+				};
 				if (cash)
 				{
-					employee.Departments.Add(new DepartmentEmployees
-					{
-						DepartmentName = Helpers.Departments.CASH_DESK
-					});
+					employee.Departments.Add(newCashDesk);
 				}
 
 				if (shelves)
 				{
-					employee.Departments.Add(new DepartmentEmployees
-					{
-						DepartmentName = Helpers.Departments.STOCKING
-					});
+					employee.Departments.Add(newShelves);
 				}
 
 				if (fresh)
 				{
-					employee.Departments.Add(new DepartmentEmployees
-					{
-						DepartmentName = Helpers.Departments.FRESH
-					});
+					employee.Departments.Add(newFresh);
 				}
+
 
 				ctx.Employees.Add(employee);
 				ctx.SaveChanges();
@@ -147,7 +150,8 @@ namespace Bumbo.BusinessLogic
 		{
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
 			{
-				Employee oldEmployee = context.Employees.Find(employeeId);
+				Employee oldEmployee = context.Employees
+					.Include(e => e.Departments).First(e => e.Id == employeeId);
 				context.Entry(oldEmployee);
 				oldEmployee.FirstName = employee.FirstName;
 				oldEmployee.Infix = employee.Infix;
@@ -161,38 +165,72 @@ namespace Bumbo.BusinessLogic
 				oldEmployee.Scale = employee.Scale;
 				oldEmployee.Function = context.Functions.Find(employee.Function);
 
-				if (oldEmployee.Departments == null)
+				DepartmentEmployees newCashDesk = new DepartmentEmployees
 				{
-					oldEmployee.Departments = new List<DepartmentEmployees>();
-				}
-
+					DepartmentName = Helpers.Departments.CASH_DESK
+				};
+				DepartmentEmployees newShelves = new DepartmentEmployees
+				{
+					DepartmentName = Helpers.Departments.STOCKING
+				};
+				DepartmentEmployees newFresh = new DepartmentEmployees
+				{
+					DepartmentName = Helpers.Departments.FRESH
+				};
 				if (cash)
 				{
-					DepartmentEmployees department = new DepartmentEmployees
-						{DepartmentName = Helpers.Departments.CASH_DESK};
-					if (!oldEmployee.Departments.Contains(department))
+					if (oldEmployee.Departments.FirstOrDefault(n =>
+						n.DepartmentName.Equals(newCashDesk.DepartmentName)) == null)
 					{
-						oldEmployee.Departments.Add(department);
+						oldEmployee.Departments.Add(newCashDesk);
+					}
+				}
+				else
+				{
+					DepartmentEmployees department =
+						oldEmployee.Departments.FirstOrDefault(n =>
+							n.DepartmentName.Equals(newCashDesk.DepartmentName));
+					if (department != null)
+					{
+						oldEmployee.Departments.Remove(department);
 					}
 				}
 
 				if (shelves)
 				{
-					DepartmentEmployees department = new DepartmentEmployees
-						{DepartmentName = Helpers.Departments.STOCKING};
-					if (!oldEmployee.Departments.Contains(department))
+					if (oldEmployee.Departments.FirstOrDefault(n =>
+						n.DepartmentName.Equals(newShelves.DepartmentName)) == null)
 					{
-						oldEmployee.Departments.Add(department);
+						oldEmployee.Departments.Add(newShelves);
+					}
+				}
+				else
+				{
+					DepartmentEmployees department =
+						oldEmployee.Departments.FirstOrDefault(n =>
+							n.DepartmentName.Equals(newShelves.DepartmentName));
+					if (department != null)
+					{
+						oldEmployee.Departments.Remove(department);
 					}
 				}
 
 				if (fresh)
 				{
-					DepartmentEmployees department = new DepartmentEmployees
-						{DepartmentName = Helpers.Departments.FRESH};
-					if (!oldEmployee.Departments.Contains(department))
+					if (oldEmployee.Departments.FirstOrDefault(n =>
+						n.DepartmentName.Equals(newFresh.DepartmentName)) == null)
 					{
-						oldEmployee.Departments.Add(department);
+						oldEmployee.Departments.Add(newFresh);
+					}
+				}
+				else
+				{
+					DepartmentEmployees department =
+						oldEmployee.Departments.FirstOrDefault(n =>
+							n.DepartmentName.Equals(newFresh.DepartmentName));
+					if (department != null)
+					{
+						oldEmployee.Departments.Remove(department);
 					}
 				}
 
