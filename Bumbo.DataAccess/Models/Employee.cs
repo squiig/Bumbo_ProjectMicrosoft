@@ -67,6 +67,7 @@ namespace Bumbo.DataAccess.Models
         public Branch Branch { get; set; }
 
         public bool IsSick { get; set; }
+
 		public ICollection<Availability> Availability { get; set; }
 
         public ICollection<Vacation> Vacations { get; set; }
@@ -79,5 +80,29 @@ namespace Bumbo.DataAccess.Models
 
 		[NotMapped]
         public IdentityUser User { get; set; }
+
+		public Employee()
+		{
+
+		}
+
+		public Employee(Employee employee)
+		{
+			Id = employee.Id;
+			FirstName = employee.FirstName;
+			Infix = employee.Infix;
+			LastName = employee.LastName;
+			Birthdate = employee.Birthdate;
+			PostalCode = employee.PostalCode;
+			HouseNumber = employee.HouseNumber;
+			PhoneNumber = employee.PhoneNumber;
+			Email = employee.Email;
+			EmploymentDate = employee.EmploymentDate;
+			Scale = employee.Scale;
+			UserId = employee.UserId;
+			BranchId = employee.BranchId;
+			FunctionName = employee.FunctionName;
+			IsSick = employee.IsSick;
+		}
 	}
 }

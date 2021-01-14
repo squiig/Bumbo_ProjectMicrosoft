@@ -11,19 +11,24 @@ namespace Bumbo.Web
 {
     public class Startup
     {
-        public Startup(IConfiguration configuration)
+		private readonly IWebHostEnvironment _env;
+
+		public Startup(IConfiguration configuration, IWebHostEnvironment env)
         {
             Configuration = configuration;
-        }
+			_env = env;
+		}
 
         public IConfiguration Configuration { get; }
 
         // This method gets called by the runtime. Use this method to add services to the container.
         public void ConfigureServices(IServiceCollection services)
         {
-            services.AddDbContext<ApplicationDbContext>(options =>
-                options.UseSqlServer(
-                    Configuration.GetConnectionString("BumboDB")));
+			ApplicationDbContext.CurrentConnectionString = _env.IsDevelopment() ? ApplicationDbContext.DEVELOPMENT : ApplicationDbContext.PRODUCTION;
+
+			services.AddDbContext<ApplicationDbContext>(options =>
+				options.UseSqlServer(
+					Configuration.GetConnectionString(ApplicationDbContext.CurrentConnectionString)));
 
             services.AddIdentity<IdentityUser, IdentityRole>(options =>
 	            {
@@ -41,7 +46,7 @@ namespace Bumbo.Web
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env, UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager, ApplicationDbContext context)
         {
-            if (env.IsDevelopment())
+			if (env.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();
                 app.UseDatabaseErrorPage();
@@ -68,9 +73,9 @@ namespace Bumbo.Web
                 endpoints.MapRazorPages();
             });
 
-			context.Database.Migrate();
-
-			ApplicationDbInitializer.SeedRolesAndUsers(roleManager, userManager);
+			//context.Database.Migrate();
+            
+            AppDbRuntimeInitializer.Init(roleManager, userManager);
         }
     }
 }

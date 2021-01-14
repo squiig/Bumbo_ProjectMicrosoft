@@ -14,8 +14,8 @@ namespace Bumbo.Web
     {
         public static void Main(string[] args)
         {
-	        ContextFactory factory = new ContextFactory();
-            factory.CreateDbContext(args);
+			//ContextFactory factory = new ContextFactory();
+			//factory.CreateDbContext(args);
             CreateHostBuilder(args).Build().Run();
         }
 

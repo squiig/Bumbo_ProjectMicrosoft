@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Bumbo.DataAccess.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20201208182727_Initial")]
+    [Migration("20210112170549_Initial")]
     partial class Initial
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -80,10 +80,50 @@ namespace Bumbo.DataAccess.Migrations
                             Id = 1,
                             Address = "Sesamstraat",
                             City = "Den Bosch",
-                            HouseNumber = "123",
-                            Name = "Jumbo City",
+                            HouseNumber = "42",
+                            Name = "Bumbo Job",
                             PostalCode = "1234 AB",
                             ShelfMeters = 200f
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Address = "Esamstraat",
+                            City = "Eindhoven",
+                            HouseNumber = "43",
+                            Name = "Bumbo Marten",
+                            PostalCode = "5652 AC",
+                            ShelfMeters = 250f
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Address = "Esamstraat",
+                            City = "Eindhoven",
+                            HouseNumber = "44",
+                            Name = "Bumbo Stan",
+                            PostalCode = "5652 AC",
+                            ShelfMeters = 300f
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Address = "Esamstraat",
+                            City = "Eindhoven",
+                            HouseNumber = "45",
+                            Name = "Bumbo Melvin",
+                            PostalCode = "5652 AC",
+                            ShelfMeters = 350f
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Address = "Esamstraat",
+                            City = "Eindhoven",
+                            HouseNumber = "46",
+                            Name = "Bumbo Thomas",
+                            PostalCode = "5652 AC",
+                            ShelfMeters = 400f
                         });
                 });
 
@@ -119,7 +159,7 @@ namespace Bumbo.DataAccess.Migrations
 
             modelBuilder.Entity("Bumbo.DataAccess.Models.CheckIn", b =>
                 {
-                    b.Property<string>("TokenUUID")
+                    b.Property<string>("EmployeeId")
                         .HasColumnType("nvarchar(50)")
                         .HasMaxLength(50);
 
@@ -129,7 +169,7 @@ namespace Bumbo.DataAccess.Migrations
                     b.Property<DateTime?>("Out")
                         .HasColumnType("datetime2");
 
-                    b.HasKey("TokenUUID", "In");
+                    b.HasKey("EmployeeId", "In");
 
                     b.ToTable("CheckIns");
                 });
@@ -293,7 +333,7 @@ namespace Bumbo.DataAccess.Migrations
                         },
                         new
                         {
-                            Name = "Employee"
+                            Name = "Werknemer"
                         });
                 });
 
@@ -384,7 +424,27 @@ namespace Bumbo.DataAccess.Migrations
                         new
                         {
                             BranchId = 1,
-                            TimeOpen = new DateTime(2020, 12, 8, 19, 27, 26, 585, DateTimeKind.Local).AddTicks(2657)
+                            TimeOpen = new DateTime(1969, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            BranchId = 2,
+                            TimeOpen = new DateTime(1969, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            BranchId = 3,
+                            TimeOpen = new DateTime(1969, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            BranchId = 4,
+                            TimeOpen = new DateTime(1969, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            BranchId = 5,
+                            TimeOpen = new DateTime(1969, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
                 });
 
@@ -459,22 +519,6 @@ namespace Bumbo.DataAccess.Migrations
                     b.HasIndex("EmployeeId");
 
                     b.ToTable("ShiftsWorked");
-                });
-
-            modelBuilder.Entity("Bumbo.DataAccess.Models.Token", b =>
-                {
-                    b.Property<string>("UUID")
-                        .HasColumnType("nvarchar(50)")
-                        .HasMaxLength(50);
-
-                    b.Property<string>("EmployeeId")
-                        .HasColumnType("nvarchar(50)");
-
-                    b.HasKey("UUID");
-
-                    b.HasIndex("EmployeeId");
-
-                    b.ToTable("Tokens");
                 });
 
             modelBuilder.Entity("Bumbo.DataAccess.Models.Vacation", b =>
@@ -716,9 +760,9 @@ namespace Bumbo.DataAccess.Migrations
 
             modelBuilder.Entity("Bumbo.DataAccess.Models.CheckIn", b =>
                 {
-                    b.HasOne("Bumbo.DataAccess.Models.Token", "Token")
+                    b.HasOne("Bumbo.DataAccess.Models.Employee", "Employee")
                         .WithMany("CheckIns")
-                        .HasForeignKey("TokenUUID")
+                        .HasForeignKey("EmployeeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
@@ -814,13 +858,6 @@ namespace Bumbo.DataAccess.Migrations
                         .HasForeignKey("EmployeeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-                });
-
-            modelBuilder.Entity("Bumbo.DataAccess.Models.Token", b =>
-                {
-                    b.HasOne("Bumbo.DataAccess.Models.Employee", "Employee")
-                        .WithMany("Tokens")
-                        .HasForeignKey("EmployeeId");
                 });
 
             modelBuilder.Entity("Bumbo.DataAccess.Models.Vacation", b =>

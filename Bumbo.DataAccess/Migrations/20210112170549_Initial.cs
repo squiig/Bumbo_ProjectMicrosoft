@@ -339,6 +339,25 @@ namespace Bumbo.DataAccess.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "CheckIns",
+                columns: table => new
+                {
+                    EmployeeId = table.Column<string>(maxLength: 50, nullable: false),
+                    In = table.Column<DateTime>(nullable: false),
+                    Out = table.Column<DateTime>(nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_CheckIns", x => new { x.EmployeeId, x.In });
+                    table.ForeignKey(
+                        name: "FK_CheckIns_Employees_EmployeeId",
+                        column: x => x.EmployeeId,
+                        principalTable: "Employees",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "DepartmentEmployees",
                 columns: table => new
                 {
@@ -436,24 +455,6 @@ namespace Bumbo.DataAccess.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Tokens",
-                columns: table => new
-                {
-                    UUID = table.Column<string>(maxLength: 50, nullable: false),
-                    EmployeeId = table.Column<string>(nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Tokens", x => x.UUID);
-                    table.ForeignKey(
-                        name: "FK_Tokens_Employees_EmployeeId",
-                        column: x => x.EmployeeId,
-                        principalTable: "Employees",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "Vacations",
                 columns: table => new
                 {
@@ -472,29 +473,17 @@ namespace Bumbo.DataAccess.Migrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
-            migrationBuilder.CreateTable(
-                name: "CheckIns",
-                columns: table => new
-                {
-                    TokenUUID = table.Column<string>(maxLength: 50, nullable: false),
-                    In = table.Column<DateTime>(nullable: false),
-                    Out = table.Column<DateTime>(nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_CheckIns", x => new { x.TokenUUID, x.In });
-                    table.ForeignKey(
-                        name: "FK_CheckIns_Tokens_TokenUUID",
-                        column: x => x.TokenUUID,
-                        principalTable: "Tokens",
-                        principalColumn: "UUID",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
             migrationBuilder.InsertData(
                 table: "Branches",
                 columns: new[] { "Id", "Addition", "Address", "City", "HouseNumber", "Name", "PostalCode", "ShelfMeters" },
-                values: new object[] { 1, null, "Sesamstraat", "Den Bosch", "123", "Jumbo City", "1234 AB", 200f });
+                values: new object[,]
+                {
+                    { 1, null, "Sesamstraat", "Den Bosch", "42", "Bumbo Job", "1234 AB", 200f },
+                    { 2, null, "Esamstraat", "Eindhoven", "43", "Bumbo Marten", "5652 AC", 250f },
+                    { 3, null, "Esamstraat", "Eindhoven", "44", "Bumbo Stan", "5652 AC", 300f },
+                    { 4, null, "Esamstraat", "Eindhoven", "45", "Bumbo Melvin", "5652 AC", 350f },
+                    { 5, null, "Esamstraat", "Eindhoven", "46", "Bumbo Thomas", "5652 AC", 400f }
+                });
 
             migrationBuilder.InsertData(
                 table: "Departments",
@@ -512,7 +501,7 @@ namespace Bumbo.DataAccess.Migrations
                 values: new object[]
                 {
                     "Manager",
-                    "Employee"
+                    "Werknemer"
                 });
 
             migrationBuilder.InsertData(
@@ -535,7 +524,14 @@ namespace Bumbo.DataAccess.Migrations
             migrationBuilder.InsertData(
                 table: "OpeningHours",
                 columns: new[] { "BranchId", "TimeOpen", "TimeClosed" },
-                values: new object[] { 1, new DateTime(2020, 12, 8, 19, 27, 26, 585, DateTimeKind.Local).AddTicks(2657), null });
+                values: new object[,]
+                {
+                    { 1, new DateTime(1969, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null },
+                    { 2, new DateTime(1969, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null },
+                    { 3, new DateTime(1969, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null },
+                    { 4, new DateTime(1969, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null },
+                    { 5, new DateTime(1969, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), null }
+                });
 
             migrationBuilder.CreateIndex(
                 name: "IX_AspNetRoleClaims_RoleId",
@@ -620,11 +616,6 @@ namespace Bumbo.DataAccess.Migrations
                 name: "IX_ShiftsWorked_EmployeeId",
                 table: "ShiftsWorked",
                 column: "EmployeeId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Tokens_EmployeeId",
-                table: "Tokens",
-                column: "EmployeeId");
         }
 
         protected override void Down(MigrationBuilder migrationBuilder)
@@ -682,9 +673,6 @@ namespace Bumbo.DataAccess.Migrations
 
             migrationBuilder.DropTable(
                 name: "Norms");
-
-            migrationBuilder.DropTable(
-                name: "Tokens");
 
             migrationBuilder.DropTable(
                 name: "Departments");

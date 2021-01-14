@@ -78,10 +78,50 @@ namespace Bumbo.DataAccess.Migrations
                             Id = 1,
                             Address = "Sesamstraat",
                             City = "Den Bosch",
-                            HouseNumber = "123",
-                            Name = "Jumbo City",
+                            HouseNumber = "42",
+                            Name = "Bumbo Job",
                             PostalCode = "1234 AB",
                             ShelfMeters = 200f
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Address = "Esamstraat",
+                            City = "Eindhoven",
+                            HouseNumber = "43",
+                            Name = "Bumbo Marten",
+                            PostalCode = "5652 AC",
+                            ShelfMeters = 250f
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Address = "Esamstraat",
+                            City = "Eindhoven",
+                            HouseNumber = "44",
+                            Name = "Bumbo Stan",
+                            PostalCode = "5652 AC",
+                            ShelfMeters = 300f
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Address = "Esamstraat",
+                            City = "Eindhoven",
+                            HouseNumber = "45",
+                            Name = "Bumbo Melvin",
+                            PostalCode = "5652 AC",
+                            ShelfMeters = 350f
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Address = "Esamstraat",
+                            City = "Eindhoven",
+                            HouseNumber = "46",
+                            Name = "Bumbo Thomas",
+                            PostalCode = "5652 AC",
+                            ShelfMeters = 400f
                         });
                 });
 
@@ -291,7 +331,7 @@ namespace Bumbo.DataAccess.Migrations
                         },
                         new
                         {
-                            Name = "Employee"
+                            Name = "Werknemer"
                         });
                 });
 
@@ -382,7 +422,27 @@ namespace Bumbo.DataAccess.Migrations
                         new
                         {
                             BranchId = 1,
-                            TimeOpen = new DateTime(2021, 1, 8, 12, 36, 28, 720, DateTimeKind.Local).AddTicks(7353)
+                            TimeOpen = new DateTime(1969, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            BranchId = 2,
+                            TimeOpen = new DateTime(1969, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            BranchId = 3,
+                            TimeOpen = new DateTime(1969, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            BranchId = 4,
+                            TimeOpen = new DateTime(1969, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            BranchId = 5,
+                            TimeOpen = new DateTime(1969, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
                 });
 
