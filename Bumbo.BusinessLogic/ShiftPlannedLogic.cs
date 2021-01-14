@@ -121,6 +121,12 @@ namespace Bumbo.BusinessLogic
 				DateTimeHelper.CreateDateFromTime(dateTime.Year, dateTime.Month, dateTime.Day, shift.BeginTime);
 			DateTime endTime =
 				DateTimeHelper.CreateDateFromTime(dateTime.Year, dateTime.Month, dateTime.Day, shift.EndTime);
+
+			if (endTime.TimeOfDay < startTime.TimeOfDay)
+			{
+				return false;
+			}
+
 			ShiftPlanned dayShift = _shiftPlannedDataAccess.GetShiftsForDay(dateTime).FirstOrDefault();
 			if (dayShift?.IsPublished ?? false)
 			{
@@ -140,6 +146,11 @@ namespace Bumbo.BusinessLogic
 				oldShift.Begin.Day, newBegin);
 			DateTime newEndTime = DateTimeHelper.CreateDateFromTime(oldShift.Begin.Year, oldShift.Begin.Month,
 				oldShift.Begin.Day, newEnd);
+			if (newEndTime.TimeOfDay < newBeginTime.TimeOfDay)
+			{
+				return false;
+			}
+
 			return _shiftPlannedDataAccess.EditShiftPlanned(oldShift, newBeginTime, newEndTime, newDepartment);
 		}
 
