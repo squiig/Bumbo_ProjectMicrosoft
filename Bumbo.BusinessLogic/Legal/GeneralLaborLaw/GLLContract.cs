@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using Bumbo.BusinessLogic.Helpers;
@@ -79,6 +80,10 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 			};
 		}
 
+		public GLLContract()
+		{
+		}
+
 		public List<ShiftWorkedHourlySurcharge> GetHourlySurcharges(List<ShiftWorked> shiftsWorked)
 		{
 			List<ShiftWorkedHourlySurcharge> shiftsWorkedHourlySurcharges = new List<ShiftWorkedHourlySurcharge>();
@@ -92,9 +97,11 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 				if (shift.Begin.TimeOfDay.TotalHours < 6)
 				{
 					double earlyHours = 6 - shift.Begin.TimeOfDay.TotalHours;
-					if(shiftWorkedHourlySurcharge.SurchargeAmountOfHours.ContainsKey((_0_TO_6_ALLOWANCE * 100).ToString("F0")))
+					if (shiftWorkedHourlySurcharge.SurchargeAmountOfHours.ContainsKey(
+						(_0_TO_6_ALLOWANCE * 100).ToString("F0")))
 					{
-						shiftWorkedHourlySurcharge.SurchargeAmountOfHours[(_0_TO_6_ALLOWANCE * 100).ToString("F0")] += earlyHours;
+						shiftWorkedHourlySurcharge.SurchargeAmountOfHours[(_0_TO_6_ALLOWANCE * 100).ToString("F0")] +=
+							earlyHours;
 					}
 					else
 					{
@@ -105,13 +112,16 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 				else if (shift.End.TimeOfDay.TotalHours < 6) // unlikely, but whatever
 				{
 					double earlyHours = shift.End.TimeOfDay.TotalHours;
-					if(shiftWorkedHourlySurcharge.SurchargeAmountOfHours.ContainsKey((_0_TO_6_ALLOWANCE * 100).ToString("F0")))
+					if (shiftWorkedHourlySurcharge.SurchargeAmountOfHours.ContainsKey(
+						(_0_TO_6_ALLOWANCE * 100).ToString("F0")))
 					{
-						shiftWorkedHourlySurcharge.SurchargeAmountOfHours[(_0_TO_6_ALLOWANCE * 100).ToString("F0")] += earlyHours;
+						shiftWorkedHourlySurcharge.SurchargeAmountOfHours[(_0_TO_6_ALLOWANCE * 100).ToString("F0")] +=
+							earlyHours;
 					}
 					else
 					{
-						shiftWorkedHourlySurcharge.SurchargeAmountOfHours.Add((_0_TO_6_ALLOWANCE * 100).ToString("F0"), earlyHours);
+						shiftWorkedHourlySurcharge.SurchargeAmountOfHours.Add((_0_TO_6_ALLOWANCE * 100).ToString("F0"),
+							earlyHours);
 					}
 				}
 
@@ -120,7 +130,8 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 					if (shift.End.TimeOfDay.TotalHours > 18)
 					{
 						double lateHours = shift.End.TimeOfDay.TotalHours - 18;
-						if(shiftWorkedHourlySurcharge.SurchargeAmountOfHours.ContainsKey((SATURDAY_18_TO_24_ALLOWANCE * 100).ToString("F0")))
+						if (shiftWorkedHourlySurcharge.SurchargeAmountOfHours.ContainsKey(
+							(SATURDAY_18_TO_24_ALLOWANCE * 100).ToString("F0")))
 						{
 							shiftWorkedHourlySurcharge.SurchargeAmountOfHours[
 								(SATURDAY_18_TO_24_ALLOWANCE * 100).ToString("F0")] += lateHours;
@@ -137,9 +148,11 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 					// this part COULD be more precise... could
 					if (shift.Begin.TimeOfDay.TotalHours <= 20 && shift.End.TimeOfDay.TotalHours >= 21)
 					{
-						if(shiftWorkedHourlySurcharge.SurchargeAmountOfHours.ContainsKey((_20_TO_21_ALLOWANCE * 100).ToString("F0")))
+						if (shiftWorkedHourlySurcharge.SurchargeAmountOfHours.ContainsKey(
+							(_20_TO_21_ALLOWANCE * 100).ToString("F0")))
 						{
-							shiftWorkedHourlySurcharge.SurchargeAmountOfHours[(_20_TO_21_ALLOWANCE * 100).ToString("F0")] += 1;
+							shiftWorkedHourlySurcharge.SurchargeAmountOfHours[
+								(_20_TO_21_ALLOWANCE * 100).ToString("F0")] += 1;
 						}
 						else
 						{
@@ -151,24 +164,29 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 					if (shift.End.TimeOfDay.TotalHours > 21)
 					{
 						double lateHours = shift.End.TimeOfDay.TotalHours - 21;
-						if(shiftWorkedHourlySurcharge.SurchargeAmountOfHours.ContainsKey((_21_TO_24_ALLOWANCE * 100).ToString("F0")))
+						if (shiftWorkedHourlySurcharge.SurchargeAmountOfHours.ContainsKey(
+							(_21_TO_24_ALLOWANCE * 100).ToString("F0")))
 						{
-							shiftWorkedHourlySurcharge.SurchargeAmountOfHours[(_21_TO_24_ALLOWANCE * 100).ToString("F0")] += lateHours;
+							shiftWorkedHourlySurcharge.SurchargeAmountOfHours[
+								(_21_TO_24_ALLOWANCE * 100).ToString("F0")] += lateHours;
 						}
 						else
 						{
-							shiftWorkedHourlySurcharge.SurchargeAmountOfHours.Add((_21_TO_24_ALLOWANCE * 100).ToString("F0"),
+							shiftWorkedHourlySurcharge.SurchargeAmountOfHours.Add(
+								(_21_TO_24_ALLOWANCE * 100).ToString("F0"),
 								lateHours);
 						}
 					}
 				}
 
 				if (shift.Begin.DayOfWeek == DayOfWeek.Sunday ||
-					holidays.Contains(shift.Begin.Date))
+				    holidays.Contains(shift.Begin.Date))
 				{
-					double sundayHours = (double)((decimal)shift.End.Subtract(shift.Begin).TotalHours * SUNDAY_AND_HOLIDAY_ALLOWANCE);
+					double sundayHours = (double) ((decimal) shift.End.Subtract(shift.Begin).TotalHours *
+					                               SUNDAY_AND_HOLIDAY_ALLOWANCE);
 
-					shiftWorkedHourlySurcharge.SurchargeAmountOfHours.Add((SUNDAY_AND_HOLIDAY_ALLOWANCE * 100).ToString("F0"),
+					shiftWorkedHourlySurcharge.SurchargeAmountOfHours.Add(
+						(SUNDAY_AND_HOLIDAY_ALLOWANCE * 100).ToString("F0"),
 						sundayHours);
 				}
 
@@ -203,7 +221,7 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 			else if (shift.End.TimeOfDay.TotalHours < 6) // unlikely, but whatever
 			{
 				double earlyHours = shift.End.TimeOfDay.TotalHours;
-				finalPayoutHours += (decimal)earlyHours * _0_TO_6_ALLOWANCE;
+				finalPayoutHours += (decimal) earlyHours * _0_TO_6_ALLOWANCE;
 			}
 
 			if (shift.Begin.DayOfWeek == DayOfWeek.Saturday)
@@ -253,6 +271,28 @@ namespace Bumbo.BusinessLogic.Legal.GeneralLaborLaw
 			}
 
 			return payoutHours;
+		}
+
+		public double CalculteShiftPause(IShift shift)
+		{
+			double totalHours = shift.End.Subtract(shift.Begin).TotalHours;
+
+			if (totalHours >= 9)
+			{
+				return 90;
+			}
+
+			if (totalHours >= 8)
+			{
+				return 60;
+			}
+
+			if (totalHours >= 4.5)
+			{
+				return 30;
+			}
+
+			return 0;
 		}
 	}
 }
