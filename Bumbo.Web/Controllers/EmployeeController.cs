@@ -43,7 +43,7 @@ namespace Bumbo.Web.Controllers
 		[Authorize(Roles = Roles.MANAGER)]
 		public IActionResult Index()
 		{
-			List<Employee> employees = _employeeLogic.GetAllEmployees();
+			List<Employee> employees = _employeeLogic.GetAllEmployees().Where(employee => employee.FunctionName == Roles.EMPLOYEE).ToList();
 			return View(employees);
 		}
 
