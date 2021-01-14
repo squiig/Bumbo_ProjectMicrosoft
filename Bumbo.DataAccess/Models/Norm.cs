@@ -23,8 +23,10 @@ namespace Bumbo.DataAccess.Models
 		[DataType(DataType.Text)]
 		public string Description { get; set; }
 
+		[Range(1, double.MaxValue, ErrorMessage ="Het aantal minuten van een normering is minimaal 1")]
 		public float? Minutes { get; set; }
 
+		[Range(1, double.MaxValue, ErrorMessage = "Het aantal van een normering is minimaal 1")]
 		public int? Amount { get; set; }
 	}
 }
