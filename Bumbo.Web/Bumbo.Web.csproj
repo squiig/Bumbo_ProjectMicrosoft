@@ -38,4 +38,8 @@
     <ProjectReference Include="..\Bumbo.DataAccess\Bumbo.DataAccess.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="wwwroot\images\Icons\" />
+  </ItemGroup>
+
 </Project>

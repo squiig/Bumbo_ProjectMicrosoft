@@ -1,4 +1,4 @@
-﻿#title {
+#title {
 	width: 100%;
 	text-align: center;
 	border-bottom: solid 1px black;
@@ -75,7 +75,7 @@
 	width: 100%;
 }
 
-.day div svg {
+.day div img {
 	float: left;
 	width: 50px;
 }
