@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Bumbo.DataAccess;
 using Bumbo.Web.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Bumbo.DataAccess.Helpers;
@@ -43,7 +44,7 @@ namespace Bumbo.Web.Controllers
 			DateTime checkInValue = DateTime.Now;
 			if(checkInViewModel.CheckOut == new DateTime() && checkInViewModel.CheckIn != new DateTime())
 			{
-				_checkInLogic.CheckOut(User, checkInValue);
+				_checkInLogic.CheckOut(User, checkInValue, checkInViewModel.Department);
 			}
 			else
 			{
