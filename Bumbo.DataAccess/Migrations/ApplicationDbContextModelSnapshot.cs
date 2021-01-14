@@ -510,7 +510,7 @@ namespace Bumbo.DataAccess.Migrations
                     b.Property<bool>("IsApproved")
                         .HasColumnType("bit");
 
-                    b.HasKey("Begin", "End", "EmployeeId", "DepartmentName");
+                    b.HasKey("Begin", "End", "EmployeeId");
 
                     b.HasIndex("DepartmentName");
 
@@ -847,9 +847,7 @@ namespace Bumbo.DataAccess.Migrations
                 {
                     b.HasOne("Bumbo.DataAccess.Models.Department", "Department")
                         .WithMany("ShiftsWorked")
-                        .HasForeignKey("DepartmentName")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("DepartmentName");
 
                     b.HasOne("Bumbo.DataAccess.Models.Employee", "Employee")
                         .WithMany("ShiftWorked")

@@ -17,7 +17,6 @@ namespace Bumbo.DataAccess.Models
         [StringLength(50)]
         public string EmployeeId { get; set; }
 
-		[Key]
         [StringLength(30)]
         public string DepartmentName { get; set; }
 

@@ -49,7 +49,7 @@ namespace Bumbo.BusinessLogic
 		#endregion
 
 		#region Update
-		public void CheckOut(ClaimsPrincipal user, DateTime checkOut)
+		public void CheckOut(ClaimsPrincipal user, DateTime checkOut, string department)
 		{
 			Employee currentEmployee = _employeeLogic.GetEmployeeByUser(user);
 			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
@@ -59,6 +59,7 @@ namespace Bumbo.BusinessLogic
 				{
 					lastCheckIn.Out = checkOut;
 				}
+				context.ShiftsWorked.Add(new ShiftWorked() { Begin = lastCheckIn.In, End = lastCheckIn.Out.Value, EmployeeId = lastCheckIn.EmployeeId, IsApproved = false, DepartmentName = department});
 				context.CheckIns.Update(lastCheckIn);
 				context.SaveChanges();
 			}
