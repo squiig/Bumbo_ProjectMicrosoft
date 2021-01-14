@@ -1,8 +1,15 @@
 {
   "dependencies": {
     "mssql1": {
-      "type": "mssql.onprem",
-      "connectionId": "BumboDB",
+      "resourceId": "/subscriptions/[parameters('subscriptionId')]/resourceGroups/[parameters('resourceGroupName')]/providers/Microsoft.Sql/servers/bumbosqlserver/databases/Bumbo",
+      "type": "mssql.azure",
+      "connectionId": "development",
+      "secretStore": "AzureAppSettings"
+    },
+    "mssql2": {
+      "resourceId": "/subscriptions/[parameters('subscriptionId')]/resourceGroups/[parameters('resourceGroupName')]/providers/Microsoft.Sql/servers/bumbosqlserver/databases/Bumbo",
+      "type": "mssql.azure",
+      "connectionId": "production",
       "secretStore": "AzureAppSettings"
     }
   }
