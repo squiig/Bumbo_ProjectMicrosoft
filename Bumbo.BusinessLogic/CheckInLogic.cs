@@ -59,6 +59,7 @@ namespace Bumbo.BusinessLogic
 				{
 					lastCheckIn.Out = checkOut;
 				}
+				context.ShiftsWorked.Add(new ShiftWorked() { Begin = lastCheckIn.In, End = lastCheckIn.Out.Value, EmployeeId = lastCheckIn.EmployeeId, IsApproved = false });
 				context.CheckIns.Update(lastCheckIn);
 				context.SaveChanges();
 			}
