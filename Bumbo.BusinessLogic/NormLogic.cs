@@ -17,7 +17,7 @@ namespace Bumbo.BusinessLogic
 			if (branchId.HasValue)
 			{
 				Branch branch = ctx.Branches.Find(branchId);
-				ctx.BranchNorms.Attach(new BranchNorms { Branch = branch, Norm = norm, Amount = norm.Amount, Minutes = norm.Minutes });
+				ctx.BranchNorms.Attach(new BranchNorms { Branch = branch, Norm = norm, Amount = norm.Amount, Minutes = norm.Minutes, Description = norm.Description });
 			}
 
 			ctx.SaveChanges();
@@ -45,6 +45,7 @@ namespace Bumbo.BusinessLogic
 				Norm norm = branchNorm.Norm;
 				norm.Amount = branchNorm.Amount;
 				norm.Minutes = branchNorm.Minutes;
+				norm.Description = branchNorm.Description;
 				result.Add(norm);
 			}
 
@@ -66,6 +67,7 @@ namespace Bumbo.BusinessLogic
 				{
 					norm.Minutes = branchNorm.Minutes;
 					norm.Amount = branchNorm.Amount;
+					norm.Description = branchNorm.Description;
 				}
 
 				result.Add(norm);
@@ -89,6 +91,7 @@ namespace Bumbo.BusinessLogic
 
 			branchNorm.Norm.Amount = branchNorm.Amount;
 			branchNorm.Norm.Minutes = branchNorm.Minutes;
+			branchNorm.Norm.Description = branchNorm.Description;
 
 			return branchNorm.Norm;
 		}
@@ -116,6 +119,7 @@ namespace Bumbo.BusinessLogic
 					ctx.Entry(branchnorm);
 					branchnorm.Amount = norm.Amount;
 					branchnorm.Minutes = norm.Minutes;
+					branchnorm.Description = norm.Description;
 					ctx.BranchNorms.Update(branchnorm);
 					ctx.SaveChanges();
 				}

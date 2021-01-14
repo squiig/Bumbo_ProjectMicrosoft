@@ -94,7 +94,8 @@ namespace Bumbo.DataAccess.Helpers
 			BranchId = branches[0].Id,
 			NormId = norms[1].Id,
 			Minutes = norms[1].Minutes * 2,
-			Amount = norms[1].Amount * 2
+			Amount = norms[1].Amount * 2,
+			Description = norms[1].Description
 		};
 
 		public static readonly Employee[] managers = new Employee[]

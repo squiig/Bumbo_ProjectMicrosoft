@@ -136,6 +136,11 @@ namespace Bumbo.DataAccess.Migrations
                     b.Property<int?>("Amount")
                         .HasColumnType("int");
 
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(1024)")
+                        .HasMaxLength(1024);
+
                     b.Property<float?>("Minutes")
                         .HasColumnType("real");
 
@@ -151,6 +156,7 @@ namespace Bumbo.DataAccess.Migrations
                             BranchId = 1,
                             NormId = 2,
                             Amount = 2,
+                            Description = "30 minuten per coli",
                             Minutes = 60f
                         });
                 });
