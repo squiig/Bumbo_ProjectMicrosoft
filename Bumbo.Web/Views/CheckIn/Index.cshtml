@@ -29,6 +29,10 @@
 		@Html.HiddenFor(m => m.CheckIn)
 		@Html.HiddenFor(m => m.CheckInString)
 		@Html.HiddenFor(m => m.CheckOut)
+		@if (Model.CheckIn != new DateTime())
+		{
+			@Html.DropDownListFor(m => m.Department, new SelectList(Model.Departments), "Selecteer afdeling...") <br />
+		}
 		<button id="submit" type="submit" class="btn btn-primary">
 			@{
 				if (Model.CheckIn == new DateTime())

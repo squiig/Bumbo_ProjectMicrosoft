@@ -74,7 +74,7 @@ namespace Bumbo.Web
             });
 
 			//context.Database.Migrate();
-            
+
             AppDbRuntimeInitializer.Init(roleManager, userManager);
         }
     }

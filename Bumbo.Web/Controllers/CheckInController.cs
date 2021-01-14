@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Bumbo.DataAccess;
 using Bumbo.Web.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Bumbo.DataAccess.Helpers;
@@ -27,6 +28,8 @@ namespace Bumbo.Web.Controllers
 		public IActionResult Index()
 		{
 			CheckInViewModel checkInViewModel = new CheckInViewModel();
+			DepartmentLogic departmentLogic = new DepartmentLogic();
+			checkInViewModel.Departments = departmentLogic.GetDepartmentNames();
 			KeyValuePair<DateTime, bool> lastCheckIn = _checkInLogic.GetLastCheckIn(User);
 			if (lastCheckIn.Value)
 			{
@@ -43,7 +46,7 @@ namespace Bumbo.Web.Controllers
 			DateTime checkInValue = DateTime.Now;
 			if(checkInViewModel.CheckOut == new DateTime() && checkInViewModel.CheckIn != new DateTime())
 			{
-				_checkInLogic.CheckOut(User, checkInValue);
+				_checkInLogic.CheckOut(User, checkInValue, checkInViewModel.Department);
 			}
 			else
 			{
