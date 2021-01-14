@@ -187,6 +187,7 @@ namespace Bumbo.Web.Controllers
 			return View(shiftWorkedDetailsViewModel);
 		}
 
+		[Authorize(Roles = Roles.EMPLOYEE)]
 		public IActionResult Schedule([FromQuery] string week)
 		{
 			if (week == null)
