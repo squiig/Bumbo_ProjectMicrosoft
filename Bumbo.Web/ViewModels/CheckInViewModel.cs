@@ -12,8 +12,8 @@ namespace Bumbo.Web.ViewModels
 		public DateTime CheckIn { get; set; }
 		public DateTime CheckOut { get; set; }
 		public string CheckInString { get; set; }
-		public Department Department { get; set; }
-		public List<Department> Departments { get; set; }
+		public string Department { get; set; }
+		public List<string> Departments { get; set; }
 
 		public void SetCheckInString()
 		{

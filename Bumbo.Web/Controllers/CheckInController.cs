@@ -28,6 +28,8 @@ namespace Bumbo.Web.Controllers
 		public IActionResult Index()
 		{
 			CheckInViewModel checkInViewModel = new CheckInViewModel();
+			DepartmentLogic departmentLogic = new DepartmentLogic();
+			checkInViewModel.Departments = departmentLogic.GetDepartmentNames();
 			KeyValuePair<DateTime, bool> lastCheckIn = _checkInLogic.GetLastCheckIn(User);
 			if (lastCheckIn.Value)
 			{
