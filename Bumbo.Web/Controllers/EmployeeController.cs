@@ -34,8 +34,8 @@ namespace Bumbo.Web.Controllers
 		{
 			_userManager = userManager;
 			_roleManager = roleManager;
-			_userLogic = new UserLogic(userManager, webHostEnvironment, roleManager);
-			_employeeLogic = new EmployeeLogic(userManager, roleManager);
+			_userLogic = new UserLogic(userManager, roleManager);
+			_employeeLogic = new EmployeeLogic(userManager, roleManager, webHostEnvironment);
 			_functionLogic = new FunctionLogic();
 			_calendarLogic = new CalendarLogic();
 		}

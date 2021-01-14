@@ -24,13 +24,12 @@ namespace Bumbo.BusinessLogic
 			_shiftPlannedDataAccess = new ShiftPlannedDataAccess();
 		}
 
-		public List<ShiftPlanned> GetShiftsPlannedFromToday(IdentityUser identityUser)
+		public List<ShiftPlanned> GetShiftsPlannedSinceThisWeek(int branchId)
 		{
-			Employee employee = _employeeDataAccess.GetEmployeeByUserId(identityUser.Id);
-
 			DateTime time = DateTime.Today;
 			int minDays = 1 - (int) time.DayOfWeek;
-			return _shiftPlannedDataAccess.GetShiftsPlannedSince(time.AddDays(minDays), employee.BranchId);
+			DateTime firstDayOfWeek = time.AddDays(minDays);
+			return _shiftPlannedDataAccess.GetShiftsPlannedSince(firstDayOfWeek, branchId);
 		}
 
 		public List<ShiftPlanned> GetShiftsForDay(DateTime dateTime)

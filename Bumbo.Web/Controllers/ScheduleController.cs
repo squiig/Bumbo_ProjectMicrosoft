@@ -23,6 +23,7 @@ namespace Bumbo.Web.Controllers
 		private readonly AvailabilityLogic _availabilityLogic;
 		private readonly CalendarLogic _calendarLogic;
 		private readonly EmployeeLogic _employeeLogic;
+		private readonly UserLogic _userLogic;
 
 		public ScheduleController(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
 		{
@@ -31,16 +32,18 @@ namespace Bumbo.Web.Controllers
 			_availabilityLogic = new AvailabilityLogic(userManager, roleManager);
 			_calendarLogic = new CalendarLogic();
 			_employeeLogic = new EmployeeLogic(userManager, roleManager);
+			_userLogic = new UserLogic(_userManager, roleManager);
 		}
 
 		[Authorize(Roles = Roles.MANAGER)]
 		[Route("/rooster")]
 		public IActionResult Index()
 		{
-			IdentityUser user = _userManager.FindByNameAsync(User.Identity.Name).Result;
-			List<ShiftPlanned> shiftPlanned = _shiftPlannedLogic.GetShiftsPlannedFromToday(user);
-			ScheduleViewModel scheduleViewModel = new ScheduleViewModel();
-			scheduleViewModel.AddWeeks(_shiftPlannedLogic.GetWeeksAndYear(shiftPlanned));
+			IdentityUser managerIdentity = _userManager.FindByNameAsync(User.Identity.Name).Result;
+			Employee manager = _employeeLogic.GetEmployeeByUserId(managerIdentity.Id);
+			List<ShiftPlanned> shiftsSinceThisWeek = _shiftPlannedLogic.GetShiftsPlannedSinceThisWeek(manager.BranchId);
+			var scheduleViewModel = new ScheduleViewModel();
+			scheduleViewModel.AddWeeks(_shiftPlannedLogic.GetWeeksAndYear(shiftsSinceThisWeek));
 			return View(scheduleViewModel);
 		}
 
@@ -61,8 +64,7 @@ namespace Bumbo.Web.Controllers
 			DateTime currentDay = _calendarLogic.GetFirstDayOfWeek(weekNum, year);
 			currentDay = currentDay.AddDays(dayNum);
 			List<ShiftPlanned> shiftsForToday = _shiftPlannedLogic.GetShiftsForDay(currentDay);
-			IdentityUser user = _userManager.GetUserAsync(User).Result;
-			int branchId = _employeeLogic.GetEmployeeByUserId(user.Id).BranchId;
+			int branchId = _employeeLogic.GetEmployeeByUser(User).BranchId;
 			List<Availability> availabilities = _availabilityLogic.FilterAvailabilities(_availabilityLogic.GetAvailabilitiesForSchedule(shiftsForToday, currentDay, branchId), filter);
 			Dictionary<string, double> employeePlannedPerWeek = _availabilityLogic.CalculateEmployeePlannedPerWeek(availabilities, weekNum);
 

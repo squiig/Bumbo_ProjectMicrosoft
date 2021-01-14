@@ -1,4 +1,5 @@
 using Bumbo.BusinessLogic;
+using Bumbo.DataAccess.Models;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
@@ -13,7 +14,7 @@ namespace Bumbo.Web.Areas.Identity.Pages.Account.Manage
 	{
 		private readonly UserManager<IdentityUser> _userManager;
 		private readonly SignInManager<IdentityUser> _signInManager;
-		private readonly UserLogic _userLogic;
+		private readonly EmployeeLogic _employeeLogic;
 
 		public IndexModel(
 			UserManager<IdentityUser> userManager,
@@ -23,7 +24,7 @@ namespace Bumbo.Web.Areas.Identity.Pages.Account.Manage
 		{
 			_userManager = userManager;
 			_signInManager = signInManager;
-			_userLogic = new UserLogic(_userManager, webHostEnvironment, roleManager);
+			_employeeLogic = new EmployeeLogic(_userManager, roleManager, webHostEnvironment);
 		}
 
 		public string Username { get; set; }
@@ -57,7 +58,7 @@ namespace Bumbo.Web.Areas.Identity.Pages.Account.Manage
 				Avatar = null
 			};
 
-			Avatar = user.Id;
+			Avatar = _employeeLogic.GetProfileImage(user);
 		}
 
 		public async Task<IActionResult> OnGetAsync()
@@ -98,7 +99,7 @@ namespace Bumbo.Web.Areas.Identity.Pages.Account.Manage
 			}
 
 			//Avatarupload
-			if (!_userLogic.UploadProfileImage(Input.Avatar, user))
+			if (!_employeeLogic.UploadProfileImage(Input.Avatar, user))
 			{
 				StatusMessage = "Unexpected error when trying to set profile image.";
 				return RedirectToPage();
