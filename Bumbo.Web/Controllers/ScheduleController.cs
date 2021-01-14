@@ -66,6 +66,7 @@ namespace Bumbo.Web.Controllers
 			List<Availability> availabilities = _availabilityLogic.FilterAvailabilities(_availabilityLogic.GetAvailabilitiesForSchedule(shiftsForToday, currentDay, branchId), filter);
 			Dictionary<string, double> employeePlannedPerWeek = _availabilityLogic.CalculateEmployeePlannedPerWeek(availabilities, weekNum);
 
+
 			ScheduleDetailsViewModel scheduleDetailsViewModel = new ScheduleDetailsViewModel
 			{
 				Day = currentDay,

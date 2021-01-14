@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 using Bumbo.BusinessLogic.Helpers;
+using Bumbo.BusinessLogic.Legal.GeneralLaborLaw;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Helpers;
 using Bumbo.DataAccess.Models;
@@ -34,7 +35,15 @@ namespace Bumbo.BusinessLogic
 
 		public List<ShiftPlanned> GetShiftsForDay(DateTime dateTime)
 		{
-			return _shiftPlannedDataAccess.GetShiftsForDay(dateTime);
+			GLLContract gllContract = new GLLContract();
+			List<ShiftPlanned> shiftPlanned = _shiftPlannedDataAccess.GetShiftsForDay(dateTime);
+			foreach (ShiftPlanned shift in shiftPlanned)
+			{
+				shift.Pause = gllContract.CalculteShiftPause(shift);
+			}
+
+
+			return shiftPlanned;
 		}
 
 		public ShiftPlanned GetLatestShiftPlanned()

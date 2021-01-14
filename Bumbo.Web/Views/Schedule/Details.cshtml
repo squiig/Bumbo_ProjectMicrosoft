@@ -56,14 +56,14 @@
 							<div class="inline">
 								<img src="..." class="card-img-left">
 								<p class="">@shift.Employee.FirstName</p>
-								<small class="">Schaal 10</small>
+								<small class="">@shift.Employee.Scale</small>
 							</div>
 							<div class="inline">
 								<p>
 									@shift.Begin.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL")) -
 									@shift.End.ToString("t", CultureInfo.CreateSpecificCulture("nl-NL"))
 								</p>
-								<small>30 min pauze</small>
+								<small>@shift.Pause min pauze</small>
 							</div>
 						</div>
 					</div>
@@ -452,7 +452,6 @@
 								<small>0 uur ingepland deze week</small>
 							}
 							<br>
-							<small>x min pauze</small>
 						</div>
 					</div>
 				</div>
@@ -513,7 +512,6 @@
 								</div>
 
 								Max werkuren vandaag: xx uur <br>
-								Pauze: x min
 
 							</div>
 							<div class="modal-footer">
