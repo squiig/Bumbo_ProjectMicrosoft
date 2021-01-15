@@ -27,6 +27,7 @@ namespace Bumbo.DataAccess
 						s.Begin >= time &&
 						s.Employee.BranchId == branchId)
 					.OrderBy(s => s.Begin)
+					.Include(s => s.Employee)
 					.ToList();
 			}
 

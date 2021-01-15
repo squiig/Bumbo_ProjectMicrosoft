@@ -1,11 +1,14 @@
 using Bumbo.BusinessLogic.Legal.GeneralLaborLaw;
 using Bumbo.DataAccess;
 using Bumbo.DataAccess.Models;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Security.Claims;
 
@@ -17,9 +20,11 @@ namespace Bumbo.BusinessLogic
 		private readonly ShiftPlannedLogic _shiftPlannedLogic;
 		private readonly UserLogic _userLogic;
 		private readonly EmployeeDataAccess _employeeDataAccess;
+		private readonly IWebHostEnvironment _webHostEnvironment;
 
-		public EmployeeLogic(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
+		public EmployeeLogic(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager, IWebHostEnvironment webHostEnvironment = null)
 		{
+			_webHostEnvironment = webHostEnvironment;
 			_userManager = userManager;
 			_shiftPlannedLogic = new ShiftPlannedLogic();
 			_userLogic = new UserLogic(userManager, roleManager);
@@ -467,6 +472,51 @@ namespace Bumbo.BusinessLogic
 		public List<string> GetWeeksWithShiftsPlanned(Dictionary<string, List<ShiftPlanned>> shiftsPlanned)
 		{
 			return shiftsPlanned.Keys.ToList();
+		}
+
+		public bool UploadProfileImage(IFormFile file, IdentityUser user)
+		{
+			if (file == null)
+				return false;
+
+			if (file.Length > 4 * 1024 * 1024)
+			{
+				return false;
+			}
+
+			string uploadDir = Path.Combine(_webHostEnvironment.WebRootPath, "images");
+			string fileHead = user.Id;
+			string fileName = fileHead + ".jpg";
+			string filePath = Path.Combine(uploadDir, fileName);
+
+			using (FileStream fileStream = new FileStream(filePath, FileMode.Create))
+			{
+				try
+				{
+					file.CopyTo(fileStream);
+				}
+				catch (Exception)
+				{
+					return false;
+				}
+			}
+
+			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+			{
+				context.Employees.FirstOrDefault(x => x.UserId == user.Id).Avatar = fileHead;
+				context.SaveChanges();
+			}
+
+			return true;
+		}
+
+		public string GetProfileImage(IdentityUser user)
+		{
+			string employeeId = GetEmployeeByUserId(user.Id).Id;
+			using (ApplicationDbContext context = new ContextFactory().CreateDbContext(null))
+			{
+				return context.Employees.FirstOrDefault(x => x.Id == employeeId).Avatar;
+			}
 		}
 	}
 }

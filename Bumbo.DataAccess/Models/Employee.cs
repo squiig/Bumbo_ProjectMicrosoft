@@ -68,6 +68,8 @@ namespace Bumbo.DataAccess.Models
 
         public bool IsSick { get; set; }
 
+		public string Avatar { get; set; } = "default";
+
 		public ICollection<Availability> Availability { get; set; }
 
         public ICollection<Vacation> Vacations { get; set; }
@@ -103,6 +105,7 @@ namespace Bumbo.DataAccess.Models
 			BranchId = employee.BranchId;
 			FunctionName = employee.FunctionName;
 			IsSick = employee.IsSick;
+			Avatar = employee.Avatar;
 		}
 	}
 }
