@@ -57,7 +57,9 @@ namespace Bumbo.Web.ViewModels.Forecast
 
 		public string GetMonth()
 		{
-			return CalendarLogic.GetWeekMonthYear(CalendarLogic.GetFirstDayOfWeek(Week, Year))[BranchId].ToString();
+			//issue 98
+			//return CalendarLogic.GetWeekMonthYear(CalendarLogic.GetFirstDayOfWeek(Week, Year))[BranchId].ToString();
+			return CalendarLogic.GetWeekMonthYear(CalendarLogic.GetFirstDayOfWeek(Week, Year)).Last().ToString();
 		}
 
 		public void UpdateForecasts(int id, bool saving)
