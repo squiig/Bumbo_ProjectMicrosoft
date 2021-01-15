@@ -12,6 +12,12 @@ namespace Bumbo.DataAccess.Models
 		public int BranchId { get; set; }
 		[Key]
 		public int NormId { get; set; }
+
+		[Required]
+		[StringLength(1024)]
+		[DataType(DataType.Text)]
+		public string Description { get; set; }
+
 		[NotMapped]
 		public Branch Branch { get; set; }
 		[NotMapped]
