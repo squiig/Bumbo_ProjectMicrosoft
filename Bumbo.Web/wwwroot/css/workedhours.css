@@ -1,0 +1,113 @@
+#title {
+	width: 100%;
+	text-align: center;
+	border-bottom: solid 1px black;
+}
+
+#weekBack, #weekForward {
+	border: solid 1px black;
+	width: 35px;
+	height: 35px;
+	text-align: center;
+	float: left;
+}
+
+#container {
+	width: 100%;
+}
+
+#weekSelector {
+	position: relative;
+}
+
+#weekSelector, #weekForward {
+	float: left;
+	text-align: center;
+}
+
+#weekControls {
+	height: 40px;
+	margin: auto;
+}
+
+#weekDropdown {
+	visibility: hidden;
+	position: absolute;
+	left: -35px;
+	width: 250px;
+	border: solid 1px black;
+	max-height: 300px;
+	overflow: auto;
+	background-color: white;
+}
+
+#weekDropdown:hover, #weeknumber:hover, #weekBack:hover, #weekForward:hover {
+	cursor: pointer;
+}
+
+#weekDropdown p {
+	text-align: center;
+	border: solid 1px black;
+	width: 100%;
+	height: 50px;
+	padding-top: 10px;
+	margin: 0;
+}
+
+#weekDropdown p a, h3 a, h3 a:hover {
+	color: black;
+}
+
+.days, .day {
+	width: 100%;
+	/*height: 200px;*/
+}
+.day div {
+	float: left;
+	width: 100%;
+	border: solid 1px black;
+	height: 50px;
+}
+
+.center {
+	float: left;
+	text-align: center;
+	width: 100%;
+}
+
+.day div img {
+	float: left;
+	width: 50px;
+}
+
+.day div p {
+	display: block;
+	float: left;
+	width: 80%;
+	text-align: center;
+	padding-top: 10px;
+}
+
+td {
+	width: 150px;
+	height: 150px !important;
+	border: 1px solid black;
+}
+
+table {
+	border-spacing: 25px;
+	border-collapse: separate;
+}
+
+#back {
+	float: left;
+	border: 1px solid black;
+	width: 40px;
+	height: 40px;
+	text-align: center;
+	padding-top: 2px;
+}
+
+td {
+	text-align: center;
+}

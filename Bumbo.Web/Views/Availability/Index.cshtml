@@ -1,0 +1,55 @@
+@using System.Globalization
+@model CalendarViewModel
+@{
+	ViewBag.Title = "Beschikbaarheden inzien";
+	Layout = "_Layout";
+	string width = 270 + "px";
+}
+
+@section head {
+	<link rel="stylesheet" type="text/css" href="~/css/employeeAvailabilities.css" />
+}
+
+@*<h1 id="title">Gewerkte uren</h1>*@
+<div id="container">
+	<div id="weekControls" style="width: @width">
+		<h3 id="weekBack"><a href="/beschikbaarheid/vorige/@Model.Year/@Model.Week"><</a></h3>
+		<div id="weekSelector">
+			<h3 id="weeknumber">Week @Model.Week</h3>
+			<div id="weekDropdown">
+				@foreach ((int, int) yearWeek in Model.ComingWeeks)
+				{
+					<p><a href="/beschikbaarheid/@yearWeek.Item1/@yearWeek.Item2">Week @yearWeek.Item2</a></p>
+				}
+			</div>
+		</div>
+		<h3 id="weekForward"><a href="/beschikbaarheid/volgende/@Model.Year/@Model.Week">></a></h3>
+	</div>
+</div>
+<div id="days">
+	@foreach (DateTime day in Model.DaysOfWeek)
+	{
+	<a href="/dagBeschikbaarheid/@day.Year/@day.Month/@day.Day">
+		<div class="day">
+			<div>
+				<p class="center">@day.ToString("dddd dd MMMM", CultureInfo.CreateSpecificCulture("nl-NL"))</p>
+			</div>
+		</div>
+	</a>
+	}
+</div>
+@section Scripts
+{
+	<script>
+		let dropdown = document.getElementById('weekDropdown');
+		dropdown.scrollTop = dropdown.scrollHeight;
+		dropdown.style.visibility = 'hidden';
+		document.getElementById('weeknumber').addEventListener('click', () => {
+			if (dropdown.style.visibility === 'hidden') {
+				dropdown.style.visibility = 'visible';
+			} else if (dropdown.style.visibility === 'visible') {
+				dropdown.style.visibility = 'hidden';
+			}
+		});
+	</script>
+}

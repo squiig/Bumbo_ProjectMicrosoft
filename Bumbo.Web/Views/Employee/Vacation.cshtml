@@ -1,0 +1,66 @@
+@model RegisterVacationViewModel
+
+@{
+	ViewBag.Title = "Vakantie registreren";
+	Layout = "_Layout";
+}
+
+<h1>@Model.EmployeeFullName</h1>
+<h2>Vakantie Registreren</h2>
+<form asp-controller="Employee" asp-action="Vacation" method="post">
+	@Html.AntiForgeryToken()
+	@Html.HiddenFor(m => m.EmployeeId)
+	<table class="table">
+		<thead>
+		<tr>
+			<th>Start vakantie</th>
+			<th>Einde vakantie</th>
+			<th></th>
+		</tr>
+		</thead>
+		<tbody>
+		<tr>
+			<td>
+				<span asp-validation-for="Start" class="text-danger"></span>
+				@Html.EditorFor(m => m.Start)
+			</td>
+			<td>
+				<span asp-validation-for="End" class="text-danger"></span>
+				@Html.EditorFor(m => m.End)
+			</td>
+			<td>
+				<button id="submit" type="submit" class="btn btn-outline-success">Bevestigen</button>
+			</td>
+		</tr>
+		</tbody>
+	</table>
+	<h2>Aankomende Vakanties</h2>
+	<table class="table">
+		<thead>
+		<tr>
+			<th>Start vakantie</th>
+			<th>Einde vakantie</th>
+			<th></th>
+		</tr>
+		</thead>
+		<tbody>
+		@foreach (KeyValuePair<DateTime, DateTime> vacation in Model.Vacations)
+		{
+			<tr>
+				<td>
+					@vacation.Key
+				</td>
+				<td>
+					@vacation.Value
+				</td>
+				<td>
+				</td>
+			</tr>
+		}
+		</tbody>
+	</table>
+
+	<div>
+		<a asp-action="Index">Ga terug</a>
+	</div>
+</form>
